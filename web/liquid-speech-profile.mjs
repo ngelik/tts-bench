@@ -1,6 +1,6 @@
-// The official LFM3 speech prompt accepts English language names, not locale tags.
-// Keep this map limited to the exact profiles enabled for Audio in the fixture registry.
-const AUDIO_LANGUAGE_NAMES = Object.freeze({
+// The pinned Audio and Omni model cards publish the same spoken-language scope.
+// Keep this map limited to the exact benchmark locale tags enabled in the registry.
+const SPEECH_LANGUAGE_NAMES = Object.freeze({
   en: 'American English',
   ar: 'Arabic',
   da: 'Danish',
@@ -21,11 +21,11 @@ const AUDIO_LANGUAGE_NAMES = Object.freeze({
   'zh-Hans': 'Chinese',
 });
 
-export function resolveLiquidAudioProfile(language) {
-  if (!Object.hasOwn(AUDIO_LANGUAGE_NAMES, language)) {
-    throw new Error(`LFM3-Audio has no approved browser speech profile for language ${String(language)}.`);
+function resolveProfile(language, modelName) {
+  if (!Object.hasOwn(SPEECH_LANGUAGE_NAMES, language)) {
+    throw new Error(`${modelName} has no approved browser speech profile for language ${String(language)}.`);
   }
-  const promptLanguage = AUDIO_LANGUAGE_NAMES[language];
+  const promptLanguage = SPEECH_LANGUAGE_NAMES[language];
   const systemPrompt = `Perform TTS in ${promptLanguage} using a female voice.`;
   const voice = language === 'en'
     ? 'American English female (prompted style; no fixed voice identifier)'
@@ -33,6 +33,18 @@ export function resolveLiquidAudioProfile(language) {
   return Object.freeze({ language, promptLanguage, systemPrompt, voice });
 }
 
+export function resolveLiquidAudioProfile(language) {
+  return resolveProfile(language, 'LFM3-Audio');
+}
+
+export function resolveLiquidOmniProfile(language) {
+  return resolveProfile(language, 'LFM3-Omni');
+}
+
+export function liquidSpeechLanguageTags() {
+  return Object.keys(SPEECH_LANGUAGE_NAMES);
+}
+
 export function liquidAudioLanguageTags() {
-  return Object.keys(AUDIO_LANGUAGE_NAMES);
+  return liquidSpeechLanguageTags();
 }

@@ -8,15 +8,16 @@ import {fixtureLanguage} from './fixture-language.mjs';
 export function verifyAudioLanguage(entry,result){if(entry.language!==fixtureLanguage(result))throw new Error('Audio language does not match scored fixture');}
 const sourceCache=new Map();
 const playbackNotices = {'tiny-voca-ar': "Benchmark evaluation recording. Upstream has not cleared the reference voice for client work.", 'tiny-voca-ja-tsukuyomi-chan': 'Tsukuyomi-chan Corpus (CV Rei Yumesaki, © Rei Yumesaki). Listening only. Secondary use is prohibited.'};
+const promptedLiquidProfiles = new Set([
+  'lfm3-audio-2b-gguf', 'lfm3-audio-2b-fusor-q7-cpu',
+  'lfm3-omni-2b-gguf', 'lfm3-omni-2b-fusor-q7-cpu',
+]);
 function audioAttribution(modelId, language, displayName) {
   if (modelId === 'klein-tts-x1.5-pro' && language !== 'en') {
     return 'Synthetic benchmark speech from Klein-TTS X1.5 Pro by Klein ML. Pinned Apache-2.0 model and publisher preset. Browser port of @kleinml/kleintts 0.2.0.';
   }
-  if (language !== 'en' && modelId === 'lfm3-audio-2b-gguf') {
-    return 'LFM3-Audio-2B by Liquid AI; official GGUF WebGPU runtime. Prompted female voice. LFM Open License v1.0; noncommercial benchmark evaluation.';
-  }
-  if (language !== 'en' && modelId === 'lfm3-audio-2b-fusor-q7-cpu') {
-    return 'LFM3-Audio-2B by Liquid AI; Fusor q7 CPU browser bundle. Prompted female voice. LFM Open License v1.0; noncommercial benchmark evaluation.';
+  if (language !== 'en' && promptedLiquidProfiles.has(modelId)) {
+    return attribution[modelId].replace('American English female prompted style.', 'Prompted female voice.');
   }
   return attribution[modelId] ?? displayName;
 }
