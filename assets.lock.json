@@ -2332,7 +2332,7 @@
           "https://huggingface.co/LiquidAI/LFM3-Audio-2B",
           "https://www.liquid.ai/blog/lfm3"
         ],
-        "notes": "18 spoken languages (English has US and UK locales). Female/male prompt controls do not establish a count of fixed voices. Benchmark selects American English female. Weight size includes complete pinned GGUF files, including modality components not exercised by TTS."
+        "notes": "18 spoken languages, with US and UK English locales. Voice controls request a style without identifying a fixed speaker. The benchmark measures the American English and 17 translated articles using a female speech prompt. The total weight size includes complete GGUF files."
       }
     },
     "lfm3-omni-2b-gguf": {
@@ -3000,7 +3000,7 @@
           "https://huggingface.co/fusorlabs/lfm3-audio-2b-web/blob/e273326dda2bb26870549ed7b39324ae086e5fe7/README.md",
           "https://huggingface.co/fusorlabs/lfm3-audio-2b-web/blob/e273326dda2bb26870549ed7b39324ae086e5fe7/manifest.json"
         ],
-        "notes": "18 spoken languages; English has US and UK locales. Male/female prompt controls do not establish a fixed-voice count. Only American English female is tested. Six-thread Fusor WASM q7 configuration; different weights/runtime/sampling from the official WebGPU GGUF configuration."
+        "notes": "18 spoken languages; English has US and UK locales. Voice controls request a style without identifying a fixed speaker. The benchmark measures the American English and 17 translated articles using a female speech prompt. The six-thread q7 WASM mode has its own runtime and sampling settings."
       }
     },
     "lfm3-omni-2b-fusor-q7-cpu": {
