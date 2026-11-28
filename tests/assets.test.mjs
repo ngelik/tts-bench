@@ -361,7 +361,7 @@ test('asset lock pins content and permits only identical shared runtime targets'
         'asset needs a pinned URL, checked-in source, or package-pinned runtime path: ' + asset.target);
       if (asset.generated) {
         assert.ok(asset.generated.artifactPath);
-        assert.match(asset.generated.build, /tools\/[A-Za-z0-9_./-]+\.(?:sh|py|mjs)/);
+        assert.match(asset.generated.build, /tools\/[A-Za-z0-9_./-]+\.(?:sh|py|mjs)|bin\/bench\.mjs assets fetch/);
       }
       const existing = targets.get(asset.target);
       if (existing) {

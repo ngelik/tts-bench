@@ -56,7 +56,7 @@ test('fresh asset import reads URL-backed runtime notices from the provided asse
  }finally{await rm(dir,{recursive:true,force:true});}
 });
 
-test('generated assets import from pinned build artifact paths and verify without public URLs',async()=>{
+test('generated assets import pinned builds and derive the locked Omni codec locally',async()=>{
  const dir=await mkdtemp(join(tmpdir(),'tts-generated-asset-import-'));
  try{
   await mkdir(join(dir,'lib'));await mkdir(join(dir,'artifact/licenses'),{recursive:true});
@@ -69,17 +69,28 @@ test('generated assets import from pinned build artifact paths and verify withou
   const generated=(artifactPath,bytes)=>({bytes:bytes.length,sha256:sha(bytes),generated:{artifactPath,build}});
   const runtimeFile={path:'runtime.wasm',target:'runtimes/generated-v1/runtime.wasm',kind:'runtime',...generated('runtime.wasm',runtimeBytes)};
   const modelAsset={id:'generated-weight',target:'models/generated/model.bin',kind:'model-weights',...generated('model.bin',modelBytes)};
-  const model={displayName:'Generated import test',modelRevision:'a'.repeat(40),backends:['cpu'],support:{voiceCount:null,bundledVoiceCount:null,languageCount:null,languages:null,scope:'Test fixture',sources:['https://example.invalid/model'],notes:'Unknown test support'},license:{requiresAcceptance:false},runtime:{package:'generated-runtime',version:'v1',files:[runtimeFile]},assets:[modelAsset]};
+  const codec = 'modelName:"LiquidCodecDecoder",attentionType:"sliding_attention",slidingWindow:()=>30,normEps:()=>1e-5,capacity:';
+  const upstreamBytes = Buffer.from(`const unrelated = 8192; const decoder = {${codec}8192};`);
+  const patchedBytes = Buffer.from(`const unrelated = 8192; const decoder = {${codec}12300};`);
+  const upstream = {id:'lfm3-omni-webgpu-runtime',target:'liquid-gguf/runtime.mjs',bytes:upstreamBytes.length,sha256:sha(upstreamBytes),url:'https://example.invalid/runtime.mjs'};
+  const derivative = {id:'lfm3-omni-webgpu-codec-capacity-v1',target:'liquid-gguf/omni/codec-2048-runtime.mjs',
+    ...generated('omni-codec.mjs',patchedBytes)};
+  derivative.generated.transform = 'lfm3-omni-codec-capacity-v1';
+  const model={displayName:'Generated import test',modelRevision:'a'.repeat(40),backends:['cpu'],support:{voiceCount:null,bundledVoiceCount:null,languageCount:null,languages:null,scope:'Test fixture',sources:['https://example.invalid/model'],notes:'Unknown test support'},license:{requiresAcceptance:false},runtime:{package:'generated-runtime',version:'v1',files:[runtimeFile]},assets:[modelAsset,upstream,derivative]};
   await writeFile(join(dir,'assets.lock.json'),JSON.stringify({schemaVersion:1,models:{mock:model}}));
   const source=join(dir,'artifact');
   await writeFile(join(source,'runtime.wasm'),runtimeBytes);
   await writeFile(join(source,'model.bin'),modelBytes);
+  await mkdir(join(source,'liquid-gguf'));
+  await writeFile(join(source,upstream.target),upstreamBytes);
   const {prepareAssets}=await import(pathToFileURL(join(dir,'lib/assets.mjs')).href+'?generated='+Date.now());
   await assert.rejects(prepareAssets('mock',{mode:'fetch'}),/generated from pinned source and cannot be fetched directly/);
   const receipts=await prepareAssets('mock',{mode:'import',source});
-  assert.equal(receipts.length,2);
+  assert.equal(receipts.length,4);
   assert.deepEqual(await readFile(join(dir,'.cache/public',runtimeFile.target)),runtimeBytes);
   assert.deepEqual(await readFile(join(dir,'.cache/public',modelAsset.target)),modelBytes);
+  assert.deepEqual(await readFile(join(dir,'.cache/public',upstream.target)),upstreamBytes);
+  assert.deepEqual(await readFile(join(dir,'.cache/public',derivative.target)),patchedBytes);
   assert.deepEqual(await prepareAssets('mock',{mode:'verify'}),receipts);
  }finally{await rm(dir,{recursive:true,force:true});}
 });

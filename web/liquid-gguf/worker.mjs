@@ -3,6 +3,7 @@ import { observeComputeDispatches } from '../piper/webgpu.mjs';
 import { resolveLiquidAudioProfile, resolveLiquidOmniProfile } from '../liquid-speech-profile.mjs';
 let model, session, kind;
 const SYSTEM = 'Perform TTS in American English using a female voice.';
+const OMNI_CODEC_ROW_CAPACITY = 12300;
 const info = {
   voice: 'American English female (prompted style; no fixed voice identifier)',
   precision: 'GGUF Q4_K_M language backbone + Q8_0 mmproj',
@@ -49,14 +50,20 @@ async function initialize(options) {
     : resolveLiquidOmniProfile(options.language);
   // Keep the existing Omni English voice label and prompt exactly as configured.
   const voice = kind === 'omni' && options.language === 'en' ? info.voice : profile.voice;
+  const useExtendedCodec = kind === 'omni' && profile.language !== 'en';
+  const codecSettings = useExtendedCodec ? {
+    codecDecoderRowCapacity: OMNI_CODEC_ROW_CAPACITY,
+    runtime: `${info.settings.runtime}; local Omni codec-capacity patch (v1)`,
+  } : {};
   activeInfo = {
     ...info,
     voice,
-    settings: { ...info.settings, language: profile.language, systemPrompt: profile.systemPrompt },
+    settings: { ...info.settings, ...codecSettings, language: profile.language, systemPrompt: profile.systemPrompt },
   };
   if (options.backend !== 'webgpu') return unsupported('This pinned official GGUF runtime requires WebGPU; the CPU configuration uses separate WASM weights.');
   if (!navigator.gpu) return unsupported('Chrome does not expose WebGPU.');
-  const {Lfm3OmniForConditionalGeneration:Model} = await import('/liquid-gguf/runtime.mjs');
+  const runtimePath = useExtendedCodec ? '/liquid-gguf/omni/codec-2048-runtime.mjs' : '/liquid-gguf/runtime.mjs';
+  const {Lfm3OmniForConditionalGeneration:Model} = await import(runtimePath);
   const base = self.location.origin + '/liquid-gguf/' + kind + '/';
   const fetchLocal = (input, init) => {
     const url = new URL(typeof input === 'string' || input instanceof URL ? String(input) : input.url, self.location.href);

@@ -7,11 +7,20 @@ multimodal models are a larger-model extension of the tiny-TTS benchmark.
 
 ## Official WebGPU configurations
 
-`lfm3-audio-2b-gguf` and `lfm3-omni-2b-gguf` use the unmodified
+`lfm3-audio-2b-gguf` and `lfm3-omni-2b-gguf` use the
 [official WebGPU runtime](https://huggingface.co/spaces/LiquidAI/LFM3-Omni-2B-WebGPU)
-pinned to `9c2fb176f4c222da394e8037d3c0d0837f70b978`. The same speech architecture
-loads both official GGUF checkpoints; both paths are checked in headed Chrome.
-The runtime is fetched to ignored local storage, not copied into this MIT repository.
+pinned to `9c2fb176f4c222da394e8037d3c0d0837f70b978` as their runtime source.
+All Audio routes and the English Omni route run the upstream bundle directly.
+Non-English Omni routes run the locally generated codec-capacity v1 derivative.
+Asset preparation verifies the upstream bundle and applies a single change to
+the LiquidCodec decoder row capacity, from 8,192 to 12,300. The upstream
+capacity exhausted after about 109 seconds of speech in the fixed Mandarin
+probe. The new capacity covers the existing 2,048-token generation budget
+at six decoder rows per audio frame, rounded to a ten-frame batch. The
+30-row sliding attention window, pinned weights, prompt, source spans and
+generation options remain the same. The runtime and its derivative stay in
+ignored local storage. Native receipts identify the runtime and the active row
+capacity for the derivative.
 All URLs, byte counts and SHA-256 digests are recorded in `assets.lock.json`.
 
 The language backbone uses Q4_K_M weights; the multimodal projection file uses
