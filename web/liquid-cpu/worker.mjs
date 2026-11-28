@@ -2,10 +2,9 @@
 // stay in the ignored asset cache; the local controller and HTTP loader ports retain MIT attribution.
 import { validateFusorManifest, validateGenerationPlan } from './contract.mjs';
 import { loadHttpParts } from './part-loader.mjs';
-import { resolveLiquidAudioProfile } from '../liquid-speech-profile.mjs';
+import { resolveLiquidAudioProfile, resolveLiquidOmniProfile } from '../liquid-speech-profile.mjs';
 
 const SPACE_REVISION = '572fc51e58808d3536bc8a8bea9d74a11b4b88bc';
-const SPEECH_SYSTEM = 'Perform TTS in American English using a female voice.';
 const VARIANTS = {
   audio: {
     bundleRevision: 'e273326dda2bb26870549ed7b39324ae086e5fe7',
@@ -51,15 +50,21 @@ function localFetchFence(modelBase, distBase) {
 
 function variantSettings(selectedKind, variant, language) {
   const sampling = variant.speechSampling;
-  const speechProfile = selectedKind === 'audio' ? resolveLiquidAudioProfile(language) : null;
+  const speechProfile = selectedKind === 'audio'
+    ? resolveLiquidAudioProfile(language)
+    : resolveLiquidOmniProfile(language);
+  // Preserve Omni's existing English voice label; prompt and generated English behavior stay the same.
+  const voice = selectedKind === 'omni' && language === 'en'
+    ? 'American English female (prompted style; no fixed speaker ID)'
+    : speechProfile.voice;
   return {
-    voice: speechProfile?.voice ?? 'American English female (prompted style; no fixed speaker ID)',
-    ...(speechProfile ? { language: speechProfile.language } : {}),
+    voice,
+    language: speechProfile.language,
     sampleRate: SAMPLE_RATE,
     precision: 'Fusor q7 CPU bundle; six-thread WebAssembly (upstream relaxed-SIMD build when supported)',
     executionProviders: ['cpu-wasm-threads'],
     requestedThreads: CPU_THREADS,
-    systemPrompt: speechProfile?.systemPrompt ?? SPEECH_SYSTEM,
+    systemPrompt: speechProfile.systemPrompt,
     frontend: 'Pinned official LFM3 chat template; canonical source span passed verbatim; reset before every span.',
     textSampling: 'Official Audio/Omni greedy text defaults (temperature 0, top-p 1, top-k 1, presence penalty 0).',
     speechSampling: `Pinned variant defaults: temperature ${sampling.temperature}, top-k ${sampling.topK ?? 'all'}, repetition penalty ${sampling.repetitionPenalty}, recent-frame window ${sampling.window}. Benchmark seed 0 per source span overrides the upstream browser random seed.`,

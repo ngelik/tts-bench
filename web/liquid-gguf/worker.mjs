@@ -1,6 +1,6 @@
 // Benchmark wrapper; the pinned official runtime is fetched, never vendored.
 import { observeComputeDispatches } from '../piper/webgpu.mjs';
-import { resolveLiquidAudioProfile } from '../liquid-speech-profile.mjs';
+import { resolveLiquidAudioProfile, resolveLiquidOmniProfile } from '../liquid-speech-profile.mjs';
 let model, session, kind;
 const SYSTEM = 'Perform TTS in American English using a female voice.';
 const info = {
@@ -44,15 +44,16 @@ async function generate(chunk, firstPcm) {
 async function initialize(options) {
   kind = options.kind;
   if (!['audio','omni'].includes(kind)) throw new Error('Unknown Liquid model variant.');
-  activeInfo = info;
-  if (kind === 'audio') {
-    const profile = resolveLiquidAudioProfile(options.language);
-    activeInfo = {
-      ...info,
-      voice: profile.voice,
-      settings: { ...info.settings, language: profile.language, systemPrompt: profile.systemPrompt },
-    };
-  }
+  const profile = kind === 'audio'
+    ? resolveLiquidAudioProfile(options.language)
+    : resolveLiquidOmniProfile(options.language);
+  // Keep the existing Omni English voice label and prompt exactly as configured.
+  const voice = kind === 'omni' && options.language === 'en' ? info.voice : profile.voice;
+  activeInfo = {
+    ...info,
+    voice,
+    settings: { ...info.settings, language: profile.language, systemPrompt: profile.systemPrompt },
+  };
   if (options.backend !== 'webgpu') return unsupported('This pinned official GGUF runtime requires WebGPU; the CPU configuration uses separate WASM weights.');
   if (!navigator.gpu) return unsupported('Chrome does not expose WebGPU.');
   const {Lfm3OmniForConditionalGeneration:Model} = await import('/liquid-gguf/runtime.mjs');
