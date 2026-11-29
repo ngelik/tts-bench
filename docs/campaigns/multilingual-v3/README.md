@@ -2,6 +2,8 @@
 
 The [campaign matrix](matrix.tsv) lists 163 new combinations across nine model families and 31 registered article editions. It specifies 53 CPU and 110 hardware WebGPU runs. English is already covered. LFM3 Audio and Omni use the Fusor q7 export for CPU and GGUF for WebGPU. Ming uses Fusor for CPU and GGUF for WebGPU. ZONOS3-Mini, Fun-CosyVoice3 and Audio8 are scheduled for WebGPU.
 
+Ming Fusor CPU uses the `japanese-phrases-v1` request profile for the Japanese article. Each canonical span is reconstructed from ordered verbatim phrase requests at Japanese punctuation. The 38 source spans, weights, US_James voice, quality preset, seed, and 512-frame rejection per runtime fragment are pinned. The receipt records the request profile.
+
 ## Run and publish
 
 1. Use the fixture ID and SHA-256 in the matrix. Verify the pinned assets, voice, resolved language and effective backend in disposable headed Chrome on the reference Apple M1 Pro. Require actual hardware compute dispatch for WebGPU.

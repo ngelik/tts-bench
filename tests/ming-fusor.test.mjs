@@ -1,9 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {validateMingManifest, validateMingProgress, MING_EXPORT} from '../web/ming/contract.mjs';
 import {validateComputeSpawn, SPAWN_COMPUTE} from '../web/liquid-cpu/compute-pool.mjs';
 import {getModel} from '../lib/catalog.mjs';
 import {MODEL_ID} from '../web/ming/config.mjs';
+import {splitMingJapanesePhrases} from '../web/ming/japanese-phrases.mjs';
 
 test('Ming accepts its format-1 parts and rejects unsafe paths and duplicate parts', () => {
   const model = getModel(MODEL_ID);
@@ -24,6 +26,18 @@ test('Ming rejects frame caps and preserves ordered multi-fragment output', () =
   assert.throws(()=>check(f(0,2),next),/budget/);
   assert.throws(()=>check(f(1,1),next),/reordered/);
   assert.equal(check(f(1,0,true),next).done,true);
+});
+test('Ming Japanese phrase requests reconstruct all 38 registered source spans', () => {
+  const article = readFileSync(new URL('../fixtures/ja-article-v1.txt', import.meta.url), 'utf8');
+  const {chunks} = JSON.parse(readFileSync(new URL('../fixtures/ja-article-v1.chunks.json', import.meta.url), 'utf8'));
+  assert.equal(chunks.length, 38);
+  for (const {start, end} of chunks) {
+    const span = article.slice(start, end);
+    const phrases = splitMingJapanesePhrases(span);
+    assert.equal(phrases.join(''), span);
+    assert.ok(phrases.every(phrase => /[\p{L}\p{N}]/u.test(phrase) && phrase.trim().length <= 40));
+  }
+  assert.deepEqual(splitMingJapanesePhrases('「話す。」\n次の行、声。  '), ['「話す。」\n', '次の行、', '声。  ']);
 });
 test('Ming Rayon pool accepts its pinned entry without changing Liquid defaults', () => {
   const root='https://example.test/runtimes/ming-fusor/archived/engine/dist/';

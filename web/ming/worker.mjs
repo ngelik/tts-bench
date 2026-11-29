@@ -1,6 +1,7 @@
 import { resolveMingLanguage } from './language-profile.mjs';
 import { fetchModelAsset } from '../cache-model-asset.mjs';
 import { fetchOk, loadHttpParts } from '../liquid-cpu/part-loader.mjs';
+import { MING_JAPANESE_PHRASES, splitMingJapanesePhrases } from './japanese-phrases.mjs';
 // Adapter for the pinned public Fusor Ming WASM runtime. No model code, normalization or synthesis
 // math is reimplemented here; this worker maps the upstream Runtime API to benchmark source spans.
 import { MING_EXPORT, validateMingManifest, validateMingPlan, validateMingProgress } from './contract.mjs';
@@ -66,6 +67,10 @@ async function initialize(options = {}) {
       modelPartLoading: 'direct-http-v1',
       loadingCache: 'Direct same-origin HTTP streaming without Cache Storage or HTTP caching. The pinned runtime verifies each part with BLAKE3.',
     };
+  }
+  if (fixtureLanguage === 'ja') {
+    baseInfo.settings.requestSegmentation = MING_JAPANESE_PHRASES;
+    baseInfo.settings.textProcessing = 'Verbatim phrase requests at Japanese punctuation; pinned upstream Ming fragmenter runs inside each request. The 512-frame limit rejects possible truncation.';
   }
 
   if (backend !== 'cpu') {
@@ -153,8 +158,30 @@ async function generate(chunk, onFirstPcm) {
   if (!chunk || !Number.isSafeInteger(chunk.id) || chunk.id < 0 || typeof chunk.text !== 'string' || !chunk.text.trim()) {
     throw new Error('Ming requires a nonempty canonical source span with an integer ID.');
   }
+  if (settings.requestSegmentation !== MING_JAPANESE_PHRASES) {
+    const parts = await generateRequest(chunk.text, onFirstPcm);
+    if (!parts.length) throw new Error('Ming completed this source span without emitting audio.');
+    return { parts, sampleRate: SAMPLE_RATE, completedChunkId: chunk.id };
+  }
+  const phrases = splitMingJapanesePhrases(chunk.text);
+  const parts = [];
+  let first = onFirstPcm;
+  for (const [index, text] of phrases.entries()) {
+    try {
+      const generated = await generateRequest(text, first);
+      if (!generated.length) throw new Error('Ming completed this phrase without emitting audio.');
+      for (const part of generated) parts.push(part);
+      first = undefined;
+    } catch (error) {
+      throw new Error(`Ming Japanese span ${chunk.id}, phrase ${index + 1}/${phrases.length}: ${error.message}`, { cause: error });
+    }
+  }
+  return { parts, sampleRate: SAMPLE_RATE, completedChunkId: chunk.id };
+}
+
+async function generateRequest(text, onFirstPcm) {
   const request = {
-    text: chunk.text,
+    text,
     voice: { builtin: VOICE },
     preset: PRESET,
     seed: SEED,
@@ -188,8 +215,7 @@ async function generate(chunk, onFirstPcm) {
     try { runtime.take_audio(); } catch {}
     throw error;
   }
-  if (!parts.length) throw new Error('Ming completed this source span without emitting audio.');
-  return { parts, sampleRate: SAMPLE_RATE, completedChunkId: chunk.id };
+  return parts;
 }
 
 async function dispose() {
