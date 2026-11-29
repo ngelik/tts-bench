@@ -1,6 +1,6 @@
 import { resolveMingLanguage } from './language-profile.mjs';
 import { fetchModelAsset } from '../cache-model-asset.mjs';
-import { loadHttpParts } from '../liquid-cpu/part-loader.mjs';
+import { fetchOk, loadHttpParts } from '../liquid-cpu/part-loader.mjs';
 // Adapter for the pinned public Fusor Ming WASM runtime. No model code, normalization or synthesis
 // math is reimplemented here; this worker maps the upstream Runtime API to benchmark source spans.
 import { MING_EXPORT, validateMingManifest, validateMingPlan, validateMingProgress } from './contract.mjs';
@@ -29,6 +29,7 @@ async function initialize(options = {}) {
   const backend = options.backend ?? 'cpu';
   const fixtureLanguage = options.language ?? 'en';
   const languageProfile = resolveMingLanguage(fixtureLanguage);
+  const useCacheStorage = fixtureLanguage === 'en';
   const baseInfo = {
     backendRequested: backend,
     voice: `${VOICE} (built-in US English male narrator)`,
@@ -57,7 +58,14 @@ async function initialize(options = {}) {
   }
   if (fixtureLanguage !== 'en') {
     baseInfo.voice = `${VOICE} built-in English voice (target language: ${languageProfile.label})`;
-    baseInfo.settings = { ...baseInfo.settings, language: fixtureLanguage, modelLanguage: languageProfile.modelLanguage, voiceSourceLanguage: 'en' };
+    baseInfo.settings = {
+      ...baseInfo.settings,
+      language: fixtureLanguage,
+      modelLanguage: languageProfile.modelLanguage,
+      voiceSourceLanguage: 'en',
+      modelPartLoading: 'direct-http-v1',
+      loadingCache: 'Direct same-origin HTTP streaming without Cache Storage or HTTP caching. The pinned runtime verifies each part with BLAKE3.',
+    };
   }
 
   if (backend !== 'cpu') {
@@ -77,7 +85,10 @@ async function initialize(options = {}) {
       return { ...baseInfo, status: 'unsupported', reason, backendEffective: 'none', capability: { gpuDispatchVerified: false, description: reason } };
     }
 
-    const manifestResponse = await fetchModelAsset(new URL('manifest.json', modelUrl), BUNDLE_REVISION);
+    const fetchAsset = useCacheStorage
+      ? url => fetchModelAsset(url, BUNDLE_REVISION)
+      : (url, init) => fetch(url, { ...init, cache: 'no-store' });
+    const manifestResponse = await fetchOk(new URL('manifest.json', modelUrl), { fetchImpl: fetchAsset });
     const manifestText = await manifestResponse.text();
     const manifest = JSON.parse(manifestText);
     validateMingManifest(manifest);
@@ -96,7 +107,7 @@ async function initialize(options = {}) {
       runtime,
       manifest,
       baseUrl: modelUrl,
-      fetchImpl: url => fetchModelAsset(url, BUNDLE_REVISION),
+      fetchImpl: fetchAsset,
     });
 
     if (runtime.threads() !== THREADS) throw new Error('The model did not activate the six-thread CPU pool.');
