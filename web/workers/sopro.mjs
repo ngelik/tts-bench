@@ -6,13 +6,14 @@ import { dispatchProbe } from './gpu-probe.mjs';
 const revision = '9fe97bddf52ed785af3634db86a032bb7e07bf18';
 const base = '/models/sopro-v2-turbo/' + revision;
 const ortBase = '/runtimes/onnxruntime-web/1.31.1/';
-const options = { language: 'en', seed: 1, temperature: 0.8, topP: 0.9, topK: 25,
+const modelLanguages = Object.freeze({ en: 'en', de: 'de', fr: 'fr', 'pt-BR': 'pt' });
+const defaults = { language: 'en', seed: 1, temperature: 0.8, topP: 0.9, topK: 25,
   steps: 2, maxSeconds: 30, minSeconds: 0.4, maxSegmentChars: 300 };
-const common = { ...options, threads: 4, referenceSeconds: 10, memory: 'fast', sampleRate: 24000,
+const common = { ...defaults, threads: 4, referenceSeconds: 10, memory: 'fast', sampleRate: 24000,
   referenceSha256: '9a4e3fa7966b13dff25b31b02350ff70681b2e618ca5a634abe0d9a90401de0e',
   runtime: 'Sopro 0.3.0 / ONNX Runtime Web 1.31.1' };
 const voice = 'Tiny Voca F2 synthetic English reference';
-let runtime, reference;
+let runtime, reference, options;
 
 async function generate(chunk, onFirst) {
   const parts = [];
@@ -25,11 +26,25 @@ async function generate(chunk, onFirst) {
   return { parts, sampleRate: runtime.sampleRate, completedChunkId: chunk.id };
 }
 
-async function initialize({ backend, probe, probeText }) {
+async function initialize({ backend, probe, probeText, language = 'en' }) {
+  if (!Object.hasOwn(modelLanguages, language)) {
+    const reason = 'Sopro has no benchmark route for '+language;
+    return { voice, precision: 'not initialized', settings: {}, status: 'unsupported', reason,
+      backendEffective: 'none', capability: { gpuDispatchVerified: false, description: reason } };
+  }
+  options = { ...defaults, language: modelLanguages[language] };
   const gpuMode = backend === 'webgpu';
   const profile = gpuMode ? 'webgpu-fp16' : 'wasm-uint8';
   const precision = gpuMode ? 'Official webgpu-fp16 mixed precision' : 'Official wasm-uint8 mixed precision';
-  const settings = { ...common, profile };
+  const sampleVoice = language === 'pt-BR' ?
+    'Sopro European Portuguese (conditioned on Tiny Voca F2 synthetic English reference)' : voice;
+  const settings = { ...common, language, profile };
+  if (language !== 'en') {
+    settings.modelLanguage = options.language;
+    settings.referenceLanguage = 'en';
+    settings.referenceVoice = voice;
+  }
+  if (language === 'pt-BR') settings.modelDialect = 'European Portuguese';
   const unsupported = reason => ({ voice, precision, settings, status: 'unsupported', reason,
     backendEffective: 'none', capability: { gpuDispatchVerified: false, description: reason } });
   let gpu;
@@ -61,7 +76,7 @@ async function initialize({ backend, probe, probeText }) {
     } finally { dispatches = counter?.stop() ?? 0; }
     if (gpuMode && dispatches === 0) return unsupported('No hardware compute dispatch during the Sopro waveform probe');
   }
-  return { status: 'measured', voice, precision, settings, gpu, backendEffective: gpuMode ? 'webgpu+wasm' : 'cpu/wasm',
+  return { status: 'measured', voice: sampleVoice, precision, settings, gpu, backendEffective: gpuMode ? 'webgpu+wasm' : 'cpu/wasm',
     capability: { gpuDispatchVerified: gpuMode ? dispatches > 0 : null, description: gpuMode ?
       dispatches + ' probe compute dispatches. Reference and semantic stages use WASM; acoustic and vocoder graphs request WebGPU.' :
       'All inference stages explicitly use the official CPU WASM profile with four threads.' } };
