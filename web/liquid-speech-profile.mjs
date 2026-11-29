@@ -48,3 +48,54 @@ export function liquidSpeechLanguageTags() {
 export function liquidAudioLanguageTags() {
   return liquidSpeechLanguageTags();
 }
+
+export const MANDARIN_SENTENCE_PROFILE = 'mandarin-sentences-v1';
+
+export function usesMandarinSentenceRequests(kind, language) {
+  return kind === 'omni' && language === 'zh-Hans';
+}
+
+let mandarinSentenceSegmenter;
+
+/** Split a canonical Omni Mandarin span into verbatim sentence requests. */
+export function splitMandarinOmniSentences(text) {
+  if (typeof text !== 'string' || !text.trim()) throw new Error('Omni Mandarin requires nonempty source text.');
+  mandarinSentenceSegmenter ??= new Intl.Segmenter('zh-Hans', { granularity: 'sentence' });
+  const sentences = [];
+  let prefix = '';
+  for (const { segment } of mandarinSentenceSegmenter.segment(text)) {
+    if (segment.trim()) {
+      sentences.push(prefix + segment);
+      prefix = '';
+    } else if (sentences.length) {
+      sentences[sentences.length - 1] += segment;
+    } else {
+      prefix += segment;
+    }
+  }
+  if (sentences.length === 0 || sentences.join('') !== text) {
+    throw new Error('Omni Mandarin sentence requests do not reconstruct the source span.');
+  }
+  return sentences;
+}
+
+/** Deliver every request in order before acknowledging the canonical span. */
+export async function generateMandarinOmniSpan(chunk, generateRequest, onFirstPcm) {
+  const sentences = splitMandarinOmniSentences(chunk?.text);
+  const parts = [];
+  let reportedFirst = false;
+  const first = () => {
+    if (reportedFirst) return;
+    reportedFirst = true;
+    onFirstPcm?.();
+  };
+  for (const [index, text] of sentences.entries()) {
+    try {
+      const sentence = await generateRequest({ id: chunk.id, text }, first);
+      parts.push(...sentence.parts);
+    } catch (error) {
+      throw new Error(`Omni Mandarin span ${chunk.id}, sentence ${index + 1}/${sentences.length}: ${error.message}`, { cause: error });
+    }
+  }
+  return { parts, sampleRate: 24000, completedChunkId: chunk.id };
+}

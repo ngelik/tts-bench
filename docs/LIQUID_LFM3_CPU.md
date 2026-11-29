@@ -38,12 +38,25 @@ interpret the local loading timeout as a measured download-speed result.
 
 The upstream demo chooses cores minus two, capped at eight. This eight-core M1 Pro case requests **six compute threads**, with the upstream relaxed-SIMD build selected when supported. The adapter records the effective build and rejects single-thread fallback. Threading requires cross-origin isolation and SharedArrayBuffer; the local benchmark server supplies the necessary headers. The page owns the compute workers and terminates them on failure or disposal. The small MIT-attributed host controller adds timeout and post-start worker-error handling; the neural WASM, loader and kernels remain unchanged.
 
-The Audio and Omni profiles accept the same 18 registered speech tags: `en`, `ar`, `da`, `de`, `el`, `fi`, `fr`, `he`, `it`, `ja`, `ko`, `nl`, `pl`, `pt-BR`, `es-ES`, `sv`, `tr` and `zh-Hans`. This is the 17 requested non-English locale tags plus the existing English profile. The pinned model cards list the same 18 spoken languages, with American and British English as separate locale entries. Omni's 16 text languages are a different inventory. Each exact fixture tag resolves to the official broad prompt form `Perform TTS in <language> using a female voice.` English retains the original American English prompt and voice label. Portuguese, Spanish and Chinese use broad language names because the model card does not promise the matrix's regional or script-specific variants. CPU and WebGPU receipts record the resolved `language` and effective `systemPrompt` in settings. Every canonical source span is passed unchanged, with runtime state reset beforehand. Output is mono 24 kHz. Context capacity is 8,192 rows and the output cap is 4,096 rows; the adapter rejects reduced budgets and cap termination. Text/control tokens use upstream greedy defaults. Speech uses the variant's upstream sampling parameters, with **seed 0 per span** as a disclosed benchmark override to the demo's random seed:
+The Audio and Omni profiles accept the same 18 registered speech tags: `en`, `ar`, `da`, `de`, `el`, `fi`, `fr`, `he`, `it`, `ja`, `ko`, `nl`, `pl`, `pt-BR`, `es-ES`, `sv`, `tr` and `zh-Hans`. This is the 17 requested non-English locale tags plus the existing English profile. The pinned model cards list the same 18 spoken languages, with American and British English as separate locale entries. Omni's 16 text languages are a different inventory. Each exact fixture tag resolves to the official broad prompt form `Perform TTS in <language> using a female voice.` English retains the original American English prompt and voice label. Portuguese, Spanish and Chinese use broad language names because the model card does not promise the matrix's regional or script-specific variants. CPU and WebGPU receipts record the resolved `language` and effective `systemPrompt` in settings. The CPU workers process canonical source text in order and reset runtime state before each generation request. Output is mono 24 kHz. Context capacity is 8,192 rows and the output cap is 4,096 rows; the adapter rejects reduced budgets and cap termination. Text/control tokens use upstream greedy defaults. Speech uses the variant's upstream sampling parameters, with **seed 0 per request** as a disclosed benchmark override to the demo's random seed:
 
 | Variant | Temperature | Top-k | Repetition penalty | Recent-frame window |
 |---|---:|---:|---:|---:|
 | Audio | 1.0 | 128 | 1.1 | 4,096 |
 | Omni | 0.4 | All codes | 1.2 | 64 |
+
+### Omni Mandarin sentence requests
+
+The initial full Mandarin Omni CPU warm-up reached the 4,096-row reply
+cap. This configuration sends each canonical source span in sentence-sized
+requests using Chrome's Mandarin sentence boundaries. Each request contains
+the original characters in order. Concatenating the requests reconstructs the
+entire source span, including punctuation and whitespace. The timer covers the
+requests and PCM delivery, and the runner records a source span as complete
+after every sentence has produced finite nonempty PCM. The native receipt
+identifies the sentence policy as `mandarin-sentences-v1`. The 4,096 reply rows,
+8,192 context rows, q7 weights, speech controls and seed are the same as for
+the other Omni CPU profiles.
 
 Both checkpoints advertise 18 spoken languages. English US/UK locales are not separate spoken languages. Female/male prompts do not establish fixed voice identity counts; the count remains unknown. The benchmark's Audio and Omni profiles select female prompts.
 

@@ -2,7 +2,7 @@
 // stay in the ignored asset cache; the local controller and HTTP loader ports retain MIT attribution.
 import { validateFusorManifest, validateGenerationPlan } from './contract.mjs';
 import { loadHttpParts } from './part-loader.mjs';
-import { resolveLiquidAudioProfile, resolveLiquidOmniProfile } from '../liquid-speech-profile.mjs';
+import { generateMandarinOmniSpan, MANDARIN_SENTENCE_PROFILE, resolveLiquidAudioProfile, resolveLiquidOmniProfile, usesMandarinSentenceRequests } from '../liquid-speech-profile.mjs';
 
 const SPACE_REVISION = '572fc51e58808d3536bc8a8bea9d74a11b4b88bc';
 const VARIANTS = {
@@ -57,6 +57,7 @@ function variantSettings(selectedKind, variant, language) {
   const voice = selectedKind === 'omni' && language === 'en'
     ? 'American English female (prompted style; no fixed speaker ID)'
     : speechProfile.voice;
+  const sentenceRequests = usesMandarinSentenceRequests(selectedKind, speechProfile.language);
   return {
     voice,
     language: speechProfile.language,
@@ -65,9 +66,12 @@ function variantSettings(selectedKind, variant, language) {
     executionProviders: ['cpu-wasm-threads'],
     requestedThreads: CPU_THREADS,
     systemPrompt: speechProfile.systemPrompt,
-    frontend: 'Pinned official LFM3 chat template; canonical source span passed verbatim; reset before every span.',
+    frontend: sentenceRequests
+      ? 'Pinned official LFM3 chat template. Mandarin sentence requests from Intl.Segmenter preserve each canonical span verbatim in order. Reset before each sentence.'
+      : 'Pinned official LFM3 chat template; canonical source span passed verbatim; reset before every span.',
+    ...(sentenceRequests ? { sourceSpanSegmentation: MANDARIN_SENTENCE_PROFILE } : {}),
     textSampling: 'Official Audio/Omni greedy text defaults (temperature 0, top-p 1, top-k 1, presence penalty 0).',
-    speechSampling: `Pinned variant defaults: temperature ${sampling.temperature}, top-k ${sampling.topK ?? 'all'}, repetition penalty ${sampling.repetitionPenalty}, recent-frame window ${sampling.window}. Benchmark seed 0 per source span overrides the upstream browser random seed.`,
+    speechSampling: `Pinned variant defaults: temperature ${sampling.temperature}, top-k ${sampling.topK ?? 'all'}, repetition penalty ${sampling.repetitionPenalty}, recent-frame window ${sampling.window}. Benchmark seed 0 per ${sentenceRequests ? 'sentence request' : 'source span'} overrides the upstream browser random seed.`,
     maxReplyRows: MAX_REPLY_ROWS,
     runtime: `Fusor browser runtime from Space ${SPACE_REVISION}; ${selectedKind} q7 bundle ${variant.bundleRevision}.`,
     loadingCache: 'HTTP-streamed model parts through the local bounded loader; bypasses upstream OPFS caching for both Audio and Omni. The browser HTTP cache may evict immutable local assets and refetch them. Runtime end_part verifies each final BLAKE3 digest. Initialization is outside generation timing.',
@@ -173,7 +177,7 @@ function readPcm() {
   return pcm.slice();
 }
 
-async function generate(chunk, onFirstPcm) {
+async function generateRequest(chunk, onFirstPcm) {
   if (!runtime || !hostWorker || !settings) throw new Error('Liquid CPU runtime is not initialized.');
   if (!chunk || chunk.id === undefined || chunk.id === null || typeof chunk.text !== 'string' || !chunk.text.trim()) {
     throw new Error('Liquid requires a nonempty canonical source span.');
@@ -214,6 +218,13 @@ async function generate(chunk, onFirstPcm) {
   }
   if (!parts.length) throw new Error('Fusor completed without spoken PCM.');
   return { parts, sampleRate: SAMPLE_RATE, completedChunkId: chunk.id };
+}
+
+async function generate(chunk, onFirstPcm) {
+  if (settings?.sourceSpanSegmentation !== MANDARIN_SENTENCE_PROFILE) {
+    return generateRequest(chunk, onFirstPcm);
+  }
+  return generateMandarinOmniSpan(chunk, generateRequest, onFirstPcm);
 }
 
 async function dispose() {

@@ -2,10 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {
+  generateMandarinOmniSpan,
   liquidAudioLanguageTags,
   liquidSpeechLanguageTags,
   resolveLiquidAudioProfile,
   resolveLiquidOmniProfile,
+  splitMandarinOmniSentences,
+  usesMandarinSentenceRequests,
 } from '../web/liquid-speech-profile.mjs';
 
 const registry = JSON.parse(fs.readFileSync(new URL('../fixtures/registry.json', import.meta.url), 'utf8'));
@@ -50,4 +53,47 @@ test('Omni rejects unconfigured and inherited object keys instead of silently us
   for (const language of [undefined, 'pt', 'zh', 'en-GB', 'ru', 'constructor', '__proto__', 'toString']) {
     assert.throws(() => resolveLiquidOmniProfile(language), /LFM3-Omni has no approved browser speech profile/);
   }
+});
+
+test('sentence requests are scoped to Mandarin Omni and reconstruct every canonical span', () => {
+  for (const language of liquidSpeechLanguageTags()) {
+    assert.equal(usesMandarinSentenceRequests('omni', language), language === 'zh-Hans');
+    assert.equal(usesMandarinSentenceRequests('audio', language), false);
+  }
+  const { articleFile, chunksFile } = registry.fixtures.find(({ language }) => language === 'zh-Hans');
+  const readFixture = (file) => fs.readFileSync(new URL(`../fixtures/${file}`, import.meta.url), 'utf8');
+  const article = readFixture(articleFile);
+  const { chunks } = JSON.parse(readFixture(chunksFile));
+  let requestCount = 0;
+  let reconstructed = '';
+  for (const { start, end } of chunks) {
+    const text = article.slice(start, end);
+    const requests = splitMandarinOmniSentences(text);
+    assert.ok(requests.every(request => request.trim()));
+    assert.equal(requests.join(''), text);
+    requestCount += requests.length;
+    reconstructed += requests.join('');
+  }
+  assert.equal(reconstructed, article);
+  assert.ok(requestCount > chunks.length);
+});
+
+test('Mandarin Omni exposes first PCM once and fails closed on an incomplete sentence', async () => {
+  const chunk = { id: 'span', text: '第一句话。第二句话。' };
+  const requests = [];
+  let firstSignals = 0;
+  const generate = async ({ text }, first) => {
+    requests.push(text);
+    first();
+    return { parts: [new Float32Array([requests.length])] };
+  };
+  const result = await generateMandarinOmniSpan(chunk, generate, () => { firstSignals += 1; });
+  assert.equal(requests.join(''), chunk.text);
+  assert.equal(firstSignals, 1);
+  assert.equal(result.completedChunkId, chunk.id);
+  assert.deepEqual(result.parts.map(part => part[0]), [1, 2]);
+  await assert.rejects(generateMandarinOmniSpan(chunk, async ({ text }, first) => {
+    if (text.startsWith('第二')) throw new Error('generation cap');
+    return generate({ text }, first);
+  }), /Omni Mandarin span span, sentence 2\/2: generation cap/);
 });
