@@ -16,6 +16,9 @@ function audioAttribution(modelId, language, displayName) {
   if (modelId === 'klein-tts-x1.5-pro' && language !== 'en') {
     return 'Synthetic benchmark speech from Klein-TTS X1.5 Pro by Klein ML. Pinned Apache-2.0 model and publisher preset. Browser port of @kleinml/kleintts 0.2.0.';
   }
+  if (language !== 'en' && modelId === 'lfm3-omni-2b-gguf') {
+    return 'LFM3-Omni-2B by Liquid AI. Official GGUF weights with the local WebGPU codec-capacity v1 runtime. Prompted female voice. LFM Open License v1.0. Noncommercial benchmark evaluation.';
+  }
   if (language !== 'en' && promptedLiquidProfiles.has(modelId)) {
     return attribution[modelId].replace('American English female prompted style.', 'Prompted female voice.');
   }

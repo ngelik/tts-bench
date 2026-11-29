@@ -6,6 +6,18 @@ import { readResult, summaries, median, WARMUP_MEMORY_PROTOCOL } from './results
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const md=x=>String(x??'').replaceAll('|','\\|').replaceAll('\n',' ');
 const plain=x=>String(x??'').replaceAll('\n',' ').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replace(/[\\`*_{}\[\]()!#|]/g,c=>'\\'+c);
+
+// Math.log10 can vary at the last bits across JS runtimes. Serialize just the
+// horizontal SVG plot coordinates to a precision well below one display pixel.
+export function normalizeChartCoordinates(svg) {
+  const coordinate = value => String(Number(Number(value).toFixed(6)));
+  return svg
+    .replace(/(<(?:text x|circle cx)=")(\d+(?:\.\d+)?)(")/g,
+      (_, prefix, x, suffix) => prefix + coordinate(x) + suffix)
+    .replace(/(<path d="M)(\d+(?:\.\d+)?)( \d+)(?:(H)(\d+(?:\.\d+)?)|(V\d+))(")/g,
+      (_, prefix, x, y, horizontal, endX, vertical, suffix) =>
+        prefix + coordinate(x) + y + (horizontal ? horizontal + coordinate(endX) : vertical) + suffix);
+}
 export function renderReport(d){
   const rows=summaries(d).map((r,i)=>d.protocol.scenario==='warm' && r.status==='measured' && affectedTrials(d.cells[i]).length
     ? {...r,status:'Diagnostic PCM',medianSeconds:null,minSeconds:null,maxSeconds:null} : r), max=Math.max(1,...rows.filter(r=>r.maxSeconds!==null).map(r=>r.maxSeconds)), min=Math.min(1,...rows.filter(r=>r.minSeconds!==null).map(r=>r.minSeconds));
@@ -48,7 +60,7 @@ export function renderReport(d){
   for(const c of d.cells)markdown+=`- **${md(c.model)} / ${md(c.backendRequested)}**: ${md(c.capability.description)}${c.reason?' '+md(c.reason):''}\n`;
   for(const note of d.notes??[])markdown+='\n'+md(note)+'\n';
   markdown+='\nDifferent protocols, fixtures, settings or machines must not be pooled into a speedup ranking. This report does not rate speech quality.\n';
-  return {svg,markdown};
+  return {svg:normalizeChartCoordinates(svg),markdown};
 }
 export async function writeReport(file,out=dirname(file)){
  const d=await readResult(file), r=renderReport(d);await mkdir(out,{recursive:true});await writeFile(resolve(out,'summary.md'),r.markdown);await writeFile(resolve(out,'chart.svg'),r.svg);
