@@ -196,7 +196,9 @@
     if (typeof text !== 'string' || !text.trim()) throw new Error('GGUF generation requires nonempty canonical source text.');
     const before = dispatchProbe ? totalDispatches() : 0;
     runtimeLog('synthesis-start', 'Running ' + chunkId + ' on explicit ' + config.backend + ' backend.');
-    const status = await invoke('bench_generate', 'number', ['string','string','number'], [text, 'en', config.seed]);
+    const modelLanguage = config.family === 'ming3_tts' && typeof config.language === 'string' && config.language
+      ? config.language : 'en';
+    const status = await invoke('bench_generate', 'number', ['string','string','number'], [text, modelLanguage, config.seed]);
     if (status !== 0) throw new Error('audio.cpp generation failed (' + status + '): ' + module.ccall('bench_error','string',[],[]));
     const output = checkPcm();
     if (dispatchProbe) await new Promise(resolve => setTimeout(resolve, 0));
@@ -211,7 +213,7 @@
     return {parts:[output.pcm], sampleRate:output.rate, completedChunkId:chunkId, dispatches};
   }
   async function initialize(options) {
-    config = Object.assign({}, options.model, {backend:options.backend,diagnosticLogs:options.diagnosticLogs === true});
+    config = Object.assign({}, options.model, {family:options.family,backend:options.backend,diagnosticLogs:options.diagnosticLogs === true});
     if (options.probe === true && !dispatchProbe) {
       dispatchProbe = true;
       observeDispatches();
@@ -250,7 +252,7 @@
       voice:info.voice || (family === 'ming3_tts' ? 'US_James built-in English voice' : 'Reference-free model synthesis'),
       precision:info.precision || 'Pinned GGUF',
       settings:Object.assign({},info.settings || {},{
-        language:'en', threads, pthreadPoolSize:PTHREAD_POOL_SIZE, runtimeRelease:RUNTIME_RELEASE,
+        language:config.family === 'ming3_tts' ? ((info.settings && info.settings.language) || config.language || 'en') : 'en', threads, pthreadPoolSize:PTHREAD_POOL_SIZE, runtimeRelease:RUNTIME_RELEASE,
         modelCache:'Pinned GGUF stored in 16 MiB same-origin CacheStorage ranges keyed by full asset SHA-256, then filled into Emscripten MEMFS; incomplete ranges are rejected. Cache entries can be evicted and fetched again.',
         output:'Mono 44.1 kHz Float32 PCM; offline API returns the complete span before first-pcm is emitted.',
         executionProviders:options.backend === 'webgpu' ? ['webgpu'] : ['cpu'],

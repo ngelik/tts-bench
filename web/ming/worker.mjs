@@ -1,3 +1,4 @@
+import { resolveMingLanguage } from './language-profile.mjs';
 import { fetchModelAsset } from '../cache-model-asset.mjs';
 import { loadHttpParts } from '../liquid-cpu/part-loader.mjs';
 // Adapter for the pinned public Fusor Ming WASM runtime. No model code, normalization or synthesis
@@ -26,6 +27,8 @@ function localFetchFence(allowedBases) {
 
 async function initialize(options = {}) {
   const backend = options.backend ?? 'cpu';
+  const fixtureLanguage = options.language ?? 'en';
+  const languageProfile = resolveMingLanguage(fixtureLanguage);
   const baseInfo = {
     backendRequested: backend,
     voice: `${VOICE} (built-in US English male narrator)`,
@@ -46,6 +49,16 @@ async function initialize(options = {}) {
       textProcessing: 'Pinned upstream Ming fragmenter; benchmark source spans are passed verbatim, and a source span may become multiple internal fragments.',
     },
   };
+
+  if (!languageProfile) {
+    const reason = `Ming has no approved benchmark mapping for fixture language ${fixtureLanguage}.`;
+    return { ...baseInfo, status: 'unsupported', reason, backendEffective: 'none',
+      capability: { gpuDispatchVerified: false, description: reason } };
+  }
+  if (fixtureLanguage !== 'en') {
+    baseInfo.voice = `${VOICE} built-in English voice (target language: ${languageProfile.label})`;
+    baseInfo.settings = { ...baseInfo.settings, language: fixtureLanguage, modelLanguage: languageProfile.modelLanguage, voiceSourceLanguage: 'en' };
+  }
 
   if (backend !== 'cpu') {
     const reason = 'The pinned Fusor browser runtime is CPU/WebAssembly only; no GPU inference path is implemented.';
@@ -136,6 +149,7 @@ async function generate(chunk, onFirstPcm) {
     seed: SEED,
     max_frames: MAX_FRAMES,
   };
+  if (settings.modelLanguage) request.language = settings.modelLanguage;
   const plan = JSON.parse(runtime.start(JSON.stringify(request)));
   const fragmentCount = validateMingPlan(plan);
   const parts = [];

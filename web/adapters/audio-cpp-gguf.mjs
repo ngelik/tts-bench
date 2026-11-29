@@ -1,3 +1,4 @@
+import { resolveMingLanguage } from '../ming/language-profile.mjs';
 // Local adapter for the pinned audio.cpp GGUF browser build.
 const THREADS = 6;
 const PTHREAD_POOL_SIZE = 12;
@@ -119,8 +120,24 @@ export function createAudioCppGgufAdapter(modelConfig, { threads = modelConfig?.
   }
 
   return {
-    async initialize({ backend = 'cpu', probe = false, probeText } = {}) {
+    async initialize({ backend = 'cpu', probe = false, probeText, language = 'en' } = {}) {
       if (worker || failed) throw new Error(model.name + ' adapter instances initialize only once.');
+      const isMing = model.family === 'ming3_tts';
+      const languageProfile = isMing ? resolveMingLanguage(language) : null;
+      if (isMing && !languageProfile) {
+        const reason = 'Ming has no approved benchmark mapping for fixture language ' + language + '.';
+        return { ...model.info, status: 'unsupported', reason, backendEffective: 'none',
+          capability: { gpuDispatchVerified: false, description: reason } };
+      }
+      const effectiveModel = isMing ? {
+        ...model,
+        model: { ...model.model, language: languageProfile.modelLanguage },
+        info: language === 'en' ? model.info : {
+          ...model.info,
+          voice: 'US_James built-in English voice (target language: ' + languageProfile.label + ')',
+          settings: { ...model.info.settings, language, modelLanguage: languageProfile.modelLanguage, voiceSourceLanguage: 'en' },
+        },
+      } : model;
       // Keep the main worker URL identical for the capability probe and clean
       // worker. The offline scenario reuses browser HTTP cache entries; a
       // query-only probe URL would leave the plain worker.js uncached.
@@ -158,9 +175,9 @@ export function createAudioCppGgufAdapter(modelConfig, { threads = modelConfig?.
       worker.onmessageerror = () => onWorkerError(new Error(model.name + ' worker message could not be deserialized.'));
       return request('initialize', {
         options: {
-          family: model.family,
-          model: model.model,
-          info: model.info,
+          family: effectiveModel.family,
+          model: effectiveModel.model,
+          info: effectiveModel.info,
           backend,
           threads,
           pthreadPoolSize: PTHREAD_POOL_SIZE,
