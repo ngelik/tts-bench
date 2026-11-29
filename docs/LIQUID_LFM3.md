@@ -58,6 +58,12 @@ GPU compute dispatches are counted during a separate untimed synthesis probe,
 then hooks are removed. Tokenization, scheduling and PCM handling run in CPU
 JavaScript; these are not GPU-only end-to-end timings.
 
+For the Mandarin Omni profile, both CPU and WebGPU make sentence-sized requests
+within each canonical source span. The ordered requests preserve the complete
+article verbatim, and a span completes only after every request emits finite,
+nonempty PCM. Receipts label this input frontend `mandarin-sentences-v1`.
+The WebGPU limits remain 2,048 generated tokens and 4,096 context tokens.
+
 ## CPU feasibility
 
 The official ONNX exports are not a drop-in WASM alternative. Upstream's

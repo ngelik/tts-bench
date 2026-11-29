@@ -1,6 +1,6 @@
 // Benchmark wrapper; the pinned official runtime is fetched, never vendored.
 import { observeComputeDispatches } from '../piper/webgpu.mjs';
-import { resolveLiquidAudioProfile, resolveLiquidOmniProfile } from '../liquid-speech-profile.mjs';
+import { generateMandarinOmniSpan, MANDARIN_SENTENCE_PROFILE, resolveLiquidAudioProfile, resolveLiquidOmniProfile, usesMandarinSentenceRequests } from '../liquid-speech-profile.mjs';
 let model, session, kind;
 const SYSTEM = 'Perform TTS in American English using a female voice.';
 const OMNI_CODEC_ROW_CAPACITY = 12300;
@@ -22,7 +22,7 @@ const info = {
 let activeInfo = info;
 const unsupported = reason => ({ ...activeInfo, status: 'unsupported', reason, backendEffective: 'none', capability: {gpuDispatchVerified: false, description: reason} });
 
-async function generate(chunk, firstPcm) {
+async function generateRequest(chunk, firstPcm) {
   if (!session || !chunk?.text?.trim()) throw new Error('Liquid speech requires an initialized session and nonempty source text.');
   await session.reset();
   const messages = [{role:'system', content:activeInfo.settings.systemPrompt}, {role:'user', content:chunk.text}];
@@ -42,6 +42,12 @@ async function generate(chunk, firstPcm) {
   if (!parts.length) throw new Error('Liquid completed without audio.');
   return {parts, sampleRate:24000, completedChunkId:chunk.id};
 }
+async function generate(chunk, firstPcm) {
+  if (activeInfo.settings.sourceSpanSegmentation === MANDARIN_SENTENCE_PROFILE) {
+    return generateMandarinOmniSpan(chunk, generateRequest, firstPcm);
+  }
+  return generateRequest(chunk, firstPcm);
+}
 async function initialize(options) {
   kind = options.kind;
   if (!['audio','omni'].includes(kind)) throw new Error('Unknown Liquid model variant.');
@@ -55,10 +61,14 @@ async function initialize(options) {
     codecDecoderRowCapacity: OMNI_CODEC_ROW_CAPACITY,
     runtime: `${info.settings.runtime}; local Omni codec-capacity patch (v1)`,
   } : {};
+  const sentenceSettings = usesMandarinSentenceRequests(kind, profile.language) ? {
+    sourceSpanSegmentation: MANDARIN_SENTENCE_PROFILE,
+    frontend: 'Official GGUF tokenizer/chat template. Mandarin sentence requests from Intl.Segmenter preserve each canonical span verbatim in order. Reset before each sentence.',
+  } : {};
   activeInfo = {
     ...info,
     voice,
-    settings: { ...info.settings, ...codecSettings, language: profile.language, systemPrompt: profile.systemPrompt },
+    settings: { ...info.settings, ...codecSettings, ...sentenceSettings, language: profile.language, systemPrompt: profile.systemPrompt },
   };
   if (options.backend !== 'webgpu') return unsupported('This pinned official GGUF runtime requires WebGPU; the CPU configuration uses separate WASM weights.');
   if (!navigator.gpu) return unsupported('Chrome does not expose WebGPU.');
