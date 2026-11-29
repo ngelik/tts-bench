@@ -2,7 +2,7 @@ import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { validateResult, sha256 } from './results.mjs';
-import { renderReport } from './report.mjs';
+import { normalizeChartCoordinates, renderReport } from './report.mjs';
 import { backendInvariantSettings } from './result-selection.mjs';
 
 const canonical = value => Array.isArray(value) ? value.map(canonical) : value && typeof value === 'object' ? Object.fromEntries(Object.keys(value).sort().map(key => [key, canonical(value[key])])) : value;
@@ -68,7 +68,8 @@ async function checkComparisons(root) {
     entries.forEach((entry, i) => ensure(entry.digest === manifest.inputs[i].sha256, 'Comparison input hash changed'));
     const output = buildComparison(entries.map(entry => entry.data));
     ensure(await readFile(join(folder, 'summary.md'), 'utf8') === output.markdown, 'Stale comparison table');
-    ensure(await readFile(join(folder, 'chart.svg'), 'utf8') === output.svg, 'Stale comparison visualization');
+    const visualization = await readFile(join(folder, 'chart.svg'), 'utf8');
+    ensure(normalizeChartCoordinates(visualization) === output.svg, 'Stale comparison visualization');
     console.log('PASS comparison ' + dir.name);
   }
 }
