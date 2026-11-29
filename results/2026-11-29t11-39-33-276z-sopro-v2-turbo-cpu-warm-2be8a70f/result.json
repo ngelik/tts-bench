@@ -1,0 +1,7000 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-11-29t11-39-33-276z-sopro-v2-turbo-cpu-warm-2be8a70f",
+  "createdAt": "2026-11-29T12:02:14.396Z",
+  "origin": "native",
+  "protocol": {
+    "id": "browser-tts-warm-v3",
+    "scenario": "warm",
+    "timingBoundary": "First source-chunk request through final CPU-readable PCM; excludes initialization, validation, hashing, WAV encoding and save. Optional articleCallPeakRssBytes spans the entire browser call including post-timer validation/export.",
+    "warmupRuns": 1,
+    "repetitions": 1,
+    "smoke": false,
+    "networkMbps": null
+  },
+  "environment": {
+    "machineLabel": "MacBook Pro (Apple M1 Pro, 16 GB)",
+    "os": "Darwin 25.6.0",
+    "arch": "arm64",
+    "cpu": "Apple M1 Pro",
+    "logicalCores": 8,
+    "ramBytes": 17179869184,
+    "chromeVersion": "Google Chrome 158.0.8127.37",
+    "gpu": null,
+    "headless": false
+  },
+  "fixture": {
+    "id": "fr-article-v1",
+    "language": "fr",
+    "sha256": "4383169bb50c860cac854434fde77b93b72bba73443a445d32764cc16688b196",
+    "characters": 23757,
+    "unicodeCodePoints": 23757,
+    "utf8Bytes": 25038,
+    "chunks": 108,
+    "source": {
+      "type": "translation",
+      "description": "Complete standard French translation of the English benchmark article by GPT-6 Luna. Codex reviewed all 27 paragraphs, edited regional vocabulary, clarified evening times and bell directions, preserved original measurements, and checked dialogue, identifiers and numeric values. AI editorial review.",
+      "sourceFixtureId": "english-20k-v1",
+      "sourceSha256": "4cd173ad03d14ba96df6eb1e58b193c0c796032c114cfb954838b5150651eb0b",
+      "sourceLanguage": "en"
+    }
+  },
+  "source": {
+    "gitCommit": "659d2c9d0d744f6aa7fb2333e7598f6973a3cab9",
+    "dirty": false,
+    "manifestSha256": "11131b8e447ba5168baf57b94fa36abf6193a882d11c5549d850f112dec36e05"
+  },
+  "assets": [
+    {
+      "id": "runtime:sopro-v2-turbo:onnxruntime-web-pocket:dist/ort.wasm.min.mjs",
+      "sha256": "c21d9c326d453a4a61398270c804d5979e118540597cb0c07f7b3d64e6098234",
+      "bytes": 53725
+    },
+    {
+      "id": "runtime:sopro-v2-turbo:onnxruntime-web-pocket:dist/ort.webgpu.min.mjs",
+      "sha256": "329cd956772397a1aedd668e911195d39afefb182f6fc14aafa4f08ac8d8f379",
+      "bytes": 70742
+    },
+    {
+      "id": "runtime:sopro-v2-turbo:onnxruntime-web-pocket:dist/ort-wasm-simd-threaded.mjs",
+      "sha256": "30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3",
+      "bytes": 24738
+    },
+    {
+      "id": "runtime:sopro-v2-turbo:onnxruntime-web-pocket:dist/ort-wasm-simd-threaded.wasm",
+      "sha256": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d",
+      "bytes": 14848852
+    },
+    {
+      "id": "runtime:sopro-v2-turbo:onnxruntime-web-pocket:dist/ort-wasm-simd-threaded.asyncify.mjs",
+      "sha256": "59cf781530e1a16df2a291d78798e3ec1152467edaec402d6f9599d85047c302",
+      "bytes": 53457
+    },
+    {
+      "id": "runtime:sopro-v2-turbo:onnxruntime-web-pocket:dist/ort-wasm-simd-threaded.asyncify.wasm",
+      "sha256": "ca319e9539cd0f1e291cf56074760121eaf39650f5dbf84b6e52c07f4b2944ec",
+      "bytes": 28747738
+    },
+    {
+      "id": "runtime:sopro-v2-turbo:onnxruntime-web-pocket:LICENSE",
+      "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+      "bytes": 1073
+    },
+    {
+      "id": "runtime:sopro-v2-turbo:onnxruntime-web-pocket:ThirdPartyNotices.txt",
+      "sha256": "143764b952fdb1a7c69ce653bfba74a7744d6a8a573bfb73e235fba356c83de3",
+      "bytes": 338088
+    },
+    {
+      "id": "sopro-common-reference.onnx",
+      "sha256": "fb6f3def33e918a590d0a2d66697a5c8178cb5b252eb013f122a696959a2a0b3",
+      "bytes": 318971
+    },
+    {
+      "id": "sopro-common-semantic_core.onnx",
+      "sha256": "352443a2217f730fc08bad3e29c0d6683dcedde568dfe0f8fa58a8b46ef15fd1",
+      "bytes": 444545
+    },
+    {
+      "id": "sopro-common-semantic_prefix.onnx",
+      "sha256": "2f0feabb47c3af038c1ed0127d907be674996e64c7a159265ffe181823f009dd",
+      "bytes": 30037
+    },
+    {
+      "id": "sopro-common-weights-reference.bin",
+      "sha256": "5ae19423d496681eed622c9ae372cdf60df9a5be106964c1f483eecd6cbe3ca1",
+      "bytes": 94666752
+    },
+    {
+      "id": "sopro-common-weights-semantic.bin",
+      "sha256": "91308fb72a6cc5a452f47e6cb5f3156970e39ef8a54690bbf98e116f11c1c75d",
+      "bytes": 96626752
+    },
+    {
+      "id": "sopro-manifest.json",
+      "sha256": "7320ee142124ce34d1431b2f109a348bf8de1e5e0fc28089004c7a8f80b0e812",
+      "bytes": 16684
+    },
+    {
+      "id": "sopro-tokenizer.json",
+      "sha256": "199e35f8f37235101138c5231464769ad4bf9b6dbecb9ae3b96b225f6c012394",
+      "bytes": 309098
+    },
+    {
+      "id": "sopro-wasm-uint8-acoustic_condition.onnx",
+      "sha256": "51c6da2a7b3813b7d0d64aef1ef9cc28cdb41064ed5044877f54d4fcb8b6eede",
+      "bytes": 22045
+    },
+    {
+      "id": "sopro-wasm-uint8-acoustic_offline_2.onnx",
+      "sha256": "93efe76b3ec7619071b8cee242fa77d81db91896317f2603af4cdeb0ce745764",
+      "bytes": 718899
+    },
+    {
+      "id": "sopro-wasm-uint8-acoustic_stream_ode_2_0.onnx",
+      "sha256": "6b02355fed180c90ef4dccbcd4fcbd072015788cef532773cf32d020134b7750",
+      "bytes": 405567
+    },
+    {
+      "id": "sopro-wasm-uint8-acoustic_stream_ode_2_1.onnx",
+      "sha256": "5a82910659a3f87502eb844383202c6cd4c020d6a7b4fc6af97dbc51edc36b0c",
+      "bytes": 405567
+    },
+    {
+      "id": "sopro-wasm-uint8-acoustic_stream_prefill_2.onnx",
+      "sha256": "10afcbb60216c40fe4b53930fa9bed454be31acd41ea5783a73f696b0f3e0ae1",
+      "bytes": 742984
+    },
+    {
+      "id": "sopro-wasm-uint8-acoustic_stream_prefill_ode_2_0.onnx",
+      "sha256": "791620c1be5bca85a044ea21f28da8959eec890ae480a8f71ab93e9fb36a00da",
+      "bytes": 423585
+    },
+    {
+      "id": "sopro-wasm-uint8-acoustic_stream_prefill_ode_2_1.onnx",
+      "sha256": "7ad1e334f67e7886ec3cf01a0bd45a516a9bb00e70e38161991c3c48b27e7b85",
+      "bytes": 423585
+    },
+    {
+      "id": "sopro-wasm-uint8-acoustic_stream_step_2.onnx",
+      "sha256": "475ac302c05914779cced160251d3bea2748a1ba2bd068375edecc3966d9c899",
+      "bytes": 734062
+    },
+    {
+      "id": "sopro-wasm-uint8-vocoder.onnx",
+      "sha256": "dfa4793d1f8a00b2950df821c25813860826b1bcfb6f49fdb1b6c28c5627a1be",
+      "bytes": 281252
+    },
+    {
+      "id": "sopro-wasm-uint8-weights-acoustic.bin",
+      "sha256": "66a12561ea7d3a451d4e70be4713cbc03787566804bb137c6f07ccb22c1aceb0",
+      "bytes": 103205888
+    },
+    {
+      "id": "sopro-wasm-uint8-weights-condition.bin",
+      "sha256": "a4fb7fdc67246d7638d84c72b5b5d4888cc4bbda43944f2405d50fe9c806c359",
+      "bytes": 25414400
+    },
+    {
+      "id": "sopro-wasm-uint8-weights-vocoder.bin",
+      "sha256": "9d8dea8079be0ef36e5a33de233a9144d060afab4a959b73fdfaee166a5fb235",
+      "bytes": 13723840
+    },
+    {
+      "id": "sopro-webgpu-fp16-acoustic_condition.onnx",
+      "sha256": "bc5ee7c8b2a12ef321b855a79a41391d22649292cf480cbc2b99d660faac7fec",
+      "bytes": 13786
+    },
+    {
+      "id": "sopro-webgpu-fp16-acoustic_offline_2.onnx",
+      "sha256": "13fe8b6ec28c7e42bb5fc98d3ea004ca7fbc857bd0ba71ef82da35975508c11d",
+      "bytes": 547230
+    },
+    {
+      "id": "sopro-webgpu-fp16-acoustic_stream_ode_2_0.onnx",
+      "sha256": "8dca1aef6518f97be60553aea5c91c5360c3ca69e4b358096f4a5a1c072dc432",
+      "bytes": 286492
+    },
+    {
+      "id": "sopro-webgpu-fp16-acoustic_stream_ode_2_1.onnx",
+      "sha256": "6927034c9d5e9efb58f8e23dcf64116210ffd8985001146f82636882b8a5459f",
+      "bytes": 286492
+    },
+    {
+      "id": "sopro-webgpu-fp16-acoustic_stream_prefill_2.onnx",
+      "sha256": "34c40d18fe27208fd4e4dea85fb0718e71e225c28bfe39cc4ea0bfdec11525c7",
+      "bytes": 571315
+    },
+    {
+      "id": "sopro-webgpu-fp16-acoustic_stream_prefill_ode_2_0.onnx",
+      "sha256": "c145758f50886e38451dee3b170ce352e6df6c61110fec902e0962231970e213",
+      "bytes": 304140
+    },
+    {
+      "id": "sopro-webgpu-fp16-acoustic_stream_prefill_ode_2_1.onnx",
+      "sha256": "8007e6e1dadc4a46fbf54d02b332f541a392b7b396c2b3e98d7dae633f594eb7",
+      "bytes": 304140
+    },
+    {
+      "id": "sopro-webgpu-fp16-acoustic_stream_step_2.onnx",
+      "sha256": "de6ee126e5dad03ed92f87ecc917a84a0bfffdbd6572c9f0b4c92b8764f5deda",
+      "bytes": 563655
+    },
+    {
+      "id": "sopro-webgpu-fp16-vocoder.onnx",
+      "sha256": "450986058931d9f9ec5fb0a2fa267046c0a875894655bb85dea786ee917faab0",
+      "bytes": 161836
+    },
+    {
+      "id": "sopro-webgpu-fp16-weights-acoustic.bin",
+      "sha256": "a53dbabb7fc2fa1a44459255d04a059baf3d0c2d99cba436d7749ac03d29f4c0",
+      "bytes": 63275008
+    },
+    {
+      "id": "sopro-webgpu-fp16-weights-condition.bin",
+      "sha256": "1446b435dcf838588eb90b3149db48e2b95a0a4e5a92bb9137634beb4fe826a2",
+      "bytes": 50790400
+    },
+    {
+      "id": "sopro-webgpu-fp16-weights-vocoder.bin",
+      "sha256": "45d7da8d75b1da91e557f4d6b1ba44e19068dd72d38ea0eca3e51f3e5d792d5b",
+      "bytes": 54126656
+    },
+    {
+      "id": "sopro-cache.js",
+      "sha256": "dbbfb259fc80dbde0d78cc5c230eba7ab15a668ec1f7031f6a83b76878aed16b",
+      "bytes": 6936
+    },
+    {
+      "id": "sopro-dsp.js",
+      "sha256": "037a7f073b4da637118856ba59e85ef93cb24a93d3bd99bd4d5b4793ee8ab1a8",
+      "bytes": 20394
+    },
+    {
+      "id": "sopro-tokenizer.js",
+      "sha256": "2bc529b1a671f29b0928c52ce441bee364b1c36fc5916486fd2dfd6e853a9459",
+      "bytes": 4526
+    },
+    {
+      "id": "sopro-voice-f2.wav",
+      "sha256": "9a4e3fa7966b13dff25b31b02350ff70681b2e618ca5a634abe0d9a90401de0e",
+      "bytes": 1440044
+    }
+  ],
+  "cells": [
+    {
+      "model": "sopro-v2-turbo",
+      "support": {
+        "voiceCount": null,
+        "bundledVoiceCount": 0,
+        "languageCount": 4,
+        "languages": [
+          "en",
+          "pt",
+          "fr",
+          "de"
+        ],
+        "scope": "Open-ended voice conditioning from reference audio. No bundled speakers.",
+        "sources": [
+          "https://huggingface.co/samuel-vitorino/sopro-v2-turbo/blob/c12d0dc7c4a33b3cb6ea3d11ceb70bc60c7c6312/README.md",
+          "https://huggingface.co/samuel-vitorino/sopro-v2-turbo-onnx/blob/9fe97bddf52ed785af3634db86a032bb7e07bf18/manifest.json",
+          "https://github.com/ngelik/tts-bench/blob/f456cce4422663e3217a885a4c52e8ef4735dd6d/audio/samples/2026-11-16t17-55-16-727z-tiny-voca-cpu-warm-be739c20--tiny-voca--cpu.wav"
+        ],
+        "notes": "English, synthetic F2 reference from the benchmark’s Tiny Voca CPU warm recording."
+      },
+      "backendRequested": "cpu",
+      "backendEffective": "cpu/wasm",
+      "status": "measured",
+      "reason": null,
+      "voice": "Tiny Voca F2 synthetic English reference",
+      "precision": "Official wasm-uint8 mixed precision",
+      "settings": {
+        "language": "fr",
+        "seed": 1,
+        "temperature": 0.8,
+        "topP": 0.9,
+        "topK": 25,
+        "steps": 2,
+        "maxSeconds": 30,
+        "minSeconds": 0.4,
+        "maxSegmentChars": 300,
+        "threads": 4,
+        "referenceSeconds": 10,
+        "memory": "fast",
+        "sampleRate": 24000,
+        "referenceSha256": "9a4e3fa7966b13dff25b31b02350ff70681b2e618ca5a634abe0d9a90401de0e",
+        "runtime": "Sopro 0.3.0 / ONNX Runtime Web 1.31.1",
+        "profile": "wasm-uint8",
+        "modelLanguage": "fr",
+        "referenceLanguage": "en",
+        "referenceVoice": "Tiny Voca F2 synthetic English reference"
+      },
+      "capability": {
+        "gpuDispatchVerified": null,
+        "description": "All inference stages explicitly use the official CPU WASM profile with four threads."
+      },
+      "warmup": [
+        {
+          "index": 1,
+          "generationMs": 666634.9600000381,
+          "samples": 32407088,
+          "sampleRate": 24000,
+          "pcmSha256": "19a88da66b42af101292d97ae04e461716b77e072c9f0fc8f68273d35fff152b",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 108,
+            "nonemptyChunks": true,
+            "waveform": {
+              "gate": "pcm16-constant-run-v1",
+              "passed": true,
+              "spans": [
+                {
+                  "id": 0,
+                  "samples": 274176,
+                  "longestConstantSamples": 97,
+                  "constantValue": 0
+                },
+                {
+                  "id": 1,
+                  "samples": 300800,
+                  "longestConstantSamples": 68,
+                  "constantValue": 0
+                },
+                {
+                  "id": 2,
+                  "samples": 285440,
+                  "longestConstantSamples": 418,
+                  "constantValue": 0
+                },
+                {
+                  "id": 3,
+                  "samples": 286464,
+                  "longestConstantSamples": 43,
+                  "constantValue": 0
+                },
+                {
+                  "id": 4,
+                  "samples": 331520,
+                  "longestConstantSamples": 10327,
+                  "constantValue": 0
+                },
+                {
+                  "id": 5,
+                  "samples": 275200,
+                  "longestConstantSamples": 7591,
+                  "constantValue": 0
+                },
+                {
+                  "id": 6,
+                  "samples": 267552,
+                  "longestConstantSamples": 4263,
+                  "constantValue": 0
+                },
+                {
+                  "id": 7,
+                  "samples": 285440,
+                  "longestConstantSamples": 7125,
+                  "constantValue": 0
+                },
+                {
+                  "id": 8,
+                  "samples": 286464,
+                  "longestConstantSamples": 205,
+                  "constantValue": 0
+                },
+                {
+                  "id": 9,
+                  "samples": 250624,
+                  "longestConstantSamples": 73,
+                  "constantValue": 0
+                },
+                {
+                  "id": 10,
+                  "samples": 273936,
+                  "longestConstantSamples": 73,
+                  "constantValue": 0
+                },
+                {
+                  "id": 11,
+                  "samples": 274176,
+                  "longestConstantSamples": 148,
+                  "constantValue": 0
+                },
+                {
+                  "id": 12,
+                  "samples": 312064,
+                  "longestConstantSamples": 228,
+                  "constantValue": 0
+                },
+                {
+                  "id": 13,
+                  "samples": 319232,
+                  "longestConstantSamples": 156,
+                  "constantValue": 0
+                },
+                {
+                  "id": 14,
+                  "samples": 282368,
+                  "longestConstantSamples": 373,
+                  "constantValue": 0
+                },
+                {
+                  "id": 15,
+                  "samples": 333568,
+                  "longestConstantSamples": 2997,
+                  "constantValue": 0
+                },
+                {
+                  "id": 16,
+                  "samples": 317184,
+                  "longestConstantSamples": 208,
+                  "constantValue": 0
+                },
+                {
+                  "id": 17,
+                  "samples": 438800,
+                  "longestConstantSamples": 6975,
+                  "constantValue": 0
+                },
+                {
+                  "id": 18,
+                  "samples": 286464,
+                  "longestConstantSamples": 1409,
+                  "constantValue": 0
+                },
+                {
+                  "id": 19,
+                  "samples": 271104,
+                  "longestConstantSamples": 474,
+                  "constantValue": 0
+                },
+                {
+                  "id": 20,
+                  "samples": 291584,
+                  "longestConstantSamples": 113,
+                  "constantValue": 0
+                },
+                {
+                  "id": 21,
+                  "samples": 283392,
+                  "longestConstantSamples": 363,
+                  "constantValue": 0
+                },
+                {
+                  "id": 22,
+                  "samples": 331520,
+                  "longestConstantSamples": 259,
+                  "constantValue": 0
+                },
+                {
+                  "id": 23,
+                  "samples": 399888,
+                  "longestConstantSamples": 19512,
+                  "constantValue": 0
+                },
+                {
+                  "id": 24,
+                  "samples": 288512,
+                  "longestConstantSamples": 6757,
+                  "constantValue": 0
+                },
+                {
+                  "id": 25,
+                  "samples": 300800,
+                  "longestConstantSamples": 525,
+                  "constantValue": 0
+                },
+                {
+                  "id": 26,
+                  "samples": 269056,
+                  "longestConstantSamples": 155,
+                  "constantValue": 0
+                },
+                {
+                  "id": 27,
+                  "samples": 320256,
+                  "longestConstantSamples": 2031,
+                  "constantValue": 0
+                },
+                {
+                  "id": 28,
+                  "samples": 279296,
+                  "longestConstantSamples": 594,
+                  "constantValue": 0
+                },
+                {
+                  "id": 29,
+                  "samples": 274000,
+                  "longestConstantSamples": 20,
+                  "constantValue": 0
+                },
+                {
+                  "id": 30,
+                  "samples": 270080,
+                  "longestConstantSamples": 14105,
+                  "constantValue": 0
+                },
+                {
+                  "id": 31,
+                  "samples": 282368,
+                  "longestConstantSamples": 2364,
+                  "constantValue": 0
+                },
+                {
+                  "id": 32,
+                  "samples": 312064,
+                  "longestConstantSamples": 527,
+                  "constantValue": 0
+                },
+                {
+                  "id": 33,
+                  "samples": 274784,
+                  "longestConstantSamples": 3056,
+                  "constantValue": 0
+                },
+                {
+                  "id": 34,
+                  "samples": 299536,
+                  "longestConstantSamples": 205,
+                  "constantValue": 0
+                },
+                {
+                  "id": 35,
+                  "samples": 301824,
+                  "longestConstantSamples": 103,
+                  "constantValue": 0
+                },
+                {
+                  "id": 36,
+                  "samples": 283456,
+                  "longestConstantSamples": 306,
+                  "constantValue": 0
+                },
+                {
+                  "id": 37,
+                  "samples": 321280,
+                  "longestConstantSamples": 67,
+                  "constantValue": 0
+                },
+                {
+                  "id": 38,
+                  "samples": 324416,
+                  "longestConstantSamples": 1360,
+                  "constantValue": 0
+                },
+                {
+                  "id": 39,
+                  "samples": 324896,
+                  "longestConstantSamples": 111,
+                  "constantValue": 0
+                },
+                {
+                  "id": 40,
+                  "samples": 265984,
+                  "longestConstantSamples": 3781,
+                  "constantValue": 0
+                },
+                {
+                  "id": 41,
+                  "samples": 289536,
+                  "longestConstantSamples": 158,
+                  "constantValue": 0
+                },
+                {
+                  "id": 42,
+                  "samples": 332544,
+                  "longestConstantSamples": 92,
+                  "constantValue": 0
+                },
+                {
+                  "id": 43,
+                  "samples": 315136,
+                  "longestConstantSamples": 337,
+                  "constantValue": 0
+                },
+                {
+                  "id": 44,
+                  "samples": 266288,
+                  "longestConstantSamples": 3237,
+                  "constantValue": 0
+                },
+                {
+                  "id": 45,
+                  "samples": 307968,
+                  "longestConstantSamples": 102,
+                  "constantValue": 0
+                },
+                {
+                  "id": 46,
+                  "samples": 285440,
+                  "longestConstantSamples": 257,
+                  "constantValue": 0
+                },
+                {
+                  "id": 47,
+                  "samples": 307968,
+                  "longestConstantSamples": 2380,
+                  "constantValue": 0
+                },
+                {
+                  "id": 48,
+                  "samples": 288512,
+                  "longestConstantSamples": 4167,
+                  "constantValue": 0
+                },
+                {
+                  "id": 49,
+                  "samples": 321280,
+                  "longestConstantSamples": 6000,
+                  "constantValue": 0
+                },
+                {
+                  "id": 50,
+                  "samples": 288096,
+                  "longestConstantSamples": 54,
+                  "constantValue": 0
+                },
+                {
+                  "id": 51,
+                  "samples": 312848,
+                  "longestConstantSamples": 241,
+                  "constantValue": 0
+                },
+                {
+                  "id": 52,
+                  "samples": 305920,
+                  "longestConstantSamples": 353,
+                  "constantValue": 0
+                },
+                {
+                  "id": 53,
+                  "samples": 347904,
+                  "longestConstantSamples": 345,
+                  "constantValue": 0
+                },
+                {
+                  "id": 54,
+                  "samples": 294656,
+                  "longestConstantSamples": 61,
+                  "constantValue": 0
+                },
+                {
+                  "id": 55,
+                  "samples": 281344,
+                  "longestConstantSamples": 23,
+                  "constantValue": 0
+                },
+                {
+                  "id": 56,
+                  "samples": 292608,
+                  "longestConstantSamples": 4787,
+                  "constantValue": 0
+                },
+                {
+                  "id": 57,
+                  "samples": 272128,
+                  "longestConstantSamples": 162,
+                  "constantValue": 0
+                },
+                {
+                  "id": 58,
+                  "samples": 315136,
+                  "longestConstantSamples": 1446,
+                  "constantValue": 0
+                },
+                {
+                  "id": 59,
+                  "samples": 316160,
+                  "longestConstantSamples": 208,
+                  "constantValue": 0
+                },
+                {
+                  "id": 60,
+                  "samples": 288512,
+                  "longestConstantSamples": 10399,
+                  "constantValue": 0
+                },
+                {
+                  "id": 61,
+                  "samples": 320256,
+                  "longestConstantSamples": 6160,
+                  "constantValue": 0
+                },
+                {
+                  "id": 62,
+                  "samples": 337664,
+                  "longestConstantSamples": 271,
+                  "constantValue": 0
+                },
+                {
+                  "id": 63,
+                  "samples": 362064,
+                  "longestConstantSamples": 338,
+                  "constantValue": 0
+                },
+                {
+                  "id": 64,
+                  "samples": 285440,
+                  "longestConstantSamples": 2004,
+                  "constantValue": 0
+                },
+                {
+                  "id": 65,
+                  "samples": 336640,
+                  "longestConstantSamples": 3214,
+                  "constantValue": 0
+                },
+                {
+                  "id": 66,
+                  "samples": 293632,
+                  "longestConstantSamples": 273,
+                  "constantValue": 0
+                },
+                {
+                  "id": 67,
+                  "samples": 340736,
+                  "longestConstantSamples": 310,
+                  "constantValue": 0
+                },
+                {
+                  "id": 68,
+                  "samples": 312064,
+                  "longestConstantSamples": 209,
+                  "constantValue": 0
+                },
+                {
+                  "id": 69,
+                  "samples": 353024,
+                  "longestConstantSamples": 1504,
+                  "constantValue": 0
+                },
+                {
+                  "id": 70,
+                  "samples": 324352,
+                  "longestConstantSamples": 48,
+                  "constantValue": 0
+                },
+                {
+                  "id": 71,
+                  "samples": 311040,
+                  "longestConstantSamples": 216,
+                  "constantValue": 0
+                },
+                {
+                  "id": 72,
+                  "samples": 299776,
+                  "longestConstantSamples": 140,
+                  "constantValue": 0
+                },
+                {
+                  "id": 73,
+                  "samples": 290560,
+                  "longestConstantSamples": 7934,
+                  "constantValue": 0
+                },
+                {
+                  "id": 74,
+                  "samples": 296112,
+                  "longestConstantSamples": 75,
+                  "constantValue": 0
+                },
+                {
+                  "id": 75,
+                  "samples": 293632,
+                  "longestConstantSamples": 227,
+                  "constantValue": 0
+                },
+                {
+                  "id": 76,
+                  "samples": 284416,
+                  "longestConstantSamples": 6301,
+                  "constantValue": 0
+                },
+                {
+                  "id": 77,
+                  "samples": 289536,
+                  "longestConstantSamples": 1707,
+                  "constantValue": 0
+                },
+                {
+                  "id": 78,
+                  "samples": 255744,
+                  "longestConstantSamples": 4791,
+                  "constantValue": 0
+                },
+                {
+                  "id": 79,
+                  "samples": 269056,
+                  "longestConstantSamples": 1359,
+                  "constantValue": 0
+                },
+                {
+                  "id": 80,
+                  "samples": 358144,
+                  "longestConstantSamples": 6094,
+                  "constantValue": 0
+                },
+                {
+                  "id": 81,
+                  "samples": 305920,
+                  "longestConstantSamples": 6965,
+                  "constantValue": 0
+                },
+                {
+                  "id": 82,
+                  "samples": 324352,
+                  "longestConstantSamples": 82,
+                  "constantValue": 0
+                },
+                {
+                  "id": 83,
+                  "samples": 304416,
+                  "longestConstantSamples": 6103,
+                  "constantValue": 0
+                },
+                {
+                  "id": 84,
+                  "samples": 260864,
+                  "longestConstantSamples": 7220,
+                  "constantValue": 0
+                },
+                {
+                  "id": 85,
+                  "samples": 276224,
+                  "longestConstantSamples": 198,
+                  "constantValue": 0
+                },
+                {
+                  "id": 86,
+                  "samples": 277248,
+                  "longestConstantSamples": 3050,
+                  "constantValue": 0
+                },
+                {
+                  "id": 87,
+                  "samples": 326400,
+                  "longestConstantSamples": 74,
+                  "constantValue": 0
+                },
+                {
+                  "id": 88,
+                  "samples": 255744,
+                  "longestConstantSamples": 4050,
+                  "constantValue": 0
+                },
+                {
+                  "id": 89,
+                  "samples": 287488,
+                  "longestConstantSamples": 93,
+                  "constantValue": 0
+                },
+                {
+                  "id": 90,
+                  "samples": 284720,
+                  "longestConstantSamples": 1877,
+                  "constantValue": 0
+                },
+                {
+                  "id": 91,
+                  "samples": 311584,
+                  "longestConstantSamples": 31,
+                  "constantValue": 0
+                },
+                {
+                  "id": 92,
+                  "samples": 279296,
+                  "longestConstantSamples": 95,
+                  "constantValue": 0
+                },
+                {
+                  "id": 93,
+                  "samples": 293632,
+                  "longestConstantSamples": 81,
+                  "constantValue": 0
+                },
+                {
+                  "id": 94,
+                  "samples": 358144,
+                  "longestConstantSamples": 48,
+                  "constantValue": 0
+                },
+                {
+                  "id": 95,
+                  "samples": 286464,
+                  "longestConstantSamples": 692,
+                  "constantValue": 0
+                },
+                {
+                  "id": 96,
+                  "samples": 280320,
+                  "longestConstantSamples": 143,
+                  "constantValue": 0
+                },
+                {
+                  "id": 97,
+                  "samples": 287680,
+                  "longestConstantSamples": 207,
+                  "constantValue": 0
+                },
+                {
+                  "id": 98,
+                  "samples": 315136,
+                  "longestConstantSamples": 92,
+                  "constantValue": 0
+                },
+                {
+                  "id": 99,
+                  "samples": 331520,
+                  "longestConstantSamples": 232,
+                  "constantValue": 0
+                },
+                {
+                  "id": 100,
+                  "samples": 287488,
+                  "longestConstantSamples": 6064,
+                  "constantValue": 0
+                },
+                {
+                  "id": 101,
+                  "samples": 299776,
+                  "longestConstantSamples": 753,
+                  "constantValue": 0
+                },
+                {
+                  "id": 102,
+                  "samples": 264960,
+                  "longestConstantSamples": 288,
+                  "constantValue": 0
+                },
+                {
+                  "id": 103,
+                  "samples": 272672,
+                  "longestConstantSamples": 5994,
+                  "constantValue": 0
+                },
+                {
+                  "id": 104,
+                  "samples": 268336,
+                  "longestConstantSamples": 3760,
+                  "constantValue": 0
+                },
+                {
+                  "id": 105,
+                  "samples": 297552,
+                  "longestConstantSamples": 2338,
+                  "constantValue": 0
+                },
+                {
+                  "id": 106,
+                  "samples": 358928,
+                  "longestConstantSamples": 141,
+                  "constantValue": 0
+                },
+                {
+                  "id": 107,
+                  "samples": 214784,
+                  "longestConstantSamples": 6827,
+                  "constantValue": 0
+                }
+              ]
+            }
+          },
+          "metrics": {
+            "firstPcmMs": 737.2249999046326,
+            "firstSourceChunkCompletedMs": 5466.349999904633,
+            "audioSeconds": 1350.2953333333332,
+            "realTimeFactor": 0.49369567052741414,
+            "minSamplesPerChunk": 214784,
+            "maxSamplesPerChunk": 438800,
+            "articleCallPeakRssBytes": 1730068480,
+            "generationMeanRssBytes": 1627950761,
+            "generationRssSampleCount": 1327
+          },
+          "memory": {
+            "scope": "owned-chrome-process-tree-rss-including-browser-baseline",
+            "generationStartedAtEpochMs": 1795952392591.615,
+            "finalPcmAtEpochMs": 1795953059226.5752,
+            "samplingIntervalMs": 500,
+            "samples": [
+              [
+                1795952393141,
+                1410809856
+              ],
+              [
+                1795952393641,
+                1428701184
+              ],
+              [
+                1795952394141,
+                1442447360
+              ],
+              [
+                1795952394642,
+                1451622400
+              ],
+              [
+                1795952395149,
+                1466728448
+              ],
+              [
+                1795952395649,
+                1475887104
+              ],
+              [
+                1795952396153,
+                1485029376
+              ],
+              [
+                1795952396657,
+                1501102080
+              ],
+              [
+                1795952397159,
+                1529348096
+              ],
+              [
+                1795952397655,
+                1521451008
+              ],
+              [
+                1795952398159,
+                1434664960
+              ],
+              [
+                1795952398665,
+                1498759168
+              ],
+              [
+                1795952399166,
+                1494614016
+              ],
+              [
+                1795952399666,
+                1515438080
+              ],
+              [
+                1795952400166,
+                1510637568
+              ],
+              [
+                1795952400667,
+                1514815488
+              ],
+              [
+                1795952401172,
+                1520844800
+              ],
+              [
+                1795952401677,
+                1524334592
+              ],
+              [
+                1795952402189,
+                1529839616
+              ],
+              [
+                1795952402676,
+                1533640704
+              ],
+              [
+                1795952403184,
+                1538932736
+              ],
+              [
+                1795952403687,
+                1542684672
+              ],
+              [
+                1795952404185,
+                1525334016
+              ],
+              [
+                1795952404693,
+                1504296960
+              ],
+              [
+                1795952405187,
+                1505607680
+              ],
+              [
+                1795952405689,
+                1522991104
+              ],
+              [
+                1795952406196,
+                1516486656
+              ],
+              [
+                1795952406694,
+                1520123904
+              ],
+              [
+                1795952407200,
+                1525301248
+              ],
+              [
+                1795952407698,
+                1529659392
+              ],
+              [
+                1795952408209,
+                1534361600
+              ],
+              [
+                1795952408703,
+                1538703360
+              ],
+              [
+                1795952409215,
+                1543045120
+              ],
+              [
+                1795952409704,
+                1546485760
+              ],
+              [
+                1795952410205,
+                1449394176
+              ],
+              [
+                1795952410707,
+                1503772672
+              ],
+              [
+                1795952411224,
+                1509359616
+              ],
+              [
+                1795952411718,
+                1514749952
+              ],
+              [
+                1795952412218,
+                1516027904
+              ],
+              [
+                1795952412722,
+                1526267904
+              ],
+              [
+                1795952413224,
+                1527758848
+              ],
+              [
+                1795952413724,
+                1540308992
+              ],
+              [
+                1795952414229,
+                1553252352
+              ],
+              [
+                1795952414731,
+                1546092544
+              ],
+              [
+                1795952415228,
+                1565442048
+              ],
+              [
+                1795952415733,
+                1555136512
+              ],
+              [
+                1795952416233,
+                1461321728
+              ],
+              [
+                1795952416738,
+                1507835904
+              ],
+              [
+                1795952417234,
+                1512636416
+              ],
+              [
+                1795952417749,
+                1518092288
+              ],
+              [
+                1795952418242,
+                1542324224
+              ],
+              [
+                1795952418740,
+                1531265024
+              ],
+              [
+                1795952419246,
+                1551073280
+              ],
+              [
+                1795952419756,
+                1539833856
+              ],
+              [
+                1795952420254,
+                1544290304
+              ],
+              [
+                1795952420755,
+                1547583488
+              ],
+              [
+                1795952421257,
+                1552678912
+              ],
+              [
+                1795952421761,
+                1555906560
+              ],
+              [
+                1795952422255,
+                1559265280
+              ],
+              [
+                1795952422758,
+                1570226176
+              ],
+              [
+                1795952423262,
+                1474117632
+              ],
+              [
+                1795952423767,
+                1520091136
+              ],
+              [
+                1795952424263,
+                1524809728
+              ],
+              [
+                1795952424764,
+                1529921536
+              ],
+              [
+                1795952425273,
+                1534443520
+              ],
+              [
+                1795952425770,
+                1545142272
+              ],
+              [
+                1795952426271,
+                1549713408
+              ],
+              [
+                1795952426776,
+                1570209792
+              ],
+              [
+                1795952427284,
+                1567260672
+              ],
+              [
+                1795952427776,
+                1562656768
+              ],
+              [
+                1795952428288,
+                1566900224
+              ],
+              [
+                1795952428778,
+                1465417728
+              ],
+              [
+                1795952429282,
+                1518698496
+              ],
+              [
+                1795952429789,
+                1524678656
+              ],
+              [
+                1795952430289,
+                1530478592
+              ],
+              [
+                1795952430788,
+                1533935616
+              ],
+              [
+                1795952431301,
+                1538637824
+              ],
+              [
+                1795952431807,
+                1561935872
+              ],
+              [
+                1795952432291,
+                1548140544
+              ],
+              [
+                1795952432802,
+                1553268736
+              ],
+              [
+                1795952433295,
+                1556873216
+              ],
+              [
+                1795952433806,
+                1561968640
+              ],
+              [
+                1795952434310,
+                1484521472
+              ],
+              [
+                1795952434811,
+                1522647040
+              ],
+              [
+                1795952435304,
+                1527431168
+              ],
+              [
+                1795952435805,
+                1532477440
+              ],
+              [
+                1795952436313,
+                1545666560
+              ],
+              [
+                1795952436811,
+                1543536640
+              ],
+              [
+                1795952437315,
+                1548484608
+              ],
+              [
+                1795952437820,
+                1581547520
+              ],
+              [
+                1795952438319,
+                1563852800
+              ],
+              [
+                1795952438822,
+                1568079872
+              ],
+              [
+                1795952439324,
+                1572454400
+              ],
+              [
+                1795952439822,
+                1553645568
+              ],
+              [
+                1795952440330,
+                1523580928
+              ],
+              [
+                1795952440828,
+                1529249792
+              ],
+              [
+                1795952441335,
+                1532936192
+              ],
+              [
+                1795952441838,
+                1544175616
+              ],
+              [
+                1795952442336,
+                1548419072
+              ],
+              [
+                1795952442835,
+                1552826368
+              ],
+              [
+                1795952443342,
+                1558134784
+              ],
+              [
+                1795952443842,
+                1561559040
+              ],
+              [
+                1795952444348,
+                1566818304
+              ],
+              [
+                1795952444842,
+                1570308096
+              ],
+              [
+                1795952445361,
+                1575436288
+              ],
+              [
+                1795952445850,
+                1481129984
+              ],
+              [
+                1795952446354,
+                1526775808
+              ],
+              [
+                1795952446853,
+                1537212416
+              ],
+              [
+                1795952447356,
+                1542356992
+              ],
+              [
+                1795952447865,
+                1547845632
+              ],
+              [
+                1795952448360,
+                1553235968
+              ],
+              [
+                1795952448863,
+                1554219008
+              ],
+              [
+                1795952449371,
+                1559822336
+              ],
+              [
+                1795952449867,
+                1564049408
+              ],
+              [
+                1795952450372,
+                1569161216
+              ],
+              [
+                1795952450873,
+                1481195520
+              ],
+              [
+                1795952451376,
+                1530642432
+              ],
+              [
+                1795952451877,
+                1532362752
+              ],
+              [
+                1795952452374,
+                1536311296
+              ],
+              [
+                1795952452882,
+                1542176768
+              ],
+              [
+                1795952453382,
+                1554038784
+              ],
+              [
+                1795952453883,
+                1558102016
+              ],
+              [
+                1795952454391,
+                1572110336
+              ],
+              [
+                1795952454885,
+                1565917184
+              ],
+              [
+                1795952455393,
+                1570996224
+              ],
+              [
+                1795952455893,
+                1584332800
+              ],
+              [
+                1795952456398,
+                1482670080
+              ],
+              [
+                1795952456899,
+                1528283136
+              ],
+              [
+                1795952457397,
+                1532919808
+              ],
+              [
+                1795952457898,
+                1537638400
+              ],
+              [
+                1795952458407,
+                1547059200
+              ],
+              [
+                1795952458911,
+                1547304960
+              ],
+              [
+                1795952459410,
+                1559789568
+              ],
+              [
+                1795952459912,
+                1556987904
+              ],
+              [
+                1795952460412,
+                1560592384
+              ],
+              [
+                1795952460913,
+                1564426240
+              ],
+              [
+                1795952461413,
+                1545437184
+              ],
+              [
+                1795952461916,
+                1490911232
+              ],
+              [
+                1795952462420,
+                1529856000
+              ],
+              [
+                1795952462921,
+                1541373952
+              ],
+              [
+                1795952463422,
+                1547108352
+              ],
+              [
+                1795952463924,
+                1551204352
+              ],
+              [
+                1795952464427,
+                1557938176
+              ],
+              [
+                1795952464930,
+                1564327936
+              ],
+              [
+                1795952465432,
+                1569226752
+              ],
+              [
+                1795952465938,
+                1574436864
+              ],
+              [
+                1795952466436,
+                1583644672
+              ],
+              [
+                1795952466942,
+                1588756480
+              ],
+              [
+                1795952467438,
+                1592344576
+              ],
+              [
+                1795952467940,
+                1478639616
+              ],
+              [
+                1795952468443,
+                1533607936
+              ],
+              [
+                1795952468943,
+                1538473984
+              ],
+              [
+                1795952469446,
+                1544241152
+              ],
+              [
+                1795952469956,
+                1549664256
+              ],
+              [
+                1795952470452,
+                1554759680
+              ],
+              [
+                1795952470952,
+                1558478848
+              ],
+              [
+                1795952471471,
+                1581006848
+              ],
+              [
+                1795952471957,
+                1567539200
+              ],
+              [
+                1795952472470,
+                1572880384
+              ],
+              [
+                1795952472964,
+                1572110336
+              ],
+              [
+                1795952473470,
+                1577746432
+              ],
+              [
+                1795952473968,
+                1556529152
+              ],
+              [
+                1795952474468,
+                1528627200
+              ],
+              [
+                1795952474970,
+                1534885888
+              ],
+              [
+                1795952475471,
+                1539981312
+              ],
+              [
+                1795952475972,
+                1546158080
+              ],
+              [
+                1795952476479,
+                1551925248
+              ],
+              [
+                1795952476982,
+                1563312128
+              ],
+              [
+                1795952477478,
+                1561280512
+              ],
+              [
+                1795952477985,
+                1566736384
+              ],
+              [
+                1795952478486,
+                1570324480
+              ],
+              [
+                1795952478990,
+                1575632896
+              ],
+              [
+                1795952479485,
+                1479835648
+              ],
+              [
+                1795952479995,
+                1533771776
+              ],
+              [
+                1795952480493,
+                1540161536
+              ],
+              [
+                1795952480997,
+                1544798208
+              ],
+              [
+                1795952481496,
+                1549516800
+              ],
+              [
+                1795952482003,
+                1560690688
+              ],
+              [
+                1795952482504,
+                1566736384
+              ],
+              [
+                1795952483001,
+                1569488896
+              ],
+              [
+                1795952483514,
+                1574780928
+              ],
+              [
+                1795952484004,
+                1578352640
+              ],
+              [
+                1795952484519,
+                1583415296
+              ],
+              [
+                1795952485014,
+                1585512448
+              ],
+              [
+                1795952485514,
+                1594343424
+              ],
+              [
+                1795952486019,
+                1599602688
+              ],
+              [
+                1795952486518,
+                1492303872
+              ],
+              [
+                1795952487022,
+                1538686976
+              ],
+              [
+                1795952487520,
+                1543569408
+              ],
+              [
+                1795952488020,
+                1548615680
+              ],
+              [
+                1795952488527,
+                1554300928
+              ],
+              [
+                1795952489026,
+                1559642112
+              ],
+              [
+                1795952489536,
+                1571291136
+              ],
+              [
+                1795952490032,
+                1567735808
+              ],
+              [
+                1795952490539,
+                1572192256
+              ],
+              [
+                1795952491042,
+                1576402944
+              ],
+              [
+                1795952491554,
+                1580351488
+              ],
+              [
+                1795952492053,
+                1583595520
+              ],
+              [
+                1795952492546,
+                1586855936
+              ],
+              [
+                1795952493044,
+                1484292096
+              ],
+              [
+                1795952493557,
+                1543766016
+              ],
+              [
+                1795952494077,
+                1549254656
+              ],
+              [
+                1795952494571,
+                1550876672
+              ],
+              [
+                1795952495059,
+                1556103168
+              ],
+              [
+                1795952495558,
+                1559953408
+              ],
+              [
+                1795952496061,
+                1565655040
+              ],
+              [
+                1795952496564,
+                1568423936
+              ],
+              [
+                1795952497065,
+                1572503552
+              ],
+              [
+                1795952497570,
+                1569177600
+              ],
+              [
+                1795952498064,
+                1572651008
+              ],
+              [
+                1795952498570,
+                1576763392
+              ],
+              [
+                1795952499074,
+                1586135040
+              ],
+              [
+                1795952499578,
+                1584398336
+              ],
+              [
+                1795952500071,
+                1588559872
+              ],
+              [
+                1795952500585,
+                1595047936
+              ],
+              [
+                1795952501080,
+                1609629696
+              ],
+              [
+                1795952501577,
+                1615855616
+              ],
+              [
+                1795952502082,
+                1628356608
+              ],
+              [
+                1795952502585,
+                1636663296
+              ],
+              [
+                1795952503097,
+                1620344832
+              ],
+              [
+                1795952503595,
+                1565278208
+              ],
+              [
+                1795952504089,
+                1571323904
+              ],
+              [
+                1795952504590,
+                1575403520
+              ],
+              [
+                1795952505098,
+                1581400064
+              ],
+              [
+                1795952505597,
+                1585922048
+              ],
+              [
+                1795952506099,
+                1596096512
+              ],
+              [
+                1795952506604,
+                1601339392
+              ],
+              [
+                1795952507103,
+                1605173248
+              ],
+              [
+                1795952507602,
+                1610629120
+              ],
+              [
+                1795952508110,
+                1635090432
+              ],
+              [
+                1795952508614,
+                1624653824
+              ],
+              [
+                1795952509107,
+                1517486080
+              ],
+              [
+                1795952509610,
+                1569292288
+              ],
+              [
+                1795952510120,
+                1572175872
+              ],
+              [
+                1795952510617,
+                1576632320
+              ],
+              [
+                1795952511116,
+                1581350912
+              ],
+              [
+                1795952511625,
+                1586610176
+              ],
+              [
+                1795952512129,
+                1590951936
+              ],
+              [
+                1795952512632,
+                1595326464
+              ],
+              [
+                1795952513124,
+                1598701568
+              ],
+              [
+                1795952513632,
+                1603960832
+              ],
+              [
+                1795952514128,
+                1607450624
+              ],
+              [
+                1795952514630,
+                1589100544
+              ],
+              [
+                1795952515137,
+                1566375936
+              ],
+              [
+                1795952515639,
+                1577664512
+              ],
+              [
+                1795952516139,
+                1581350912
+              ],
+              [
+                1795952516653,
+                1587068928
+              ],
+              [
+                1795952517145,
+                1592475648
+              ],
+              [
+                1795952517642,
+                1597308928
+              ],
+              [
+                1795952518151,
+                1617723392
+              ],
+              [
+                1795952518650,
+                1608761344
+              ],
+              [
+                1795952519158,
+                1612939264
+              ],
+              [
+                1795952519654,
+                1628291072
+              ],
+              [
+                1795952520153,
+                1620557824
+              ],
+              [
+                1795952520655,
+                1522860032
+              ],
+              [
+                1795952521162,
+                1580367872
+              ],
+              [
+                1795952521669,
+                1574371328
+              ],
+              [
+                1795952522168,
+                1578991616
+              ],
+              [
+                1795952522665,
+                1595604992
+              ],
+              [
+                1795952523172,
+                1588936704
+              ],
+              [
+                1795952523666,
+                1593458688
+              ],
+              [
+                1795952524173,
+                1597997056
+              ],
+              [
+                1795952524671,
+                1601617920
+              ],
+              [
+                1795952525186,
+                1606860800
+              ],
+              [
+                1795952525685,
+                1610366976
+              ],
+              [
+                1795952526180,
+                1615380480
+              ],
+              [
+                1795952526682,
+                1528053760
+              ],
+              [
+                1795952527184,
+                1573765120
+              ],
+              [
+                1795952527686,
+                1578287104
+              ],
+              [
+                1795952528184,
+                1583153152
+              ],
+              [
+                1795952528696,
+                1588920320
+              ],
+              [
+                1795952529193,
+                1594179584
+              ],
+              [
+                1795952529693,
+                1599225856
+              ],
+              [
+                1795952530205,
+                1603387392
+              ],
+              [
+                1795952530703,
+                1607008256
+              ],
+              [
+                1795952531204,
+                1612120064
+              ],
+              [
+                1795952531719,
+                1615609856
+              ],
+              [
+                1795952532203,
+                1619787776
+              ],
+              [
+                1795952532710,
+                1623982080
+              ],
+              [
+                1795952533205,
+                1602699264
+              ],
+              [
+                1795952533721,
+                1570537472
+              ],
+              [
+                1795952534214,
+                1577730048
+              ],
+              [
+                1795952534717,
+                1582858240
+              ],
+              [
+                1795952535225,
+                1588674560
+              ],
+              [
+                1795952535723,
+                1594212352
+              ],
+              [
+                1795952536215,
+                1599012864
+              ],
+              [
+                1795952536727,
+                1608794112
+              ],
+              [
+                1795952537219,
+                1612496896
+              ],
+              [
+                1795952537731,
+                1636515840
+              ],
+              [
+                1795952538233,
+                1621032960
+              ],
+              [
+                1795952538726,
+                1625210880
+              ],
+              [
+                1795952539232,
+                1650950144
+              ],
+              [
+                1795952539739,
+                1653211136
+              ],
+              [
+                1795952540236,
+                1635794944
+              ],
+              [
+                1795952540743,
+                1640873984
+              ],
+              [
+                1795952541247,
+                1644396544
+              ],
+              [
+                1795952541739,
+                1617903616
+              ],
+              [
+                1795952542240,
+                1549123584
+              ],
+              [
+                1795952542743,
+                1578614784
+              ],
+              [
+                1795952543248,
+                1584529408
+              ],
+              [
+                1795952543752,
+                1590231040
+              ],
+              [
+                1795952544249,
+                1595031552
+              ],
+              [
+                1795952544759,
+                1607254016
+              ],
+              [
+                1795952545258,
+                1606107136
+              ],
+              [
+                1795952545756,
+                1608564736
+              ],
+              [
+                1795952546260,
+                1611087872
+              ],
+              [
+                1795952546763,
+                1633468416
+              ],
+              [
+                1795952547261,
+                1618771968
+              ],
+              [
+                1795952547762,
+                1521401856
+              ],
+              [
+                1795952548265,
+                1574486016
+              ],
+              [
+                1795952548775,
+                1581301760
+              ],
+              [
+                1795952549278,
+                1586741248
+              ],
+              [
+                1795952549771,
+                1591361536
+              ],
+              [
+                1795952550283,
+                1611595776
+              ],
+              [
+                1795952550782,
+                1600864256
+              ],
+              [
+                1795952551276,
+                1604550656
+              ],
+              [
+                1795952551784,
+                1609629696
+              ],
+              [
+                1795952552284,
+                1613234176
+              ],
+              [
+                1795952552783,
+                1617313792
+              ],
+              [
+                1795952553291,
+                1621671936
+              ],
+              [
+                1795952553788,
+                1602355200
+              ],
+              [
+                1795952554293,
+                1582219264
+              ],
+              [
+                1795952554794,
+                1580941312
+              ],
+              [
+                1795952555293,
+                1584611328
+              ],
+              [
+                1795952555800,
+                1590591488
+              ],
+              [
+                1795952556308,
+                1596227584
+              ],
+              [
+                1795952556802,
+                1600798720
+              ],
+              [
+                1795952557308,
+                1605271552
+              ],
+              [
+                1795952557808,
+                1608728576
+              ],
+              [
+                1795952558313,
+                1619017728
+              ],
+              [
+                1795952558808,
+                1615888384
+              ],
+              [
+                1795952559309,
+                1522614272
+              ],
+              [
+                1795952559814,
+                1576189952
+              ],
+              [
+                1795952560323,
+                1583316992
+              ],
+              [
+                1795952560825,
+                1594441728
+              ],
+              [
+                1795952561319,
+                1616936960
+              ],
+              [
+                1795952561826,
+                1603862528
+              ],
+              [
+                1795952562326,
+                1610006528
+              ],
+              [
+                1795952562823,
+                1631944704
+              ],
+              [
+                1795952563332,
+                1620803584
+              ],
+              [
+                1795952563830,
+                1631305728
+              ],
+              [
+                1795952564334,
+                1657896960
+              ],
+              [
+                1795952564838,
+                1632960512
+              ],
+              [
+                1795952565336,
+                1636204544
+              ],
+              [
+                1795952565836,
+                1528004608
+              ],
+              [
+                1795952566350,
+                1592393728
+              ],
+              [
+                1795952566848,
+                1587019776
+              ],
+              [
+                1795952567349,
+                1591623680
+              ],
+              [
+                1795952567849,
+                1691844608
+              ],
+              [
+                1795952568359,
+                1697415168
+              ],
+              [
+                1795952568848,
+                1706180608
+              ],
+              [
+                1795952569359,
+                1725513728
+              ],
+              [
+                1795952569852,
+                1714388992
+              ],
+              [
+                1795952570361,
+                1716994048
+              ],
+              [
+                1795952570863,
+                1720401920
+              ],
+              [
+                1795952571361,
+                1723645952
+              ],
+              [
+                1795952571864,
+                1536098304
+              ],
+              [
+                1795952572372,
+                1583087616
+              ],
+              [
+                1795952572865,
+                1587675136
+              ],
+              [
+                1795952573368,
+                1592475648
+              ],
+              [
+                1795952573876,
+                1598259200
+              ],
+              [
+                1795952574381,
+                1603518464
+              ],
+              [
+                1795952574875,
+                1608564736
+              ],
+              [
+                1795952575378,
+                1612890112
+              ],
+              [
+                1795952575881,
+                1630175232
+              ],
+              [
+                1795952576381,
+                1620574208
+              ],
+              [
+                1795952576893,
+                1625014272
+              ],
+              [
+                1795952577389,
+                1538768896
+              ],
+              [
+                1795952577887,
+                1584414720
+              ],
+              [
+                1795952578388,
+                1594179584
+              ],
+              [
+                1795952578888,
+                1614479360
+              ],
+              [
+                1795952579393,
+                1605582848
+              ],
+              [
+                1795952579894,
+                1611890688
+              ],
+              [
+                1795952580394,
+                1615986688
+              ],
+              [
+                1795952580904,
+                1623867392
+              ],
+              [
+                1795952581399,
+                1626521600
+              ],
+              [
+                1795952581905,
+                1631633408
+              ],
+              [
+                1795952582407,
+                1609498624
+              ],
+              [
+                1795952582906,
+                1562116096
+              ],
+              [
+                1795952583409,
+                1586905088
+              ],
+              [
+                1795952583910,
+                1592573952
+              ],
+              [
+                1795952584423,
+                1602961408
+              ],
+              [
+                1795952584915,
+                1602371584
+              ],
+              [
+                1795952585417,
+                1607942144
+              ],
+              [
+                1795952585923,
+                1613496320
+              ],
+              [
+                1795952586421,
+                1616199680
+              ],
+              [
+                1795952586930,
+                1621278720
+              ],
+              [
+                1795952587430,
+                1624784896
+              ],
+              [
+                1795952587929,
+                1628897280
+              ],
+              [
+                1795952588434,
+                1541193728
+              ],
+              [
+                1795952588936,
+                1586921472
+              ],
+              [
+                1795952589436,
+                1591721984
+              ],
+              [
+                1795952589937,
+                1596342272
+              ],
+              [
+                1795952590449,
+                1617231872
+              ],
+              [
+                1795952590941,
+                1607417856
+              ],
+              [
+                1795952591451,
+                1612333056
+              ],
+              [
+                1795952591949,
+                1622474752
+              ],
+              [
+                1795952592452,
+                1626046464
+              ],
+              [
+                1795952592950,
+                1630240768
+              ],
+              [
+                1795952593454,
+                1634648064
+              ],
+              [
+                1795952593957,
+                1637908480
+              ],
+              [
+                1795952594457,
+                1648754688
+              ],
+              [
+                1795952594958,
+                1559527424
+              ],
+              [
+                1795952595464,
+                1585266688
+              ],
+              [
+                1795952595965,
+                1592901632
+              ],
+              [
+                1795952596471,
+                1596817408
+              ],
+              [
+                1795952596967,
+                1601536000
+              ],
+              [
+                1795952597470,
+                1607254016
+              ],
+              [
+                1795952597981,
+                1612808192
+              ],
+              [
+                1795952598471,
+                1621245952
+              ],
+              [
+                1795952598980,
+                1626275840
+              ],
+              [
+                1795952599480,
+                1629880320
+              ],
+              [
+                1795952599979,
+                1628143616
+              ],
+              [
+                1795952600487,
+                1545797632
+              ],
+              [
+                1795952600986,
+                1587347456
+              ],
+              [
+                1795952601486,
+                1592918016
+              ],
+              [
+                1795952602001,
+                1598226432
+              ],
+              [
+                1795952602490,
+                1602813952
+              ],
+              [
+                1795952603002,
+                1608335360
+              ],
+              [
+                1795952603497,
+                1613758464
+              ],
+              [
+                1795952603997,
+                1616412672
+              ],
+              [
+                1795952604505,
+                1621540864
+              ],
+              [
+                1795952605007,
+                1625047040
+              ],
+              [
+                1795952605502,
+                1629224960
+              ],
+              [
+                1795952606004,
+                1609220096
+              ],
+              [
+                1795952606505,
+                1542488064
+              ],
+              [
+                1795952607006,
+                1589116928
+              ],
+              [
+                1795952607514,
+                1594671104
+              ],
+              [
+                1795952608015,
+                1601585152
+              ],
+              [
+                1795952608518,
+                1604222976
+              ],
+              [
+                1795952609020,
+                1610842112
+              ],
+              [
+                1795952609522,
+                1626619904
+              ],
+              [
+                1795952610025,
+                1626226688
+              ],
+              [
+                1795952610530,
+                1626046464
+              ],
+              [
+                1795952611034,
+                1629585408
+              ],
+              [
+                1795952611526,
+                1633763328
+              ],
+              [
+                1795952612030,
+                1638006784
+              ],
+              [
+                1795952612528,
+                1546485760
+              ],
+              [
+                1795952613035,
+                1597816832
+              ],
+              [
+                1795952613539,
+                1614741504
+              ],
+              [
+                1795952614042,
+                1608794112
+              ],
+              [
+                1795952614541,
+                1612529664
+              ],
+              [
+                1795952615050,
+                1618984960
+              ],
+              [
+                1795952615542,
+                1623654400
+              ],
+              [
+                1795952616057,
+                1643036672
+              ],
+              [
+                1795952616547,
+                1631617024
+              ],
+              [
+                1795952617067,
+                1636073472
+              ],
+              [
+                1795952617550,
+                1640382464
+              ],
+              [
+                1795952618055,
+                1537425408
+              ],
+              [
+                1795952618556,
+                1592901632
+              ],
+              [
+                1795952619057,
+                1594851328
+              ],
+              [
+                1795952619558,
+                1599569920
+              ],
+              [
+                1795952620069,
+                1610776576
+              ],
+              [
+                1795952620566,
+                1616035840
+              ],
+              [
+                1795952621066,
+                1635368960
+              ],
+              [
+                1795952621579,
+                1625587712
+              ],
+              [
+                1795952622069,
+                1629192192
+              ],
+              [
+                1795952622579,
+                1634353152
+              ],
+              [
+                1795952623076,
+                1637875712
+              ],
+              [
+                1795952623580,
+                1641938944
+              ],
+              [
+                1795952624082,
+                1646346240
+              ],
+              [
+                1795952624583,
+                1545682944
+              ],
+              [
+                1795952625086,
+                1591361536
+              ],
+              [
+                1795952625588,
+                1596948480
+              ],
+              [
+                1795952626085,
+                1601044480
+              ],
+              [
+                1795952626588,
+                1607106560
+              ],
+              [
+                1795952627095,
+                1613463552
+              ],
+              [
+                1795952627592,
+                1617461248
+              ],
+              [
+                1795952628097,
+                1622048768
+              ],
+              [
+                1795952628598,
+                1626456064
+              ],
+              [
+                1795952629107,
+                1630830592
+              ],
+              [
+                1795952629599,
+                1634156544
+              ],
+              [
+                1795952630105,
+                1639350272
+              ],
+              [
+                1795952630603,
+                1617592320
+              ],
+              [
+                1795952631108,
+                1546076160
+              ],
+              [
+                1795952631611,
+                1593131008
+              ],
+              [
+                1795952632110,
+                1603502080
+              ],
+              [
+                1795952632617,
+                1608220672
+              ],
+              [
+                1795952633119,
+                1613922304
+              ],
+              [
+                1795952633621,
+                1620197376
+              ],
+              [
+                1795952634117,
+                1624293376
+              ],
+              [
+                1795952634629,
+                1648427008
+              ],
+              [
+                1795952635121,
+                1632731136
+              ],
+              [
+                1795952635637,
+                1637842944
+              ],
+              [
+                1795952636126,
+                1641365504
+              ],
+              [
+                1795952636635,
+                1664647168
+              ],
+              [
+                1795952637134,
+                1665662976
+              ],
+              [
+                1795952637629,
+                1538736128
+              ],
+              [
+                1795952638132,
+                1593638912
+              ],
+              [
+                1795952638634,
+                1598914560
+              ],
+              [
+                1795952639141,
+                1607188480
+              ],
+              [
+                1795952639645,
+                1610448896
+              ],
+              [
+                1795952640144,
+                1614987264
+              ],
+              [
+                1795952640649,
+                1620852736
+              ],
+              [
+                1795952641145,
+                1625374720
+              ],
+              [
+                1795952641652,
+                1638334464
+              ],
+              [
+                1795952642148,
+                1635680256
+              ],
+              [
+                1795952642651,
+                1616822272
+              ],
+              [
+                1795952643157,
+                1575124992
+              ],
+              [
+                1795952643655,
+                1599176704
+              ],
+              [
+                1795952644156,
+                1603895296
+              ],
+              [
+                1795952644666,
+                1609285632
+              ],
+              [
+                1795952645171,
+                1613742080
+              ],
+              [
+                1795952645662,
+                1618165760
+              ],
+              [
+                1795952646170,
+                1623392256
+              ],
+              [
+                1795952646682,
+                1627176960
+              ],
+              [
+                1795952647174,
+                1632485376
+              ],
+              [
+                1795952647672,
+                1635926016
+              ],
+              [
+                1795952648184,
+                1641201664
+              ],
+              [
+                1795952648675,
+                1543192576
+              ],
+              [
+                1795952649176,
+                1598078976
+              ],
+              [
+                1795952649678,
+                1603026944
+              ],
+              [
+                1795952650185,
+                1608957952
+              ],
+              [
+                1795952650691,
+                1614708736
+              ],
+              [
+                1795952651187,
+                1620180992
+              ],
+              [
+                1795952651688,
+                1625178112
+              ],
+              [
+                1795952652194,
+                1631862784
+              ],
+              [
+                1795952652700,
+                1635549184
+              ],
+              [
+                1795952653208,
+                1654554624
+              ],
+              [
+                1795952653696,
+                1649967104
+              ],
+              [
+                1795952654200,
+                1654063104
+              ],
+              [
+                1795952654705,
+                1658355712
+              ],
+              [
+                1795952655200,
+                1634451456
+              ],
+              [
+                1795952655706,
+                1598308352
+              ],
+              [
+                1795952656207,
+                1603960832
+              ],
+              [
+                1795952656710,
+                1608597504
+              ],
+              [
+                1795952657211,
+                1613332480
+              ],
+              [
+                1795952657713,
+                1617772544
+              ],
+              [
+                1795952658222,
+                1623818240
+              ],
+              [
+                1795952658714,
+                1627504640
+              ],
+              [
+                1795952659220,
+                1633271808
+              ],
+              [
+                1795952659725,
+                1636876288
+              ],
+              [
+                1795952660224,
+                1642070016
+              ],
+              [
+                1795952660729,
+                1645838336
+              ],
+              [
+                1795952661227,
+                1650016256
+              ],
+              [
+                1795952661728,
+                1562050560
+              ],
+              [
+                1795952662232,
+                1602617344
+              ],
+              [
+                1795952662732,
+                1614970880
+              ],
+              [
+                1795952663232,
+                1612300288
+              ],
+              [
+                1795952663736,
+                1617051648
+              ],
+              [
+                1795952664239,
+                1623031808
+              ],
+              [
+                1795952664742,
+                1626685440
+              ],
+              [
+                1795952665246,
+                1631993856
+              ],
+              [
+                1795952665744,
+                1635418112
+              ],
+              [
+                1795952666252,
+                1653293056
+              ],
+              [
+                1795952666745,
+                1547452416
+              ],
+              [
+                1795952667253,
+                1600995328
+              ],
+              [
+                1795952667757,
+                1608286208
+              ],
+              [
+                1795952668252,
+                1613135872
+              ],
+              [
+                1795952668760,
+                1634009088
+              ],
+              [
+                1795952669261,
+                1623818240
+              ],
+              [
+                1795952669758,
+                1628258304
+              ],
+              [
+                1795952670268,
+                1634058240
+              ],
+              [
+                1795952670763,
+                1639120896
+              ],
+              [
+                1795952671270,
+                1643479040
+              ],
+              [
+                1795952671766,
+                1646804992
+              ],
+              [
+                1795952672279,
+                1666023424
+              ],
+              [
+                1795952672770,
+                1630142464
+              ],
+              [
+                1795952673278,
+                1562984448
+              ],
+              [
+                1795952673779,
+                1608564736
+              ],
+              [
+                1795952674276,
+                1613250560
+              ],
+              [
+                1795952674787,
+                1617870848
+              ],
+              [
+                1795952675285,
+                1623080960
+              ],
+              [
+                1795952675782,
+                1627553792
+              ],
+              [
+                1795952676287,
+                1633255424
+              ],
+              [
+                1795952676790,
+                1635680256
+              ],
+              [
+                1795952677296,
+                1640906752
+              ],
+              [
+                1795952677790,
+                1644412928
+              ],
+              [
+                1795952678297,
+                1657585664
+              ],
+              [
+                1795952678808,
+                1628749824
+              ],
+              [
+                1795952679298,
+                1563901952
+              ],
+              [
+                1795952679801,
+                1604665344
+              ],
+              [
+                1795952680309,
+                1610104832
+              ],
+              [
+                1795952680806,
+                1615478784
+              ],
+              [
+                1795952681308,
+                1619542016
+              ],
+              [
+                1795952681812,
+                1626030080
+              ],
+              [
+                1795952682314,
+                1629585408
+              ],
+              [
+                1795952682819,
+                1634156544
+              ],
+              [
+                1795952683317,
+                1637515264
+              ],
+              [
+                1795952683823,
+                1642692608
+              ],
+              [
+                1795952684320,
+                1646182400
+              ],
+              [
+                1795952684827,
+                1650196480
+              ],
+              [
+                1795952685321,
+                1630011392
+              ],
+              [
+                1795952685831,
+                1602568192
+              ],
+              [
+                1795952686330,
+                1607417856
+              ],
+              [
+                1795952686828,
+                1612218368
+              ],
+              [
+                1795952687339,
+                1618001920
+              ],
+              [
+                1795952687840,
+                1623048192
+              ],
+              [
+                1795952688337,
+                1630322688
+              ],
+              [
+                1795952688842,
+                1634156544
+              ],
+              [
+                1795952689345,
+                1639366656
+              ],
+              [
+                1795952689842,
+                1643577344
+              ],
+              [
+                1795952690349,
+                1647869952
+              ],
+              [
+                1795952690847,
+                1651294208
+              ],
+              [
+                1795952691355,
+                1632321536
+              ],
+              [
+                1795952691853,
+                1604976640
+              ],
+              [
+                1795952692360,
+                1609826304
+              ],
+              [
+                1795952692854,
+                1614495744
+              ],
+              [
+                1795952693359,
+                1619787776
+              ],
+              [
+                1795952693857,
+                1633533952
+              ],
+              [
+                1795952694369,
+                1628520448
+              ],
+              [
+                1795952694861,
+                1632796672
+              ],
+              [
+                1795952695371,
+                1637433344
+              ],
+              [
+                1795952695866,
+                1640759296
+              ],
+              [
+                1795952696378,
+                1646034944
+              ],
+              [
+                1795952696867,
+                1661386752
+              ],
+              [
+                1795952697371,
+                1653817344
+              ],
+              [
+                1795952697881,
+                1660174336
+              ],
+              [
+                1795952698375,
+                1559461888
+              ],
+              [
+                1795952698876,
+                1613201408
+              ],
+              [
+                1795952699388,
+                1619165184
+              ],
+              [
+                1795952699888,
+                1624784896
+              ],
+              [
+                1795952700382,
+                1629569024
+              ],
+              [
+                1795952700890,
+                1634402304
+              ],
+              [
+                1795952701387,
+                1639628800
+              ],
+              [
+                1795952701894,
+                1644593152
+              ],
+              [
+                1795952702389,
+                1650032640
+              ],
+              [
+                1795952702899,
+                1654456320
+              ],
+              [
+                1795952703394,
+                1657749504
+              ],
+              [
+                1795952703901,
+                1661353984
+              ],
+              [
+                1795952704396,
+                1556496384
+              ],
+              [
+                1795952704898,
+                1609711616
+              ],
+              [
+                1795952705402,
+                1615478784
+              ],
+              [
+                1795952705913,
+                1620901888
+              ],
+              [
+                1795952706405,
+                1624375296
+              ],
+              [
+                1795952706908,
+                1629011968
+              ],
+              [
+                1795952707416,
+                1650311168
+              ],
+              [
+                1795952707913,
+                1638563840
+              ],
+              [
+                1795952708418,
+                1653866496
+              ],
+              [
+                1795952708915,
+                1666760704
+              ],
+              [
+                1795952709427,
+                1658388480
+              ],
+              [
+                1795952709926,
+                1661845504
+              ],
+              [
+                1795952710428,
+                1681752064
+              ],
+              [
+                1795952710928,
+                1568555008
+              ],
+              [
+                1795952711434,
+                1614135296
+              ],
+              [
+                1795952711930,
+                1618984960
+              ],
+              [
+                1795952712438,
+                1624064000
+              ],
+              [
+                1795952712945,
+                1629896704
+              ],
+              [
+                1795952713440,
+                1636139008
+              ],
+              [
+                1795952713936,
+                1640267776
+              ],
+              [
+                1795952714449,
+                1646788608
+              ],
+              [
+                1795952714941,
+                1650393088
+              ],
+              [
+                1795952715456,
+                1677099008
+              ],
+              [
+                1795952715948,
+                1678082048
+              ],
+              [
+                1795952716448,
+                1661550592
+              ],
+              [
+                1795952716947,
+                1560936448
+              ],
+              [
+                1795952717453,
+                1614249984
+              ],
+              [
+                1795952717957,
+                1619918848
+              ],
+              [
+                1795952718461,
+                1625325568
+              ],
+              [
+                1795952718959,
+                1627848704
+              ],
+              [
+                1795952719462,
+                1631666176
+              ],
+              [
+                1795952719964,
+                1637646336
+              ],
+              [
+                1795952720463,
+                1641316352
+              ],
+              [
+                1795952720970,
+                1646624768
+              ],
+              [
+                1795952721468,
+                1656078336
+              ],
+              [
+                1795952721971,
+                1661140992
+              ],
+              [
+                1795952722482,
+                1664614400
+              ],
+              [
+                1795952722974,
+                1668939776
+              ],
+              [
+                1795952723488,
+                1673461760
+              ],
+              [
+                1795952723983,
+                1650835456
+              ],
+              [
+                1795952724483,
+                1613479936
+              ],
+              [
+                1795952724986,
+                1618542592
+              ],
+              [
+                1795952725489,
+                1623605248
+              ],
+              [
+                1795952725990,
+                1629405184
+              ],
+              [
+                1795952726490,
+                1634959360
+              ],
+              [
+                1795952726991,
+                1639759872
+              ],
+              [
+                1795952727506,
+                1645330432
+              ],
+              [
+                1795952728002,
+                1650016256
+              ],
+              [
+                1795952728503,
+                1654276096
+              ],
+              [
+                1795952729001,
+                1657880576
+              ],
+              [
+                1795952729502,
+                1661927424
+              ],
+              [
+                1795952730006,
+                1642332160
+              ],
+              [
+                1795952730510,
+                1617330176
+              ],
+              [
+                1795952731012,
+                1622163456
+              ],
+              [
+                1795952731508,
+                1626882048
+              ],
+              [
+                1795952732019,
+                1632157696
+              ],
+              [
+                1795952732514,
+                1635598336
+              ],
+              [
+                1795952733020,
+                1648672768
+              ],
+              [
+                1795952733528,
+                1645084672
+              ],
+              [
+                1795952734025,
+                1649475584
+              ],
+              [
+                1795952734522,
+                1653817344
+              ],
+              [
+                1795952735033,
+                1658011648
+              ],
+              [
+                1795952735525,
+                1661468672
+              ],
+              [
+                1795952736035,
+                1564508160
+              ],
+              [
+                1795952736529,
+                1618477056
+              ],
+              [
+                1795952737037,
+                1630797824
+              ],
+              [
+                1795952737548,
+                1629732864
+              ],
+              [
+                1795952738039,
+                1634353152
+              ],
+              [
+                1795952738537,
+                1654358016
+              ],
+              [
+                1795952739052,
+                1645756416
+              ],
+              [
+                1795952739544,
+                1649541120
+              ],
+              [
+                1795952740048,
+                1664417792
+              ],
+              [
+                1795952740546,
+                1657290752
+              ],
+              [
+                1795952741062,
+                1659961344
+              ],
+              [
+                1795952741566,
+                1686683648
+              ],
+              [
+                1795952742054,
+                1563656192
+              ],
+              [
+                1795952742559,
+                1618231296
+              ],
+              [
+                1795952743059,
+                1623031808
+              ],
+              [
+                1795952743563,
+                1628340224
+              ],
+              [
+                1795952744066,
+                1648590848
+              ],
+              [
+                1795952744562,
+                1637416960
+              ],
+              [
+                1795952745073,
+                1651392512
+              ],
+              [
+                1795952745569,
+                1647411200
+              ],
+              [
+                1795952746076,
+                1658683392
+              ],
+              [
+                1795952746571,
+                1662222336
+              ],
+              [
+                1795952747084,
+                1667219456
+              ],
+              [
+                1795952747572,
+                1565507584
+              ],
+              [
+                1795952748077,
+                1618853888
+              ],
+              [
+                1795952748584,
+                1630568448
+              ],
+              [
+                1795952749085,
+                1629945856
+              ],
+              [
+                1795952749582,
+                1633566720
+              ],
+              [
+                1795952750098,
+                1638105088
+              ],
+              [
+                1795952750591,
+                1644052480
+              ],
+              [
+                1795952751093,
+                1647640576
+              ],
+              [
+                1795952751595,
+                1651916800
+              ],
+              [
+                1795952752103,
+                1656340480
+              ],
+              [
+                1795952752607,
+                1659863040
+              ],
+              [
+                1795952753104,
+                1661075456
+              ],
+              [
+                1795952753609,
+                1678540800
+              ],
+              [
+                1795952754106,
+                1562968064
+              ],
+              [
+                1795952754607,
+                1615888384
+              ],
+              [
+                1795952755110,
+                1629913088
+              ],
+              [
+                1795952755607,
+                1627865088
+              ],
+              [
+                1795952756110,
+                1631780864
+              ],
+              [
+                1795952756620,
+                1636990976
+              ],
+              [
+                1795952757115,
+                1642250240
+              ],
+              [
+                1795952757621,
+                1646985216
+              ],
+              [
+                1795952758120,
+                1651081216
+              ],
+              [
+                1795952758635,
+                1655554048
+              ],
+              [
+                1795952759125,
+                1659830272
+              ],
+              [
+                1795952759629,
+                1664155648
+              ],
+              [
+                1795952760126,
+                1667743744
+              ],
+              [
+                1795952760627,
+                1565835264
+              ],
+              [
+                1795952761130,
+                1619722240
+              ],
+              [
+                1795952761639,
+                1625899008
+              ],
+              [
+                1795952762140,
+                1631404032
+              ],
+              [
+                1795952762643,
+                1635467264
+              ],
+              [
+                1795952763145,
+                1641218048
+              ],
+              [
+                1795952763644,
+                1646542848
+              ],
+              [
+                1795952764151,
+                1651359744
+              ],
+              [
+                1795952764648,
+                1660551168
+              ],
+              [
+                1795952765154,
+                1658421248
+              ],
+              [
+                1795952765649,
+                1661878272
+              ],
+              [
+                1795952766156,
+                1665859584
+              ],
+              [
+                1795952766653,
+                1567801344
+              ],
+              [
+                1795952767157,
+                1621360640
+              ],
+              [
+                1795952767667,
+                1627127808
+              ],
+              [
+                1795952768165,
+                1632534528
+              ],
+              [
+                1795952768665,
+                1636204544
+              ],
+              [
+                1795952769178,
+                1640562688
+              ],
+              [
+                1795952769667,
+                1645772800
+              ],
+              [
+                1795952770179,
+                1669218304
+              ],
+              [
+                1795952770672,
+                1654784000
+              ],
+              [
+                1795952771180,
+                1678966784
+              ],
+              [
+                1795952771675,
+                1662517248
+              ],
+              [
+                1795952772182,
+                1667678208
+              ],
+              [
+                1795952772681,
+                1671200768
+              ],
+              [
+                1795952773185,
+                1650819072
+              ],
+              [
+                1795952773688,
+                1622196224
+              ],
+              [
+                1795952774185,
+                1627308032
+              ],
+              [
+                1795952774686,
+                1632288768
+              ],
+              [
+                1795952775194,
+                1636745216
+              ],
+              [
+                1795952775695,
+                1641201664
+              ],
+              [
+                1795952776199,
+                1646395392
+              ],
+              [
+                1795952776698,
+                1651195904
+              ],
+              [
+                1795952777206,
+                1661337600
+              ],
+              [
+                1795952777699,
+                1657618432
+              ],
+              [
+                1795952778208,
+                1672871936
+              ],
+              [
+                1795952778703,
+                1665302528
+              ],
+              [
+                1795952779207,
+                1669431296
+              ],
+              [
+                1795952779725,
+                1674117120
+              ],
+              [
+                1795952780210,
+                1651195904
+              ],
+              [
+                1795952780721,
+                1580269568
+              ],
+              [
+                1795952781222,
+                1628340224
+              ],
+              [
+                1795952781718,
+                1632665600
+              ],
+              [
+                1795952782217,
+                1636712448
+              ],
+              [
+                1795952782724,
+                1642659840
+              ],
+              [
+                1795952783226,
+                1648836608
+              ],
+              [
+                1795952783723,
+                1652899840
+              ],
+              [
+                1795952784233,
+                1659518976
+              ],
+              [
+                1795952784741,
+                1663057920
+              ],
+              [
+                1795952785229,
+                1667252224
+              ],
+              [
+                1795952785739,
+                1671495680
+              ],
+              [
+                1795952786234,
+                1686978560
+              ],
+              [
+                1795952786736,
+                1678934016
+              ],
+              [
+                1795952787254,
+                1683111936
+              ],
+              [
+                1795952787753,
+                1686437888
+              ],
+              [
+                1795952788239,
+                1575632896
+              ],
+              [
+                1795952788746,
+                1631305728
+              ],
+              [
+                1795952789250,
+                1632223232
+              ],
+              [
+                1795952789753,
+                1636712448
+              ],
+              [
+                1795952790249,
+                1641447424
+              ],
+              [
+                1795952790758,
+                1645592576
+              ],
+              [
+                1795952791255,
+                1649803264
+              ],
+              [
+                1795952791764,
+                1655193600
+              ],
+              [
+                1795952792259,
+                1660157952
+              ],
+              [
+                1795952792773,
+                1664450560
+              ],
+              [
+                1795952793267,
+                1667858432
+              ],
+              [
+                1795952793772,
+                1672904704
+              ],
+              [
+                1795952794271,
+                1584562176
+              ],
+              [
+                1795952794773,
+                1638776832
+              ],
+              [
+                1795952795270,
+                1634861056
+              ],
+              [
+                1795952795772,
+                1639989248
+              ],
+              [
+                1795952796279,
+                1644494848
+              ],
+              [
+                1795952796778,
+                1649655808
+              ],
+              [
+                1795952797282,
+                1664581632
+              ],
+              [
+                1795952797782,
+                1658388480
+              ],
+              [
+                1795952798287,
+                1662861312
+              ],
+              [
+                1795952798787,
+                1667121152
+              ],
+              [
+                1795952799299,
+                1688895488
+              ],
+              [
+                1795952799788,
+                1674772480
+              ],
+              [
+                1795952800299,
+                1718812672
+              ],
+              [
+                1795952800795,
+                1683619840
+              ],
+              [
+                1795952801298,
+                1586479104
+              ],
+              [
+                1795952801802,
+                1629372416
+              ],
+              [
+                1795952802299,
+                1634795520
+              ],
+              [
+                1795952802805,
+                1640742912
+              ],
+              [
+                1795952803307,
+                1646379008
+              ],
+              [
+                1795952803806,
+                1650884608
+              ],
+              [
+                1795952804312,
+                1656619008
+              ],
+              [
+                1795952804810,
+                1676034048
+              ],
+              [
+                1795952805319,
+                1671839744
+              ],
+              [
+                1795952805816,
+                1670283264
+              ],
+              [
+                1795952806322,
+                1675378688
+              ],
+              [
+                1795952806824,
+                1678884864
+              ],
+              [
+                1795952807324,
+                1589592064
+              ],
+              [
+                1795952807826,
+                1638023168
+              ],
+              [
+                1795952808325,
+                1639202816
+              ],
+              [
+                1795952808834,
+                1644707840
+              ],
+              [
+                1795952809335,
+                1649950720
+              ],
+              [
+                1795952809830,
+                1653620736
+              ],
+              [
+                1795952810342,
+                1670463488
+              ],
+              [
+                1795952810834,
+                1663090688
+              ],
+              [
+                1795952811342,
+                1667579904
+              ],
+              [
+                1795952811841,
+                1671151616
+              ],
+              [
+                1795952812344,
+                1675231232
+              ],
+              [
+                1795952812850,
+                1699741696
+              ],
+              [
+                1795952813346,
+                1691189248
+              ],
+              [
+                1795952813851,
+                1683439616
+              ],
+              [
+                1795952814350,
+                1660993536
+              ],
+              [
+                1795952814861,
+                1629634560
+              ],
+              [
+                1795952815354,
+                1634271232
+              ],
+              [
+                1795952815858,
+                1638989824
+              ],
+              [
+                1795952816360,
+                1643528192
+              ],
+              [
+                1795952816860,
+                1647853568
+              ],
+              [
+                1795952817367,
+                1653178368
+              ],
+              [
+                1795952817872,
+                1658339328
+              ],
+              [
+                1795952818376,
+                1674821632
+              ],
+              [
+                1795952818868,
+                1667317760
+              ],
+              [
+                1795952819371,
+                1671151616
+              ],
+              [
+                1795952819869,
+                1675526144
+              ],
+              [
+                1795952820373,
+                1680130048
+              ],
+              [
+                1795952820869,
+                1578663936
+              ],
+              [
+                1795952821381,
+                1632370688
+              ],
+              [
+                1795952821879,
+                1640251392
+              ],
+              [
+                1795952822381,
+                1644118016
+              ],
+              [
+                1795952822885,
+                1653948416
+              ],
+              [
+                1795952823385,
+                1654063104
+              ],
+              [
+                1795952823881,
+                1658470400
+              ],
+              [
+                1795952824398,
+                1663598592
+              ],
+              [
+                1795952824886,
+                1667547136
+              ],
+              [
+                1795952825396,
+                1672642560
+              ],
+              [
+                1795952825896,
+                1686126592
+              ],
+              [
+                1795952826393,
+                1677377536
+              ],
+              [
+                1795952826902,
+                1681850368
+              ],
+              [
+                1795952827399,
+                1708326912
+              ],
+              [
+                1795952827901,
+                1689665536
+              ],
+              [
+                1795952828400,
+                1580384256
+              ],
+              [
+                1795952828908,
+                1633828864
+              ],
+              [
+                1795952829409,
+                1640644608
+              ],
+              [
+                1795952829906,
+                1645363200
+              ],
+              [
+                1795952830407,
+                1650475008
+              ],
+              [
+                1795952830915,
+                1654603776
+              ],
+              [
+                1795952831413,
+                1665646592
+              ],
+              [
+                1795952831920,
+                1670021120
+              ],
+              [
+                1795952832418,
+                1674428416
+              ],
+              [
+                1795952832924,
+                1685929984
+              ],
+              [
+                1795952833426,
+                1682112512
+              ],
+              [
+                1795952833932,
+                1687322624
+              ],
+              [
+                1795952834427,
+                1690714112
+              ],
+              [
+                1795952834928,
+                1668939776
+              ],
+              [
+                1795952835428,
+                1592983552
+              ],
+              [
+                1795952835932,
+                1638760448
+              ],
+              [
+                1795952836437,
+                1644625920
+              ],
+              [
+                1795952836947,
+                1650360320
+              ],
+              [
+                1795952837442,
+                1654177792
+              ],
+              [
+                1795952837954,
+                1659437056
+              ],
+              [
+                1795952838442,
+                1662730240
+              ],
+              [
+                1795952838947,
+                1667366912
+              ],
+              [
+                1795952839447,
+                1671544832
+              ],
+              [
+                1795952839952,
+                1676066816
+              ],
+              [
+                1795952840449,
+                1680277504
+              ],
+              [
+                1795952840955,
+                1684488192
+              ],
+              [
+                1795952841452,
+                1582727168
+              ],
+              [
+                1795952841958,
+                1636384768
+              ],
+              [
+                1795952842461,
+                1642102784
+              ],
+              [
+                1795952842973,
+                1661566976
+              ],
+              [
+                1795952843462,
+                1651146752
+              ],
+              [
+                1795952843967,
+                1656979456
+              ],
+              [
+                1795952844471,
+                1663188992
+              ],
+              [
+                1795952844967,
+                1682882560
+              ],
+              [
+                1795952845476,
+                1670922240
+              ],
+              [
+                1795952845972,
+                1674526720
+              ],
+              [
+                1795952846481,
+                1679622144
+              ],
+              [
+                1795952846981,
+                1683030016
+              ],
+              [
+                1795952847476,
+                1583529984
+              ],
+              [
+                1795952847992,
+                1636614144
+              ],
+              [
+                1795952848487,
+                1642135552
+              ],
+              [
+                1795952848986,
+                1646592000
+              ],
+              [
+                1795952849484,
+                1651703808
+              ],
+              [
+                1795952849996,
+                1654063104
+              ],
+              [
+                1795952850491,
+                1658306560
+              ],
+              [
+                1795952850999,
+                1663582208
+              ],
+              [
+                1795952851494,
+                1667121152
+              ],
+              [
+                1795952852002,
+                1672249344
+              ],
+              [
+                1795952852500,
+                1676214272
+              ],
+              [
+                1795952853007,
+                1680048128
+              ],
+              [
+                1795952853499,
+                1583104000
+              ],
+              [
+                1795952854009,
+                1635909632
+              ],
+              [
+                1795952854513,
+                1649295360
+              ],
+              [
+                1795952855016,
+                1648082944
+              ],
+              [
+                1795952855511,
+                1653145600
+              ],
+              [
+                1795952856019,
+                1658732544
+              ],
+              [
+                1795952856514,
+                1663254528
+              ],
+              [
+                1795952857023,
+                1680736256
+              ],
+              [
+                1795952857520,
+                1671151616
+              ],
+              [
+                1795952858026,
+                1676312576
+              ],
+              [
+                1795952858526,
+                1679802368
+              ],
+              [
+                1795952859025,
+                1683881984
+              ],
+              [
+                1795952859528,
+                1664172032
+              ],
+              [
+                1795952860029,
+                1617952768
+              ],
+              [
+                1795952860531,
+                1642971136
+              ],
+              [
+                1795952861036,
+                1648558080
+              ],
+              [
+                1795952861542,
+                1653866496
+              ],
+              [
+                1795952862039,
+                1657503744
+              ],
+              [
+                1795952862546,
+                1660862464
+              ],
+              [
+                1795952863051,
+                1665138688
+              ],
+              [
+                1795952863550,
+                1669627904
+              ],
+              [
+                1795952864047,
+                1673904128
+              ],
+              [
+                1795952864555,
+                1678262272
+              ],
+              [
+                1795952865055,
+                1681784832
+              ],
+              [
+                1795952865555,
+                1663516672
+              ],
+              [
+                1795952866053,
+                1617625088
+              ],
+              [
+                1795952866557,
+                1643167744
+              ],
+              [
+                1795952867062,
+                1649082368
+              ],
+              [
+                1795952867566,
+                1664008192
+              ],
+              [
+                1795952868063,
+                1658372096
+              ],
+              [
+                1795952868567,
+                1663696896
+              ],
+              [
+                1795952869074,
+                1668874240
+              ],
+              [
+                1795952869569,
+                1687306240
+              ],
+              [
+                1795952870078,
+                1677737984
+              ],
+              [
+                1795952870579,
+                1681244160
+              ],
+              [
+                1795952871075,
+                1685422080
+              ],
+              [
+                1795952871580,
+                1587970048
+              ],
+              [
+                1795952872080,
+                1642168320
+              ],
+              [
+                1795952872583,
+                1647443968
+              ],
+              [
+                1795952873088,
+                1653374976
+              ],
+              [
+                1795952873591,
+                1659043840
+              ],
+              [
+                1795952874090,
+                1663598592
+              ],
+              [
+                1795952874595,
+                1669365760
+              ],
+              [
+                1795952875091,
+                1671790592
+              ],
+              [
+                1795952875598,
+                1677148160
+              ],
+              [
+                1795952876100,
+                1680523264
+              ],
+              [
+                1795952876601,
+                1691484160
+              ],
+              [
+                1795952877100,
+                1665531904
+              ],
+              [
+                1795952877603,
+                1600339968
+              ],
+              [
+                1795952878109,
+                1646166016
+              ],
+              [
+                1795952878609,
+                1651539968
+              ],
+              [
+                1795952879106,
+                1656225792
+              ],
+              [
+                1795952879611,
+                1660813312
+              ],
+              [
+                1795952880121,
+                1666973696
+              ],
+              [
+                1795952880615,
+                1669890048
+              ],
+              [
+                1795952881119,
+                1674952704
+              ],
+              [
+                1795952881620,
+                1678524416
+              ],
+              [
+                1795952882120,
+                1682669568
+              ],
+              [
+                1795952882619,
+                1590902784
+              ],
+              [
+                1795952883124,
+                1643888640
+              ],
+              [
+                1795952883640,
+                1649623040
+              ],
+              [
+                1795952884133,
+                1655013376
+              ],
+              [
+                1795952884631,
+                1658912768
+              ],
+              [
+                1795952885140,
+                1663434752
+              ],
+              [
+                1795952885637,
+                1668497408
+              ],
+              [
+                1795952886138,
+                1673101312
+              ],
+              [
+                1795952886639,
+                1676967936
+              ],
+              [
+                1795952887143,
+                1680621568
+              ],
+              [
+                1795952887647,
+                1684930560
+              ],
+              [
+                1795952888151,
+                1601454080
+              ],
+              [
+                1795952888653,
+                1663827968
+              ],
+              [
+                1795952889154,
+                1651720192
+              ],
+              [
+                1795952889665,
+                1671430144
+              ],
+              [
+                1795952890161,
+                1663238144
+              ],
+              [
+                1795952890655,
+                1667907584
+              ],
+              [
+                1795952891161,
+                1673592832
+              ],
+              [
+                1795952891659,
+                1676132352
+              ],
+              [
+                1795952892165,
+                1681522688
+              ],
+              [
+                1795952892663,
+                1684996096
+              ],
+              [
+                1795952893173,
+                1701494784
+              ],
+              [
+                1795952893673,
+                1693499392
+              ],
+              [
+                1795952894170,
+                1696677888
+              ],
+              [
+                1795952894683,
+                1701773312
+              ],
+              [
+                1795952895185,
+                1720221696
+              ],
+              [
+                1795952895675,
+                1593901056
+              ],
+              [
+                1795952896179,
+                1648803840
+              ],
+              [
+                1795952896680,
+                1654128640
+              ],
+              [
+                1795952897186,
+                1659846656
+              ],
+              [
+                1795952897686,
+                1664401408
+              ],
+              [
+                1795952898187,
+                1669529600
+              ],
+              [
+                1795952898696,
+                1675853824
+              ],
+              [
+                1795952899192,
+                1685389312
+              ],
+              [
+                1795952899706,
+                1708343296
+              ],
+              [
+                1795952900203,
+                1695399936
+              ],
+              [
+                1795952900699,
+                1699594240
+              ],
+              [
+                1795952901208,
+                1708376064
+              ],
+              [
+                1795952901702,
+                1672232960
+              ],
+              [
+                1795952902207,
+                1599291392
+              ],
+              [
+                1795952902714,
+                1644822528
+              ],
+              [
+                1795952903209,
+                1649311744
+              ],
+              [
+                1795952903708,
+                1654046720
+              ],
+              [
+                1795952904222,
+                1658355712
+              ],
+              [
+                1795952904714,
+                1663483904
+              ],
+              [
+                1795952905219,
+                1668055040
+              ],
+              [
+                1795952905720,
+                1673281536
+              ],
+              [
+                1795952906229,
+                1676787712
+              ],
+              [
+                1795952906725,
+                1680982016
+              ],
+              [
+                1795952907237,
+                1685225472
+              ],
+              [
+                1795952907725,
+                1689681920
+              ],
+              [
+                1795952908227,
+                1692942336
+              ],
+              [
+                1795952908731,
+                1684520960
+              ],
+              [
+                1795952909232,
+                1642872832
+              ],
+              [
+                1795952909734,
+                1670529024
+              ],
+              [
+                1795952910237,
+                1652604928
+              ],
+              [
+                1795952910745,
+                1656045568
+              ],
+              [
+                1795952911240,
+                1659322368
+              ],
+              [
+                1795952911741,
+                1664712704
+              ],
+              [
+                1795952912245,
+                1669808128
+              ],
+              [
+                1795952912740,
+                1673658368
+              ],
+              [
+                1795952913245,
+                1678753792
+              ],
+              [
+                1795952913746,
+                1682292736
+              ],
+              [
+                1795952914246,
+                1686437888
+              ],
+              [
+                1795952914753,
+                1690714112
+              ],
+              [
+                1795952915251,
+                1599111168
+              ],
+              [
+                1795952915751,
+                1644658688
+              ],
+              [
+                1795952916250,
+                1648574464
+              ],
+              [
+                1795952916755,
+                1654538240
+              ],
+              [
+                1795952917257,
+                1659944960
+              ],
+              [
+                1795952917757,
+                1664483328
+              ],
+              [
+                1795952918261,
+                1668956160
+              ],
+              [
+                1795952918759,
+                1672413184
+              ],
+              [
+                1795952919264,
+                1683456000
+              ],
+              [
+                1795952919760,
+                1686896640
+              ],
+              [
+                1795952920262,
+                1669578752
+              ],
+              [
+                1795952920773,
+                1621950464
+              ],
+              [
+                1795952921266,
+                1646788608
+              ],
+              [
+                1795952921776,
+                1652424704
+              ],
+              [
+                1795952922276,
+                1657700352
+              ],
+              [
+                1795952922772,
+                1660944384
+              ],
+              [
+                1795952923285,
+                1666301952
+              ],
+              [
+                1795952923778,
+                1669595136
+              ],
+              [
+                1795952924283,
+                1674149888
+              ],
+              [
+                1795952924779,
+                1678327808
+              ],
+              [
+                1795952925286,
+                1682751488
+              ],
+              [
+                1795952925784,
+                1662976000
+              ],
+              [
+                1795952926285,
+                1600061440
+              ],
+              [
+                1795952926792,
+                1645805568
+              ],
+              [
+                1795952927297,
+                1651245056
+              ],
+              [
+                1795952927791,
+                1655046144
+              ],
+              [
+                1795952928294,
+                1661026304
+              ],
+              [
+                1795952928796,
+                1667350528
+              ],
+              [
+                1795952929294,
+                1670103040
+              ],
+              [
+                1795952929803,
+                1675296768
+              ],
+              [
+                1795952930297,
+                1678884864
+              ],
+              [
+                1795952930806,
+                1683931136
+              ],
+              [
+                1795952931306,
+                1687420928
+              ],
+              [
+                1795952931811,
+                1590951936
+              ],
+              [
+                1795952932305,
+                1645740032
+              ],
+              [
+                1795952932809,
+                1650556928
+              ],
+              [
+                1795952933315,
+                1656160256
+              ],
+              [
+                1795952933814,
+                1661698048
+              ],
+              [
+                1795952934312,
+                1665761280
+              ],
+              [
+                1795952934823,
+                1671774208
+              ],
+              [
+                1795952935316,
+                1675558912
+              ],
+              [
+                1795952935827,
+                1681735680
+              ],
+              [
+                1795952936325,
+                1685241856
+              ],
+              [
+                1795952936823,
+                1689337856
+              ],
+              [
+                1795952937332,
+                1693630464
+              ],
+              [
+                1795952937826,
+                1697005568
+              ],
+              [
+                1795952938330,
+                1675132928
+              ],
+              [
+                1795952938836,
+                1604960256
+              ],
+              [
+                1795952939333,
+                1650622464
+              ],
+              [
+                1795952939841,
+                1656012800
+              ],
+              [
+                1795952940347,
+                1660436480
+              ],
+              [
+                1795952940839,
+                1664040960
+              ],
+              [
+                1795952941344,
+                1669890048
+              ],
+              [
+                1795952941841,
+                1673560064
+              ],
+              [
+                1795952942356,
+                1678852096
+              ],
+              [
+                1795952942851,
+                1682407424
+              ],
+              [
+                1795952943352,
+                1686634496
+              ],
+              [
+                1795952943849,
+                1595244544
+              ],
+              [
+                1795952944351,
+                1648525312
+              ],
+              [
+                1795952944860,
+                1654341632
+              ],
+              [
+                1795952945362,
+                1668956160
+              ],
+              [
+                1795952945861,
+                1663877120
+              ],
+              [
+                1795952946369,
+                1668382720
+              ],
+              [
+                1795952946868,
+                1673461760
+              ],
+              [
+                1795952947370,
+                1673232384
+              ],
+              [
+                1795952947868,
+                1677934592
+              ],
+              [
+                1795952948378,
+                1682325504
+              ],
+              [
+                1795952948873,
+                1710964736
+              ],
+              [
+                1795952949382,
+                1701642240
+              ],
+              [
+                1795952949882,
+                1602371584
+              ],
+              [
+                1795952950380,
+                1647984640
+              ],
+              [
+                1795952950879,
+                1653424128
+              ],
+              [
+                1795952951384,
+                1659420672
+              ],
+              [
+                1795952951888,
+                1680408576
+              ],
+              [
+                1795952952387,
+                1669627904
+              ],
+              [
+                1795952952894,
+                1674379264
+              ],
+              [
+                1795952953390,
+                1678704640
+              ],
+              [
+                1795952953897,
+                1683259392
+              ],
+              [
+                1795952954393,
+                1687584768
+              ],
+              [
+                1795952954899,
+                1691844608
+              ],
+              [
+                1795952955399,
+                1672462336
+              ],
+              [
+                1795952955908,
+                1648738304
+              ],
+              [
+                1795952956401,
+                1653735424
+              ],
+              [
+                1795952956904,
+                1658454016
+              ],
+              [
+                1795952957411,
+                1663926272
+              ],
+              [
+                1795952957914,
+                1669464064
+              ],
+              [
+                1795952958409,
+                1674297344
+              ],
+              [
+                1795952958917,
+                1681276928
+              ],
+              [
+                1795952959414,
+                1684848640
+              ],
+              [
+                1795952959925,
+                1690042368
+              ],
+              [
+                1795952960417,
+                1693614080
+              ],
+              [
+                1795952960931,
+                1698643968
+              ],
+              [
+                1795952961433,
+                1702035456
+              ],
+              [
+                1795952961925,
+                1600012288
+              ],
+              [
+                1795952962425,
+                1653243904
+              ],
+              [
+                1795952962933,
+                1658847232
+              ],
+              [
+                1795952963436,
+                1671135232
+              ],
+              [
+                1795952963933,
+                1668825088
+              ],
+              [
+                1795952964438,
+                1672462336
+              ],
+              [
+                1795952964952,
+                1691090944
+              ],
+              [
+                1795952965437,
+                1682030592
+              ],
+              [
+                1795952965945,
+                1697316864
+              ],
+              [
+                1795952966443,
+                1690910720
+              ],
+              [
+                1795952966948,
+                1696038912
+              ],
+              [
+                1795952967449,
+                1691320320
+              ],
+              [
+                1795952967955,
+                1657913344
+              ],
+              [
+                1795952968451,
+                1658355712
+              ],
+              [
+                1795952968952,
+                1663467520
+              ],
+              [
+                1795952969462,
+                1669300224
+              ],
+              [
+                1795952969961,
+                1673674752
+              ],
+              [
+                1795952970456,
+                1678082048
+              ],
+              [
+                1795952970968,
+                1683177472
+              ],
+              [
+                1795952971462,
+                1683079168
+              ],
+              [
+                1795952971972,
+                1690320896
+              ],
+              [
+                1795952972478,
+                1691598848
+              ],
+              [
+                1795952972968,
+                1694892032
+              ],
+              [
+                1795952973469,
+                1676148736
+              ],
+              [
+                1795952973972,
+                1610235904
+              ],
+              [
+                1795952974472,
+                1658355712
+              ],
+              [
+                1795952974985,
+                1663959040
+              ],
+              [
+                1795952975479,
+                1668562944
+              ],
+              [
+                1795952975979,
+                1675345920
+              ],
+              [
+                1795952976498,
+                1678360576
+              ],
+              [
+                1795952976991,
+                1681965056
+              ],
+              [
+                1795952977490,
+                1703329792
+              ],
+              [
+                1795952977994,
+                1690812416
+              ],
+              [
+                1795952978501,
+                1700954112
+              ],
+              [
+                1795952979008,
+                1699332096
+              ],
+              [
+                1795952979492,
+                1703510016
+              ],
+              [
+                1795952980007,
+                1708081152
+              ],
+              [
+                1795952980508,
+                1711603712
+              ],
+              [
+                1795952980999,
+                1688240128
+              ],
+              [
+                1795952981506,
+                1620705280
+              ],
+              [
+                1795952982014,
+                1660207104
+              ],
+              [
+                1795952982512,
+                1665925120
+              ],
+              [
+                1795952983007,
+                1669742592
+              ],
+              [
+                1795952983516,
+                1676754944
+              ],
+              [
+                1795952984014,
+                1697021952
+              ],
+              [
+                1795952984517,
+                1692549120
+              ],
+              [
+                1795952985023,
+                1691156480
+              ],
+              [
+                1795952985528,
+                1691992064
+              ],
+              [
+                1795952986037,
+                1696219136
+              ],
+              [
+                1795952986528,
+                1700478976
+              ],
+              [
+                1795952987025,
+                1680637952
+              ],
+              [
+                1795952987529,
+                1656422400
+              ],
+              [
+                1795952988029,
+                1660452864
+              ],
+              [
+                1795952988531,
+                1666121728
+              ],
+              [
+                1795952989040,
+                1671741440
+              ],
+              [
+                1795952989534,
+                1676394496
+              ],
+              [
+                1795952990041,
+                1682079744
+              ],
+              [
+                1795952990541,
+                1687502848
+              ],
+              [
+                1795952991040,
+                1702608896
+              ],
+              [
+                1795952991545,
+                1695301632
+              ],
+              [
+                1795952992049,
+                1698775040
+              ],
+              [
+                1795952992544,
+                1702985728
+              ],
+              [
+                1795952993052,
+                1615593472
+              ],
+              [
+                1795952993554,
+                1661009920
+              ],
+              [
+                1795952994066,
+                1665777664
+              ],
+              [
+                1795952994560,
+                1670496256
+              ],
+              [
+                1795952995061,
+                1675870208
+              ],
+              [
+                1795952995560,
+                1680998400
+              ],
+              [
+                1795952996064,
+                1684979712
+              ],
+              [
+                1795952996565,
+                1689174016
+              ],
+              [
+                1795952997068,
+                1692663808
+              ],
+              [
+                1795952997566,
+                1696858112
+              ],
+              [
+                1795952998072,
+                1701167104
+              ],
+              [
+                1795952998569,
+                1704525824
+              ],
+              [
+                1795952999074,
+                1685225472
+              ],
+              [
+                1795952999579,
+                1658257408
+              ],
+              [
+                1795953000075,
+                1662959616
+              ],
+              [
+                1795953000577,
+                1667809280
+              ],
+              [
+                1795953001086,
+                1673445376
+              ],
+              [
+                1795953001582,
+                1678098432
+              ],
+              [
+                1795953002098,
+                1683619840
+              ],
+              [
+                1795953002586,
+                1686929408
+              ],
+              [
+                1795953003093,
+                1703690240
+              ],
+              [
+                1795953003590,
+                1694613504
+              ],
+              [
+                1795953004096,
+                1699790848
+              ],
+              [
+                1795953004596,
+                1703215104
+              ],
+              [
+                1795953005095,
+                1707294720
+              ],
+              [
+                1795953005602,
+                1711423488
+              ],
+              [
+                1795953006100,
+                1616969728
+              ],
+              [
+                1795953006606,
+                1662500864
+              ],
+              [
+                1795953007112,
+                1668202496
+              ],
+              [
+                1795953007606,
+                1687699456
+              ],
+              [
+                1795953008115,
+                1675182080
+              ],
+              [
+                1795953008613,
+                1681096704
+              ],
+              [
+                1795953009114,
+                1684701184
+              ],
+              [
+                1795953009617,
+                1689829376
+              ],
+              [
+                1795953010122,
+                1703624704
+              ],
+              [
+                1795953010619,
+                1697513472
+              ],
+              [
+                1795953011128,
+                1701953536
+              ],
+              [
+                1795953011634,
+                1705443328
+              ],
+              [
+                1795953012130,
+                1710882816
+              ],
+              [
+                1795953012627,
+                1689305088
+              ],
+              [
+                1795953013132,
+                1659142144
+              ],
+              [
+                1795953013631,
+                1664188416
+              ],
+              [
+                1795953014138,
+                1669283840
+              ],
+              [
+                1795953014641,
+                1674969088
+              ],
+              [
+                1795953015138,
+                1679622144
+              ],
+              [
+                1795953015644,
+                1685291008
+              ],
+              [
+                1795953016146,
+                1707294720
+              ],
+              [
+                1795953016648,
+                1693007872
+              ],
+              [
+                1795953017147,
+                1697185792
+              ],
+              [
+                1795953017657,
+                1701560320
+              ],
+              [
+                1795953018153,
+                1704886272
+              ],
+              [
+                1795953018650,
+                1608499200
+              ],
+              [
+                1795953019160,
+                1661599744
+              ],
+              [
+                1795953019663,
+                1667366912
+              ],
+              [
+                1795953020158,
+                1671725056
+              ],
+              [
+                1795953020661,
+                1688403968
+              ],
+              [
+                1795953021173,
+                1681784832
+              ],
+              [
+                1795953021664,
+                1686290432
+              ],
+              [
+                1795953022173,
+                1690664960
+              ],
+              [
+                1795953022668,
+                1694089216
+              ],
+              [
+                1795953023176,
+                1699348480
+              ],
+              [
+                1795953023671,
+                1702838272
+              ],
+              [
+                1795953024179,
+                1707868160
+              ],
+              [
+                1795953024677,
+                1686831104
+              ],
+              [
+                1795953025179,
+                1640759296
+              ],
+              [
+                1795953025681,
+                1665777664
+              ],
+              [
+                1795953026184,
+                1671462912
+              ],
+              [
+                1795953026697,
+                1677197312
+              ],
+              [
+                1795953027189,
+                1681948672
+              ],
+              [
+                1795953027697,
+                1703919616
+              ],
+              [
+                1795953028194,
+                1693057024
+              ],
+              [
+                1795953028695,
+                1705574400
+              ],
+              [
+                1795953029200,
+                1700806656
+              ],
+              [
+                1795953029702,
+                1704263680
+              ],
+              [
+                1795953030198,
+                1611055104
+              ],
+              [
+                1795953030704,
+                1664237568
+              ],
+              [
+                1795953031207,
+                1669857280
+              ],
+              [
+                1795953031712,
+                1675182080
+              ],
+              [
+                1795953032207,
+                1678770176
+              ],
+              [
+                1795953032718,
+                1684389888
+              ],
+              [
+                1795953033213,
+                1707589632
+              ],
+              [
+                1795953033715,
+                1693515776
+              ],
+              [
+                1795953034218,
+                1698906112
+              ],
+              [
+                1795953034721,
+                1702412288
+              ],
+              [
+                1795953035220,
+                1706606592
+              ],
+              [
+                1795953035719,
+                1612136448
+              ],
+              [
+                1795953036224,
+                1665531904
+              ],
+              [
+                1795953036744,
+                1671151616
+              ],
+              [
+                1795953037232,
+                1685274624
+              ],
+              [
+                1795953037729,
+                1680637952
+              ],
+              [
+                1795953038235,
+                1694334976
+              ],
+              [
+                1795953038734,
+                1691500544
+              ],
+              [
+                1795953039240,
+                1694908416
+              ],
+              [
+                1795953039738,
+                1698267136
+              ],
+              [
+                1795953040253,
+                1709359104
+              ],
+              [
+                1795953040740,
+                1724792832
+              ],
+              [
+                1795953041243,
+                1613365248
+              ],
+              [
+                1795953041746,
+                1666580480
+              ],
+              [
+                1795953042251,
+                1672298496
+              ],
+              [
+                1795953042752,
+                1677934592
+              ],
+              [
+                1795953043253,
+                1681997824
+              ],
+              [
+                1795953043757,
+                1699069952
+              ],
+              [
+                1795953044255,
+                1693089792
+              ],
+              [
+                1795953044761,
+                1705984000
+              ],
+              [
+                1795953045261,
+                1701085184
+              ],
+              [
+                1795953045767,
+                1705574400
+              ],
+              [
+                1795953046263,
+                1709834240
+              ],
+              [
+                1795953046777,
+                1714028544
+              ],
+              [
+                1795953047268,
+                1694400512
+              ],
+              [
+                1795953047775,
+                1668972544
+              ],
+              [
+                1795953048273,
+                1674805248
+              ],
+              [
+                1795953048778,
+                1679540224
+              ],
+              [
+                1795953049289,
+                1684979712
+              ],
+              [
+                1795953049778,
+                1688584192
+              ],
+              [
+                1795953050288,
+                1695105024
+              ],
+              [
+                1795953050785,
+                1698512896
+              ],
+              [
+                1795953051290,
+                1718812672
+              ],
+              [
+                1795953051787,
+                1706377216
+              ],
+              [
+                1795953052305,
+                1711554560
+              ],
+              [
+                1795953052792,
+                1715290112
+              ],
+              [
+                1795953053295,
+                1719074816
+              ],
+              [
+                1795953053799,
+                1730068480
+              ],
+              [
+                1795953054303,
+                1726676992
+              ],
+              [
+                1795953054802,
+                1701871616
+              ],
+              [
+                1795953055302,
+                1627766784
+              ],
+              [
+                1795953055810,
+                1673560064
+              ],
+              [
+                1795953056310,
+                1678475264
+              ],
+              [
+                1795953056807,
+                1683324928
+              ],
+              [
+                1795953057309,
+                1688338432
+              ],
+              [
+                1795953057827,
+                1694662656
+              ],
+              [
+                1795953058315,
+                1696710656
+              ],
+              [
+                1795953058823,
+                1702871040
+              ]
+            ],
+            "availability": "measured"
+          }
+        }
+      ],
+      "trials": [
+        {
+          "index": 1,
+          "generationMs": 668432.6999998093,
+          "samples": 32407088,
+          "sampleRate": 24000,
+          "pcmSha256": "19a88da66b42af101292d97ae04e461716b77e072c9f0fc8f68273d35fff152b",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 108,
+            "nonemptyChunks": true,
+            "waveform": {
+              "gate": "pcm16-constant-run-v1",
+              "passed": true,
+              "spans": [
+                {
+                  "id": 0,
+                  "samples": 274176,
+                  "longestConstantSamples": 97,
+                  "constantValue": 0
+                },
+                {
+                  "id": 1,
+                  "samples": 300800,
+                  "longestConstantSamples": 68,
+                  "constantValue": 0
+                },
+                {
+                  "id": 2,
+                  "samples": 285440,
+                  "longestConstantSamples": 418,
+                  "constantValue": 0
+                },
+                {
+                  "id": 3,
+                  "samples": 286464,
+                  "longestConstantSamples": 43,
+                  "constantValue": 0
+                },
+                {
+                  "id": 4,
+                  "samples": 331520,
+                  "longestConstantSamples": 10327,
+                  "constantValue": 0
+                },
+                {
+                  "id": 5,
+                  "samples": 275200,
+                  "longestConstantSamples": 7591,
+                  "constantValue": 0
+                },
+                {
+                  "id": 6,
+                  "samples": 267552,
+                  "longestConstantSamples": 4263,
+                  "constantValue": 0
+                },
+                {
+                  "id": 7,
+                  "samples": 285440,
+                  "longestConstantSamples": 7125,
+                  "constantValue": 0
+                },
+                {
+                  "id": 8,
+                  "samples": 286464,
+                  "longestConstantSamples": 205,
+                  "constantValue": 0
+                },
+                {
+                  "id": 9,
+                  "samples": 250624,
+                  "longestConstantSamples": 73,
+                  "constantValue": 0
+                },
+                {
+                  "id": 10,
+                  "samples": 273936,
+                  "longestConstantSamples": 73,
+                  "constantValue": 0
+                },
+                {
+                  "id": 11,
+                  "samples": 274176,
+                  "longestConstantSamples": 148,
+                  "constantValue": 0
+                },
+                {
+                  "id": 12,
+                  "samples": 312064,
+                  "longestConstantSamples": 228,
+                  "constantValue": 0
+                },
+                {
+                  "id": 13,
+                  "samples": 319232,
+                  "longestConstantSamples": 156,
+                  "constantValue": 0
+                },
+                {
+                  "id": 14,
+                  "samples": 282368,
+                  "longestConstantSamples": 373,
+                  "constantValue": 0
+                },
+                {
+                  "id": 15,
+                  "samples": 333568,
+                  "longestConstantSamples": 2997,
+                  "constantValue": 0
+                },
+                {
+                  "id": 16,
+                  "samples": 317184,
+                  "longestConstantSamples": 208,
+                  "constantValue": 0
+                },
+                {
+                  "id": 17,
+                  "samples": 438800,
+                  "longestConstantSamples": 6975,
+                  "constantValue": 0
+                },
+                {
+                  "id": 18,
+                  "samples": 286464,
+                  "longestConstantSamples": 1409,
+                  "constantValue": 0
+                },
+                {
+                  "id": 19,
+                  "samples": 271104,
+                  "longestConstantSamples": 474,
+                  "constantValue": 0
+                },
+                {
+                  "id": 20,
+                  "samples": 291584,
+                  "longestConstantSamples": 113,
+                  "constantValue": 0
+                },
+                {
+                  "id": 21,
+                  "samples": 283392,
+                  "longestConstantSamples": 363,
+                  "constantValue": 0
+                },
+                {
+                  "id": 22,
+                  "samples": 331520,
+                  "longestConstantSamples": 259,
+                  "constantValue": 0
+                },
+                {
+                  "id": 23,
+                  "samples": 399888,
+                  "longestConstantSamples": 19512,
+                  "constantValue": 0
+                },
+                {
+                  "id": 24,
+                  "samples": 288512,
+                  "longestConstantSamples": 6757,
+                  "constantValue": 0
+                },
+                {
+                  "id": 25,
+                  "samples": 300800,
+                  "longestConstantSamples": 525,
+                  "constantValue": 0
+                },
+                {
+                  "id": 26,
+                  "samples": 269056,
+                  "longestConstantSamples": 155,
+                  "constantValue": 0
+                },
+                {
+                  "id": 27,
+                  "samples": 320256,
+                  "longestConstantSamples": 2031,
+                  "constantValue": 0
+                },
+                {
+                  "id": 28,
+                  "samples": 279296,
+                  "longestConstantSamples": 594,
+                  "constantValue": 0
+                },
+                {
+                  "id": 29,
+                  "samples": 274000,
+                  "longestConstantSamples": 20,
+                  "constantValue": 0
+                },
+                {
+                  "id": 30,
+                  "samples": 270080,
+                  "longestConstantSamples": 14105,
+                  "constantValue": 0
+                },
+                {
+                  "id": 31,
+                  "samples": 282368,
+                  "longestConstantSamples": 2364,
+                  "constantValue": 0
+                },
+                {
+                  "id": 32,
+                  "samples": 312064,
+                  "longestConstantSamples": 527,
+                  "constantValue": 0
+                },
+                {
+                  "id": 33,
+                  "samples": 274784,
+                  "longestConstantSamples": 3056,
+                  "constantValue": 0
+                },
+                {
+                  "id": 34,
+                  "samples": 299536,
+                  "longestConstantSamples": 205,
+                  "constantValue": 0
+                },
+                {
+                  "id": 35,
+                  "samples": 301824,
+                  "longestConstantSamples": 103,
+                  "constantValue": 0
+                },
+                {
+                  "id": 36,
+                  "samples": 283456,
+                  "longestConstantSamples": 306,
+                  "constantValue": 0
+                },
+                {
+                  "id": 37,
+                  "samples": 321280,
+                  "longestConstantSamples": 67,
+                  "constantValue": 0
+                },
+                {
+                  "id": 38,
+                  "samples": 324416,
+                  "longestConstantSamples": 1360,
+                  "constantValue": 0
+                },
+                {
+                  "id": 39,
+                  "samples": 324896,
+                  "longestConstantSamples": 111,
+                  "constantValue": 0
+                },
+                {
+                  "id": 40,
+                  "samples": 265984,
+                  "longestConstantSamples": 3781,
+                  "constantValue": 0
+                },
+                {
+                  "id": 41,
+                  "samples": 289536,
+                  "longestConstantSamples": 158,
+                  "constantValue": 0
+                },
+                {
+                  "id": 42,
+                  "samples": 332544,
+                  "longestConstantSamples": 92,
+                  "constantValue": 0
+                },
+                {
+                  "id": 43,
+                  "samples": 315136,
+                  "longestConstantSamples": 337,
+                  "constantValue": 0
+                },
+                {
+                  "id": 44,
+                  "samples": 266288,
+                  "longestConstantSamples": 3237,
+                  "constantValue": 0
+                },
+                {
+                  "id": 45,
+                  "samples": 307968,
+                  "longestConstantSamples": 102,
+                  "constantValue": 0
+                },
+                {
+                  "id": 46,
+                  "samples": 285440,
+                  "longestConstantSamples": 257,
+                  "constantValue": 0
+                },
+                {
+                  "id": 47,
+                  "samples": 307968,
+                  "longestConstantSamples": 2380,
+                  "constantValue": 0
+                },
+                {
+                  "id": 48,
+                  "samples": 288512,
+                  "longestConstantSamples": 4167,
+                  "constantValue": 0
+                },
+                {
+                  "id": 49,
+                  "samples": 321280,
+                  "longestConstantSamples": 6000,
+                  "constantValue": 0
+                },
+                {
+                  "id": 50,
+                  "samples": 288096,
+                  "longestConstantSamples": 54,
+                  "constantValue": 0
+                },
+                {
+                  "id": 51,
+                  "samples": 312848,
+                  "longestConstantSamples": 241,
+                  "constantValue": 0
+                },
+                {
+                  "id": 52,
+                  "samples": 305920,
+                  "longestConstantSamples": 353,
+                  "constantValue": 0
+                },
+                {
+                  "id": 53,
+                  "samples": 347904,
+                  "longestConstantSamples": 345,
+                  "constantValue": 0
+                },
+                {
+                  "id": 54,
+                  "samples": 294656,
+                  "longestConstantSamples": 61,
+                  "constantValue": 0
+                },
+                {
+                  "id": 55,
+                  "samples": 281344,
+                  "longestConstantSamples": 23,
+                  "constantValue": 0
+                },
+                {
+                  "id": 56,
+                  "samples": 292608,
+                  "longestConstantSamples": 4787,
+                  "constantValue": 0
+                },
+                {
+                  "id": 57,
+                  "samples": 272128,
+                  "longestConstantSamples": 162,
+                  "constantValue": 0
+                },
+                {
+                  "id": 58,
+                  "samples": 315136,
+                  "longestConstantSamples": 1446,
+                  "constantValue": 0
+                },
+                {
+                  "id": 59,
+                  "samples": 316160,
+                  "longestConstantSamples": 208,
+                  "constantValue": 0
+                },
+                {
+                  "id": 60,
+                  "samples": 288512,
+                  "longestConstantSamples": 10399,
+                  "constantValue": 0
+                },
+                {
+                  "id": 61,
+                  "samples": 320256,
+                  "longestConstantSamples": 6160,
+                  "constantValue": 0
+                },
+                {
+                  "id": 62,
+                  "samples": 337664,
+                  "longestConstantSamples": 271,
+                  "constantValue": 0
+                },
+                {
+                  "id": 63,
+                  "samples": 362064,
+                  "longestConstantSamples": 338,
+                  "constantValue": 0
+                },
+                {
+                  "id": 64,
+                  "samples": 285440,
+                  "longestConstantSamples": 2004,
+                  "constantValue": 0
+                },
+                {
+                  "id": 65,
+                  "samples": 336640,
+                  "longestConstantSamples": 3214,
+                  "constantValue": 0
+                },
+                {
+                  "id": 66,
+                  "samples": 293632,
+                  "longestConstantSamples": 273,
+                  "constantValue": 0
+                },
+                {
+                  "id": 67,
+                  "samples": 340736,
+                  "longestConstantSamples": 310,
+                  "constantValue": 0
+                },
+                {
+                  "id": 68,
+                  "samples": 312064,
+                  "longestConstantSamples": 209,
+                  "constantValue": 0
+                },
+                {
+                  "id": 69,
+                  "samples": 353024,
+                  "longestConstantSamples": 1504,
+                  "constantValue": 0
+                },
+                {
+                  "id": 70,
+                  "samples": 324352,
+                  "longestConstantSamples": 48,
+                  "constantValue": 0
+                },
+                {
+                  "id": 71,
+                  "samples": 311040,
+                  "longestConstantSamples": 216,
+                  "constantValue": 0
+                },
+                {
+                  "id": 72,
+                  "samples": 299776,
+                  "longestConstantSamples": 140,
+                  "constantValue": 0
+                },
+                {
+                  "id": 73,
+                  "samples": 290560,
+                  "longestConstantSamples": 7934,
+                  "constantValue": 0
+                },
+                {
+                  "id": 74,
+                  "samples": 296112,
+                  "longestConstantSamples": 75,
+                  "constantValue": 0
+                },
+                {
+                  "id": 75,
+                  "samples": 293632,
+                  "longestConstantSamples": 227,
+                  "constantValue": 0
+                },
+                {
+                  "id": 76,
+                  "samples": 284416,
+                  "longestConstantSamples": 6301,
+                  "constantValue": 0
+                },
+                {
+                  "id": 77,
+                  "samples": 289536,
+                  "longestConstantSamples": 1707,
+                  "constantValue": 0
+                },
+                {
+                  "id": 78,
+                  "samples": 255744,
+                  "longestConstantSamples": 4791,
+                  "constantValue": 0
+                },
+                {
+                  "id": 79,
+                  "samples": 269056,
+                  "longestConstantSamples": 1359,
+                  "constantValue": 0
+                },
+                {
+                  "id": 80,
+                  "samples": 358144,
+                  "longestConstantSamples": 6094,
+                  "constantValue": 0
+                },
+                {
+                  "id": 81,
+                  "samples": 305920,
+                  "longestConstantSamples": 6965,
+                  "constantValue": 0
+                },
+                {
+                  "id": 82,
+                  "samples": 324352,
+                  "longestConstantSamples": 82,
+                  "constantValue": 0
+                },
+                {
+                  "id": 83,
+                  "samples": 304416,
+                  "longestConstantSamples": 6103,
+                  "constantValue": 0
+                },
+                {
+                  "id": 84,
+                  "samples": 260864,
+                  "longestConstantSamples": 7220,
+                  "constantValue": 0
+                },
+                {
+                  "id": 85,
+                  "samples": 276224,
+                  "longestConstantSamples": 198,
+                  "constantValue": 0
+                },
+                {
+                  "id": 86,
+                  "samples": 277248,
+                  "longestConstantSamples": 3050,
+                  "constantValue": 0
+                },
+                {
+                  "id": 87,
+                  "samples": 326400,
+                  "longestConstantSamples": 74,
+                  "constantValue": 0
+                },
+                {
+                  "id": 88,
+                  "samples": 255744,
+                  "longestConstantSamples": 4050,
+                  "constantValue": 0
+                },
+                {
+                  "id": 89,
+                  "samples": 287488,
+                  "longestConstantSamples": 93,
+                  "constantValue": 0
+                },
+                {
+                  "id": 90,
+                  "samples": 284720,
+                  "longestConstantSamples": 1877,
+                  "constantValue": 0
+                },
+                {
+                  "id": 91,
+                  "samples": 311584,
+                  "longestConstantSamples": 31,
+                  "constantValue": 0
+                },
+                {
+                  "id": 92,
+                  "samples": 279296,
+                  "longestConstantSamples": 95,
+                  "constantValue": 0
+                },
+                {
+                  "id": 93,
+                  "samples": 293632,
+                  "longestConstantSamples": 81,
+                  "constantValue": 0
+                },
+                {
+                  "id": 94,
+                  "samples": 358144,
+                  "longestConstantSamples": 48,
+                  "constantValue": 0
+                },
+                {
+                  "id": 95,
+                  "samples": 286464,
+                  "longestConstantSamples": 692,
+                  "constantValue": 0
+                },
+                {
+                  "id": 96,
+                  "samples": 280320,
+                  "longestConstantSamples": 143,
+                  "constantValue": 0
+                },
+                {
+                  "id": 97,
+                  "samples": 287680,
+                  "longestConstantSamples": 207,
+                  "constantValue": 0
+                },
+                {
+                  "id": 98,
+                  "samples": 315136,
+                  "longestConstantSamples": 92,
+                  "constantValue": 0
+                },
+                {
+                  "id": 99,
+                  "samples": 331520,
+                  "longestConstantSamples": 232,
+                  "constantValue": 0
+                },
+                {
+                  "id": 100,
+                  "samples": 287488,
+                  "longestConstantSamples": 6064,
+                  "constantValue": 0
+                },
+                {
+                  "id": 101,
+                  "samples": 299776,
+                  "longestConstantSamples": 753,
+                  "constantValue": 0
+                },
+                {
+                  "id": 102,
+                  "samples": 264960,
+                  "longestConstantSamples": 288,
+                  "constantValue": 0
+                },
+                {
+                  "id": 103,
+                  "samples": 272672,
+                  "longestConstantSamples": 5994,
+                  "constantValue": 0
+                },
+                {
+                  "id": 104,
+                  "samples": 268336,
+                  "longestConstantSamples": 3760,
+                  "constantValue": 0
+                },
+                {
+                  "id": 105,
+                  "samples": 297552,
+                  "longestConstantSamples": 2338,
+                  "constantValue": 0
+                },
+                {
+                  "id": 106,
+                  "samples": 358928,
+                  "longestConstantSamples": 141,
+                  "constantValue": 0
+                },
+                {
+                  "id": 107,
+                  "samples": 214784,
+                  "longestConstantSamples": 6827,
+                  "constantValue": 0
+                }
+              ]
+            }
+          },
+          "metrics": {
+            "firstPcmMs": 729.0499999523163,
+            "firstSourceChunkCompletedMs": 5752.459999799728,
+            "audioSeconds": 1350.2953333333332,
+            "realTimeFactor": 0.49502703852920765,
+            "minSamplesPerChunk": 214784,
+            "maxSamplesPerChunk": 438800
+          },
+          "audio": {
+            "sha256": "e16669091b85f3d0e6cbcdd8c294d8ad0c6046fa9c475f6344e884f26e0b6c02",
+            "bytes": 64814220
+          }
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Capability checks run separately before timing. GPU dispatch does not imply GPU-exclusive execution.",
+    "Raw WAV is saved locally; opt-in audio publication is separate from timing and automatic result submission.",
+    "Campaign 2026-11-29T11-39-32-308Z-edd2b4d12909; cell 1/1; source 659d2c9d0d744f6aa7fb2333e7598f6973a3cab9; fixture fr-article-v1 (fr, 23757 JavaScript characters, 108 spans); requested n=1; effective n=1; Native arm64 Apple M1 Pro MacBook Pro with 8 CPU cores and 16 GiB RAM on AC power. One route at a time in disposable headed Chrome. Warm v3 samples Chrome process-tree RSS at 500 ms during the excluded full article only; the scored article is unsampled.",
+    "Warm v3 samples 500 ms Chrome process-tree RSS only during the excluded full-article warm-up; the single scored article runs with RSS sampling disabled."
+  ]
+}
