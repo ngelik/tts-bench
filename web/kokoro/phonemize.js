@@ -1,4 +1,7 @@
 import { expandSyllabicConsonants } from './phoneme-compat.mjs';
+import { phonemizeMisakiEspeak } from './multilingual-espeak.mjs';
+import { phonemizeMisakiMandarin } from './multilingual-mandarin.mjs';
+import { phonemizeJapaneseOpenJTalk } from './multilingual-japanese-openjtalk.mjs';
 // Adapted official kokoro-js 1.2.1 source; Apache-2.0. See NOTICE.md.
 import { phonemize as espeakng } from "/runtimes/phonemizer/1.2.1/phonemizer.js";
 
@@ -163,6 +166,30 @@ function escapeRegExp(string) {
   return string.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); // $& means the whole matched string
 }
 
+const ESPEAK_ROOT = '/runtimes/espeak-ng/npm-1.0.2/';
+let espeakModulePromise;
+let espeakWasmPromise;
+async function espeakCliPhonemize(text, voice) {
+  espeakModulePromise ??= import(ESPEAK_ROOT + 'espeak-ng.js');
+  espeakWasmPromise ??= (async () => {
+    const response = await fetch(ESPEAK_ROOT + 'espeak-ng.wasm');
+    if (!response.ok) throw new Error(`Pinned eSpeak WASM fetch failed: HTTP ${response.status}`);
+    return WebAssembly.compile(await response.arrayBuffer());
+  })();
+  const [{ default: createEspeak }, wasm] = await Promise.all([espeakModulePromise, espeakWasmPromise]);
+  const engine = await createEspeak({
+    arguments: ['--phonout', 'out', '-q', '--ipa', '--tie=^', '-v', voice, text],
+    instantiateWasm(imports, receive) {
+      const instance = new WebAssembly.Instance(wasm, imports);
+      receive(instance, wasm);
+      return instance.exports;
+    },
+    print() {},
+    printErr() {},
+  });
+  return engine.FS.readFile('out', { encoding: 'utf8' });
+}
+
 const PUNCTUATION = ';:,.!?¡¿—…"«»“”(){}[]';
 const PUNCTUATION_PATTERN = new RegExp(`(\\s*[${escapeRegExp(PUNCTUATION)}]+\\s*)+`, "g");
 
@@ -174,6 +201,12 @@ const PUNCTUATION_PATTERN = new RegExp(`(\\s*[${escapeRegExp(PUNCTUATION)}]+\\s*
  * @returns {Promise<string>} The phonemized text
  */
 export async function phonemize(text, language = "a", norm = true) {
+  if (language === "z") return phonemizeMisakiMandarin(text);
+  if (language === "j") {
+    const { phones } = await phonemizeJapaneseOpenJTalk(text, { sourceSpanId: japaneseSourceSpanId });
+    return phones;
+  }
+  if (language !== "a" && language !== "b") return phonemizeMisakiEspeak(text, language, espeakCliPhonemize);
   // 1. Normalize text
   if (norm) {
     text = normalize_text(text);
@@ -203,4 +236,9 @@ export async function phonemize(text, language = "a", norm = true) {
     processed = processed.replace(/(?<=nˈaɪn)ti(?!ː)/g, "di");
   }
   return expandSyllabicConsonants(processed.trim());
+}
+
+let japaneseSourceSpanId = 'unknown';
+export function setJapaneseSourceSpanId(value) {
+  japaneseSourceSpanId = String(value ?? 'unknown');
 }

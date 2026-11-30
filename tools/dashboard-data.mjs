@@ -2,7 +2,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { validateCampaignCell } from '../lib/campaign-plan.mjs';
-import { defaultFixtureForModel, listBenchmarkFixtures } from '../lib/benchmark-fixtures.mjs';
+import { defaultFixtureForModel, getBenchmarkFixture, listBenchmarkFixtures } from '../lib/benchmark-fixtures.mjs';
 import { getAssetLock } from '../lib/catalog.mjs';
 import { readResult, resultPaths, sha256, median, generationMemoryTrials, WARMUP_MEMORY_PROTOCOL } from './results.mjs';
 import { verifySource } from './provenance.mjs';
@@ -449,10 +449,11 @@ export async function readCampaignCells(models, directory = 'docs/campaigns') {
     }
     const pinnedModels = catalogs.get(plan.sourceCommit);
     const fixtureId = plan.fixtureId ?? defaultFixtureForModel(plan.cells[0].model);
+    const fixtureLanguage = getBenchmarkFixture(fixtureId)?.language ?? 'en';
     for (const cell of plan.cells) {
       validateCampaignCell(cell);
       if (!pinnedModels[cell.model]) throw new Error(`Unknown model ${cell.model} in ${path}`);
-      if (sameCampaignRegistration(cell.model, models[cell.model], pinnedModels[cell.model], cell.backend)) {
+      if (sameCampaignRegistration(cell.model, models[cell.model], pinnedModels[cell.model], cell.backend, fixtureLanguage)) {
         cells.push({...cell, fixtureId});
       }
     }
