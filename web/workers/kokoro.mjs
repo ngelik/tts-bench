@@ -1,6 +1,7 @@
 import { KokoroTTS } from '../kokoro/kokoro.js';
 import { configureKokoroPunctuation } from '../kokoro/multilingual-espeak.mjs';
 import { initializeJapaneseOpenJTalk } from '../kokoro/multilingual-japanese-openjtalk.mjs';
+import { splitKokoroSentenceRequests } from '../kokoro/sentence-requests.mjs';
 import { setJapaneseSourceSpanId } from '../kokoro/phonemize.js';
 import { initializeMisakiMandarin } from '../kokoro/multilingual-mandarin.mjs';
 import { configureTransformers, verifySelectedGpu } from './transformers-support.mjs';
@@ -37,6 +38,7 @@ function currentInfo() {
       language: profile.language, threads: 1, speed: 1, sampleRate: 24000,
       runtime: 'kokoro-js 1.2.1 / Transformers.js 3.5.1', fixtureLanguage: profile.language,
       modelLanguage: profile.code, voicePreset: profile.voice, voiceSourceLanguage: profile.language,
+      requestSegmentation: 'mandarin-sentences-v1',
       frontend: `${profile.frontend}; Pyodide 0.29.3 loads the local SHA-256-pinned bundle; Misaki provides phonemes without word-level alignment`,
       noise: 'Graph random noise; no public seed input',
     },
@@ -47,6 +49,7 @@ function currentInfo() {
       language: profile.language, threads: 1, speed: 1, sampleRate: 24000,
       runtime: 'kokoro-js 1.2.1 / Transformers.js 3.5.1', fixtureLanguage: profile.language,
       modelLanguage: profile.code, voicePreset: profile.voice, voiceSourceLanguage: profile.language,
+      requestSegmentation: 'japanese-sentences-v1',
       frontend: `${profile.frontend}; Pyodide 314.0.8 fullStdLib=false; NumPy 2.4.6 and Pydantic 2.12.5; exact locked local wheels loaded once by Pyodide; source coverage enforced; optional reading overrides require reviewed fixture-bound manifest kokoro-ja-openjtalk-cutlet-review-v1; Open JTalk readings are not Misaki JAG2P-equivalent`,
       noise: 'Graph random noise; no public seed input',
     },
@@ -58,15 +61,25 @@ function currentInfo() {
       language: profile.language, threads: 1, speed: 1, sampleRate: 24000, runtime: 'kokoro-js 1.2.1 / Transformers.js 3.5.1',
       fixtureLanguage: profile.language, modelLanguage: profile.code, voicePreset: profile.voice,
       voiceSourceLanguage: profile.language,
-      frontend: `Misaki 0.9.4-compatible first-generation EspeakG2P; eSpeak NG 1.0.2 voice ${profile.espeak}; tie=^, preserve punctuation, remove language flags; unknown tokenizer symbols rejected; strict 512-token limit; no truncation`,
+      frontend: `Misaki 0.9.4-compatible first-generation EspeakG2P; eSpeak NG 1.0.2 voice ${profile.espeak}; tie=^, preserve punctuation, remove language flags; ${profile.code === 'i' ? 'Italian dental d encoded as the base d token; ' : ''}unknown tokenizer symbols rejected; strict 512-token limit; no truncation`,
       noise: 'Graph random noise; no public seed input',
     },
   };
 }
 async function generate(chunk) {
   try {
-    if (profile?.code === 'j') setJapaneseSourceSpanId(chunk.id);
-    const sourceText = profile?.code === 'j' ? chunk.text : chunk.text.replace(/\s+/gu, ' ');
+    if (profile.code === 'j' || profile.code === 'z') {
+      if (profile.code === 'j') setJapaneseSourceSpanId(chunk.id);
+      const parts = [];
+      for (const text of splitKokoroSentenceRequests(chunk.text, profile.language)) {
+        const input = profile.code === 'z' ? text.replace(/\s+/gu, ' ') : text;
+        const audio = await engine.generate(input, { voice: profile.voice, speed: 1 });
+        parts.push(Float32Array.from(audio.audio));
+      }
+      if (!parts.length) throw new Error('Source span has no synthesis requests.');
+      return { parts, sampleRate: 24000, completedChunkId: chunk.id };
+    }
+    const sourceText = chunk.text.replace(/\s+/gu, ' ');
     const audio = await engine.generate(sourceText, { voice: profile.voice, speed: 1 });
     return { parts: [Float32Array.from(audio.audio)], sampleRate: audio.sampling_rate, completedChunkId: chunk.id };
   } catch (error) {

@@ -77,13 +77,15 @@ export async function phonemizeMisakiMandarin(text) {
   try {
     const value = result.toJs();
     if (!Array.isArray(value) || value.length !== 2 || typeof value[0] !== 'string' ||
-        !(value[1] === null || Array.isArray(value[1]))) {
+        !(value[1] === undefined || value[1] === null || Array.isArray(value[1]))) {
       throw new Error('Misaki Mandarin frontend returned an unexpected (phonemes, tokens) result.');
     }
     const [phones, tokens] = value;
     if (!phones.trim()) throw new Error('Misaki Mandarin frontend returned empty phones for a nonempty source span.');
-    if (tokens !== null && tokens.length === 0) throw new Error('Misaki Mandarin frontend returned an empty token trace for a nonempty span.');
-    return phones;
+    if (Array.isArray(tokens) && tokens.length === 0) throw new Error('Misaki Mandarin frontend returned an empty token trace for a nonempty span.');
+    // Misaki retains the interpunct in transliterated names. Its phoneme
+    // boundary is represented as a space in the pinned Kokoro tokenizer.
+    return phones.replaceAll('·', ' ');
   } finally {
     result.destroy?.();
   }

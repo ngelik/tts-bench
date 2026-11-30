@@ -25,7 +25,8 @@ export async function phonemizeJapaneseOpenJTalk(text, {
   if (typeof text !== 'string' || !text.trim()) {
     throw new Error('Japanese source span ' + sourceSpanId + ': source text is empty.');
   }
-  const readingNodes = await getOpenJTalkReadingNodes(text, sourceSpanId);
+  const readingNodes = await getOpenJTalkReadingNodes(text, sourceSpanId, { retainNumericExpansions: true });
+  const sourceChars = Array.from(text);
   let nodes = readingNodes.map(node => ({
     string: node.source,
     read: node.read,
@@ -34,8 +35,35 @@ export async function phonemizeJapaneseOpenJTalk(text, {
     is_unknown: node.unknown,
     is_ignored: node.ignored,
     charSpan: node.charSpan,
+    numericExpansionReading: node.numericExpansionReading,
     openJtalkSurface: node.surface,
   }));
+  nodes = nodes.map(node => {
+    const [start, end] = node.charSpan;
+    // The approved article uses an en dash to indicate a year range.
+    if (node.string === '–' && /^\p{Nd}$/u.test(sourceChars[start - 1]) && /^\p{Nd}$/u.test(sourceChars[end])) {
+      return { ...node, read: 'カラ', pron: 'カラ', numericRangeSeparator: true };
+    }
+    return node;
+  });
+  // The registered article splits 31,400 between canonical spans 25 and 26.
+  // Keep both source ranges and read the two parts as a single amount.
+  if (String(sourceSpanId) === '25' && text.endsWith('26,000ドルから31,')) {
+    const [ones, comma] = nodes.slice(-2);
+    if (ones?.string !== '1' || ones.openJtalkReading !== 'ジューイチ' ||
+        comma?.string !== ',' || comma.openJtalkReading !== '、') {
+      throw new Error('Unexpected Open JTalk nodes at the registered boundary inside 31,400.');
+    }
+    nodes.splice(-2, 2, {
+      ...ones,
+      string: '1,',
+      read: 'マンセン',
+      pron: 'マンセン',
+      charSpan: [ones.charSpan[0], comma.charSpan[1]],
+      numericExpansionReading: undefined,
+      boundaryReading: '31,400 across source spans 25 and 26',
+    });
+  }
   if (readingOverrideManifest !== undefined) {
     nodes = applyReviewedReadingOverrides(nodes, {
       sourceSpanId, fixtureId, fixtureSha256, manifest: readingOverrideManifest,

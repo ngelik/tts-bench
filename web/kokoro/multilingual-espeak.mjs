@@ -62,7 +62,7 @@ function normalizeNonVoicedPunctuation(text) {
   }).join('').replace(/[\r\n\t\f\v]+/gu, ' ').replace(/\s+/gu, ' ').trim();
 }
 
-function misakiEspeakPhones(value, sourceText) {
+function misakiEspeakPhones(value, sourceText, language) {
   let phones = String(value ?? '').trim();
   // phonemizer-fork uses language_switch='remove-flags'. eSpeak CLI emits
   // the equivalent (^xx) markers; remove those markers, never voiced phones.
@@ -73,6 +73,9 @@ function misakiEspeakPhones(value, sourceText) {
   phones = phones.replaceAll("'", ' ');
   for (const [source, target] of E2M) phones = phones.split(source).join(target);
   phones = phones.replaceAll('^', '').replaceAll('-', '');
+  // The Italian voice marks /d/ as dental in some borrowed words. Kokoro's
+  // tokenizer represents the base consonant without the dental diacritic.
+  if (language === 'i') phones = phones.replaceAll('d\u032a', 'd');
   // The Emscripten phonout file may insert line breaks between clauses/words.
   // Keep the word boundary as one ordinary space, never as a tokenizer symbol.
   phones = phones.replace(/[\r\n\t\f\v]+/gu, ' ').replace(/\s+/gu, ' ').trim();
@@ -97,7 +100,7 @@ export async function phonemizeMisakiEspeak(text, language, espeak) {
   const pieces = splitPreservingPunctuation(prepared);
   const spoken = await Promise.all(pieces.map(async piece => {
     if (piece.punctuation || !piece.text.trim()) return piece.text;
-    return misakiEspeakPhones(await espeak(piece.text, voice), piece.text);
+    return misakiEspeakPhones(await espeak(piece.text, voice), piece.text, language);
   }));
   return spoken.join('').replace(/\s+/gu, ' ').trim();
 }

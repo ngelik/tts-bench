@@ -14,6 +14,10 @@ Kokoro uses the pinned v1.0 FP32 ONNX graph in both CPU WASM and hardware WebGPU
 
 The Japanese browser profile uses the pinned Open JTalk provider shared with the benchmark's Japanese frontend implementation. Its readings and IPA table make up the benchmark frontend for this edition. The Mandarin profile uses the pure-Python Misaki closure locked in web/kokoro/mandarin-v1-closure.json. It returns phonemes without word alignment. Both profiles keep the registered article and source span boundaries.
 
+The `japanese-sentences-v1` and `mandarin-sentences-v1` profiles send sentence requests within each canonical source span and retain the original span boundaries for reporting. The Japanese frontend joins Open JTalk numeric expansion readings to their following source digits and reads the en dash between years as `から`. Its trace preserves source whitespace. The Mandarin frontend encodes middle dots in transliterated names as phoneme boundaries. The Italian profile encodes eSpeak's dental `d` as the tokenizer's base `d` token. Each route rejects unknown phonemes and requests above 512 tokens.
+
+The registered Japanese fixture splits `31,400` between two spans. The reading presents the complete amount across that boundary while retaining the original character ranges in the source trace.
+
 ## Local assets
 
 The existing English setup uses the default fixture. To stage one of the other locales, add the exact article fixture to the standard asset command. For French, run:
