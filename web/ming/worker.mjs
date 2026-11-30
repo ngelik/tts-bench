@@ -2,6 +2,7 @@ import { resolveMingLanguage } from './language-profile.mjs';
 import { fetchModelAsset } from '../cache-model-asset.mjs';
 import { fetchOk, loadHttpParts } from '../liquid-cpu/part-loader.mjs';
 import { MING_JAPANESE_PHRASES, splitMingJapanesePhrases } from './japanese-phrases.mjs';
+import { MING_FRENCH_PHRASES, splitMingFrenchPhrases } from './french-phrases.mjs';
 // Adapter for the pinned public Fusor Ming WASM runtime. No model code, normalization or synthesis
 // math is reimplemented here; this worker maps the upstream Runtime API to benchmark source spans.
 import { MING_EXPORT, validateMingManifest, validateMingPlan, validateMingProgress } from './contract.mjs';
@@ -71,6 +72,9 @@ async function initialize(options = {}) {
   if (fixtureLanguage === 'ja') {
     baseInfo.settings.requestSegmentation = MING_JAPANESE_PHRASES;
     baseInfo.settings.textProcessing = 'Verbatim phrase requests at Japanese punctuation; pinned upstream Ming fragmenter runs inside each request. The 512-frame limit rejects possible truncation.';
+  } else if (fixtureLanguage === 'fr') {
+    baseInfo.settings.requestSegmentation = MING_FRENCH_PHRASES;
+    baseInfo.settings.textProcessing = 'Verbatim phrase requests at French sentence and clause pauses; pinned upstream Ming fragmenter runs inside each request. The 512-frame limit rejects possible truncation.';
   }
 
   if (backend !== 'cpu') {
@@ -158,12 +162,14 @@ async function generate(chunk, onFirstPcm) {
   if (!chunk || !Number.isSafeInteger(chunk.id) || chunk.id < 0 || typeof chunk.text !== 'string' || !chunk.text.trim()) {
     throw new Error('Ming requires a nonempty canonical source span with an integer ID.');
   }
-  if (settings.requestSegmentation !== MING_JAPANESE_PHRASES) {
+  if (!settings.requestSegmentation) {
     const parts = await generateRequest(chunk.text, onFirstPcm);
     if (!parts.length) throw new Error('Ming completed this source span without emitting audio.');
     return { parts, sampleRate: SAMPLE_RATE, completedChunkId: chunk.id };
   }
-  const phrases = splitMingJapanesePhrases(chunk.text);
+  const phrases = settings.requestSegmentation === MING_FRENCH_PHRASES
+    ? splitMingFrenchPhrases(chunk.text)
+    : splitMingJapanesePhrases(chunk.text);
   const parts = [];
   let first = onFirstPcm;
   for (const [index, text] of phrases.entries()) {
@@ -173,7 +179,7 @@ async function generate(chunk, onFirstPcm) {
       for (const part of generated) parts.push(part);
       first = undefined;
     } catch (error) {
-      throw new Error(`Ming Japanese span ${chunk.id}, phrase ${index + 1}/${phrases.length}: ${error.message}`, { cause: error });
+      throw new Error(`Ming ${settings.requestSegmentation} span ${chunk.id}, phrase ${index + 1}/${phrases.length}: ${error.message}`, { cause: error });
     }
   }
   return { parts, sampleRate: SAMPLE_RATE, completedChunkId: chunk.id };
