@@ -116,11 +116,11 @@ The benchmark stages M3 (Robert) from the ten supplied F1–F5 and M1–M5 prese
 
 ## Kokoro 82M FP32
 
-Supported voices: **54**. Bundled voices: **1**. Supported languages: **8** (en, es, fr, hi, it, ja, pt, zh).
+Supported voices: **54**. Bundled voices: **8**. Supported languages: **8** (en, es, fr, hi, it, ja, pt, zh).
 
-Kokoro v1.0 model catalog; English browser runtime exercised. 54 named preset voices across 8 languages (English has US/GB accents). The export also contains a legacy af.bin alias, not a distinct named catalog voice. Official JS 1.2.1 exposes 28 English voices; only af_heart is staged and tested.
+Kokoro v1.0 preset catalog and benchmark asset registrations. 54 named preset voices across 8 languages (English has US/GB accents). The export includes an af.bin alias. The benchmark locks one preset per enabled locale: af_heart, ef_dora, ff_siwis, hf_alpha, if_sara, jf_alpha, pf_dora and zf_xiaobei. See each receipt for its actual tested frontend and preset.
 
-[Primary source 1](https://huggingface.co/hexgrad/Kokoro-82M/blob/f3ff3571791e39611d31c381e3a41a3af07b4987/VOICES.md).
+[Primary source 1](https://huggingface.co/hexgrad/Kokoro-82M/blob/f3ff3571791e39611d31c381e3a41a3af07b4987/VOICES.md). [Benchmark browser profiles](KOKORO_MULTILINGUAL.md).
 
 <a id="mms-english"></a>
 

@@ -11,6 +11,13 @@ export const VOICES = Object.freeze({
     targetQuality: "A",
     overallGrade: "A",
   },
+  ef_dora: { name: "Dora", language: "es", gender: "Female" },
+  ff_siwis: { name: "Siwis", language: "fr-fr", gender: "Female" },
+  hf_alpha: { name: "Alpha", language: "hi", gender: "Female" },
+  if_sara: { name: "Sara", language: "it", gender: "Female" },
+  jf_alpha: { name: "Alpha", language: "ja", gender: "Female" },
+  pf_dora: { name: "Dora", language: "pt-br", gender: "Female" },
+  zf_xiaobei: { name: "Xiaobei", language: "zh", gender: "Female" },
   af_alloy: {
     name: "Alloy",
     language: "en-us",

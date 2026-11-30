@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { frontendLanguagesForModel } from '../lib/benchmark-fixtures.mjs';
+import { defaultFixtureForModel, frontendLanguagesForModel, getBenchmarkFixture } from '../lib/benchmark-fixtures.mjs';
 import { runBenchmark } from '../lib/runner.mjs';
 import { prepareAssets, listModels } from '../lib/assets.mjs';
 
@@ -42,7 +42,11 @@ try{
  else if(argv[0]==='assets'){
   const mode=argv[1];if(!['fetch','verify','import'].includes(mode))throw new Error('Choose assets fetch, verify or import');
   const o=options(argv.slice(2));if(!o.model)throw new Error('--model is required');
-  const receipt=await prepareAssets(o.model,{mode,source:o.source,acceptLicense:o['accept-license']===true});console.log(JSON.stringify(receipt,null,2));
+  const fixtureId=o.fixture??defaultFixtureForModel(o.model);
+  const fixture=getBenchmarkFixture(fixtureId);
+  if(!fixture)throw new Error('Unknown benchmark fixture: '+fixtureId);
+  const receipt=await prepareAssets(o.model,{mode,source:o.source,fixtureLanguage:fixture.language,acceptLicense:o['accept-license']===true});
+  console.log(JSON.stringify(receipt,null,2));
  }else if(argv[0]==='run')console.log(JSON.stringify(await runBenchmark(options(argv.slice(1))),null,2));
  else throw new Error('Unknown command; use --help');
 }catch(error){console.error(error.message);process.exitCode=1;}

@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "status": "source-and-direct-artifact-pins-verified-not-fetched-or-executed",
+  "model": "Kokoro 82M v1.0",
+  "modelRevision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+  "languageCode": "z",
+  "voice": "zf_xiaobei",
+  "fixtureId": "zh-hans-article-v1",
+  "fixtureFacts": {
+    "asciiWords": 0,
+    "decimalDigitRuns": 0
+  },
+  "g2pSelection": {
+    "source": "Misaki 0.9.4 ZHG2P(version=None), i.e. v1.0 legacy route",
+    "normalization": "cn2an.transform(text, \"an2cn\")",
+    "segmentation": "jieba.lcut(cut_all=False)",
+    "romanization": "pypinyin.lazy_pinyin with Style.TONE3, neutral_tone_with_five=True",
+    "phonemeConversion": "Misaki pinyin_to_ipa with tone handling and ordered-set IPA variants",
+    "punctuation": "Misaki v1.0 zh.map_punctuation; Kokoro tokenizer gate retains supported symbols and errors on unknown voiced symbols",
+    "english": "fixture contains no ASCII words; no English fallback is configured",
+    "forbidden": "Do not use ZHG2P(version=\"1.1\"), its zh_frontend.py, Blue-Buff frontend, or an alternative checkpoint/configuration."
+  },
+  "sourcePin": {
+    "artifact": "misaki-0.9.4.tar.gz",
+    "bytes": 3756765,
+    "sha256": "3960fa3e6de179a90ee8e628446a4a4f6b8c730b6e3410999cf396189f4d9c40",
+    "url": "https://files.pythonhosted.org/packages/1a/c7/fb01370a76585b46595a01b52f18e65c8ba6d7a313a05e5d9fff0a8e1c69/misaki-0.9.4.tar.gz",
+    "officialSources": [
+      "https://github.com/hexgrad/misaki/blob/main/misaki/zh.py",
+      "https://github.com/hexgrad/misaki/blob/main/misaki/transcription.py",
+      "https://github.com/hexgrad/misaki/blob/main/pyproject.toml"
+    ],
+    "moduleScope": [
+      "misaki/__init__.py",
+      "misaki/zh.py",
+      "misaki/transcription.py",
+      "misaki/token.py"
+    ],
+    "moduleScopeNote": "The token module is included for Misaki token metadata and its addict dependency. For the pinned version=None v1.0 path, do not import zh_frontend.py (that is the later 1.1 path)."
+  },
+  "pythonDependencies": [
+    {
+      "name": "misaki",
+      "version": "0.9.4",
+      "artifact": "misaki-0.9.4.tar.gz",
+      "kind": "sdist-source",
+      "url": "https://files.pythonhosted.org/packages/1a/c7/fb01370a76585b46595a01b52f18e65c8ba6d7a313a05e5d9fff0a8e1c69/misaki-0.9.4.tar.gz",
+      "bytes": 3756765,
+      "sha256": "3960fa3e6de179a90ee8e628446a4a4f6b8c730b6e3410999cf396189f4d9c40",
+      "license": "Apache-2.0; the copied transcription module also retains its source MIT attribution",
+      "role": "exact Misaki 0.9.4 source package; bundle only misaki/__init__.py, misaki/zh.py and misaki/transcription.py for version=None / Kokoro v1.0 legacy route"
+    },
+    {
+      "name": "jieba",
+      "version": "0.42.1",
+      "artifact": "jieba-0.42.1.tar.gz",
+      "url": "https://files.pythonhosted.org/packages/c6/cb/18eeb235f833b726522d7ebed54f2278ce28ba9438e3135ab0278d9792a2/jieba-0.42.1.tar.gz",
+      "bytes": 19214172,
+      "sha256": "055ca12f62674fafed09427f176506079bc135638a14e23e25be909131928db2",
+      "license": "MIT",
+      "role": "word segmentation; Misaki legacy path uses jieba.lcut(cut_all=False)",
+      "urlEvidence": "direct PyPI files.pythonhosted.org artifact URL; URL, size, SHA-256 verified in PyPI release JSON",
+      "licenseSource": {
+        "artifact": "jieba-0.42.1-LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/fxsjy/jieba/1e20c89b66f56c9301b0feed211733ffaa1bd72a/LICENSE",
+        "bytes": 1075,
+        "sha256": "18ba0984839f85853b29fadaf992f7dba8fd0ca0fbeae34de2b8735222dc7a37",
+        "format": "text",
+        "role": "official Jieba 0.42.1 license notice only; the pinned runtime source archive places no license file in its distribution"
+      }
+    },
+    {
+      "name": "pypinyin",
+      "version": "0.55.0",
+      "artifact": "pypinyin-0.55.0-py2.py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/b9/7b/4cabc76fcc21c3c7d5c671d8783984d30ac9d3bb387c4ba784fca3cdfa3a/pypinyin-0.55.0-py2.py3-none-any.whl",
+      "sha256": "d53b1e8ad2cdb815fb2cb604ed3123372f5a28c6f447571244aca36fc62a286f",
+      "license": "MIT",
+      "role": "TONE3 pronunciation and tone conversion",
+      "bytes": 840203,
+      "urlEvidence": "direct PyPI files.pythonhosted.org artifact URL; URL, size, SHA-256 verified in PyPI release JSON"
+    },
+    {
+      "name": "cn2an",
+      "version": "0.5.24",
+      "artifact": "cn2an-0.5.24-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/8c/e6/f3436a83c6dddc306ee8d6cf7dc1b90a5a3496ae66d9392100c0c5c3f578/cn2an-0.5.24-py3-none-any.whl",
+      "bytes": 227468,
+      "sha256": "3d57d862a56133070ba6a737b8095bfc94716b41b7684e7a98d2d5b049495db7",
+      "license": "MIT",
+      "role": "Misaki ZHG2P number normalization with transform(text, an2cn)",
+      "urlEvidence": "direct PyPI files.pythonhosted.org artifact URL; URL, size, SHA-256 verified in PyPI release JSON"
+    },
+    {
+      "name": "proces",
+      "version": "0.1.7",
+      "artifact": "proces-0.1.7-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/6f/88/06cc0c7d890ed8d7e16ef0e56880dea516a21643fb1f3a69a50f4cc6f716/proces-0.1.7-py3-none-any.whl",
+      "sha256": "308325bbc96877263f06e57e5e9c760c4b42cc722887ad60be6b18fc37d68762",
+      "license": "MIT",
+      "role": "cn2an runtime dependency",
+      "bytes": 137718,
+      "urlEvidence": "direct PyPI files.pythonhosted.org artifact URL; URL, size, SHA-256 verified in PyPI release JSON"
+    },
+    {
+      "name": "ordered-set",
+      "version": "4.1.0",
+      "artifact": "ordered_set-4.1.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/33/55/af02708f230eb77084a299d7b08175cff006dea4f2721074b92cdb0296c0/ordered_set-4.1.0-py3-none-any.whl",
+      "sha256": "046e1132c71fcf3330438a539928932caf51ddbc582496833e23de611de14562",
+      "license": "MIT",
+      "role": "ordered IPA variant set used by Misaki transcription.pinyin_to_ipa",
+      "licenseSource": {
+        "artifact": "ordered-set-4.1.0.tar.gz",
+        "url": "https://files.pythonhosted.org/packages/4c/ca/bfac8bc689799bcca4157e0e0ced07e70ce125193fc2e166d2e685b7e2fe/ordered-set-4.1.0.tar.gz",
+        "bytes": 12826,
+        "sha256": "694a8e44c87657c59292ede72891eb91d34131f6531463aab3009191c77364a8",
+        "role": "license notice source only; runtime still uses the separately pinned pure-Python wheel"
+      },
+      "bytes": 7634,
+      "urlEvidence": "direct PyPI files.pythonhosted.org artifact URL; URL, size, SHA-256 verified in PyPI release JSON"
+    },
+    {
+      "name": "addict",
+      "version": "2.4.0",
+      "artifact": "addict-2.4.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/6a/00/b08f23b7d7e1e14ce01419a467b583edbb93c6cdb8654e54a9cc579cd61f/addict-2.4.0-py3-none-any.whl",
+      "bytes": 3832,
+      "sha256": "249bb56bbfd3cdc2a004ea0ff4c2b6ddc84d53bc2194761636eb314d5cfa5dfc",
+      "license": "MIT",
+      "role": "Misaki 0.9.4 token metadata dependency"
+    }
+  ],
+  "browserRuntime": {
+    "runtime": "Pyodide 0.29.3 (existing repository runtime pin; Python 3.13)",
+    "files": [
+      {
+        "id": "tiny-voca-zh-blue-buff-pyodide-pyodide-mjs",
+        "target": "runtimes/mach-boom/pyodide-0.29.3/pyodide.mjs",
+        "url": "https://cdn.jsdelivr.net/pyodide/v0.29.3/full/pyodide.mjs",
+        "bytes": 17616,
+        "sha256": "23213d27e9dacbda6f25f955fb38dabfc40ada082c04ee253047ea5dddcaa3b5"
+      },
+      {
+        "id": "tiny-voca-zh-blue-buff-pyodide-pyodide-asm-js",
+        "target": "runtimes/mach-boom/pyodide-0.29.3/pyodide.asm.js",
+        "url": "https://cdn.jsdelivr.net/pyodide/v0.29.3/full/pyodide.asm.js",
+        "bytes": 1074322,
+        "sha256": "1263f02b5b26099b96112378156f242dd98b39a8201ba7765e5fe3d455c5ce91"
+      },
+      {
+        "id": "tiny-voca-zh-blue-buff-pyodide-pyodide-asm-wasm",
+        "target": "runtimes/mach-boom/pyodide-0.29.3/pyodide.asm.wasm",
+        "url": "https://cdn.jsdelivr.net/pyodide/v0.29.3/full/pyodide.asm.wasm",
+        "bytes": 8647684,
+        "sha256": "e2f4ee75b325e35eb31bfb8c613d4dd5098f5502c156a97847686875b5025480"
+      },
+      {
+        "id": "tiny-voca-zh-blue-buff-pyodide-python-stdlib-zip",
+        "target": "runtimes/mach-boom/pyodide-0.29.3/python_stdlib.zip",
+        "url": "https://cdn.jsdelivr.net/pyodide/v0.29.3/full/python_stdlib.zip",
+        "bytes": 2423989,
+        "sha256": "4298b6ee445cb724c3973437da47789752b9e6ff4e26619026b283ec801fc46b"
+      },
+      {
+        "id": "tiny-voca-zh-blue-buff-pyodide-pyodide-lock-json",
+        "target": "runtimes/mach-boom/pyodide-0.29.3/pyodide-lock.json",
+        "url": "https://cdn.jsdelivr.net/pyodide/v0.29.3/full/pyodide-lock.json",
+        "bytes": 120010,
+        "sha256": "3256ffc76388de0e37f4b34d42ab484268d1afc675179ff97b2a5bb14f84ccac"
+      }
+    ],
+    "runtimeLicense": "Use the existing Pyodide license/notice assets from assets.lock.json. No runtime files were fetched for this candidate."
+  },
+  "licenseNotes": "Misaki Apache-2.0; transcription adapts an MIT source; jieba, pypinyin, cn2an, proces, ordered-set, and addict are MIT. The ordered-set wheel has package metadata but no retained license file; the matching pinned source archive is therefore an additional license-notice-only builder input. Pyodide is MPL-2.0 and Python is PSF-2.0. pypinyin-dict is excluded: the pinned ZHG2P(version=None) v1.0 path does not import zh_frontend.py/large_pinyin.",
+  "buildPlan": "No package or runtime files were fetched or staged. Run tools/build-mandarin-closure.py with a directory containing these exact artifacts; it verifies every size and SHA-256, extracts only the pinned import roots and license files, rejects unsafe archive members, and writes a deterministic ZIP plus file-hash manifest. Review that output, copy the ZIP under models/kokoro-82m/mandarin-v1/, then set the generated ZIP size and SHA-256 as immutable constants in multilingual-mandarin.mjs and the asset lock before enabling the loader. Until all steps and browser qualification pass, the worker remains unsupported.",
+  "qualificationGate": "Pinned ZHG2P(version=None) returns (phones, None), so it does not expose a token trace. After closure staging and verified loader implementation, independently audit source-to-phone/token coverage across all 30 canonical spans, nonempty phonemes, exact tokenizer coverage, strict 512-token cap and no dropped voiced units; then headed Chrome smoke and full CPU/WASM plus WebGPU campaign sequentially.",
+  "coverageEvidence": {
+    "pinnedReturnShape": "(phones, None)",
+    "frontendTokenTrace": "unavailable",
+    "canonicalSpanCount": 30,
+    "sourceToPhoneCoverage": "not-run",
+    "tokenizerCoverage": "not-run",
+    "emptyPhoneSpanAudit": "not-run",
+    "maximumTokenCountAudit": "not-run",
+    "browserProof": "not-run"
+  },
+  "runtimeLicenses": [
+    {
+      "name": "Pyodide",
+      "target": "licenses/mach-boom/pyodide-LICENSE",
+      "url": "https://raw.githubusercontent.com/pyodide/pyodide/0.29.3/LICENSE",
+      "bytes": 16725,
+      "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5"
+    },
+    {
+      "name": "Python",
+      "target": "licenses/mach-boom/python-LICENSE",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.2/LICENSE",
+      "bytes": 13809,
+      "sha256": "78b12c3a81360b357002334f0e70ea0e92eebf7a9b358805c03c48484945f3bb"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import { runtimeReceiptId } from '../lib/assets.mjs';
+import { assetAppliesToFixture, runtimeReceiptId } from '../lib/assets.mjs';
 
 export const ENVIRONMENT_COHORT_FIELDS = ['machineLabel', 'os', 'arch', 'cpu', 'logicalCores', 'ramBytes', 'chromeVersion', 'headless'];
 const canonical = value => Array.isArray(value)
@@ -32,10 +32,10 @@ function appliesToBackend(id, asset, backend) {
   return backend === null || asset.backends.includes(backend);
 }
 
-function requiredAssets(id, model, backend = null) {
+function requiredAssets(id, model, backend = null, fixtureLanguage = 'en') {
   if (!model) return [];
   if (backend !== null && !['cpu', 'webgpu'].includes(backend)) throw new Error(`Invalid backend asset scope: ${backend}`);
-  const allAssets = model.assets ?? [];
+  const allAssets = (model.assets ?? []).filter(asset => assetAppliesToFixture(asset, fixtureLanguage));
   const allRuntime = model.runtime?.files ?? [];
   for (const asset of [...allAssets, ...allRuntime]) appliesToBackend(id, asset, null);
   const runtime = allRuntime.filter(asset => inferenceAsset(asset) && appliesToBackend(id, asset, backend));
@@ -53,9 +53,9 @@ function requiredAssets(id, model, backend = null) {
 }
 
 // Campaigns name a model at a source commit. A later registration may reuse its ID.
-export function sameCampaignRegistration(id, current, planned, backend = null) {
+export function sameCampaignRegistration(id, current, planned, backend = null, fixtureLanguage = 'en') {
   if (!current || !planned || current.modelRevision !== planned.modelRevision) return false;
-  const signature = model => requiredAssets(id, model, backend)
+  const signature = model => requiredAssets(id, model, backend, fixtureLanguage)
     .map(({ id, bytes, sha256 }) => [id, bytes, sha256])
     .sort(([a], [b]) => a.localeCompare(b));
   return stable(signature(current)) === stable(signature(planned));
@@ -72,11 +72,12 @@ export function preferredAttempts(results, models, accept, { perEnvironment = fa
   const attempts = [];
   for (const result of results.filter(accept)) {
     const assets = new Map(result.assets.map(asset => [asset.id, asset]));
+    const fixtureLanguage = result.fixture?.language ?? 'en';
     for (const cell of result.cells) {
-      const required = requiredAssets(cell.model, models[cell.model], cell.backendRequested);
+      const required = requiredAssets(cell.model, models[cell.model], cell.backendRequested, fixtureLanguage);
       const current = result.origin === 'native' && required.length > 0 &&
         required.every(asset => sameBytes(asset, lookup(assets, asset)));
-      const group = JSON.stringify([cell.model, cell.backendRequested, result.protocol.scenario,
+      const group = JSON.stringify([cell.model, cell.backendRequested, result.protocol.scenario, fixtureLanguage,
         perEnvironment ? environmentKey(result) : null]);
       if (current) currentGroups.add(group);
       attempts.push({ result, cell, group, current });
@@ -102,7 +103,7 @@ export function pairedWarm(cpu, webgpu, model) {
   if (environmentKey(a) !== environmentKey(b)) return false;
   const gpuNames = new Set([a.environment.gpu, b.environment.gpu].filter(Boolean));
   if (gpuNames.size > 1) return false;
-  const required = requiredAssets(ac.model, model);
+  const required = requiredAssets(ac.model, model, null, a.fixture?.language ?? 'en');
   if (!required.length) return false;
   const left = new Map(a.assets.map(asset => [asset.id, asset]));
   const right = new Map(b.assets.map(asset => [asset.id, asset]));

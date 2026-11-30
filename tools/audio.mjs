@@ -13,6 +13,10 @@ const promptedLiquidProfiles = new Set([
   'lfm3-omni-2b-gguf', 'lfm3-omni-2b-fusor-q7-cpu',
 ]);
 function audioAttribution(modelId, language, displayName) {
+  if (modelId === 'kokoro-82m') {
+    const preset = Object.getOwnPropertyDescriptor({"es-ES":"ef_dora","fr":"ff_siwis","hi":"hf_alpha","it":"if_sara","ja":"jf_alpha","pt-BR":"pf_dora","zh-Hans":"zf_xiaobei"}, language)?.value;
+    if (preset) return 'AI-generated benchmark narration by hexgrad Kokoro 82M, preset ' + preset + '. Apache-2.0 model.';
+  }
   if (modelId === 'klein-tts-x1.5-pro' && language !== 'en') {
     return 'Synthetic benchmark speech from Klein-TTS X1.5 Pro by Klein ML. Pinned Apache-2.0 model and publisher preset. Browser port of @kleinml/kleintts 0.2.0.';
   }
