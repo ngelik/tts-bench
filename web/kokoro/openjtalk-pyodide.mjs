@@ -59,7 +59,7 @@ export async function initializeOpenJTalkPyodide() {
 }
 
 /** Map text to Open JTalk nodes and prove contiguous Unicode code-point coverage. */
-export async function getOpenJTalkReadingNodes(text, sourceSpanId = 'unknown') {
+export async function getOpenJTalkReadingNodes(text, sourceSpanId = 'unknown', { retainNumericExpansions = false } = {}) {
   if (typeof text !== 'string' || !text.length) throw new Error(`Open JTalk source span ${sourceSpanId}: source text is empty.`);
   const {mapper} = await loadRuntime();
   let rows;
@@ -69,24 +69,40 @@ export async function getOpenJTalkReadingNodes(text, sourceSpanId = 'unknown') {
   if (!Array.isArray(rows) || !rows.length) throw new Error(`Open JTalk source span ${sourceSpanId}: no reading nodes were returned.`);
   const chars = Array.from(text);
   let cursor = 0;
-  const nodes = rows.map(row => {
+  const nodes = [];
+  let numericPrefix = '';
+  for (const row of rows) {
     const span = row?.char_span;
+    // Open JTalk inserts these spoken units inside numeric strings without a
+    // source range. Attach the original reading to its following source digit.
+    if (retainNumericExpansions && span?.length === 2 && span[0] === 0 && span[1] === 0 &&
+        /^(十|百)$/u.test(row.surface) && /^\p{Nd}$/u.test(chars[cursor]) &&
+        !row.is_unknown && !row.is_ignored && typeof row.pron === 'string' && row.pron.trim()) {
+      numericPrefix += row.pron;
+      continue;
+    }
     if (!Array.isArray(span) || span.length !== 2 || !Number.isSafeInteger(span[0]) ||
         !Number.isSafeInteger(span[1]) || span[0] !== cursor || span[1] <= span[0] || span[1] > chars.length) {
       throw new Error(`Open JTalk source span ${sourceSpanId}: coverage gap or overlap at code-point offset ${cursor}.`);
     }
     cursor = span[1];
-    return {
+    const originalReading = typeof row.pron === 'string' && row.pron ? row.pron : typeof row.read === 'string' ? row.read : '';
+    if (numericPrefix && !originalReading.trim()) {
+      throw new Error(`Open JTalk source span ${sourceSpanId}: numeric expansion lacks a following spoken digit.`);
+    }
+    nodes.push({
       source: chars.slice(span[0], span[1]).join(''),
       surface: typeof row.surface === 'string' ? row.surface : '',
       read: typeof row.read === 'string' ? row.read : '',
-      pron: typeof row.pron === 'string' ? row.pron : '',
-      reading: typeof row.pron === 'string' && row.pron ? row.pron : typeof row.read === 'string' ? row.read : '',
+      pron: numericPrefix ? numericPrefix + originalReading : typeof row.pron === 'string' ? row.pron : '',
+      reading: numericPrefix + originalReading,
       unknown: row.is_unknown === true,
       ignored: row.is_ignored === true,
       charSpan: span,
-    };
-  });
-  if (cursor !== chars.length) throw new Error(`Open JTalk source span ${sourceSpanId}: coverage ${cursor}/${chars.length} code points.`);
+      ...(numericPrefix ? { numericExpansionReading: numericPrefix } : {}),
+    });
+    numericPrefix = '';
+  }
+  if (numericPrefix || cursor !== chars.length) throw new Error(`Open JTalk source span ${sourceSpanId}: coverage ${cursor}/${chars.length} code points.`);
   return nodes;
 }

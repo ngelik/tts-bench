@@ -88,7 +88,9 @@ export function japaneseNodesToPhonemesStrict(nodes, {
     }
     let phones;
     let reading = '';
-    if (readingInput) {
+    if (/^\s+$/u.test(source) && !readingInput.trim() && node?.is_unknown !== true) {
+      phones = '';
+    } else if (readingInput) {
       reading = hiragana(readingInput);
       const hasKanaReading = KANA_LETTER.test(reading);
       if (node?.is_unknown === true && !node?.reviewedReadingOverride && !hasKanaReading) {
@@ -105,8 +107,6 @@ export function japaneseNodesToPhonemesStrict(nodes, {
       }
     } else if (node?.is_unknown === true) {
       throw new Error(`Japanese source span ${sourceSpanId}: unknown source ${JSON.stringify(source)} has no recovered reading.`);
-    } else if (/^\s+$/u.test(source)) {
-      phones = '';
     } else {
       phones = punctuationPhones(source, punctuation, sourceSpanId);
     }
@@ -116,6 +116,9 @@ export function japaneseNodesToPhonemesStrict(nodes, {
       phones,
       ...(rawReading ? {openJtalkReading: node.openJtalkReading ?? rawReading} : {}),
       ...(devoicingMarkersRemoved ? {devoicingMarkersRemoved} : {}),
+      ...(node.numericExpansionReading ? {numericExpansionReading: node.numericExpansionReading} : {}),
+      ...(node.numericRangeSeparator ? {numericRangeSeparator: true} : {}),
+      ...(node.boundaryReading ? {boundaryReading: node.boundaryReading} : {}),
       ...(node?.reviewedReadingOverride ? {
         readingOverride: { ...node.reviewedReadingOverride },
       } : {}),
