@@ -4,6 +4,8 @@ The [campaign matrix](matrix.tsv) lists 163 new combinations across nine model f
 
 Ming Fusor CPU uses the `japanese-phrases-v1` request profile for the Japanese article. Each canonical span is reconstructed from ordered verbatim phrase requests at Japanese punctuation. The 38 source spans, weights, US_James voice, quality preset, seed, and 512-frame rejection per runtime fragment are pinned. The receipt records the request profile.
 
+Ming Fusor CPU uses the `french-phrases-v1` request profile for the French article. It submits ordered verbatim requests at French sentence and clause pauses and retains all 108 canonical spans. The weights, US_James voice, quality preset, seed, and 512-frame rejection per runtime fragment match the Fusor configuration.
+
 ## Run and publish
 
 1. Use the fixture ID and SHA-256 in the matrix. Verify the pinned assets, voice, resolved language and effective backend in disposable headed Chrome on the reference Apple M1 Pro. Require actual hardware compute dispatch for WebGPU.

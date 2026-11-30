@@ -6,6 +6,7 @@ import {validateComputeSpawn, SPAWN_COMPUTE} from '../web/liquid-cpu/compute-poo
 import {getModel} from '../lib/catalog.mjs';
 import {MODEL_ID} from '../web/ming/config.mjs';
 import {splitMingJapanesePhrases} from '../web/ming/japanese-phrases.mjs';
+import {splitMingFrenchPhrases} from '../web/ming/french-phrases.mjs';
 
 test('Ming accepts its format-1 parts and rejects unsafe paths and duplicate parts', () => {
   const model = getModel(MODEL_ID);
@@ -38,6 +39,20 @@ test('Ming Japanese phrase requests reconstruct all 38 registered source spans',
     assert.ok(phrases.every(phrase => /[\p{L}\p{N}]/u.test(phrase) && phrase.trim().length <= 40));
   }
   assert.deepEqual(splitMingJapanesePhrases('「話す。」\n次の行、声。  '), ['「話す。」\n', '次の行、', '声。  ']);
+});
+test('Ming French phrase requests preserve commas in numbers and reconstruct all 108 source spans', () => {
+  const article = readFileSync(new URL('../fixtures/fr-article-v1.txt', import.meta.url), 'utf8');
+  const {chunks} = JSON.parse(readFileSync(new URL('../fixtures/fr-article-v1.chunks.json', import.meta.url), 'utf8'));
+  assert.equal(chunks.length, 108);
+  for (const {start, end} of chunks) {
+    const span = article.slice(start, end);
+    const phrases = splitMingFrenchPhrases(span);
+    assert.equal(phrases.join(''), span);
+    assert.ok(phrases.every(phrase => /[\p{L}\p{N}]/u.test(phrase) && phrase.trim().split(/\s+/u).length <= 24));
+  }
+  const phrases = splitMingFrenchPhrases('Il paie 43,75 dollars, puis signe. « Merci ! »');
+  assert.ok(phrases[0].includes('43,75 dollars,'));
+  assert.ok(phrases.length > 1);
 });
 test('Ming Rayon pool accepts its pinned entry without changing Liquid defaults', () => {
   const root='https://example.test/runtimes/ming-fusor/archived/engine/dist/';
