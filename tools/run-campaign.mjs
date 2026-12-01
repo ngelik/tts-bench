@@ -30,7 +30,7 @@ if(!fixture)throw new Error('Unknown campaign fixture: '+fixtureId);
 for(const cell of plan.cells){
   const requiredFixture=requiredFixtureForModel(cell.model);
   if(requiredFixture&&fixtureId!==requiredFixture)throw new Error(`Model ${cell.model} requires campaign fixture ${requiredFixture}.`);
-  assertFixtureLanguageForModel(cell.model, fixture);
+  assertFixtureLanguageForModel(cell.model, fixture, {backend:cell.backend});
 }
 const effectivePlan={...plan,fixtureId,cells:plan.cells.map(effectiveCampaignCell)};
 const git=(...args)=>execFileSync('git',args,{cwd:root,encoding:'utf8'}).trim();
