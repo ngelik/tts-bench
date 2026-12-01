@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { listModels } from '../lib/assets.mjs';
+import { assetAppliesToFixture, listModels } from '../lib/assets.mjs';
 import { getAssetLock } from '../lib/catalog.mjs';
 import { LINNET_WEBGPU_RUNTIME } from '../web/linnet/runtime-policy.mjs';
 import { SANO_HEART_NANO_F32, SANO_KOKOPOP_PROFILES } from '../web/adapters/sano-kokopop-config.mjs';
@@ -187,6 +187,9 @@ test('catalog entries match the pinned browser backends', () => {
   assert.equal(zonos.support.bundledVoiceCount, 1);
   assert.equal(zonos.support.languageCount, 43);
   assert.equal(zonos.assets.length, 75);
+  assert.ok(zonos.assets.every(asset => assetAppliesToFixture(asset, 'en')));
+  assert.deepEqual(zonos.assets.filter(asset => assetAppliesToFixture(asset, 'fr')).map(asset => asset.id),
+    zonos.assets.filter(asset => !asset.id.startsWith('zonos3-cpu-')).map(asset => asset.id));
   assert.equal(zonos.assets.find(asset => asset.id === 'zonos3-web-voices-English-Imogen_en-British_F_1-embedding-npy').sha256,
     '683424b91faeade48c8a92e05e1c3679366abbba443ef62eccba8dc40de48e9e');
   assert.equal(zonos.assets.find(asset => asset.id === 'zonos3-cpu-backbone-q4q8').bytes, 663150624);
