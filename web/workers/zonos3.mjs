@@ -4,10 +4,12 @@ import { engine, localFetch, dispose as disposeEngine, getLastDispatchProbe, get
 import {
   ZONOS3_MODEL_CONFIG, ZONOS3_REQUEST_SETTINGS, ZONOS3_VOICE_ID, ZONOS3_VOICE_LABEL, ZONOS3_WEB_BASE,
 } from '../zonos3/runtime-policy.mjs';
+import { makeZonos3LocaleRequest, resolveZonos3LanguageRoute } from '../zonos3/locale-routes.mjs';
 
 const SAMPLE_RATE = 44100;
 let initialized = false;
 let engineFatal = null;
+let activeLanguageRoute = null;
 
 function unsupported(reason) {
   return {
@@ -22,12 +24,7 @@ function unsupported(reason) {
 }
 
 function makeRequest(chunk) {
-  return {
-    ...ZONOS3_REQUEST_SETTINGS,
-    text: chunk.text,
-    format: 'pcm',
-    seed: 42 + Number(chunk.id),
-  };
+  return makeZonos3LocaleRequest(ZONOS3_REQUEST_SETTINGS, chunk, activeLanguageRoute);
 }
 
 async function generate(chunk, onFirstPcm, { probeDispatch = false } = {}) {
@@ -81,10 +78,12 @@ async function generate(chunk, onFirstPcm, { probeDispatch = false } = {}) {
     ...(probeDispatch ? { dispatchProbe: getLastDispatchProbe() } : {}) };
 }
 
-async function initialize({ backend, probe = false, probeText = 'A short local speech check.' }) {
+async function initialize({ backend, language = 'en', fixtureId = 'english-20k-v1', sourceSha256, probe = false, probeText = 'A short local speech check.' }) {
   initialized = false;
+  activeLanguageRoute = null;
   if (backend !== 'webgpu') return unsupported('The official ZONOS3 browser runtime requires a WebGPU backend.');
   try {
+    activeLanguageRoute = resolveZonos3LanguageRoute({ backend, language, fixtureId, sourceSha256 });
     engineFatal = null;
     engine.onFatal(message => {
       engineFatal = new Error(`ZONOS3 WebGPU engine failed: ${message}`);
@@ -118,6 +117,9 @@ async function initialize({ backend, probe = false, probeText = 'A short local s
       precision: 'Pinned official Web export; tensor formats are declared per-tensor in its manifests.',
       settings: {
         ...ZONOS3_MODEL_CONFIG.info,
+        language: activeLanguageRoute.language,
+        modelRequestLanguage: activeLanguageRoute.modelRequestLanguage,
+        voiceSourceLanguage: 'en-GB',
         selectedVoiceIds: [ZONOS3_VOICE_ID],
         selectedAdapter,
         gpuExecution: 'Official ZONOS3 backbone and keep2_plain decoder WebGPU kernels.',
@@ -148,6 +150,7 @@ async function dispose() {
   initialized = false;
   disposeEngine();
   engineFatal = null;
+  activeLanguageRoute = null;
 }
 
 self.onmessage = async ({ data }) => {
