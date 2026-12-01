@@ -1,14 +1,128 @@
 // Required Notice: Copyright 2026 Danyal Malik (https://github.com/mdanyalmalik/quick-inf)
 // PolyForm Noncommercial 1.0.0. Adapted for this benchmark; see NOTICE.md and LICENSE-upstream.
 import { normalizeEnglish, splitParagraph } from './text.mjs';
+import { getOpenJTalkReadingNodes } from '../kokoro/openjtalk-reading-nodes.mjs';
 export function prepareText(text, tokenizer) {
     const normalized = normalizeEnglish(text);
     const chunks = splitParagraph(normalized, (s)=>tokenizer.encode(s).length);
     if (!chunks.length) throw new Error('CosyVoice3 normalized the source span to empty text.');
     return chunks;
 }
-export async function synthesize({ ort, sessions, tokenizer, voice, flowNoise }, text, emit) {
-    const chunks = prepareText(text, tokenizer);
+export const CROSS_LINGUAL_CONTROL_PREFIX = Object.freeze([2610, 525, 264, 10950, 17847, 13, 151646]);
+const JAPANESE_PUNCTUATION = /^[\p{P}\p{S}\s]+$/u;
+const KATAKANA_READING = /^[\u30a0-\u30ff\u31f0-\u31ff\u3005\u309d\u309e\u30fc\s]+$/u;
+const KATAKANA_LETTER = /[\u30a1-\u30fa\u30fd-\u30ff\u31f0-\u31ff\u3005\u309d\u309e]/u;
+function toKatakana(reading) {
+    return Array.from(reading, ch => {
+        const cp = ch.codePointAt(0);
+        return cp >= 0x3041 && cp <= 0x3096 ? String.fromCodePoint(cp + 0x60) : ch;
+    }).join('');
+}
+function japaneseReading(node, sourceSpanId) {
+    const raw = typeof node.pron === 'string' && node.pron.trim()
+        ? node.pron
+        : typeof node.read === 'string' ? node.read : '';
+    if (!raw.trim()) {
+        const state = node.unknown ? 'unknown lexical node has no recoverable reading' : 'Open JTalk returned no reading';
+        throw new Error(`Japanese source span ${sourceSpanId}: ${state} for ${JSON.stringify(node.source)}.`);
+    }
+    const katakanaWithMarkers = toKatakana(raw.trim());
+    const devoicingMarkersRemoved = Array.from(katakanaWithMarkers).filter(ch => ch === "'" || ch === '’').length;
+    const katakana = katakanaWithMarkers.replace(/[’']/gu, '');
+    if (!KATAKANA_READING.test(katakana) || !katakana.trim()) {
+        throw new Error(`Japanese source span ${sourceSpanId}: invalid non-Katakana reading for ${JSON.stringify(node.source)}: ${JSON.stringify(katakanaWithMarkers)}.`);
+    }
+    if (node.unknown && !KATAKANA_LETTER.test(katakana)) {
+        throw new Error(`Japanese source span ${sourceSpanId}: unknown lexical node has no valid recovered Katakana reading for ${JSON.stringify(node.source)}.`);
+    }
+    return {katakana, devoicingMarkersRemoved};
+}
+
+export async function prepareJapaneseTextDetails(text, tokenizer, sourceSpanId) {
+    const nodes = await getOpenJTalkReadingNodes(text, sourceSpanId);
+    const represented = [];
+    let devoicingMarkersRemoved = 0;
+    for (const node of nodes) {
+        const punctuation = JAPANESE_PUNCTUATION.test(node.source);
+        if (node.ignored || punctuation && node.reading === '、' && !node.unknown) {
+            if (!punctuation) throw new Error(`Japanese source span ${sourceSpanId}: ignored Open JTalk node contains unrepresented source ${JSON.stringify(node.source)}.`);
+            represented.push(node.source);
+            continue;
+        }
+        const recovered = japaneseReading(node, sourceSpanId);
+        devoicingMarkersRemoved += recovered.devoicingMarkersRemoved;
+        represented.push(recovered.katakana);
+    }
+    if (!represented.length || represented.join('').trim() === '') throw new Error(`Japanese source span ${sourceSpanId}: reading frontend returned empty text.`);
+    const chunks = [];
+    let current = '';
+    let currentIds = [];
+    for (const part of represented) {
+        const ids = tokenizer.encode(current + part);
+        if (ids.length > 80 && current) {
+            chunks.push(current);
+            current = part;
+            currentIds = tokenizer.encode(current);
+            if (currentIds.length > 80) throw new Error(`Japanese source span ${sourceSpanId}: one reading node exceeds the 80-token budget.`);
+        } else {
+            current += part;
+            currentIds = ids;
+            if (currentIds.length > 80) throw new Error(`Japanese source span ${sourceSpanId}: one reading node exceeds the 80-token budget.`);
+        }
+    }
+    if (current) chunks.push(current);
+    return {chunks, devoicingMarkersRemoved};
+}
+
+export async function prepareJapaneseText(text, tokenizer, sourceSpanId) {
+    return (await prepareJapaneseTextDetails(text, tokenizer, sourceSpanId)).chunks;
+}
+
+export function packSourceScriptText(text, tokenizer, language, sourceSpanId) {
+    if (typeof text !== 'string' || !text.length) throw new Error(`Source-script span ${sourceSpanId}: source text is empty.`);
+    if (typeof Intl.Segmenter !== 'function') throw new Error(`Source-script span ${sourceSpanId}: Intl.Segmenter is unavailable for ${language}.`);
+    const wordSegments = Array.from(new Intl.Segmenter(language, {granularity: 'word'}).segment(text), part => part.segment);
+    if (wordSegments.join('') !== text) throw new Error(`Source-script span ${sourceSpanId}: ${language} word segmentation changed source text.`);
+    const graphemes = value => Array.from(new Intl.Segmenter(language, {granularity: 'grapheme'}).segment(value), part => part.segment);
+    const units = [];
+    for (const segment of wordSegments) {
+        if (tokenizer.encode(segment).length <= 80) {
+            units.push(segment);
+            continue;
+        }
+        let piece = '';
+        for (const grapheme of graphemes(segment)) {
+            if (tokenizer.encode(grapheme).length > 80) throw new Error(`Source-script span ${sourceSpanId}: one ${language} grapheme exceeds the 80-token budget.`);
+            const candidate = piece + grapheme;
+            if (piece && tokenizer.encode(candidate).length > 80) {
+                units.push(piece);
+                piece = grapheme;
+            } else piece = candidate;
+        }
+        if (piece) units.push(piece);
+    }
+    const chunks = [];
+    let current = '';
+    for (const unit of units) {
+        const candidate = current + unit;
+        if (current && tokenizer.encode(candidate).length > 80) {
+            chunks.push(current);
+            current = unit;
+        } else current = candidate;
+        if (tokenizer.encode(current).length > 80) throw new Error(`Source-script span ${sourceSpanId}: one ${language} text unit exceeds the 80-token budget.`);
+    }
+    if (current) chunks.push(current);
+    if (!chunks.length || chunks.join('') !== text) throw new Error(`Source-script span ${sourceSpanId}: bounded ${language} packs failed exact source preservation.`);
+    return chunks;
+}
+export async function synthesize({ ort, sessions, tokenizer, voice, flowNoise }, text, emit, {
+    language = 'en', sourceSpanId = 'unknown',
+} = {}) {
+    const chunks = language === 'ja'
+        ? await prepareJapaneseText(text, tokenizer, sourceSpanId)
+        : language === 'en'
+          ? prepareText(text, tokenizer)
+          : packSourceScriptText(text, tokenizer, language, sourceSpanId);
     const { embed, llm, flowEncoder, flowStep, hift } = sessions;
     const pastNames = kvNames(24, 'past_key_values');
     const presentNames = kvNames(24, 'present');
@@ -21,7 +135,12 @@ export async function synthesize({ ort, sessions, tokenizer, voice, flowNoise },
     const promptFrames = voice.prompt_feat_shape[0];
     for (const [c, chunk] of chunks.entries()){
         const textIds = tokenizer.encode(chunk);
-        const ids = [
+        const ids = language !== 'en' ? [
+            COSY_TEXT_VOCAB + COSY_SOS,
+            ...CROSS_LINGUAL_CONTROL_PREFIX,
+            ...textIds,
+            COSY_TEXT_VOCAB + COSY_TASK
+        ] : [
             COSY_TEXT_VOCAB + COSY_SOS,
             ...voice.prompt_text_ids,
             ...textIds,
