@@ -1,0 +1,2370 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-01t11-48-52-576z-zonos3-mini-webgpu-warm-97ed6bc2",
+  "createdAt": "2026-12-01T11:56:46.273Z",
+  "origin": "native",
+  "protocol": {
+    "id": "browser-tts-warm-v3",
+    "scenario": "warm",
+    "timingBoundary": "First source-chunk request through final CPU-readable PCM; excludes initialization, validation, hashing, WAV encoding and save. Optional articleCallPeakRssBytes spans the entire browser call including post-timer validation/export.",
+    "warmupRuns": 1,
+    "repetitions": 1,
+    "smoke": false,
+    "networkMbps": null
+  },
+  "environment": {
+    "machineLabel": "MacBook Pro (Apple M1 Pro, 16 GB)",
+    "os": "Darwin 25.6.0",
+    "arch": "arm64",
+    "cpu": "Apple M1 Pro",
+    "logicalCores": 8,
+    "ramBytes": 17179869184,
+    "chromeVersion": "Google Chrome 158.0.8127.37",
+    "gpu": "apple / metal-3",
+    "headless": false
+  },
+  "fixture": {
+    "id": "it-article-v1",
+    "language": "it",
+    "sha256": "9deb44d6edb942644c0e018446040f24984e2c2a032a9665b3bb4d4bff17023a",
+    "characters": 23584,
+    "unicodeCodePoints": 23584,
+    "utf8Bytes": 23786,
+    "chunks": 107,
+    "source": {
+      "type": "translation",
+      "description": "GPT-6 Luna produced an AI-assisted Standard Italian translation of the complete English benchmark fixture, preserving paragraph order and story details. Independently reviewed by AI for completeness and fidelity; no human or pronunciation review has been performed.",
+      "sourceFixtureId": "english-20k-v1",
+      "sourceSha256": "4cd173ad03d14ba96df6eb1e58b193c0c796032c114cfb954838b5150651eb0b",
+      "sourceLanguage": "en"
+    }
+  },
+  "source": {
+    "gitCommit": "909cd7f61f316380f5cefbcb12dedb9d05448534",
+    "dirty": false,
+    "manifestSha256": "5e649069c03a27b3552008bb87ac63735f599a9f23aa1b82040f1a87257f2e99"
+  },
+  "assets": [
+    {
+      "id": "runtime:zonos3-mini:Zyphra/ZONOS3-Mini servers/web:engine.js",
+      "sha256": "46e59a34905f26b18d5e8449a828ce98355db7676b1c34ed77389e160892b6b3",
+      "bytes": 14701
+    },
+    {
+      "id": "runtime:zonos3-mini:Zyphra/ZONOS3-Mini servers/web:worker.js",
+      "sha256": "d4792e98ea1105e3515d96fee8b7dcab2ab5775ec1832c62f207a4fc748ba978",
+      "bytes": 1298592
+    },
+    {
+      "id": "runtime:zonos3-mini:Zyphra/ZONOS3-Mini servers/web:codec-worker.js",
+      "sha256": "2aab09284739314e3270894b051f49d03327ff82f2a0b13d7b693cbf4e574f5e",
+      "bytes": 16058
+    },
+    {
+      "id": "runtime:zonos3-mini:Zyphra/ZONOS3-Mini servers/web:BUILD-MANIFEST.json",
+      "sha256": "230baefb0544c577ebe02be872fc249c5df47aac19b49aa842bbc885256cc1bf",
+      "bytes": 776
+    },
+    {
+      "id": "zonos3-web-backbone-manifest-json",
+      "sha256": "f814bd3f85cf039b99492f1fce92580adee9b879649bb18ee6d9c52411cd6362",
+      "bytes": 33646
+    },
+    {
+      "id": "zonos3-web-backbone-shard-000-bin",
+      "sha256": "90a46772c8b081ad5df4ce63a48d2ef16630fab8e96f547093603bc860b1dc30",
+      "bytes": 101007360
+    },
+    {
+      "id": "zonos3-web-backbone-shard-001-bin",
+      "sha256": "c0516d4e20f421ee92b4ec87449f48d89ad266f39408e36ba1aca572e64a8c69",
+      "bytes": 65155584
+    },
+    {
+      "id": "zonos3-web-backbone-shard-002-bin",
+      "sha256": "9eed55b5cf23af6b88c73cd485b6bbf1fdffbbb51212511149717a858bfd35cc",
+      "bytes": 54345984
+    },
+    {
+      "id": "zonos3-web-backbone-shard-003-bin",
+      "sha256": "36847259c95af1398459616cb27ce51978e1e9993eccb675d253d91124fb98ee",
+      "bytes": 64696832
+    },
+    {
+      "id": "zonos3-web-backbone-shard-004-bin",
+      "sha256": "cd3c788c83f4c07e38c6df3958ac743c3be6a38dea50e5109446385fcfe692ff",
+      "bytes": 67090688
+    },
+    {
+      "id": "zonos3-web-backbone-shard-005-bin",
+      "sha256": "29390aeb6bc52ea192b7d259115922cfe7599d4ca6632f8fcf29e36f6c6adfae",
+      "bytes": 67090688
+    },
+    {
+      "id": "zonos3-web-backbone-shard-006-bin",
+      "sha256": "49518efa5d4e382b9da5e4c2537589288acff9e191cbf2deabecc31694523423",
+      "bytes": 53144320
+    },
+    {
+      "id": "zonos3-web-backbone-shard-007-bin",
+      "sha256": "e26b316ddcdde1a200529502c60359a0016888df91b7a84b5d633b354c263a68",
+      "bytes": 67090688
+    },
+    {
+      "id": "zonos3-web-backbone-shard-008-bin",
+      "sha256": "193fa3416c553b939282c30bfb0468a882a3b3f20c1177baed6155b3545a7b1a",
+      "bytes": 67090688
+    },
+    {
+      "id": "zonos3-web-backbone-shard-009-bin",
+      "sha256": "f98db299230cebb19c3022e13c00565d1f598db00774893b1a6f2674c8b045c7",
+      "bytes": 67090688
+    },
+    {
+      "id": "zonos3-web-backbone-shard-010-bin",
+      "sha256": "75b3d78bb498e829e4a79255cf21fdf6ec59c1159869557dd887b484d13ba4e0",
+      "bytes": 1184000
+    },
+    {
+      "id": "zonos3-web-zac-manifest-json",
+      "sha256": "67e7fcb7a89a216f1866cc96c5a308ef474fc6168862ca856ef51ea59fcab0ff",
+      "bytes": 36774
+    },
+    {
+      "id": "zonos3-web-zac-shard-000-bin",
+      "sha256": "10bd894273348c1591287cf452d247d1378a41dade7d343b3daa760d9ed20aae",
+      "bytes": 6291456
+    },
+    {
+      "id": "zonos3-web-zac-shard-001-bin",
+      "sha256": "0fc3557b110124dc8d9f71900b85c39e758a000b6405134b33a7cc17ac8a03fc",
+      "bytes": 75497472
+    },
+    {
+      "id": "zonos3-web-zac-shard-002-bin",
+      "sha256": "5c54ccdde348b10fcf36029d55d54d021344b81abbcfcdc5197cba19f97013e4",
+      "bytes": 66758656
+    },
+    {
+      "id": "zonos3-web-zac-shard-003-bin",
+      "sha256": "234f64c8b089ff2b69a7fb4f2a0b3bc6167b657ea9b54298513c5fb5666c45cf",
+      "bytes": 67106816
+    },
+    {
+      "id": "zonos3-web-zac-shard-004-bin",
+      "sha256": "c15a760b8a8164e9922fb59fd798c4295e2a31d308e3853db3d3b63ac6f1fe2e",
+      "bytes": 29884152
+    },
+    {
+      "id": "zonos3-web-zac-full_mr-manifest-json",
+      "sha256": "ca892cb90cc3c7592796333cfb2376b6feaa1f0eb21343d88ab383961f54a5d6",
+      "bytes": 153716
+    },
+    {
+      "id": "zonos3-web-edit-manifest-json",
+      "sha256": "8aec095abf2b8db4bd5ddb34605f908f33941951c92734b392074f40f1425912",
+      "bytes": 30451
+    },
+    {
+      "id": "zonos3-web-aligner-manifest-json",
+      "sha256": "fe68218a5a785cd64a08d0a1fa367685f6749a6e71fe3cf9a1dd7f39303ea2b7",
+      "bytes": 33075
+    },
+    {
+      "id": "zonos3-web-companions-steer-gguf",
+      "sha256": "6e8e3f86e89a09801ce083b9286f43263ec696acfaff72e25aca537aa9efa90c",
+      "bytes": 204960
+    },
+    {
+      "id": "zonos3-web-voices-voices-json",
+      "sha256": "03d584a4faa2ac71a9c278c12a61d9099dd98e8ae3e2cb225640ad01af0a41bb",
+      "bytes": 5760
+    },
+    {
+      "id": "zonos3-web-voices-English-Imogen_en-British_F_1-codes-npy",
+      "sha256": "c906f6c405c9078607fe9c54cf1b71ef0e112839490499e34bf8791ed1ad7e86",
+      "bytes": 7728
+    },
+    {
+      "id": "zonos3-web-voices-English-Imogen_en-British_F_1-embedding-npy",
+      "sha256": "683424b91faeade48c8a92e05e1c3679366abbba443ef62eccba8dc40de48e9e",
+      "bytes": 896
+    },
+    {
+      "id": "zonos3-web-laci-index-json",
+      "sha256": "d3a2268d523e6fcf1bfc334a6c42f36eeafe66faf46e8f866c9650e0b508b2b2",
+      "bytes": 1593
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads-json",
+      "sha256": "407e47472224c603b9c3a969e7175f35b637e0c1995eb606d5128ec1b2e88528",
+      "bytes": 7495
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads_ar-json",
+      "sha256": "e8d283a8eb0647015e26e2c6d49d2ec6fa2bd9941e5390e7b30396ca5e035ed6",
+      "bytes": 7661
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads_bg-json",
+      "sha256": "1c4820a421ab318cd62ecc49e52ea4ec9aff520fe510ab54e31a654e394f6828",
+      "bytes": 7608
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads_bn-json",
+      "sha256": "9b49a48f9b7bfaf8857ee759736b786f3940c1890c394a4cdbe679e1f522e45e",
+      "bytes": 7654
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads_cs-json",
+      "sha256": "97ce6b22613053a17463deccbcd4943c1450c4f73210b09e93eec7679683eff1",
+      "bytes": 7571
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads_da-json",
+      "sha256": "bc1971f6054b465b939141bb06d0d07682501e74652fa0023d3f0a2db0c70146",
+      "bytes": 7616
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads_de-json",
+      "sha256": "5029f11f7a75c02f68229f87f774e0440dc7bc98c091e8086828a1645d200645",
+      "bytes": 7539
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads_el-json",
+      "sha256": "511ccc46c94476a01a0fe3fd96ee2b7e8926b1e5852772000faa9df54e92cee7",
+      "bytes": 7603
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads_es-json",
+      "sha256": "20f0e8fae411ca651ddf6ae7fcab63e6b2d94340aa5497ca541b349feeb2d754",
+      "bytes": 7571
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads_fi-json",
+      "sha256": "7b7ece889fef904c39ca569d882746d61b105c37a348838041a72aa2164c43ef",
+      "bytes": 7580
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads_fr-json",
+      "sha256": "6ceacd45c4618504350532eb5c2628aec69ac8f18911256fa4378653216733d3",
+      "bytes": 7571
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads_gu-json",
+      "sha256": "2282bc9873b50cd86e0fe84e0d4478df0558cbfbea9f5e0683f80de6fbe1383f",
+      "bytes": 7362
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads_he-json",
+      "sha256": "4cb8baae3d74b3099a68c07e9c69dc388b5c05755ee3544bd2da0860e1ba3956",
+      "bytes": 7639
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads_hi-json",
+      "sha256": "0ef8179db4db8e29014faaebdbab9494d33a2974cf21405a884d6269eca1630a",
+      "bytes": 7579
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads_hu-json",
+      "sha256": "8d42f5c087bb205a2e67509324ce999c5cdb56b26fd29685664bc8fe10dce143",
+      "bytes": 7614
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads_id-json",
+      "sha256": "0b2fe2fbc497b4f821d83488061ca32e6283ce2080975d4986e7c209a619dbad",
+      "bytes": 7597
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads_it-json",
+      "sha256": "bd1ab97819057fd0b7c1cb6577a646118b42e1ba7568dff4ee379e925a74e2e7",
+      "bytes": 7557
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads_ja-json",
+      "sha256": "1da810b373a7ddc591ffc654de363d8024821a407665083748c3eef5bf3e233a",
+      "bytes": 7584
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads_ka-json",
+      "sha256": "854646c45094c81f5ff1cd7719a6eba1e13d45ed05676b3b4d2fe68ce14649cf",
+      "bytes": 7568
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads_kn-json",
+      "sha256": "0a0cf44eab3ebd28266e91750b32383d1e0ac5aa7a87a1e3d812145530b74307",
+      "bytes": 7698
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads_ko-json",
+      "sha256": "b5ef1551a418333ddc37a74078a825da718ac6434400a46efa98f5e5472c9fb9",
+      "bytes": 7566
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads_ml-json",
+      "sha256": "99d02ad7afeebe8f08b51ad2b6cde84c2a689c49c5644aab1693ff4937a1b66f",
+      "bytes": 7639
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads_mr-json",
+      "sha256": "94d5414ef4c5a76a37b9bce02045e08b5f9a75bffca8379e9411301fcece8a27",
+      "bytes": 7591
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads_ms-json",
+      "sha256": "723dd6e8c6a63f7eb157c12e9676d7b8ee44de2253a32887bb64483df874a70e",
+      "bytes": 7564
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads_nl-json",
+      "sha256": "5a28c72337284768512d274052e76e06a2b804447fcb0b7840740bbf77b631fe",
+      "bytes": 7626
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads_no-json",
+      "sha256": "2ce69edde434697ce97e10e4b7c65fbc90bd1d075533dbd1abd27e99d1774a6f",
+      "bytes": 7566
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads_or-json",
+      "sha256": "ce438e2cdcfa6e21ee9cddddeb03ea3fae519e8c81ed5a6b485ac03c356490b5",
+      "bytes": 7434
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads_pa-json",
+      "sha256": "06ab88201f37b55b5f8ec87fcf9f28e002fc2ca3d983e5257bc2359d3aba531a",
+      "bytes": 7582
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads_pl-json",
+      "sha256": "627b2d45c108d7be9afe0d603c24bdff69504145b750b1e3ef06065bad940e45",
+      "bytes": 7569
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads_pt-json",
+      "sha256": "cd675f1943ef3b06ee4d33a9c8fc55c0b3d0b41aedcf538889c89965b75036fb",
+      "bytes": 7557
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads_ro-json",
+      "sha256": "f42815de5929d821cbba40497e97d9cae284791b0651445d825f67e15f1205c9",
+      "bytes": 7574
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads_ru-json",
+      "sha256": "63be82dca8a36445affdfd6483f31b5f4d3c0770a37b98cb791857a91d7fea3c",
+      "bytes": 7573
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads_sk-json",
+      "sha256": "a9323f447a98d91af68d1f5d69f703f833f14f23467ddfe122ff052761127422",
+      "bytes": 7578
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads_sv-json",
+      "sha256": "b710183a79178c6aa2ebe2699ec5947f6e1308d21107c166caf161f98c59af3b",
+      "bytes": 7584
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads_ta-json",
+      "sha256": "4b441fdbfa47587b560c1e3cef388aa0842191fc15c651b81cd65e3c88a6b8e0",
+      "bytes": 7452
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads_te-json",
+      "sha256": "c93da663899e460d08de7b158f765e963e231137369c2f7458240aaf3b4a2acf",
+      "bytes": 7459
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads_th-json",
+      "sha256": "b882630f4dfd28a1f610b99a9cdc3f8b22ce3abaa1b6b84d273149e32bbc0c92",
+      "bytes": 7630
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads_tl-json",
+      "sha256": "6e76d81cff51edff3acf96b3bc52891e7c9aa02b1b217d5c8561287bafffb381",
+      "bytes": 7602
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads_tr-json",
+      "sha256": "f48baeea20cdb4bb84b84175a00a8a2307fcb4c5e0978bbb77aa7c856ed7a22e",
+      "bytes": 7679
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads_uk-json",
+      "sha256": "f5f6c66f31281e287b21b45cf6b4ab722349e8299c48ed1c0396135edb44c6cc",
+      "bytes": 7631
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads_ur-json",
+      "sha256": "bc2c557897ceafcfa8494f8321fa87c22b4b1ce5ae14b2407a91d843a3ffae32",
+      "bytes": 7628
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads_vi-json",
+      "sha256": "0ed6768e0fa3aa1a5c444319dbbe813137d0a4083bc0c1dc53bedb06b9635030",
+      "bytes": 7644
+    },
+    {
+      "id": "zonos3-web-laci-zonos3_mini_heads_zh-json",
+      "sha256": "e8ef4f98d7738ca3a5768a125cad4a7362297580f9fcc46581c3eb025fd9273f",
+      "bytes": 7558
+    }
+  ],
+  "cells": [
+    {
+      "model": "zonos3-mini",
+      "support": {
+        "voiceCount": 27,
+        "bundledVoiceCount": 1,
+        "languageCount": 43,
+        "languages": [
+          "en",
+          "fr",
+          "es",
+          "de",
+          "it",
+          "pt",
+          "nl",
+          "pl",
+          "ru",
+          "sv",
+          "tr",
+          "uk",
+          "cs",
+          "da",
+          "fi",
+          "el",
+          "hu",
+          "no",
+          "ro",
+          "sk",
+          "bg",
+          "zh",
+          "ja",
+          "ko",
+          "ar",
+          "he",
+          "vi",
+          "id",
+          "th",
+          "tl",
+          "ms",
+          "ka",
+          "hi",
+          "bn",
+          "ta",
+          "te",
+          "mr",
+          "gu",
+          "kn",
+          "ml",
+          "pa",
+          "or",
+          "ur"
+        ],
+        "scope": "Pinned ZONOS3-Mini checkpoint and official 27-preset voice catalog; one English preset is staged and benchmarked.",
+        "sources": [
+          "https://huggingface.co/Zyphra/ZONOS3-Mini/blob/2921b8821772b0bd10a04456863d21abf9d2f283/README.md",
+          "https://huggingface.co/Zyphra/ZONOS3-Mini/blob/2921b8821772b0bd10a04456863d21abf9d2f283/web/voices/voices.json",
+          "https://github.com/Zyphra/ZONOS3-Mini/blob/a50e14117d99181ba7f28047b451ba03ba1a09a9/servers/web/README.md",
+          "https://github.com/Zyphra/ZONOS3-Mini/blob/a50e14117d99181ba7f28047b451ba03ba1a09a9/model/src/zonos3/registries/languages.json"
+        ],
+        "notes": "The checkpoint advertises 43 languages across 44 server locale codes and the pinned voice manifest lists 27 presets, including 10 English voices. Only Imogen (English, British female) is staged and measured. The WebGPU profile loads its reference codes and speaker embedding; the CPU/WASM profile loads the speaker embedding only. The benchmark skips unused preview audio. No other preset or language is exercised."
+      },
+      "backendRequested": "webgpu",
+      "backendEffective": "webgpu+cpu-codec-host",
+      "status": "measured",
+      "reason": null,
+      "voice": "Imogen (English, British female)",
+      "precision": "Pinned official Web export; tensor formats are declared per-tensor in its manifests.",
+      "settings": {
+        "voice": "Imogen (English, British female)",
+        "voiceId": "default_b78b28baf5c31a1d",
+        "voicePreviewAudio": "Disabled for the benchmark; TTS uses the pinned Imogen codes and embedding, not the preview clip.",
+        "language": "it",
+        "sampleRate": 44100,
+        "seed": "42 + canonical chunk id",
+        "textFrontend": "Official browser tokenizer; each canonical text span is passed unchanged, without phonemization or text normalization.",
+        "sampling": {
+          "temperature": 0.75,
+          "topk": 80,
+          "top_p": 0.69,
+          "min_p": 0,
+          "repetition_penalty": 2.4,
+          "repetition_window": 96,
+          "repetition_codebooks": 6
+        },
+        "decoder": "keep2_plain",
+        "silencePrefillFrames": 3,
+        "streamDecode": "prefix; decode after one codebook for the first prefix only",
+        "modelRequestLanguage": "it",
+        "voiceSourceLanguage": "en-GB",
+        "selectedVoiceIds": [
+          "default_b78b28baf5c31a1d"
+        ],
+        "selectedAdapter": {
+          "vendor": "apple",
+          "architecture": "metal-3",
+          "device": "",
+          "description": "",
+          "isFallbackAdapter": false
+        },
+        "gpuExecution": "Official ZONOS3 backbone and keep2_plain decoder WebGPU kernels.",
+        "cpuExecution": "Host iSTFT, FIR mixing, resampling, benchmark text pass-through, streamed float32 readback.",
+        "loadedVoiceAssets": "The benchmark skips unused Imogen preview audio; the worker loads its reference codes and embedding. CPU/WASM uses only the same embedding sidecar.",
+        "dispatchProbe": "Separate untimed generation; hooks are removed before scored generation."
+      },
+      "capability": {
+        "gpuDispatchVerified": true,
+        "description": "Selected hardware adapter apple / metal-3; observed 52119 compute dispatches during separate untimed generation. The neural backbone and decoder use WebGPU; codec host iSTFT/FIR/resampling and PCM readback use CPU."
+      },
+      "warmup": [
+        {
+          "index": 1,
+          "generationMs": 223402.30999994278,
+          "samples": 81643800,
+          "sampleRate": 44100,
+          "pcmSha256": "7995a03110e6fed871728305040a8c58a1025c67ead552c33875362dc1a987c6",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 107,
+            "nonemptyChunks": true
+          },
+          "metrics": {
+            "firstPcmMs": 139.74499988555908,
+            "firstSourceChunkCompletedMs": 2215.194999694824,
+            "audioSeconds": 1851.3333333333333,
+            "realTimeFactor": 0.12067103528985026,
+            "minSamplesPerChunk": 144060,
+            "maxSamplesPerChunk": 937860,
+            "articleCallPeakRssBytes": 1529004032,
+            "generationMeanRssBytes": 1002992251,
+            "generationRssSampleCount": 445
+          },
+          "memory": {
+            "scope": "owned-chrome-process-tree-rss-including-browser-baseline",
+            "generationStartedAtEpochMs": 1796125746520.365,
+            "finalPcmAtEpochMs": 1796125969922.675,
+            "samplingIntervalMs": 500,
+            "samples": [
+              [
+                1796125747073,
+                1106526208
+              ],
+              [
+                1796125747574,
+                1113686016
+              ],
+              [
+                1796125748074,
+                1102053376
+              ],
+              [
+                1796125748575,
+                1115357184
+              ],
+              [
+                1796125749079,
+                1084588032
+              ],
+              [
+                1796125749576,
+                1089224704
+              ],
+              [
+                1796125750082,
+                1092141056
+              ],
+              [
+                1796125750585,
+                1063632896
+              ],
+              [
+                1796125751085,
+                1049591808
+              ],
+              [
+                1796125751589,
+                1054392320
+              ],
+              [
+                1796125752088,
+                1035730944
+              ],
+              [
+                1796125752593,
+                1042644992
+              ],
+              [
+                1796125753090,
+                1022443520
+              ],
+              [
+                1796125753598,
+                999702528
+              ],
+              [
+                1796125754098,
+                985219072
+              ],
+              [
+                1796125754595,
+                1002078208
+              ],
+              [
+                1796125755096,
+                980942848
+              ],
+              [
+                1796125755598,
+                984793088
+              ],
+              [
+                1796125756103,
+                995524608
+              ],
+              [
+                1796125756604,
+                1004109824
+              ],
+              [
+                1796125757104,
+                1019559936
+              ],
+              [
+                1796125757610,
+                984023040
+              ],
+              [
+                1796125758109,
+                993755136
+              ],
+              [
+                1796125758612,
+                1004519424
+              ],
+              [
+                1796125759116,
+                1019052032
+              ],
+              [
+                1796125759615,
+                1024917504
+              ],
+              [
+                1796125760116,
+                997392384
+              ],
+              [
+                1796125760619,
+                1009795072
+              ],
+              [
+                1796125761117,
+                1018576896
+              ],
+              [
+                1796125761617,
+                1027948544
+              ],
+              [
+                1796125762119,
+                1042694144
+              ],
+              [
+                1796125762634,
+                1010401280
+              ],
+              [
+                1796125763136,
+                1021165568
+              ],
+              [
+                1796125763632,
+                1028767744
+              ],
+              [
+                1796125764125,
+                1039515648
+              ],
+              [
+                1796125764629,
+                1054097408
+              ],
+              [
+                1796125765140,
+                1023033344
+              ],
+              [
+                1796125765635,
+                1032339456
+              ],
+              [
+                1796125766131,
+                1041317888
+              ],
+              [
+                1796125766634,
+                1053065216
+              ],
+              [
+                1796125767133,
+                1065664512
+              ],
+              [
+                1796125767638,
+                1080803328
+              ],
+              [
+                1796125768136,
+                1040433152
+              ],
+              [
+                1796125768638,
+                1051885568
+              ],
+              [
+                1796125769142,
+                1067024384
+              ],
+              [
+                1796125769643,
+                1078231040
+              ],
+              [
+                1796125770145,
+                1082425344
+              ],
+              [
+                1796125770642,
+                1050066944
+              ],
+              [
+                1796125771147,
+                1060831232
+              ],
+              [
+                1796125771907,
+                1073381376
+              ],
+              [
+                1796125772150,
+                1077116928
+              ],
+              [
+                1796125772650,
+                1085718528
+              ],
+              [
+                1796125773151,
+                1050787840
+              ],
+              [
+                1796125773655,
+                1061519360
+              ],
+              [
+                1796125774155,
+                1066942464
+              ],
+              [
+                1796125774662,
+                1084751872
+              ],
+              [
+                1796125775163,
+                1095581696
+              ],
+              [
+                1796125775660,
+                1060929536
+              ],
+              [
+                1796125776164,
+                1069727744
+              ],
+              [
+                1796125776665,
+                1075216384
+              ],
+              [
+                1796125777163,
+                1085947904
+              ],
+              [
+                1796125777668,
+                1096433664
+              ],
+              [
+                1796125778170,
+                1102512128
+              ],
+              [
+                1796125778670,
+                1065222144
+              ],
+              [
+                1796125779171,
+                1075920896
+              ],
+              [
+                1796125779673,
+                1086619648
+              ],
+              [
+                1796125780173,
+                1095204864
+              ],
+              [
+                1796125780675,
+                1101594624
+              ],
+              [
+                1796125781181,
+                1067696128
+              ],
+              [
+                1796125781683,
+                1076215808
+              ],
+              [
+                1796125782182,
+                1086963712
+              ],
+              [
+                1796125782685,
+                1097990144
+              ],
+              [
+                1796125783185,
+                1103839232
+              ],
+              [
+                1796125783687,
+                1069481984
+              ],
+              [
+                1796125784188,
+                1080246272
+              ],
+              [
+                1796125784689,
+                1088847872
+              ],
+              [
+                1796125785189,
+                1095483392
+              ],
+              [
+                1796125785693,
+                1103134720
+              ],
+              [
+                1796125786193,
+                1069875200
+              ],
+              [
+                1796125786695,
+                1080557568
+              ],
+              [
+                1796125787194,
+                1087209472
+              ],
+              [
+                1796125787700,
+                1092730880
+              ],
+              [
+                1796125788201,
+                1103495168
+              ],
+              [
+                1796125788720,
+                1070153728
+              ],
+              [
+                1796125789204,
+                1078689792
+              ],
+              [
+                1796125789702,
+                1084194816
+              ],
+              [
+                1796125790206,
+                1094926336
+              ],
+              [
+                1796125790704,
+                1103511552
+              ],
+              [
+                1796125791206,
+                1065910272
+              ],
+              [
+                1796125791707,
+                1071415296
+              ],
+              [
+                1796125792212,
+                1082195968
+              ],
+              [
+                1796125792715,
+                1090813952
+              ],
+              [
+                1796125793216,
+                1101283328
+              ],
+              [
+                1796125793725,
+                1107083264
+              ],
+              [
+                1796125794218,
+                1071988736
+              ],
+              [
+                1796125794716,
+                1082654720
+              ],
+              [
+                1796125795223,
+                1093451776
+              ],
+              [
+                1796125795721,
+                1098121216
+              ],
+              [
+                1796125796224,
+                1106706432
+              ],
+              [
+                1796125796723,
+                1072332800
+              ],
+              [
+                1796125797229,
+                1083064320
+              ],
+              [
+                1796125797727,
+                1089683456
+              ],
+              [
+                1796125798228,
+                1097318400
+              ],
+              [
+                1796125798730,
+                1105903616
+              ],
+              [
+                1796125799232,
+                1073266688
+              ],
+              [
+                1796125799736,
+                1083998208
+              ],
+              [
+                1796125800232,
+                1088241664
+              ],
+              [
+                1796125800732,
+                1099005952
+              ],
+              [
+                1796125801237,
+                1107591168
+              ],
+              [
+                1796125801737,
+                1074774016
+              ],
+              [
+                1796125802242,
+                1081753600
+              ],
+              [
+                1796125802740,
+                1094156288
+              ],
+              [
+                1796125803241,
+                1105723392
+              ],
+              [
+                1796125803748,
+                1116520448
+              ],
+              [
+                1796125804248,
+                1082621952
+              ],
+              [
+                1796125804747,
+                1093222400
+              ],
+              [
+                1796125805250,
+                1104461824
+              ],
+              [
+                1796125805751,
+                1113161728
+              ],
+              [
+                1796125806250,
+                1123860480
+              ],
+              [
+                1796125806752,
+                1090207744
+              ],
+              [
+                1796125807256,
+                1100972032
+              ],
+              [
+                1796125807758,
+                1109557248
+              ],
+              [
+                1796125808258,
+                1120288768
+              ],
+              [
+                1796125808760,
+                1124089856
+              ],
+              [
+                1796125809260,
+                1091747840
+              ],
+              [
+                1796125809763,
+                1100349440
+              ],
+              [
+                1796125810266,
+                1111097344
+              ],
+              [
+                1796125810765,
+                1114652672
+              ],
+              [
+                1796125811268,
+                1128480768
+              ],
+              [
+                1796125811770,
+                1098235904
+              ],
+              [
+                1796125812272,
+                1106821120
+              ],
+              [
+                1796125812774,
+                1110179840
+              ],
+              [
+                1796125813278,
+                1120911360
+              ],
+              [
+                1796125813776,
+                1131642880
+              ],
+              [
+                1796125814283,
+                1097154560
+              ],
+              [
+                1796125814779,
+                1103265792
+              ],
+              [
+                1796125815278,
+                1111064576
+              ],
+              [
+                1796125815782,
+                1121796096
+              ],
+              [
+                1796125816284,
+                1136181248
+              ],
+              [
+                1796125816784,
+                1142915072
+              ],
+              [
+                1796125817284,
+                1109737472
+              ],
+              [
+                1796125817787,
+                1122156544
+              ],
+              [
+                1796125818288,
+                1135083520
+              ],
+              [
+                1796125818789,
+                1141489664
+              ],
+              [
+                1796125819294,
+                1150812160
+              ],
+              [
+                1796125819798,
+                1116733440
+              ],
+              [
+                1796125820297,
+                1127464960
+              ],
+              [
+                1796125820800,
+                1131757568
+              ],
+              [
+                1796125821302,
+                1141506048
+              ],
+              [
+                1796125821805,
+                1150091264
+              ],
+              [
+                1796125822321,
+                1116733440
+              ],
+              [
+                1796125822812,
+                1125072896
+              ],
+              [
+                1796125823315,
+                1130545152
+              ],
+              [
+                1796125823813,
+                1141145600
+              ],
+              [
+                1796125824314,
+                1149796352
+              ],
+              [
+                1796125824816,
+                1114767360
+              ],
+              [
+                1796125825319,
+                1118781440
+              ],
+              [
+                1796125825819,
+                1122893824
+              ],
+              [
+                1796125826317,
+                1133641728
+              ],
+              [
+                1796125826820,
+                1144406016
+              ],
+              [
+                1796125827324,
+                1155186688
+              ],
+              [
+                1796125827824,
+                1120059392
+              ],
+              [
+                1796125828327,
+                1125662720
+              ],
+              [
+                1796125828827,
+                1140588544
+              ],
+              [
+                1796125829329,
+                1147273216
+              ],
+              [
+                1796125829831,
+                1162412032
+              ],
+              [
+                1796125830333,
+                1127596032
+              ],
+              [
+                1796125830836,
+                1138327552
+              ],
+              [
+                1796125831336,
+                1142341632
+              ],
+              [
+                1796125831838,
+                1153089536
+              ],
+              [
+                1796125832343,
+                1161723904
+              ],
+              [
+                1796125832838,
+                1128431616
+              ],
+              [
+                1796125833339,
+                1134018560
+              ],
+              [
+                1796125833843,
+                1141424128
+              ],
+              [
+                1796125834344,
+                1153351680
+              ],
+              [
+                1796125835102,
+                1168490496
+              ],
+              [
+                1796125835350,
+                1131790336
+              ],
+              [
+                1796125835854,
+                1136656384
+              ],
+              [
+                1796125836358,
+                1148649472
+              ],
+              [
+                1796125836858,
+                1161609216
+              ],
+              [
+                1796125837359,
+                1176879104
+              ],
+              [
+                1796125837862,
+                1184382976
+              ],
+              [
+                1796125838360,
+                1146912768
+              ],
+              [
+                1796125838866,
+                1157447680
+              ],
+              [
+                1796125839366,
+                1168179200
+              ],
+              [
+                1796125839865,
+                1172504576
+              ],
+              [
+                1796125840365,
+                1182253056
+              ],
+              [
+                1796125840869,
+                1149960192
+              ],
+              [
+                1796125841366,
+                1158496256
+              ],
+              [
+                1796125841871,
+                1163870208
+              ],
+              [
+                1796125842371,
+                1173635072
+              ],
+              [
+                1796125842873,
+                1182269440
+              ],
+              [
+                1796125843374,
+                1148108800
+              ],
+              [
+                1796125843877,
+                1154121728
+              ],
+              [
+                1796125844377,
+                1161723904
+              ],
+              [
+                1796125844880,
+                1172471808
+              ],
+              [
+                1796125845380,
+                1183203328
+              ],
+              [
+                1796125845878,
+                1148616704
+              ],
+              [
+                1796125846381,
+                1156595712
+              ],
+              [
+                1796125846886,
+                1167360000
+              ],
+              [
+                1796125847383,
+                1176502272
+              ],
+              [
+                1796125847888,
+                1187266560
+              ],
+              [
+                1796125848386,
+                1192067072
+              ],
+              [
+                1796125848888,
+                1156530176
+              ],
+              [
+                1796125849391,
+                1167261696
+              ],
+              [
+                1796125849890,
+                1177993216
+              ],
+              [
+                1796125850396,
+                1184186368
+              ],
+              [
+                1796125850894,
+                1195769856
+              ],
+              [
+                1796125851394,
+                1161478144
+              ],
+              [
+                1796125851895,
+                1174798336
+              ],
+              [
+                1796125852397,
+                1182302208
+              ],
+              [
+                1796125852899,
+                1189953536
+              ],
+              [
+                1796125853403,
+                1204387840
+              ],
+              [
+                1796125853905,
+                1171963904
+              ],
+              [
+                1796125854406,
+                1179828224
+              ],
+              [
+                1796125854910,
+                1190461440
+              ],
+              [
+                1796125855412,
+                1202012160
+              ],
+              [
+                1796125855912,
+                1210482688
+              ],
+              [
+                1796125856412,
+                1173520384
+              ],
+              [
+                1796125856914,
+                1181138944
+              ],
+              [
+                1796125857414,
+                1189756928
+              ],
+              [
+                1796125857914,
+                1200537600
+              ],
+              [
+                1796125858417,
+                1211236352
+              ],
+              [
+                1796125858919,
+                1170898944
+              ],
+              [
+                1796125859422,
+                1179484160
+              ],
+              [
+                1796125859924,
+                1190215680
+              ],
+              [
+                1796125860429,
+                1200881664
+              ],
+              [
+                1796125860929,
+                1205075968
+              ],
+              [
+                1796125861431,
+                1139015680
+              ],
+              [
+                1796125861934,
+                1149779968
+              ],
+              [
+                1796125862430,
+                1159086080
+              ],
+              [
+                1796125862930,
+                1172013056
+              ],
+              [
+                1796125863432,
+                1177731072
+              ],
+              [
+                1796125863937,
+                1143898112
+              ],
+              [
+                1796125864436,
+                1153630208
+              ],
+              [
+                1796125864938,
+                1164263424
+              ],
+              [
+                1796125865440,
+                1172701184
+              ],
+              [
+                1796125865941,
+                1178238976
+              ],
+              [
+                1796125866443,
+                1145470976
+              ],
+              [
+                1796125866945,
+                1153990656
+              ],
+              [
+                1796125867446,
+                1167261696
+              ],
+              [
+                1796125867946,
+                1173979136
+              ],
+              [
+                1796125868451,
+                1186643968
+              ],
+              [
+                1796125868951,
+                1156825088
+              ],
+              [
+                1796125869453,
+                1167179776
+              ],
+              [
+                1796125869953,
+                1172832256
+              ],
+              [
+                1796125870456,
+                1183694848
+              ],
+              [
+                1796125870961,
+                1198522368
+              ],
+              [
+                1796125871458,
+                1162772480
+              ],
+              [
+                1796125871961,
+                1170423808
+              ],
+              [
+                1796125872465,
+                1178058752
+              ],
+              [
+                1796125872967,
+                1188806656
+              ],
+              [
+                1796125873465,
+                1197424640
+              ],
+              [
+                1796125873977,
+                1202864128
+              ],
+              [
+                1796125874466,
+                1171013632
+              ],
+              [
+                1796125874968,
+                1181663232
+              ],
+              [
+                1796125875469,
+                1192476672
+              ],
+              [
+                1796125875974,
+                1196883968
+              ],
+              [
+                1796125876471,
+                1206648832
+              ],
+              [
+                1796125876972,
+                1171193856
+              ],
+              [
+                1796125877477,
+                1181925376
+              ],
+              [
+                1796125877976,
+                1188446208
+              ],
+              [
+                1796125878480,
+                1196359680
+              ],
+              [
+                1796125878980,
+                1210368000
+              ],
+              [
+                1796125879482,
+                1177042944
+              ],
+              [
+                1796125879985,
+                1183940608
+              ],
+              [
+                1796125880483,
+                1192493056
+              ],
+              [
+                1796125880983,
+                1205452800
+              ],
+              [
+                1796125881486,
+                1216184320
+              ],
+              [
+                1796125881988,
+                1182826496
+              ],
+              [
+                1796125882515,
+                1161199616
+              ],
+              [
+                1796125883094,
+                1152778240
+              ],
+              [
+                1796125883513,
+                1121304576
+              ],
+              [
+                1796125883999,
+                1119043584
+              ],
+              [
+                1796125884494,
+                1080279040
+              ],
+              [
+                1796125885014,
+                1084555264
+              ],
+              [
+                1796125885495,
+                1094877184
+              ],
+              [
+                1796125885999,
+                1109229568
+              ],
+              [
+                1796125886753,
+                1122140160
+              ],
+              [
+                1796125887009,
+                1087750144
+              ],
+              [
+                1796125887512,
+                1100283904
+              ],
+              [
+                1796125888008,
+                1111113728
+              ],
+              [
+                1796125888509,
+                1123418112
+              ],
+              [
+                1796125889010,
+                1132691456
+              ],
+              [
+                1796125889520,
+                1096237056
+              ],
+              [
+                1796125890018,
+                1106837504
+              ],
+              [
+                1796125890518,
+                1113391104
+              ],
+              [
+                1796125891020,
+                1121009664
+              ],
+              [
+                1796125891641,
+                922894336
+              ],
+              [
+                1796125892021,
+                856817664
+              ],
+              [
+                1796125892521,
+                868089856
+              ],
+              [
+                1796125893025,
+                866828288
+              ],
+              [
+                1796125893525,
+                877969408
+              ],
+              [
+                1796125894025,
+                887406592
+              ],
+              [
+                1796125894528,
+                855605248
+              ],
+              [
+                1796125895031,
+                860454912
+              ],
+              [
+                1796125895532,
+                871481344
+              ],
+              [
+                1796125896033,
+                885932032
+              ],
+              [
+                1796125896535,
+                897646592
+              ],
+              [
+                1796125897037,
+                913784832
+              ],
+              [
+                1796125897538,
+                879345664
+              ],
+              [
+                1796125898040,
+                891715584
+              ],
+              [
+                1796125898539,
+                902283264
+              ],
+              [
+                1796125899039,
+                910868480
+              ],
+              [
+                1796125899540,
+                917569536
+              ],
+              [
+                1796125900041,
+                881065984
+              ],
+              [
+                1796125900543,
+                891846656
+              ],
+              [
+                1796125901043,
+                902578176
+              ],
+              [
+                1796125901548,
+                914292736
+              ],
+              [
+                1796125902087,
+                923418624
+              ],
+              [
+                1796125902558,
+                886521856
+              ],
+              [
+                1796125903246,
+                889143296
+              ],
+              [
+                1796125903557,
+                910917632
+              ],
+              [
+                1796125904061,
+                916520960
+              ],
+              [
+                1796125904579,
+                931840000
+              ],
+              [
+                1796125905070,
+                899874816
+              ],
+              [
+                1796125905563,
+                906756096
+              ],
+              [
+                1796125906086,
+                903069696
+              ],
+              [
+                1796125906570,
+                820527104
+              ],
+              [
+                1796125907086,
+                797655040
+              ],
+              [
+                1796125907578,
+                724549632
+              ],
+              [
+                1796125908073,
+                732332032
+              ],
+              [
+                1796125908576,
+                742981632
+              ],
+              [
+                1796125909086,
+                747520000
+              ],
+              [
+                1796125909578,
+                727859200
+              ],
+              [
+                1796125910086,
+                690028544
+              ],
+              [
+                1796125910579,
+                694747136
+              ],
+              [
+                1796125911083,
+                705249280
+              ],
+              [
+                1796125911583,
+                719552512
+              ],
+              [
+                1796125912352,
+                720912384
+              ],
+              [
+                1796125912585,
+                675282944
+              ],
+              [
+                1796125913087,
+                688521216
+              ],
+              [
+                1796125913587,
+                698892288
+              ],
+              [
+                1796125914090,
+                705495040
+              ],
+              [
+                1796125914590,
+                721944576
+              ],
+              [
+                1796125915092,
+                688488448
+              ],
+              [
+                1796125915593,
+                698793984
+              ],
+              [
+                1796125916095,
+                707657728
+              ],
+              [
+                1796125916596,
+                713392128
+              ],
+              [
+                1796125917098,
+                724271104
+              ],
+              [
+                1796125917599,
+                690880512
+              ],
+              [
+                1796125918101,
+                699105280
+              ],
+              [
+                1796125918602,
+                704675840
+              ],
+              [
+                1796125919105,
+                719962112
+              ],
+              [
+                1796125919608,
+                731807744
+              ],
+              [
+                1796125920108,
+                699252736
+              ],
+              [
+                1796125920613,
+                704495616
+              ],
+              [
+                1796125921112,
+                717586432
+              ],
+              [
+                1796125921615,
+                731660288
+              ],
+              [
+                1796125922115,
+                745766912
+              ],
+              [
+                1796125922617,
+                753680384
+              ],
+              [
+                1796125923121,
+                719994880
+              ],
+              [
+                1796125923621,
+                730578944
+              ],
+              [
+                1796125924125,
+                829980672
+              ],
+              [
+                1796125924629,
+                856064000
+              ],
+              [
+                1796125925126,
+                824410112
+              ],
+              [
+                1796125925629,
+                835354624
+              ],
+              [
+                1796125926131,
+                856424448
+              ],
+              [
+                1796125926633,
+                860651520
+              ],
+              [
+                1796125927138,
+                867074048
+              ],
+              [
+                1796125927637,
+                883539968
+              ],
+              [
+                1796125928138,
+                846905344
+              ],
+              [
+                1796125928644,
+                855212032
+              ],
+              [
+                1796125929140,
+                762347520
+              ],
+              [
+                1796125929643,
+                772374528
+              ],
+              [
+                1796125930144,
+                741244928
+              ],
+              [
+                1796125930646,
+                747700224
+              ],
+              [
+                1796125931146,
+                758431744
+              ],
+              [
+                1796125931647,
+                767016960
+              ],
+              [
+                1796125932151,
+                781008896
+              ],
+              [
+                1796125932653,
+                786612224
+              ],
+              [
+                1796125933154,
+                753532928
+              ],
+              [
+                1796125933656,
+                764395520
+              ],
+              [
+                1796125934155,
+                775061504
+              ],
+              [
+                1796125934662,
+                781041664
+              ],
+              [
+                1796125935160,
+                795983872
+              ],
+              [
+                1796125935663,
+                761856000
+              ],
+              [
+                1796125936163,
+                772603904
+              ],
+              [
+                1796125936664,
+                791232512
+              ],
+              [
+                1796125937167,
+                797097984
+              ],
+              [
+                1796125937668,
+                813105152
+              ],
+              [
+                1796125938169,
+                779010048
+              ],
+              [
+                1796125938671,
+                790921216
+              ],
+              [
+                1796125939174,
+                794771456
+              ],
+              [
+                1796125939676,
+                805535744
+              ],
+              [
+                1796125940179,
+                816283648
+              ],
+              [
+                1796125940679,
+                782925824
+              ],
+              [
+                1796125941182,
+                786415616
+              ],
+              [
+                1796125941683,
+                797147136
+              ],
+              [
+                1796125942188,
+                807878656
+              ],
+              [
+                1796125942771,
+                804618240
+              ],
+              [
+                1796125943250,
+                729022464
+              ],
+              [
+                1796125943704,
+                717144064
+              ],
+              [
+                1796125944192,
+                728350720
+              ],
+              [
+                1796125944692,
+                744849408
+              ],
+              [
+                1796125945201,
+                761741312
+              ],
+              [
+                1796125945696,
+                739753984
+              ],
+              [
+                1796125946199,
+                748470272
+              ],
+              [
+                1796125946700,
+                762724352
+              ],
+              [
+                1796125947200,
+                771571712
+              ],
+              [
+                1796125947703,
+                786104320
+              ],
+              [
+                1796125948205,
+                749371392
+              ],
+              [
+                1796125948706,
+                760102912
+              ],
+              [
+                1796125949208,
+                771112960
+              ],
+              [
+                1796125949710,
+                779698176
+              ],
+              [
+                1796125950212,
+                787415040
+              ],
+              [
+                1796125950715,
+                753287168
+              ],
+              [
+                1796125951218,
+                764149760
+              ],
+              [
+                1796125951720,
+                770736128
+              ],
+              [
+                1796125952224,
+                780451840
+              ],
+              [
+                1796125952724,
+                791543808
+              ],
+              [
+                1796125953224,
+                758464512
+              ],
+              [
+                1796125953725,
+                770605056
+              ],
+              [
+                1796125954229,
+                778534912
+              ],
+              [
+                1796125954727,
+                789315584
+              ],
+              [
+                1796125955227,
+                804044800
+              ],
+              [
+                1796125955730,
+                767475712
+              ],
+              [
+                1796125956230,
+                775438336
+              ],
+              [
+                1796125956730,
+                790102016
+              ],
+              [
+                1796125957232,
+                798851072
+              ],
+              [
+                1796125957736,
+                809648128
+              ],
+              [
+                1796125958236,
+                772292608
+              ],
+              [
+                1796125958738,
+                783106048
+              ],
+              [
+                1796125959240,
+                793837568
+              ],
+              [
+                1796125959740,
+                801275904
+              ],
+              [
+                1796125960242,
+                809238528
+              ],
+              [
+                1796125960744,
+                774881280
+              ],
+              [
+                1796125961245,
+                783646720
+              ],
+              [
+                1796125961747,
+                799834112
+              ],
+              [
+                1796125962249,
+                806846464
+              ],
+              [
+                1796125962751,
+                822116352
+              ],
+              [
+                1796125963253,
+                790609920
+              ],
+              [
+                1796125963765,
+                799227904
+              ],
+              [
+                1796125964258,
+                803504128
+              ],
+              [
+                1796125964759,
+                818266112
+              ],
+              [
+                1796125965262,
+                828735488
+              ],
+              [
+                1796125965761,
+                795426816
+              ],
+              [
+                1796125966261,
+                798818304
+              ],
+              [
+                1796125966765,
+                809549824
+              ],
+              [
+                1796125967268,
+                818135040
+              ],
+              [
+                1796125968100,
+                769359872
+              ],
+              [
+                1796125968326,
+                726728704
+              ],
+              [
+                1796125968799,
+                723648512
+              ],
+              [
+                1796125969298,
+                734887936
+              ],
+              [
+                1796125969800,
+                744669184
+              ]
+            ],
+            "availability": "measured"
+          }
+        }
+      ],
+      "trials": [
+        {
+          "index": 1,
+          "generationMs": 222689.23999977112,
+          "samples": 81643800,
+          "sampleRate": 44100,
+          "pcmSha256": "7995a03110e6fed871728305040a8c58a1025c67ead552c33875362dc1a987c6",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 107,
+            "nonemptyChunks": true
+          },
+          "metrics": {
+            "firstPcmMs": 119.57999992370605,
+            "firstSourceChunkCompletedMs": 2201.7699999809265,
+            "audioSeconds": 1851.3333333333333,
+            "realTimeFactor": 0.12028586964337655,
+            "minSamplesPerChunk": 144060,
+            "maxSamplesPerChunk": 937860
+          },
+          "audio": {
+            "sha256": "f25de9e99d5a121d9cda367217f24f1f1108ebb25d07a555cdc8a18b665cd40e",
+            "bytes": 163287644
+          }
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Capability checks run separately before timing. GPU dispatch does not imply GPU-exclusive execution.",
+    "Raw WAV is saved locally; opt-in audio publication is separate from timing and automatic result submission.",
+    "Campaign 2026-12-01T11-48-51-254Z-b094cdf1c8d6; cell 1/1; source 909cd7f61f316380f5cefbcb12dedb9d05448534; fixture it-article-v1 (it, 23584 JavaScript characters, 107 spans); requested n=1; effective n=1; Native arm64 Apple M1 Pro MacBook Pro with 8 CPU cores and 16 GiB RAM on AC power. One route at a time in disposable headed Chrome. Warm v3 samples Chrome process-tree RSS at 500 ms during the excluded full article only; the scored article is unsampled.",
+    "Warm v3 samples 500 ms Chrome process-tree RSS only during the excluded full-article warm-up; the single scored article runs with RSS sampling disabled."
+  ]
+}

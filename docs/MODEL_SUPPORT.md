@@ -351,7 +351,7 @@ Current M1 Pro measurements, per-backend reports and the validation-only WebGPU 
 
 Supported voices: **27**. Bundled voices: **1**. Supported languages: **43**.
 
-The pinned model publishes 27 preset voices, 43 languages and 44 server locale codes. This configuration stages and benchmarks Imogen (English, British female) only. CPU/WASM and WebGPU use the same pinned speaker embedding; the browser benchmark loads Imogen's reference codes and embedding but skips the unused preview clip. See [configuration and asset closure](ZONOS3_MINI.md), the [pinned model card](https://huggingface.co/Zyphra/ZONOS3-Mini/blob/2921b8821772b0bd10a04456863d21abf9d2f283/README.md), and the [pinned upstream browser runtime](https://github.com/Zyphra/ZONOS3-Mini/tree/a50e14117d99181ba7f28047b451ba03ba1a09a9/servers/web).
+The pinned model publishes 27 preset voices, 43 languages and 44 server locale codes. This configuration uses Imogen, the fixed British English conditioning preset. WebGPU results cover 31 localized article editions. CPU/WASM and WebGPU use the same pinned speaker embedding; the browser benchmark loads Imogen's reference codes and embedding but skips the unused preview clip. See [configuration and asset closure](ZONOS3_MINI.md), the [pinned model card](https://huggingface.co/Zyphra/ZONOS3-Mini/blob/2921b8821772b0bd10a04456863d21abf9d2f283/README.md), and the [pinned upstream browser runtime](https://github.com/Zyphra/ZONOS3-Mini/tree/a50e14117d99181ba7f28047b451ba03ba1a09a9/servers/web).
 
 ## sano-robot-mcu
 

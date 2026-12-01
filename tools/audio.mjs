@@ -13,6 +13,9 @@ const promptedLiquidProfiles = new Set([
   'lfm3-omni-2b-gguf', 'lfm3-omni-2b-fusor-q7-cpu',
 ]);
 function audioAttribution(modelId, language, displayName) {
+  if (language !== 'en' && modelId === "zonos3-mini") {
+    return "ZONOS3-Mini by Zyphra. Speech in the article language conditioned on Imogen, the fixed British English preset. Apache-2.0 model and MIT Web runtime.";
+  }
   if (modelId === 'kokoro-82m') {
     const preset = Object.getOwnPropertyDescriptor({"es-ES":"ef_dora","fr":"ff_siwis","hi":"hf_alpha","it":"if_sara","ja":"jf_alpha","pt-BR":"pf_dora","zh-Hans":"zf_xiaobei"}, language)?.value;
     if (preset) return 'AI-generated benchmark narration by hexgrad Kokoro 82M, preset ' + preset + '. Apache-2.0 model.';

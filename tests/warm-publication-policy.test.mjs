@@ -6,6 +6,7 @@ import {join} from 'node:path';
 import test from 'node:test';
 import {renderCampaignOverview} from '../tools/campaign-report.mjs';
 import {getAssetLock} from '../lib/catalog.mjs';
+import {getBenchmarkFixture} from '../lib/benchmark-fixtures.mjs';
 import {pairedWarm} from '../tools/result-selection.mjs';
 import {validateResult} from '../tools/results.mjs';
 import {committedManifest, verifySource} from '../tools/provenance.mjs';
@@ -21,12 +22,18 @@ function oneScoredArticle(source) {
   result.cells[0].trials = [{...result.cells[0].trials.at(-1), index: 1}];
   return result;
 }
-async function scoringRevision(t, parameterEvidence) {
+async function scoringRevision(t, parameterEvidence, {assetLock = getAssetLock(), fixture} = {}) {
   const directory = await mkdtemp(join(tmpdir(), 'tts-warm-provenance-'));
   t.after(() => rm(directory, {recursive: true, force: true}));
   const git = (...args) => execFileSync('git', args, {cwd: directory, encoding: 'utf8'}).trim();
   git('init', '-q');
-  await writeFile(join(directory, 'assets.lock.json'), JSON.stringify(getAssetLock()));
+  await writeFile(join(directory, 'assets.lock.json'), JSON.stringify(assetLock));
+  if (fixture) {
+    await mkdir(join(directory, 'fixtures'));
+    await writeFile(join(directory, 'fixtures/registry.json'), JSON.stringify({fixtures:[fixture]}));
+    await writeFile(join(directory, 'fixtures', fixture.articleFile),
+      await readFile(new URL('../fixtures/' + fixture.articleFile, import.meta.url)));
+  }
   if (parameterEvidence) {
     await mkdir(join(directory, 'lib'));
     await writeFile(join(directory, 'lib/model-parameters.json'), JSON.stringify(parameterEvidence));
@@ -72,6 +79,28 @@ test('Warm v3 verifies scoring revision weights without a model-size exception',
   const firstWeight = getAssetLock().models[model].assets.find(asset => asset.kind === 'model-weights');
   receipt.assets = receipt.assets.filter(asset => asset.id !== firstWeight.id);
   assert.throws(() => verifySource(receipt, registration.directory), /differs from the model weights/);
+});
+
+test('Warm v3 verifies only the scoring revision weights scoped to the article language', async t => {
+  const receipt = oneScoredArticle(await load('2026-11-09t04-55-36-509z-paradee-cpu-warm-244b2a2f'));
+  receipt.protocol.id = 'browser-tts-warm-v3';
+  const oldFixture = receipt.fixture;
+  const fixture = getBenchmarkFixture('fr-article-v1');
+  const assetLock = structuredClone(getAssetLock());
+  const {assets} = assetLock.models[receipt.cells[0].model];
+  const sharedWeight = assets.find(asset => asset.kind === 'model-weights');
+  assets.push({...sharedWeight, id:sharedWeight.id + '-english-only', fixtureLanguages:['en']});
+  const registration = await scoringRevision(t, null, {assetLock, fixture});
+  receipt.source = registration.source;
+  receipt.fixture = fixture;
+  const cache = new Map();
+  assert.doesNotThrow(() => verifySource(receipt, registration.directory, cache));
+
+  receipt.fixture = oldFixture;
+  assert.throws(() => verifySource(receipt, registration.directory, cache), /differs from the model weights/);
+  receipt.fixture = fixture;
+  receipt.assets = receipt.assets.filter(asset => asset.id !== sharedWeight.id);
+  assert.throws(() => verifySource(receipt, registration.directory, cache), /differs from the model weights/);
 });
 
 test('publication validates one full article for an eligible model and preserves the five actual archived trials', async () => {
