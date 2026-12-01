@@ -48,8 +48,8 @@ self.fetch = (input, options) => {
   return nativeFetch(input, options);
 };
 
-async function asset(path) {
-  const response = await fetchModelAsset(modelRoot + path, modelRevision);
+async function asset(path, cacheOptions) {
+  const response = await fetchModelAsset(modelRoot + path, modelRevision, cacheOptions);
   if (!response.ok) throw new Error(`CosyVoice3 asset ${path} returned HTTP ${response.status}`);
   return response;
 }
@@ -90,6 +90,7 @@ async function initialize({backend, probe, probeText, fixtureId = 'english-20k-v
       ...(crossLanguage ? {
         fixtureId,
         fixtureSha256: CROSS_LANGUAGE_ROUTES[language].sha256,
+        assetLoading: 'Fetch pinned graphs and ONNX Runtime WASM from the local benchmark server without CacheStorage writes.',
         llmLanguageControlPrefixIds: [2610, 525, 264, 10950, 17847, 13, 151646],
         llmPrompt: language === 'ja'
           ? 'CosyVoice3 SOS, cross-lingual control prefix, Open JTalk Katakana readings, task token; preset transcript and prompt speech tokens excluded from LLM input'
@@ -114,18 +115,19 @@ async function initialize({backend, probe, probeText, fixtureId = 'english-20k-v
   const prefix = 'ort-wasm-simd-threaded' + (gpu ? '.asyncify' : '');
   ort.env.wasm.wasmPaths = {mjs: ortRoot + prefix + '.mjs', wasm: ortRoot + prefix + '.wasm'};
   const wasmHash = gpu ? 'ca319e9539cd0f1e291cf56074760121eaf39650f5dbf84b6e52c07f4b2944ec' : '4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d';
-  const wasmResponse = await fetchModelAsset(ortRoot + prefix + '.wasm', wasmHash);
+  const cacheOptions = {cacheStorage: !crossLanguage};
+  const wasmResponse = await fetchModelAsset(ortRoot + prefix + '.wasm', wasmHash, cacheOptions);
   ort.env.wasm.wasmBinary = new Uint8Array(await wasmResponse.arrayBuffer());
   if (gpu) ort.env.webgpu.adapter = hardware.adapter;
   engine = {
     ort,
     sessions: {},
-    tokenizer: BpeTokenizer.fromJSON(await (await asset('tokenizer.json')).json()),
-    voice: await (await asset('voice_default.json')).json(),
-    flowNoise: fromHalf(new Uint16Array(await (await asset('flow_noise_f16.bin')).arrayBuffer())),
+    tokenizer: BpeTokenizer.fromJSON(await (await asset('tokenizer.json', cacheOptions)).json()),
+    voice: await (await asset('voice_default.json', cacheOptions)).json(),
+    flowNoise: fromHalf(new Uint16Array(await (await asset('flow_noise_f16.bin', cacheOptions)).arrayBuffer())),
   };
   for (const [stage, file] of Object.entries(graphs)) {
-    const bytes = new Uint8Array(await (await asset('onnx/' + file)).arrayBuffer());
+    const bytes = new Uint8Array(await (await asset('onnx/' + file, cacheOptions)).arrayBuffer());
     try {
       engine.sessions[stage] = await ort.InferenceSession.create(bytes, {
         executionProviders: gpu ? [{name: 'webgpu', storageBufferCacheMode: 'bucket'}, 'wasm'] : ['wasm'],
