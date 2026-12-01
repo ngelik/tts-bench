@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { assetAppliesToFixture } from '../lib/assets.mjs';
 import { SINGLE_REPETITION_WARM_MODEL, requiresSingleWarmRepetition } from '../lib/benchmark-policy.mjs';
 import { validateModelParameterEvidence } from '../lib/model-parameters.mjs';
 import { sha256, WARMUP_MEMORY_PROTOCOL } from './results.mjs';
@@ -76,7 +77,8 @@ function verifySingleWarmSource(result, cwd) {
         !requiresSingleWarmRepetition(validateModelParameterEvidence(parameters[id]).parameterCount))) {
       throw new Error('The recorded scoring revision does not establish more than one billion parameters for ' + id);
     }
-    const weights = registrations?.[id]?.assets?.filter(asset => asset.kind === 'model-weights');
+    const weights = registrations?.[id]?.assets?.filter(asset =>
+      asset.kind === 'model-weights' && assetAppliesToFixture(asset, result.fixture?.language));
     if (!weights?.length || !weights.every(weight => result.assets.some(asset =>
       asset.id === weight.id && asset.bytes === weight.bytes && asset.sha256 === weight.sha256))) {
       throw new Error('One-repetition warm receipt differs from the model weights at its scoring revision: ' + id);
