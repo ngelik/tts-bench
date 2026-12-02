@@ -36,15 +36,18 @@ test('Audio8 requests cover every approved non-English canonical chunk', async (
     assert.equal(backend, 'webgpu');
     const article = await read(`../fixtures/${fixture.articleFile}`);
     const { chunks } = JSON.parse(await read(`../fixtures/${fixture.chunksFile}`));
-    const options = language === 'ar' ? { maxCodePoints: 44 } : undefined;
+    const maxCodePoints = { ar: 44, sv: 74 }[language];
+    const options = maxCodePoints ? { maxCodePoints } : undefined;
     let index = 0;
-    for (const { start, end } of chunks) {
+    for (const { id, start, end } of chunks) {
       assert.equal(start, index);
       const fragments = checkedFragments(article.slice(start, end), options);
       if (language === 'zh-Hans' && start === 0) assert.equal([...fragments[0]].length, 27);
-      if (language === 'ar') {
-        assert.ok(fragments.every(fragment => [...fragment].length <= 44));
-        if (start === 0) assert.equal([...fragments[0]].length, 42);
+      if (maxCodePoints) assert.ok(fragments.every(fragment => [...fragment].length <= maxCodePoints));
+      if (language === 'ar' && id === 0) assert.equal([...fragments[0]].length, 42);
+      if (language === 'sv' && id === 2) {
+        assert.equal([...fragments[0]].length, 74);
+        assert.ok(fragments[1].includes('"Var det varningsklockan?"'));
       }
       index = end;
     }

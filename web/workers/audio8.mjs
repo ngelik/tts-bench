@@ -37,7 +37,7 @@ const LANGUAGE_ROUTES = Object.freeze({
 });
 
 function sentenceFragmentLimit(language) {
-  return language === 'ar' ? 44 : AUDIO8_SENTENCE_FRAGMENT_MAX_CODE_POINTS;
+  return language === 'ar' ? 44 : language === 'sv' ? 74 : AUDIO8_SENTENCE_FRAGMENT_MAX_CODE_POINTS;
 }
 
 function sentenceRequests(text) {
