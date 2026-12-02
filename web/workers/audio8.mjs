@@ -36,11 +36,15 @@ const LANGUAGE_ROUTES = Object.freeze({
   vi: {fixtureId:'vi-article-v1', sha256:'0d0158555d5465e96ebe0ebdc9b1b01dfb1b80042fedee177971bb8a83842cd9'},
 });
 
+function sentenceFragmentLimit(language) {
+  return language === 'ar' ? 44 : AUDIO8_SENTENCE_FRAGMENT_MAX_CODE_POINTS;
+}
+
 function sentenceRequests(text) {
   if (!/[\p{L}\p{N}]/u.test(text)) {
     throw new Error('Audio8 requires spoken text in each canonical span.');
   }
-  return fragmentAudio8TextV1(text);
+  return fragmentAudio8TextV1(text, {maxCodePoints:sentenceFragmentLimit(activeLanguage)});
 }
 
 async function generateSentenceFragmentParts(text, onFirstPcm) {
@@ -90,7 +94,7 @@ async function initialize({backend, probe, probeText, language='en', fixtureId='
     chunking:'One complete source span per reference-free prompt, one full decoder call after EOS.',
     ...(!english ? {fixtureId:route.fixtureId, fixtureSha256:route.sha256,
       frontend:'Audio8 TTS Realistic INT4 tokenizer reference-free text prompt; language inferred from unchanged canonical source text; BCP-47 is fixture provenance only; no language control tokens injected',
-      chunking:`${AUDIO8_SENTENCE_FRAGMENT_PROFILE}; sentence-first exact contiguous source slices; ${AUDIO8_SENTENCE_FRAGMENT_MAX_CODE_POINTS} Unicode code-point soft limit; long sentences split at whitespace outside numeric tokens; indivisible words and numbers stay whole`} : {})};
+      chunking:`${AUDIO8_SENTENCE_FRAGMENT_PROFILE}; sentence-first exact contiguous source slices; ${sentenceFragmentLimit(language)} Unicode code-point soft limit; long sentences split at whitespace outside numeric tokens; indivisible words and numbers stay whole`} : {})};
   let adapter, description;
   if (gpu) {
     const hardware = await requestHardwareWebGpuAdapter(navigator.gpu);
