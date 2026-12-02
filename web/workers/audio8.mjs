@@ -9,9 +9,30 @@ const modelRevision = '04313606782af6b9a1aa93724555bc7b64ba9197';
 const ortRoot = '/runtimes/onnxruntime-web/1.31.1/';
 const sessions = {};
 let ort, tokenizer;
-const voice = 'Reference-free English synthesis';
+const ENGLISH_VOICE = 'Reference-free English synthesis';
 const wasmThreads = 6;
 const precision = 'INT4 slow/fast AR, FP16 codec';
+const ENGLISH_FIXTURE = Object.freeze({fixtureId:'english-20k-v1', sha256:'4cd173ad03d14ba96df6eb1e58b193c0c796032c114cfb954838b5150651eb0b'});
+const LANGUAGE_ROUTES = Object.freeze({
+  'zh-Hans': {fixtureId:'zh-hans-article-v1', sha256:'e3d2cc5e084b4eaca45a17e5856f3eb6b8225a60c31a19395512cb51b3db0336'},
+  ja: {fixtureId:'ja-article-v1', sha256:'288437490ed89136edf80153031e936e6a33aebba80760b2cfb7287fc98504b6'},
+  ko: {fixtureId:'ko-article-v1', sha256:'05840f7eaccf97ddf51d594872319bfa5319b38b4b5bf150439a4ad6b8192528'},
+  de: {fixtureId:'de-article-v1', sha256:'f171154d19dc0598f221e45f15365be632ed8d275eb07822c2134971190d0931'},
+  fr: {fixtureId:'fr-article-v1', sha256:'4383169bb50c860cac854434fde77b93b72bba73443a445d32764cc16688b196'},
+  'es-ES': {fixtureId:'es-es-article-v1', sha256:'8acee2d2fe70fb184d7a3f30e000d4a7cf5a9e09fc7523f32e958e7b1451653e'},
+  it: {fixtureId:'it-article-v1', sha256:'9deb44d6edb942644c0e018446040f24984e2c2a032a9665b3bb4d4bff17023a'},
+  ru: {fixtureId:'ru-article-v1', sha256:'14bd6d91b7738d8f3e275885d235540a362f5bf956294e3dfb779e0f3e5abf2f'},
+  ar: {fixtureId:'ar-article-v1', sha256:'3421fd109af55f52743b89b377a81e55e9ed524bd717f334d81638fc091f94d5'},
+  fi: {fixtureId:'fi-article-v1', sha256:'bf8661127ed5e00abfa8fe6412460928e286e4ec2e00f017d8cd0b899fa81a38'},
+  hi: {fixtureId:'hi-article-v1', sha256:'c580f52a713c3bc5133a0c4e0ec7106623febbc4160944c2168a83964db08128'},
+  id: {fixtureId:'id-article-v1', sha256:'6b60b1842edb093754c1c7182d8f991b57864b230f7024d8d6ac9bfcc967422b'},
+  nl: {fixtureId:'nl-article-v1', sha256:'afbadecd4e0b7db057056fb8f6bb220f51a281a7cd956b9ead633590ea4389d8'},
+  pl: {fixtureId:'pl-article-v1', sha256:'09e2f4876dca3feaf6c40ff9631dcdad383bf359d8d1a004c28510003668631d'},
+  'pt-BR': {fixtureId:'pt-br-article-v1', sha256:'718c92e50ffeb66db7fa088018ff7860c3824348a6db5917be40d6d2cd6eb686'},
+  sv: {fixtureId:'sv-article-v1', sha256:'0f86fe45afaf5e7f7130c8480b402a85a8d97b2beaa85d24b5ccc920265d5179'},
+  tr: {fixtureId:'tr-article-v1', sha256:'95e1958fe7385da7aa79d54c30230518e8be360848f2c824ce7639414ce8f3d3'},
+  vi: {fixtureId:'vi-article-v1', sha256:'0d0158555d5465e96ebe0ebdc9b1b01dfb1b80042fedee177971bb8a83842cd9'},
+});
 async function dispose() {
   for (const [key, session] of Object.entries(sessions)) { await session.release(); delete sessions[key]; }
   tokenizer = null;
@@ -24,17 +45,33 @@ async function loadSession(file, providers) {
     executionProviders:providers, externalData:[{path:external, data:new Uint8Array(await weights.arrayBuffer())}],
   });
 }
-async function initialize({backend, probe, probeText}) {
+async function initialize({backend, probe, probeText, language='en', fixtureId='english-20k-v1', sourceSha256}) {
+  const english = language === 'en';
+  const route = english ? ENGLISH_FIXTURE : LANGUAGE_ROUTES[language];
+  if (!route || fixtureId !== route.fixtureId ||
+      (sourceSha256 !== undefined && sourceSha256 !== route.sha256)) {
+    throw new Error(`Audio8 ${language} requires its canonical registered fixture and source SHA-256.`);
+  }
+  if (!english && backend !== 'webgpu') {
+    const reason = `Audio8 ${language} is available only on WebGPU; CPU was not initialized.`;
+    return {status:'unsupported', reason, backendEffective:'none', voice:'Reference-free synthesis; no preset voice', precision,
+      settings:{language, fixtureId:route.fixtureId, fixtureSha256:route.sha256, executionProviders:[], codecExecutionProviders:[], voiceSelection:'Reference-free; no preset voice',
+        frontend:'Audio8 TTS Realistic INT4 text-only prompt; language inferred from canonical source text; BCP-47 is fixture provenance only; no language control tokens injected'},
+      capability:{gpuDispatchVerified:false, description:reason}};
+  }
   const gpu = backend === 'webgpu';
   const policy = await (await fetchModelAsset(modelRoot + 'provider-policy-v2.json', '340c0a5e706f3029febd1600181a6b7cf88a2fd65fd181d81d7388160ba02b33')).json();
   const providers = policy.autoregressive[backend];
-  const settings = {executionProviders:providers, codecExecutionProviders:policy.codec, providerPolicyVersion:policy.version, language:'en', sampleRate:44100, temperature:0.7, topP:0.9, topK:50,
-    seed:42, wasmThreads, maxFrames:1024, voiceSelection:voice, sampling:'Seeded JS categorical draw with upstream top-p-before-temperature and ten-frame repetition resampling.',
-    chunking:'One complete source span per reference-free prompt, one full decoder call after EOS.'};
+  const selectedVoice = english ? ENGLISH_VOICE : 'Reference-free synthesis; no preset voice';
+  const settings = {executionProviders:providers, codecExecutionProviders:policy.codec, providerPolicyVersion:policy.version, language, sampleRate:44100, temperature:0.7, topP:0.9, topK:50,
+    seed:42, wasmThreads, maxFrames:1024, voiceSelection:selectedVoice, sampling:'Seeded JS categorical draw with upstream top-p-before-temperature and ten-frame repetition resampling.',
+    chunking:'One complete source span per reference-free prompt, one full decoder call after EOS.',
+    ...(!english ? {fixtureId:route.fixtureId, fixtureSha256:route.sha256,
+      frontend:'Audio8 TTS Realistic INT4 tokenizer reference-free text prompt; language inferred from unchanged canonical source text; BCP-47 is fixture provenance only; no language control tokens injected'} : {})};
   let adapter, description;
   if (gpu) {
     const hardware = await requestHardwareWebGpuAdapter(navigator.gpu);
-    if (hardware.reason) return {status:'unsupported', reason:hardware.reason, backendEffective:'none', voice, precision, settings, capability:{gpuDispatchVerified:false, description:hardware.reason}};
+    if (hardware.reason) return {status:'unsupported', reason:hardware.reason, backendEffective:'none', voice:selectedVoice, precision, settings, capability:{gpuDispatchVerified:false, description:hardware.reason}};
     adapter = hardware.adapter; description = hardware.description;
   }
   const bundle = 'ort-wasm-simd-threaded' + (gpu ? '.asyncify' : '');
@@ -69,7 +106,7 @@ async function initialize({backend, probe, probeText}) {
     if (codecDispatches) throw new Error('Audio8 WASM-only codec submitted GPU dispatches');
     if (gpu && !dispatchCount) throw new Error('Audio8 compatibility probe observed zero GPU dispatches');
   }
-  return {status:'measured', backendEffective:gpu ? 'webgpu+wasm' : 'cpu/wasm', voice, precision, settings,
+  return {status:'measured', backendEffective:gpu ? 'webgpu+wasm' : 'cpu/wasm', voice:selectedVoice, precision, settings,
     capability:{gpuDispatchVerified:dispatchCount>0, description:gpu ? `${dispatchCount} autoregressive dispatches in separate capability probe; WASM-only codec (0 dispatches).` : 'Six-thread WebAssembly.'}, ...(gpu ? {gpu:description} : {})};
 }
 // Diagnostic only. Replay the identical GPU-generated codebooks through both
