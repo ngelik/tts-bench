@@ -1,6 +1,7 @@
 import {observeComputeDispatches, requestHardwareWebGpuAdapter} from '../piper/webgpu.mjs';
 import {fetchModelAsset} from '../cache-model-asset.mjs';
 import {promptTokens, generateCodes, decodeCodes} from '../audio8/generation.mjs';
+import {AUDIO8_SENTENCE_FRAGMENT_MAX_CODE_POINTS, AUDIO8_SENTENCE_FRAGMENT_PROFILE, fragmentAudio8TextV1} from '../audio8/sentence-fragments-v1.mjs';
 
 import {pcmSignal, checkSignal} from '../audio8/signal.mjs';
 
@@ -9,6 +10,7 @@ const modelRevision = '04313606782af6b9a1aa93724555bc7b64ba9197';
 const ortRoot = '/runtimes/onnxruntime-web/1.31.1/';
 const sessions = {};
 let ort, tokenizer;
+let activeLanguage = 'en';
 const ENGLISH_VOICE = 'Reference-free English synthesis';
 const wasmThreads = 6;
 const precision = 'INT4 slow/fast AR, FP16 codec';
@@ -33,6 +35,25 @@ const LANGUAGE_ROUTES = Object.freeze({
   tr: {fixtureId:'tr-article-v1', sha256:'95e1958fe7385da7aa79d54c30230518e8be360848f2c824ce7639414ce8f3d3'},
   vi: {fixtureId:'vi-article-v1', sha256:'0d0158555d5465e96ebe0ebdc9b1b01dfb1b80042fedee177971bb8a83842cd9'},
 });
+
+function sentenceRequests(text) {
+  if (!/[\p{L}\p{N}]/u.test(text)) {
+    throw new Error('Audio8 requires spoken text in each canonical span.');
+  }
+  return fragmentAudio8TextV1(text);
+}
+
+async function generateSentenceFragmentParts(text, onFirstPcm) {
+  const parts = [];
+  for (const fragment of sentenceRequests(text)) {
+    const codes = await generateCodes(ort, sessions, promptTokens(tokenizer, fragment));
+    const pcm = await decodeCodes(ort, sessions.decoder, codes);
+    if (!parts.length) onFirstPcm();
+    parts.push(pcm);
+  }
+  return parts;
+}
+
 async function dispose() {
   for (const [key, session] of Object.entries(sessions)) { await session.release(); delete sessions[key]; }
   tokenizer = null;
@@ -52,6 +73,7 @@ async function initialize({backend, probe, probeText, language='en', fixtureId='
       (sourceSha256 !== undefined && sourceSha256 !== route.sha256)) {
     throw new Error(`Audio8 ${language} requires its canonical registered fixture and source SHA-256.`);
   }
+  activeLanguage = language;
   if (!english && backend !== 'webgpu') {
     const reason = `Audio8 ${language} is available only on WebGPU; CPU was not initialized.`;
     return {status:'unsupported', reason, backendEffective:'none', voice:'Reference-free synthesis; no preset voice', precision,
@@ -67,7 +89,8 @@ async function initialize({backend, probe, probeText, language='en', fixtureId='
     seed:42, wasmThreads, maxFrames:1024, voiceSelection:selectedVoice, sampling:'Seeded JS categorical draw with upstream top-p-before-temperature and ten-frame repetition resampling.',
     chunking:'One complete source span per reference-free prompt, one full decoder call after EOS.',
     ...(!english ? {fixtureId:route.fixtureId, fixtureSha256:route.sha256,
-      frontend:'Audio8 TTS Realistic INT4 tokenizer reference-free text prompt; language inferred from unchanged canonical source text; BCP-47 is fixture provenance only; no language control tokens injected'} : {})};
+      frontend:'Audio8 TTS Realistic INT4 tokenizer reference-free text prompt; language inferred from unchanged canonical source text; BCP-47 is fixture provenance only; no language control tokens injected',
+      chunking:`${AUDIO8_SENTENCE_FRAGMENT_PROFILE}; sentence-first exact contiguous source slices; ${AUDIO8_SENTENCE_FRAGMENT_MAX_CODE_POINTS} Unicode code-point soft limit; long sentences split at whitespace outside numeric tokens; indivisible words and numbers stay whole`} : {})};
   let adapter, description;
   if (gpu) {
     const hardware = await requestHardwareWebGpuAdapter(navigator.gpu);
@@ -93,9 +116,11 @@ async function initialize({backend, probe, probeText, language='en', fixtureId='
   sessions.decoder = await loadSession('codec_decoder_fp16', policy.codec);
   let dispatchCount = 0;
   if (probe) {
+    const text = probeText || 'Hello.';
+    const request = english ? text : sentenceRequests(text)[0];
     const observation = gpu ? observeComputeDispatches(self) : null;
     let codes;
-    try { codes = await generateCodes(ort, sessions, promptTokens(tokenizer, probeText || 'Hello.')); }
+    try { codes = await generateCodes(ort, sessions, promptTokens(tokenizer, request)); }
     finally { dispatchCount = observation?.stop() ?? 0; }
     const codecObservation = gpu ? observeComputeDispatches(self) : null;
     let codecDispatches;
@@ -145,10 +170,15 @@ self.onmessage = async ({data}) => {
     else if (data.action === 'generate') {
       const {chunk} = data;
       if (!chunk.text || chunk.end - chunk.start !== chunk.text.length) throw new Error('Invalid Audio8 source span');
-      const codes = await generateCodes(ort, sessions, promptTokens(tokenizer, chunk.text));
-      const pcm = await decodeCodes(ort, sessions.decoder, codes);
-      self.postMessage({id:data.id, event:'first-pcm'});
-      value = {parts:[pcm], sampleRate:44100, completedChunkId:chunk.id};
+      if (activeLanguage === 'en') {
+        const codes = await generateCodes(ort, sessions, promptTokens(tokenizer, chunk.text));
+        const pcm = await decodeCodes(ort, sessions.decoder, codes);
+        self.postMessage({id:data.id, event:'first-pcm'});
+        value = {parts:[pcm], sampleRate:44100, completedChunkId:chunk.id};
+      } else {
+        const parts = await generateSentenceFragmentParts(chunk.text, () => self.postMessage({id:data.id, event:'first-pcm'}));
+        value = {parts, sampleRate:44100, completedChunkId:chunk.id};
+      }
     } else if (data.action === 'dispose') {await dispose(); value = true;}
     else throw new Error('Unknown Audio8 worker request');
     self.postMessage({id:data.id, value}, value?.parts?.map(part=>part.buffer) ?? []);
