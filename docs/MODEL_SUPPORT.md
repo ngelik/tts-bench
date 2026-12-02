@@ -251,7 +251,7 @@ Edge0 lists **23 languages** and supports open-ended voice conditioning. This co
 
 ## Fun-CosyVoice3 0.5B (2512)
 
-The checkpoint supports **9 languages** and open-ended reference voices. The browser export bundles **one English preset**, derived from LibriTTS-R speaker 4446. [Checkpoint, preset and license details](COSYVOICE3.md).
+The checkpoint supports **9 languages** and open-ended reference voices. The browser export bundles **one English preset**, derived from LibriTTS-R speaker 4446. WebGPU results cover eight non-English article editions. [Checkpoint, preset and license details](COSYVOICE3.md).
 
 <a id="ming-3.0-tts-0.5b-gguf"></a>
 

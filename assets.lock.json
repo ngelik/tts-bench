@@ -5025,13 +5025,13 @@
           "it",
           "ru"
         ],
-        "scope": "Upstream multilingual checkpoint with zero-shot voice conditioning; pinned browser export bundles one English preset.",
+        "scope": "Upstream multilingual checkpoint with open-ended voice conditioning. The pinned browser export uses LibriTTS-R speaker 4446.",
         "sources": [
           "https://huggingface.co/danyalmalik/Fun-CosyVoice3-0.5B-ONNX-WebGPU/blob/dcdb9df4bce4a47d318f5f8736de0b080efd944f/README.md",
           "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512/blob/29e01c4e8d000f4bcd70751be16fa94bf3d85a18/README.md",
           "https://github.com/mdanyalmalik/quick-inf/blob/b50b3b8576f486d55fec5c366a0d8305a1fe8c41/src/runtime/speech/speech-engine.ts"
         ],
-        "notes": "English measured using the supplied LibriTTS-R speaker 4446 features. Upstream also lists 18+ Chinese dialects separately from its nine languages. Total possible voices is open-ended."
+        "notes": "WebGPU measures the eight non-English article editions with the pinned English speaker preset. Its speech tokens condition the flow, and the LLM uses the cross-lingual prompt. Upstream lists Chinese dialects separately from its nine languages."
       }
     },
     "audio8-realistic-0.6b-int4": {
