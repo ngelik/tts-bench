@@ -1,5 +1,5 @@
 import {observeComputeDispatches, requestHardwareWebGpuAdapter} from '../piper/webgpu.mjs';
-import {fetchModelAsset} from '../cache-model-asset.mjs';
+import {fetchModelAsset as fetchModelAssetCached} from '../cache-model-asset.mjs';
 import {promptTokens, generateCodes, decodeCodes} from '../audio8/generation.mjs';
 import {AUDIO8_SENTENCE_FRAGMENT_MAX_CODE_POINTS, AUDIO8_SENTENCE_FRAGMENT_PROFILE, fragmentAudio8TextV1} from '../audio8/sentence-fragments-v1.mjs';
 
@@ -14,6 +14,20 @@ let activeLanguage = 'en';
 const ENGLISH_VOICE = 'Reference-free English synthesis';
 const wasmThreads = 6;
 const precision = 'INT4 slow/fast AR, FP16 codec';
+
+function isCacheStorageFailure(error) {
+  return typeof DOMException !== 'undefined' && error instanceof DOMException &&
+    (error.name === 'NetworkError' || error.name === 'QuotaExceededError');
+}
+
+async function fetchModelAsset(input, revision, options) {
+  try {
+    return await fetchModelAssetCached(input, revision, options);
+  } catch (error) {
+    if (options?.cacheStorage === false || !isCacheStorageFailure(error)) throw error;
+    return fetchModelAssetCached(input, revision, {...options, cacheStorage:false});
+  }
+}
 const ENGLISH_FIXTURE = Object.freeze({fixtureId:'english-20k-v1', sha256:'4cd173ad03d14ba96df6eb1e58b193c0c796032c114cfb954838b5150651eb0b'});
 const LANGUAGE_ROUTES = Object.freeze({
   'zh-Hans': {fixtureId:'zh-hans-article-v1', sha256:'e3d2cc5e084b4eaca45a17e5856f3eb6b8225a60c31a19395512cb51b3db0336'},
