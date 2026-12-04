@@ -10,6 +10,12 @@ export class Audio8MissingEosError extends Error {
     this.maxFrames = maxFrames;
   }
 }
+export class Audio8CodecAllocationError extends Error {
+  constructor(message = 'Audio8 codec decoder OrtRun failed with std::bad_alloc', options) {
+    super(message, options);
+    this.name = 'Audio8CodecAllocationError';
+  }
+}
 export function promptTokens(tokenizer, text) {
   const cleaned = text.trim().split(/[\s\u001c-\u001f\u0085]+/u).join(' ');
   if (!cleaned) throw new Error('Audio8 received empty text');
@@ -130,7 +136,14 @@ export async function decodeCodes(ort, decoder, codes) {
   const tensor = new ort.Tensor('int64', codes, [1, 10, codes.length / 10]);
   let decoded;
   try {
-    decoded = await decoder.run({codes:tensor});
+    try {
+      decoded = await decoder.run({codes:tensor});
+    } catch (error) {
+      if (error instanceof Error && error.message === 'failed to call OrtRun(). ERROR_CODE: 6, ERROR_MESSAGE: std::bad_alloc') {
+        throw new Audio8CodecAllocationError(error.message, {cause:error});
+      }
+      throw error;
+    }
     const pcm = Float32Array.from(decoded.audio.data);
     if (pcm.length !== codes.length / 10 * 2048) throw new Error('Audio8 decoder sample count differs from codec frame count');
     return pcm;

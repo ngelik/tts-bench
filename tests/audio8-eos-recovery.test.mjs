@@ -2,23 +2,25 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { runInNewContext } from 'node:vm';
-import { Audio8MissingEosError } from '../web/audio8/generation.mjs';
+import { Audio8CodecAllocationError, Audio8MissingEosError, decodeCodes } from '../web/audio8/generation.mjs';
 import { AUDIO8_SENTENCE_FRAGMENT_MAX_CODE_POINTS, fragmentAudio8TextV1 } from '../web/audio8/sentence-fragments-v1.mjs';
 
 const worker = await readFile(new URL('../web/workers/audio8.mjs', import.meta.url), 'utf8');
 const split = text => fragmentAudio8TextV1(text, {maxCodePoints:Math.floor(Array.from(text).length / 2)});
+const allocationMessage = 'failed to call OrtRun(). ERROR_CODE: 6, ERROR_MESSAGE: std::bad_alloc';
 
-function buildWorker(generateCodes, decodeCodes = async (_, __, codes) => codes) {
+function buildWorker(generateCodes, decode = async (_, __, codes) => codes) {
   return runInNewContext(worker.replace(/^import .*;\n/gmu, '') + `
     activeLanguage = 'ru';
     ({
       recover:(text, span, fragment, consume) => generateCodesWithAdaptiveEosRecovery(
-        text, span, fragment, consume, {generateCalls:0, lastMissingEos:null}),
+        text, span, fragment, consume, {generateCalls:0, lastRecoveryError:null}),
       generate:generateSentenceFragmentParts,
     });
   `, {
-    self:{}, Audio8MissingEosError, AUDIO8_SENTENCE_FRAGMENT_MAX_CODE_POINTS, fragmentAudio8TextV1,
-    promptTokens:(_, text) => text, generateCodes, decodeCodes,
+    self:{}, Audio8CodecAllocationError, Audio8MissingEosError,
+    AUDIO8_SENTENCE_FRAGMENT_MAX_CODE_POINTS, fragmentAudio8TextV1,
+    promptTokens:(_, text) => text, generateCodes, decodeCodes:decode,
   });
 }
 
@@ -104,4 +106,55 @@ test('Audio8 stops after two subdivisions when EOS remains absent', async () => 
   });
   await assert.rejects(recover(parent, 6, 2, () => {}), Audio8MissingEosError);
   assert.deepEqual(attempted, [parent, first, second]);
+});
+
+test('Audio8 classifies the exact decoder allocation error and disposes the input tensor', async () => {
+  let disposals = 0;
+  class Tensor { dispose() { disposals++; } }
+  const allocation = new Error(allocationMessage);
+  const unrelated = new Error('failed to call OrtRun(). ERROR_CODE: 6, ERROR_MESSAGE: invalid input');
+  const invoke = error => decodeCodes({Tensor}, {run:async () => { throw error; }}, new BigInt64Array(10));
+  await assert.rejects(invoke(allocation), error => {
+    assert.ok(error instanceof Audio8CodecAllocationError);
+    assert.equal(error.cause, allocation);
+    return true;
+  });
+  await assert.rejects(invoke(unrelated), error => error === unrelated);
+  assert.equal(disposals, 2);
+});
+
+test('Audio8 decoder recovery reuses the EOS budget and emits only successful PCM in source order', async () => {
+  const whole = 'One deliberately oversized request contains different lexical units and native numbers';
+  const children = split(whole);
+  const firstChildren = split(children[0]);
+  const events = [];
+  const {generate} = buildWorker(async (_, __, text) => {
+    events.push(['ar', text]);
+    if (text === children[0]) throw new Audio8MissingEosError(1024);
+    return text;
+  }, async (_, __, text) => {
+    events.push(['codec', text]);
+    if (text === whole) throw new Audio8CodecAllocationError(allocationMessage);
+    return text;
+  });
+  const output = Array.from(await generate(whole, 6, () => events.push(['first-pcm'])));
+  assert.deepEqual(output, [...firstChildren, ...children.slice(1)]);
+  assert.equal(output.join(''), whole);
+  assert.deepEqual(events.filter(([stage]) => stage === 'ar').map(([,text]) => text),
+    [whole, children[0], ...firstChildren, ...children.slice(1)]);
+  assert.ok(events.findIndex(([stage]) => stage === 'first-pcm') <
+            events.findIndex(([stage,text]) => stage === 'ar' && text === children[1]));
+  assert.equal(events.filter(([stage]) => stage === 'first-pcm').length, 1);
+});
+
+test('Audio8 adds source context to unrelated decoder errors without retrying', async () => {
+  const failure = new Error('invalid tensor shape');
+  let attempts = 0;
+  const {generate} = buildWorker(async (_, __, text) => { attempts++; return text; }, async () => { throw failure; });
+  await assert.rejects(generate('One exact source request.', 6, () => {}), error => {
+    assert.equal(error.cause, failure);
+    assert.match(error.message, /source span 6, fragment 0.*codec decoding failed/u);
+    return true;
+  });
+  assert.equal(attempts, 1);
 });
