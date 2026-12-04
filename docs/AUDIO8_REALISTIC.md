@@ -12,6 +12,8 @@ The English path uses one request per canonical source chunk. The [18 approved n
 
 After staging assets, `node tools/check-audio8-frontend.mjs` compares all 93 canonical prompts against token IDs from Hugging Face's native tokenizer. For reproduction, `python tools/audio8-prompt-oracle.py` regenerates the text-only oracle with `tokenizers==0.22.2`.
 
+The Italian article has one 94-code-point request about the fuel tank that reached the 1,024-frame limit before EOS. The worker splits that exact request at 74 code points, keeps the decimal token `1,8` intact, and records the exception in the Italian receipt. A failed autoregressive request reports the zero-based canonical span and fragment index.
+
 The checkpoint and ONNX export use Apache-2.0. The tokenizer runtime uses Apache-2.0 and ONNX Runtime Web uses MIT. The upstream attribution and implementation changes are retained with the adapter. [Port notices](../web/audio8/NOTICE.md)
 
 ## Decoder placement and waveform verification

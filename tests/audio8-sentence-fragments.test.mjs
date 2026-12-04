@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import { runInNewContext } from 'node:vm';
 import { getBenchmarkFixture } from '../lib/benchmark-fixtures.mjs';
-import { fragmentAudio8TextV1 } from '../web/audio8/sentence-fragments-v1.mjs';
+import { AUDIO8_SENTENCE_FRAGMENT_MAX_CODE_POINTS, fragmentAudio8TextV1 } from '../web/audio8/sentence-fragments-v1.mjs';
 
 const read = path => readFile(new URL(path, import.meta.url), 'utf8');
 const hasSpeech = text => /[\p{L}\p{N}]/u.test(text);
@@ -24,6 +25,14 @@ test('Audio8 limits internal requests while preserving numeric tokens and punctu
 });
 
 test('Audio8 requests cover every approved non-English canonical chunk', async () => {
+  // Exercise the worker's routing policy with the real fragmenter and no inference.
+  const worker = await read('../web/workers/audio8.mjs');
+  const requests = runInNewContext(worker.replace(/^import .*;\n/gmu, '') + `
+    (language, text) => {
+      activeLanguage = language;
+      return sentenceRequests(text);
+    }
+  `, {self:{}, AUDIO8_SENTENCE_FRAGMENT_MAX_CODE_POINTS, fragmentAudio8TextV1});
   const matrix = await read('../docs/campaigns/multilingual-v3/matrix.tsv');
   const [header, ...lines] = matrix.trimEnd().split('\n');
   const columns = header.split('\t');
@@ -41,13 +50,24 @@ test('Audio8 requests cover every approved non-English canonical chunk', async (
     let index = 0;
     for (const { id, start, end } of chunks) {
       assert.equal(start, index);
-      const fragments = checkedFragments(article.slice(start, end), options);
+      const text = article.slice(start, end);
+      const fragments = checkedFragments(text, options);
       if (language === 'zh-Hans' && start === 0) assert.equal([...fragments[0]].length, 27);
       if (maxCodePoints) assert.ok(fragments.every(fragment => [...fragment].length <= maxCodePoints));
       if (language === 'ar' && id === 0) assert.equal([...fragments[0]].length, 42);
       if (language === 'sv' && id === 2) {
         assert.equal([...fragments[0]].length, 74);
         assert.ok(fragments[1].includes('"Var det varningsklockan?"'));
+      }
+      const actual = Array.from(requests(language, text));
+      if (language === 'it' && id === 90) {
+        const split = checkedFragments(fragments[1], {maxCodePoints:74});
+        assert.equal([...fragments[1]].length, 94);
+        assert.deepEqual(split.map(request => [...request].length), [74, 20]);
+        assert.ok(split[0].includes('1,8 milioni'));
+        assert.deepEqual(actual, [fragments[0], ...split, ...fragments.slice(2)]);
+      } else {
+        assert.deepEqual(actual, fragments, `${fixtureId} chunk ${id}`);
       }
       index = end;
     }
