@@ -16,6 +16,8 @@ The Italian article has one 94-code-point request about the fuel tank that reach
 
 Non-English runs record an `audio8-adaptive-eos-v1` recovery policy. When a request reaches its frame limit before EOS, the worker retries with contiguous slices at about half the current character count. The existing fragmenter preserves the text and keeps words and numbers together. The worker allows two levels of subdivision and at most seven generation calls per original request. It emits each decoded slice in order as soon as it is ready. The warm-up and scored article both include the time spent on any recovery attempts.
 
+The `audio8-codec-allocation-recovery-v1` policy uses the same subdivision and call budget when the WASM decoder reports the specific ONNX Runtime allocation error. The worker regenerates each shorter request from its source text and passes that request's complete codebooks to the decoder. Successful audio already emitted for the article stays in order.
+
 The checkpoint and ONNX export use Apache-2.0. The tokenizer runtime uses Apache-2.0 and ONNX Runtime Web uses MIT. The upstream attribution and implementation changes are retained with the adapter. [Port notices](../web/audio8/NOTICE.md)
 
 ## Decoder placement and waveform verification
