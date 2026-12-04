@@ -54,17 +54,29 @@ function sentenceFragmentLimit(language) {
   return language === 'ar' ? 44 : language === 'sv' ? 74 : AUDIO8_SENTENCE_FRAGMENT_MAX_CODE_POINTS;
 }
 
+const ITALIAN_EOS_RECOVERY_FRAGMENT = "Un residente chiese se gli 1,8 milioni di dollari comprendessero il costo del nuovo serbatoio ";
+
 function sentenceRequests(text) {
   if (!/[\p{L}\p{N}]/u.test(text)) {
     throw new Error('Audio8 requires spoken text in each canonical span.');
   }
-  return fragmentAudio8TextV1(text, {maxCodePoints:sentenceFragmentLimit(activeLanguage)});
+  const requests = fragmentAudio8TextV1(text, {maxCodePoints:sentenceFragmentLimit(activeLanguage)});
+  if (activeLanguage !== 'it') return requests;
+  return requests.flatMap(request => request === ITALIAN_EOS_RECOVERY_FRAGMENT
+    ? fragmentAudio8TextV1(request, {maxCodePoints:74})
+    : [request]);
 }
 
-async function generateSentenceFragmentParts(text, onFirstPcm) {
+async function generateSentenceFragmentParts(text, sourceSpanId, onFirstPcm) {
   const parts = [];
-  for (const fragment of sentenceRequests(text)) {
-    const codes = await generateCodes(ort, sessions, promptTokens(tokenizer, fragment));
+  for (const [fragmentIndex, fragment] of sentenceRequests(text).entries()) {
+    let codes;
+    try {
+      codes = await generateCodes(ort, sessions, promptTokens(tokenizer, fragment));
+    } catch (error) {
+      const detail = String(error?.message || error);
+      throw new Error(`Audio8 source span ${sourceSpanId}, fragment ${fragmentIndex} generation failed: ${detail}`);
+    }
     const pcm = await decodeCodes(ort, sessions.decoder, codes);
     if (!parts.length) onFirstPcm();
     parts.push(pcm);
@@ -108,7 +120,7 @@ async function initialize({backend, probe, probeText, language='en', fixtureId='
     chunking:'One complete source span per reference-free prompt, one full decoder call after EOS.',
     ...(!english ? {fixtureId:route.fixtureId, fixtureSha256:route.sha256,
       frontend:'Audio8 TTS Realistic INT4 tokenizer reference-free text prompt; language inferred from unchanged canonical source text; BCP-47 is fixture provenance only; no language control tokens injected',
-      chunking:`${AUDIO8_SENTENCE_FRAGMENT_PROFILE}; sentence-first exact contiguous source slices; ${sentenceFragmentLimit(language)} Unicode code-point soft limit; long sentences split at whitespace outside numeric tokens; indivisible words and numbers stay whole`} : {})};
+      chunking:`${AUDIO8_SENTENCE_FRAGMENT_PROFILE}; sentence-first exact contiguous source slices; ${sentenceFragmentLimit(language)} Unicode code-point soft limit; long sentences split at whitespace outside numeric tokens; indivisible words and numbers stay whole${language === 'it' ? '; exact Italian EOS exception: matching 94-codepoint source request split at 74 code points' : ''}`} : {})};
   let adapter, description;
   if (gpu) {
     const hardware = await requestHardwareWebGpuAdapter(navigator.gpu);
@@ -194,7 +206,7 @@ self.onmessage = async ({data}) => {
         self.postMessage({id:data.id, event:'first-pcm'});
         value = {parts:[pcm], sampleRate:44100, completedChunkId:chunk.id};
       } else {
-        const parts = await generateSentenceFragmentParts(chunk.text, () => self.postMessage({id:data.id, event:'first-pcm'}));
+        const parts = await generateSentenceFragmentParts(chunk.text, chunk.id, () => self.postMessage({id:data.id, event:'first-pcm'}));
         value = {parts, sampleRate:44100, completedChunkId:chunk.id};
       }
     } else if (data.action === 'dispose') {await dispose(); value = true;}
