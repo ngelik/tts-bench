@@ -14,6 +14,8 @@ After staging assets, `node tools/check-audio8-frontend.mjs` compares all 93 can
 
 The Italian article has one 94-code-point request about the fuel tank that reached the 1,024-frame limit before EOS. The worker splits that exact request at 74 code points, keeps the decimal token `1,8` intact, and records the exception in the Italian receipt. A failed autoregressive request reports the zero-based canonical span and fragment index.
 
+Non-English runs record an `audio8-adaptive-eos-v1` recovery policy. When a request reaches its frame limit before EOS, the worker retries with contiguous slices at about half the current character count. The existing fragmenter preserves the text and keeps words and numbers together. The worker allows two levels of subdivision and at most seven generation calls per original request. It emits each decoded slice in order as soon as it is ready. The warm-up and scored article both include the time spent on any recovery attempts.
+
 The checkpoint and ONNX export use Apache-2.0. The tokenizer runtime uses Apache-2.0 and ONNX Runtime Web uses MIT. The upstream attribution and implementation changes are retained with the adapter. [Port notices](../web/audio8/NOTICE.md)
 
 ## Decoder placement and waveform verification
