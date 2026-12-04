@@ -27,7 +27,9 @@ test('Audio8 limits internal requests while preserving numeric tokens and punctu
 test('Audio8 requests cover every approved non-English canonical chunk', async () => {
   // Exercise the worker's routing policy with the real fragmenter and no inference.
   const worker = await read('../web/workers/audio8.mjs');
-  const requests = runInNewContext(worker.replace(/^import .*;\n/gmu, '') + `
+  const workerUrl = new URL('../web/workers/audio8.mjs', import.meta.url);
+  const script = worker.replace(/^import .*;\n/gmu, '').replaceAll('import.meta.url',JSON.stringify(workerUrl.href));
+  const requests = runInNewContext(script + `
     (language, text) => {
       activeLanguage = language;
       return sentenceRequests(text);
