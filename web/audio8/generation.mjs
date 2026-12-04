@@ -1,5 +1,15 @@
 // Audio8 Realistic reference-free synthesis, adapted from Edge0's Apache-2.0
 // processing_arktts.py and onnx_runtime/arktts_runtime/runtime.py. See NOTICE.md.
+
+// Distinguishes strict EOS exhaustion from unrelated inference failures so the
+// worker may apply its bounded, source-preserving request recovery only here.
+export class Audio8MissingEosError extends Error {
+  constructor(maxFrames, message = `Audio8 reached ${maxFrames} codec frames without EOS`, options) {
+    super(message, options);
+    this.name = 'Audio8MissingEosError';
+    this.maxFrames = maxFrames;
+  }
+}
 export function promptTokens(tokenizer, text) {
   const cleaned = text.trim().split(/[\s\u001c-\u001f\u0085]+/u).join(' ');
   if (!cleaned) throw new Error('Audio8 received empty text');
@@ -109,7 +119,7 @@ export async function generateCodes(ort, sessions, tokens) {
       if (i + 1 < maxFrames) state = await slowStep(ort, sessions.slow, [151678 + semantic, ...frame], size + i, slowCache);
     }
   } finally { state?.hidden.dispose(); release(slowCache); release(fastCache); }
-  if (!ended) throw new Error(`Audio8 reached ${maxFrames} codec frames without EOS`);
+  if (!ended) throw new Audio8MissingEosError(maxFrames);
   if (!frames.length) throw new Error('Audio8 produced zero codec frames');
   const codes = new BigInt64Array(10 * frames.length);
   for (let i = 0; i < frames.length; i++) for (let j = 0; j < 10; j++) codes[j * frames.length + i] = BigInt(frames[i][j]);

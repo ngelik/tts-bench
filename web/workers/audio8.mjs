@@ -1,6 +1,6 @@
 import {observeComputeDispatches, requestHardwareWebGpuAdapter} from '../piper/webgpu.mjs';
 import {fetchModelAsset as fetchModelAssetCached} from '../cache-model-asset.mjs';
-import {promptTokens, generateCodes, decodeCodes} from '../audio8/generation.mjs';
+import {Audio8MissingEosError, promptTokens, generateCodes, decodeCodes} from '../audio8/generation.mjs';
 import {AUDIO8_SENTENCE_FRAGMENT_MAX_CODE_POINTS, AUDIO8_SENTENCE_FRAGMENT_PROFILE, fragmentAudio8TextV1} from '../audio8/sentence-fragments-v1.mjs';
 
 import {pcmSignal, checkSignal} from '../audio8/signal.mjs';
@@ -14,6 +14,9 @@ let activeLanguage = 'en';
 const ENGLISH_VOICE = 'Reference-free English synthesis';
 const wasmThreads = 6;
 const precision = 'INT4 slow/fast AR, FP16 codec';
+const AUDIO8_ADAPTIVE_EOS_PROFILE = 'audio8-adaptive-eos-v1; retry only typed missing-EOS failures by exact source-preserving splits at half the current Unicode code-point length; maximum subdivision depth 2; shared budget of at most 7 generateCodes calls per original request across all branches; strict EOS and the 1024-frame cap remain in force';
+const MAX_ADAPTIVE_EOS_DEPTH = 2;
+const MAX_GENERATE_CODE_CALLS_PER_REQUEST = 7;
 
 function isCacheStorageFailure(error) {
   return typeof DOMException !== 'undefined' && error instanceof DOMException &&
@@ -67,19 +70,64 @@ function sentenceRequests(text) {
     : [request]);
 }
 
+function contextualMissingEos(error, sourceSpanId, fragmentIndex, recoveryPath, detail = '') {
+  const path = recoveryPath.length ? `, recovery path ${recoveryPath.join('.')}` : '';
+  const message = `Audio8 source span ${sourceSpanId}, fragment ${fragmentIndex}${path} generation failed: ${error.message}${detail}`;
+  return new Audio8MissingEosError(error.maxFrames, message, {cause:error});
+}
+
+function contextualGenerationError(error, sourceSpanId, fragmentIndex, recoveryPath) {
+  const path = recoveryPath.length ? `, recovery path ${recoveryPath.join('.')}` : '';
+  const detail = String(error?.message || error);
+  return new Error(`Audio8 source span ${sourceSpanId}, fragment ${fragmentIndex}${path} AR generation failed: ${detail}`, {cause:error});
+}
+
+async function generateCodesWithAdaptiveEosRecovery(text, sourceSpanId, fragmentIndex, consumeCodes, budget, depth = 0, recoveryPath = []) {
+  let tokens;
+  try { tokens = promptTokens(tokenizer, text); }
+  catch (error) { throw contextualGenerationError(error, sourceSpanId, fragmentIndex, recoveryPath); }
+  if (budget.generateCalls >= MAX_GENERATE_CODE_CALLS_PER_REQUEST) {
+    if (!budget.lastMissingEos) throw new Error('Audio8 adaptive recovery budget exhausted without a typed EOS failure');
+    throw contextualMissingEos(budget.lastMissingEos, sourceSpanId, fragmentIndex, recoveryPath,
+      `; adaptive generation-call budget ${MAX_GENERATE_CODE_CALLS_PER_REQUEST} exhausted`);
+  }
+  budget.generateCalls += 1;
+  let codes;
+  try {
+    codes = await generateCodes(ort, sessions, tokens);
+  } catch (error) {
+    if (!(error instanceof Audio8MissingEosError)) {
+      throw contextualGenerationError(error, sourceSpanId, fragmentIndex, recoveryPath);
+    }
+    budget.lastMissingEos = error;
+    if (depth >= MAX_ADAPTIVE_EOS_DEPTH) {
+      throw contextualMissingEos(error, sourceSpanId, fragmentIndex, recoveryPath);
+    }
+    const parentCodePoints = Array.from(text).length;
+    const halfCodePointLimit = Math.floor(parentCodePoints / 2);
+    const subdivisions = halfCodePointLimit > 0
+      ? fragmentAudio8TextV1(text, {maxCodePoints:halfCodePointLimit})
+      : [];
+    const progresses = subdivisions.length > 1 && subdivisions.join('') === text &&
+      subdivisions.every(part => Array.from(part).length < parentCodePoints && /[\p{L}\p{N}]/u.test(part));
+    if (!progresses) throw contextualMissingEos(error, sourceSpanId, fragmentIndex, recoveryPath);
+    for (const [childIndex, subdivision] of subdivisions.entries()) {
+      await generateCodesWithAdaptiveEosRecovery(subdivision, sourceSpanId, fragmentIndex,
+        consumeCodes, budget, depth + 1, [...recoveryPath, childIndex]);
+    }
+    return;
+  }
+  await consumeCodes(codes);
+}
+
 async function generateSentenceFragmentParts(text, sourceSpanId, onFirstPcm) {
   const parts = [];
   for (const [fragmentIndex, fragment] of sentenceRequests(text).entries()) {
-    let codes;
-    try {
-      codes = await generateCodes(ort, sessions, promptTokens(tokenizer, fragment));
-    } catch (error) {
-      const detail = String(error?.message || error);
-      throw new Error(`Audio8 source span ${sourceSpanId}, fragment ${fragmentIndex} generation failed: ${detail}`);
-    }
-    const pcm = await decodeCodes(ort, sessions.decoder, codes);
-    if (!parts.length) onFirstPcm();
-    parts.push(pcm);
+    await generateCodesWithAdaptiveEosRecovery(fragment, sourceSpanId, fragmentIndex, async codes => {
+      const pcm = await decodeCodes(ort, sessions.decoder, codes);
+      if (!parts.length) onFirstPcm();
+      parts.push(pcm);
+    }, {generateCalls:0, lastMissingEos:null});
   }
   return parts;
 }
@@ -108,7 +156,8 @@ async function initialize({backend, probe, probeText, language='en', fixtureId='
     const reason = `Audio8 ${language} is available only on WebGPU; CPU was not initialized.`;
     return {status:'unsupported', reason, backendEffective:'none', voice:'Reference-free synthesis; no preset voice', precision,
       settings:{language, fixtureId:route.fixtureId, fixtureSha256:route.sha256, executionProviders:[], codecExecutionProviders:[], voiceSelection:'Reference-free; no preset voice',
-        frontend:'Audio8 TTS Realistic INT4 text-only prompt; language inferred from canonical source text; BCP-47 is fixture provenance only; no language control tokens injected'},
+        frontend:'Audio8 TTS Realistic INT4 text-only prompt; language inferred from canonical source text; BCP-47 is fixture provenance only; no language control tokens injected',
+        eosRecovery:AUDIO8_ADAPTIVE_EOS_PROFILE},
       capability:{gpuDispatchVerified:false, description:reason}};
   }
   const gpu = backend === 'webgpu';
@@ -120,7 +169,7 @@ async function initialize({backend, probe, probeText, language='en', fixtureId='
     chunking:'One complete source span per reference-free prompt, one full decoder call after EOS.',
     ...(!english ? {fixtureId:route.fixtureId, fixtureSha256:route.sha256,
       frontend:'Audio8 TTS Realistic INT4 tokenizer reference-free text prompt; language inferred from unchanged canonical source text; BCP-47 is fixture provenance only; no language control tokens injected',
-      chunking:`${AUDIO8_SENTENCE_FRAGMENT_PROFILE}; sentence-first exact contiguous source slices; ${sentenceFragmentLimit(language)} Unicode code-point soft limit; long sentences split at whitespace outside numeric tokens; indivisible words and numbers stay whole${language === 'it' ? '; exact Italian EOS exception: matching 94-codepoint source request split at 74 code points' : ''}`} : {})};
+      chunking:`${AUDIO8_SENTENCE_FRAGMENT_PROFILE}; sentence-first exact contiguous source slices; ${sentenceFragmentLimit(language)} Unicode code-point soft limit; long sentences split at whitespace outside numeric tokens; indivisible words and numbers stay whole${language === 'it' ? '; exact Italian EOS exception: matching 94-codepoint source request split at 74 code points' : ''}`, eosRecovery:AUDIO8_ADAPTIVE_EOS_PROFILE} : {})};
   let adapter, description;
   if (gpu) {
     const hardware = await requestHardwareWebGpuAdapter(navigator.gpu);
@@ -149,14 +198,22 @@ async function initialize({backend, probe, probeText, language='en', fixtureId='
     const text = probeText || 'Hello.';
     const request = english ? text : sentenceRequests(text)[0];
     const observation = gpu ? observeComputeDispatches(self) : null;
-    let codes;
-    try { codes = await generateCodes(ort, sessions, promptTokens(tokenizer, request)); }
-    finally { dispatchCount = observation?.stop() ?? 0; }
+    const probeCodebooks = [];
+    try {
+      if (english) {
+        probeCodebooks.push(await generateCodes(ort, sessions, promptTokens(tokenizer, request)));
+      } else {
+        await generateCodesWithAdaptiveEosRecovery(request, 'capability-probe', 0,
+          codes => probeCodebooks.push(codes), {generateCalls:0, lastMissingEos:null});
+      }
+    } finally { dispatchCount = observation?.stop() ?? 0; }
     const codecObservation = gpu ? observeComputeDispatches(self) : null;
     let codecDispatches;
     try {
-      const pcm = await decodeCodes(ort, sessions.decoder, codes);
-      checkSignal(pcmSignal(pcm), 44100);
+      for (const codes of probeCodebooks) {
+        const pcm = await decodeCodes(ort, sessions.decoder, codes);
+        checkSignal(pcmSignal(pcm), 44100);
+      }
     } finally { codecDispatches = codecObservation?.stop() ?? 0; }
     if (codecDispatches) throw new Error('Audio8 WASM-only codec submitted GPU dispatches');
     if (gpu && !dispatchCount) throw new Error('Audio8 compatibility probe observed zero GPU dispatches');
