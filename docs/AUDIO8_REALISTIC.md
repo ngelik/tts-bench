@@ -18,6 +18,8 @@ Non-English runs record an `audio8-adaptive-eos-v1` recovery policy. When a requ
 
 The `audio8-codec-allocation-recovery-v1` policy uses the same subdivision and call budget when the WASM decoder reports the specific ONNX Runtime allocation error. The worker regenerates each shorter request from its source text and passes that request's complete codebooks to the decoder. Successful audio already emitted for the article stays in order.
 
+The `audio8-codec-worker-reset-v1` policy first retires the affected decoder after an allocation error and retries the same codebooks in a fresh worker. The new worker uses the same pinned ONNX Runtime Web asyncify binary, FP16 graph, WASM provider and six threads. It stays available after a successful decode. The adapter does at most one fresh-worker retry per codebook sequence and uses source subdivision if the fresh decoder still fails. The capability probe tracks hardware autoregressive and codec GPU dispatches separately. Worker replacement and any retries are included in article timing.
+
 The checkpoint and ONNX export use Apache-2.0. The tokenizer runtime uses Apache-2.0 and ONNX Runtime Web uses MIT. The upstream attribution and implementation changes are retained with the adapter. [Port notices](../web/audio8/NOTICE.md)
 
 ## Decoder placement and waveform verification

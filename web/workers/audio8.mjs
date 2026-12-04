@@ -16,8 +16,12 @@ const wasmThreads = 6;
 const precision = 'INT4 slow/fast AR, FP16 codec';
 const AUDIO8_ADAPTIVE_EOS_PROFILE = 'audio8-adaptive-eos-v1; retry only typed missing-EOS failures by exact source-preserving splits at half the current Unicode code-point length; maximum subdivision depth 2; shared budget of at most 7 generateCodes calls per original request across all branches; strict EOS and the 1024-frame cap remain in force';
 const AUDIO8_CODEC_RECOVERY_PROFILE = 'audio8-codec-allocation-recovery-v1; retry only the typed decoder OrtRun std::bad_alloc failure by discarding its failed output and regenerating exact shorter source slices; shares depth-2 and seven-generateCodes-call budget per original request with EOS recovery; successful decoded PCM is emitted in source order and raw codec frames are never spliced';
+const AUDIO8_CODEC_RESET_PROFILE = 'audio8-codec-worker-reset-v1; keep the integrated WASM decoder for the normal path; on its exact typed allocation failure retire it, initialize an isolated nested decoder with the same pinned ONNX Web 1.31.1 asyncify WASM bytes, FP16 codec graph, WASM provider and six threads, and retry identical codebooks; keep a successful isolated runtime; on a later typed failure retry once in a fresh instance only if no fresh runtime has failed in this original request; max 2 decoder attempts per generated codebook and 14 per original request under the shared 7-generation-call budget; after any fresh runtime fails, terminate it and use bounded exact source subdivision; no raw-frame splicing';
 const MAX_ADAPTIVE_EOS_DEPTH = 2;
 const MAX_GENERATE_CODE_CALLS_PER_REQUEST = 7;
+const MAX_CODEC_DECODE_ATTEMPTS_PER_CODEBOOK = 2;
+let codecWorker = null;
+let codecWorkerSerial = 0;
 
 function isCacheStorageFailure(error) {
   return typeof DOMException !== 'undefined' && error instanceof DOMException &&
@@ -94,16 +98,189 @@ function contextualProcessingError(error, sourceSpanId, fragmentIndex, recoveryP
   return new Error(`Audio8 source span ${sourceSpanId}, fragment ${fragmentIndex}${path} ${phase} failed: ${String(error?.message || error)}`, {cause:error});
 }
 
-async function measuredGenerateCodes(tokens, dispatchCounts) {
-  const observation = dispatchCounts ? observeComputeDispatches(self) : null;
-  try { return await generateCodes(ort, sessions, tokens); }
-  finally { if (observation) dispatchCounts.ar += observation.stop(); }
+function makeCodecRemoteError(remote) {
+  const cause = remote.causeMessage ? new Error(remote.causeMessage) : new Error(remote.message);
+  if (remote.causeName) cause.name = remote.causeName;
+  const error = remote.kind === 'codec-allocation'
+    ? new Audio8CodecAllocationError(remote.message, {cause})
+    : new Error(remote.message, {cause});
+  if (remote.name && !(error instanceof Audio8CodecAllocationError)) error.name = remote.name;
+  error.webgpuDispatches = Number(remote.webgpuDispatches) || 0;
+  return error;
 }
 
-async function measuredDecodeCodes(codes, dispatchCounts) {
-  const observation = dispatchCounts ? observeComputeDispatches(self) : null;
+function createCodecWorker() {
+  const worker = new Worker(new URL('./audio8-codec-decoder.mjs', import.meta.url), {
+    type:'module', name:'Audio8 disposable WASM codec',
+  });
+  const runtime = {worker, pending:new Map(), failed:false};
+  worker.onmessage = ({data}) => {
+    const call = runtime.pending.get(data.id);
+    if (!call) return;
+    runtime.pending.delete(data.id);
+    if (data.error) call.reject(makeCodecRemoteError(data.error));
+    else call.resolve(data.value);
+  };
+  const fail = error => {
+    if (runtime.failed) return;
+    runtime.failed = true;
+    for (const call of runtime.pending.values()) call.reject(error);
+    runtime.pending.clear();
+  };
+  worker.onerror = event => fail(new Error(`Audio8 disposable codec worker failed: ${event?.message || 'unknown worker error'}`));
+  worker.onmessageerror = () => fail(new Error('Audio8 disposable codec worker message could not be deserialized.'));
+  return runtime;
+}
+
+function terminateCodecWorker(runtime = codecWorker) {
+  if (!runtime) return;
+  if (codecWorker === runtime) codecWorker = null;
+  runtime.failed = true;
+  runtime.worker.terminate();
+  for (const call of runtime.pending.values()) call.reject(new Error('Audio8 disposable codec runtime terminated.'));
+  runtime.pending.clear();
+}
+
+function requestCodecWorker(runtime, action, payload = {}) {
+  if (runtime.failed) return Promise.reject(new Error('Audio8 disposable codec runtime is unavailable.'));
+  return new Promise((resolve, reject) => {
+    const id = ++codecWorkerSerial;
+    runtime.pending.set(id, {resolve, reject});
+    try { runtime.worker.postMessage({id, action, ...payload}); }
+    catch (error) { runtime.pending.delete(id); reject(error); }
+  });
+}
+
+async function startCodecWorker() {
+  const runtime = createCodecWorker();
+  try {
+    const profile = await requestCodecWorker(runtime, 'initialize');
+    if (profile.provider !== 'wasm' || profile.modelRevision !== modelRevision ||
+        profile.onnxRuntimeWeb !== '1.31.1' || profile.codecGraph !== 'codec_decoder_fp16' ||
+        profile.wasmThreads !== wasmThreads ||
+        profile.wasmRuntimeSha256 !== 'ca319e9539cd0f1e291cf56074760121eaf39650f5dbf84b6e52c07f4b2944ec') {
+      throw new Error('Audio8 disposable codec worker reported a mismatched runtime or provider pin.');
+    }
+    codecWorker = runtime;
+    return runtime;
+  } catch (error) {
+    terminateCodecWorker(runtime);
+    throw error;
+  }
+}
+
+function recordCodecAttempt(dispatchCounts) {
+  if (dispatchCounts) dispatchCounts.codecDecodeAttempts += 1;
+}
+
+function recordCodecReset(dispatchCounts) {
+  if (dispatchCounts) dispatchCounts.codecRuntimeResets += 1;
+}
+
+async function decodeInIntegratedRuntime(codes, dispatchCounts) {
+  recordCodecAttempt(dispatchCounts);
+  const observation = dispatchCounts?.observeGpu ? observeComputeDispatches(self) : null;
   try { return await decodeCodes(ort, sessions.decoder, codes); }
-  finally { if (observation) dispatchCounts.codec += observation.stop(); }
+  finally {
+    if (observation) dispatchCounts.codecWebGpuDispatches += observation.stop();
+  }
+}
+
+async function decodeInCodecWorker(runtime, codes, dispatchCounts) {
+  recordCodecAttempt(dispatchCounts);
+  try {
+    const result = await requestCodecWorker(runtime, 'decode', {
+      codes,
+      observeGpu:Boolean(dispatchCounts?.observeGpu),
+    });
+    if (dispatchCounts?.observeGpu) dispatchCounts.codecWebGpuDispatches += Number(result.webgpuDispatches) || 0;
+    if (result.provider !== 'wasm') throw new Error('Audio8 disposable codec worker did not use the WASM provider.');
+    if (result.webgpuDispatches) throw new Error('Audio8 WASM-only codec submitted GPU dispatches.');
+    return result.pcm;
+  } catch (error) {
+    if (dispatchCounts?.observeGpu) dispatchCounts.codecWebGpuDispatches += Number(error.webgpuDispatches) || 0;
+    throw error;
+  }
+}
+
+function contextualCodecResetFailure(error, sourceSpanId, fragmentIndex, recoveryPath, detail = '') {
+  const path = recoveryPath.length ? `, recovery path ${recoveryPath.join('.')}` : '';
+  return new Audio8CodecAllocationError(
+    `Audio8 source span ${sourceSpanId}, fragment ${fragmentIndex}${path} codec runtime reset failed: ${error.message}${detail}`,
+    {cause:error},
+  );
+}
+
+async function decodeWithFreshCodecWorker(codes, dispatchCounts, sourceSpanId, fragmentIndex, recoveryPath, budget, previousAttempts) {
+  let runtime;
+  try { runtime = await startCodecWorker(); }
+  catch (error) { throw contextualProcessingError(error, sourceSpanId, fragmentIndex, recoveryPath, 'codec runtime initialization'); }
+  try {
+    return await decodeInCodecWorker(runtime, codes, dispatchCounts);
+  } catch (error) {
+    terminateCodecWorker(runtime);
+    if (!(error instanceof Audio8CodecAllocationError)) {
+      throw contextualProcessingError(error, sourceSpanId, fragmentIndex, recoveryPath, 'codec decoding');
+    }
+    if (budget) budget.codecFreshFailureSeen = true;
+    throw contextualCodecResetFailure(error, sourceSpanId, fragmentIndex, recoveryPath,
+      `; per-codebook decode attempt limit ${MAX_CODEC_DECODE_ATTEMPTS_PER_CODEBOOK} exhausted at attempt ${previousAttempts + 1}`);
+  }
+}
+
+async function measuredDecodeCodes(codes, dispatchCounts, sourceSpanId = 'unknown', fragmentIndex = 0, recoveryPath = [], budget = null) {
+  if (codecWorker) {
+    const current = codecWorker;
+    try { return await decodeInCodecWorker(current, codes, dispatchCounts); }
+    catch (error) {
+      if (!(error instanceof Audio8CodecAllocationError)) {
+        terminateCodecWorker(current);
+        throw contextualProcessingError(error, sourceSpanId, fragmentIndex, recoveryPath, 'codec decoding');
+      }
+      terminateCodecWorker(current);
+      if (budget?.codecFreshFailureSeen) {
+        throw contextualCodecResetFailure(error, sourceSpanId, fragmentIndex, recoveryPath,
+          '; a fresh decoder already failed for this original request; continue with exact source subdivision');
+      }
+      recordCodecReset(dispatchCounts);
+      return decodeWithFreshCodecWorker(codes, dispatchCounts, sourceSpanId, fragmentIndex, recoveryPath, budget, 1);
+    }
+  }
+
+  if (sessions.decoder) {
+    try { return await decodeInIntegratedRuntime(codes, dispatchCounts); }
+    catch (error) {
+      if (!(error instanceof Audio8CodecAllocationError)) {
+        const failedSession = sessions.decoder;
+        delete sessions.decoder;
+        try { await failedSession?.release(); } catch {}
+        throw contextualProcessingError(error, sourceSpanId, fragmentIndex, recoveryPath, 'codec decoding');
+      }
+      const failedSession = sessions.decoder;
+      delete sessions.decoder;
+      try { await failedSession?.release(); } catch {}
+      recordCodecReset(dispatchCounts);
+      return decodeWithFreshCodecWorker(codes, dispatchCounts, sourceSpanId, fragmentIndex, recoveryPath, budget, 1);
+    }
+  }
+
+  if (budget?.codecFreshFailureSeen) recordCodecReset(dispatchCounts);
+  return decodeWithFreshCodecWorker(codes, dispatchCounts, sourceSpanId, fragmentIndex, recoveryPath, budget, 0);
+}
+
+async function measuredGenerateCodes(tokens, dispatchCounts) {
+  const observation = dispatchCounts?.observeGpu ? observeComputeDispatches(self) : null;
+  try { return await generateCodes(ort, sessions, tokens); }
+  finally { if (observation) dispatchCounts.arWebGpuDispatches += observation.stop(); }
+}
+
+function audio8CapabilityReceipt({english, gpu, dispatchCount, codecDispatches, codecDecodeAttempts, codecRuntimeResets}) {
+  if (english) {
+    return {gpuDispatchVerified:dispatchCount>0,
+      description:gpu ? `${dispatchCount} autoregressive dispatches in separate capability probe; WASM-only codec (0 dispatches).` : 'Six-thread WebAssembly.'};
+  }
+  return {gpuDispatchVerified:dispatchCount>0,
+    description:gpu ? `${dispatchCount} autoregressive hardware dispatches; WASM codec observed ${codecDispatches} WebGPU dispatches across ${codecDecodeAttempts} decode attempts and ${codecRuntimeResets} runtime resets.` : 'Six-thread WebAssembly.'};
 }
 
 async function recoverAdaptiveFailure(error, text, sourceSpanId, fragmentIndex, consumeCodes, budget, depth, recoveryPath, dispatchCounts) {
@@ -143,7 +320,7 @@ async function generateCodesWithAdaptiveEosRecovery(text, sourceSpanId, fragment
     await recoverAdaptiveFailure(error, text, sourceSpanId, fragmentIndex, consumeCodes, budget, depth, recoveryPath, dispatchCounts);
     return;
   }
-  try { await consumeCodes(codes); }
+  try { await consumeCodes(codes, {sourceSpanId, fragmentIndex, recoveryPath, budget}); }
   catch (error) {
     if (!(error instanceof Audio8CodecAllocationError)) throw contextualProcessingError(error, sourceSpanId, fragmentIndex, recoveryPath, 'codec decoding');
     await recoverAdaptiveFailure(error, text, sourceSpanId, fragmentIndex, consumeCodes, budget, depth, recoveryPath, dispatchCounts);
@@ -152,17 +329,32 @@ async function generateCodesWithAdaptiveEosRecovery(text, sourceSpanId, fragment
 
 async function generateSentenceFragmentParts(text, sourceSpanId, onFirstPcm) {
   const parts = [];
+  const dispatchEvidence = {
+    observeGpu:false,
+    arWebGpuDispatches:null,
+    codecWebGpuDispatches:null,
+    dispatchCountsObserved:false,
+    codecDecodeAttempts:0,
+    codecRuntimeResets:0,
+  };
   for (const [fragmentIndex, fragment] of sentenceRequests(text).entries()) {
-    await generateCodesWithAdaptiveEosRecovery(fragment, sourceSpanId, fragmentIndex, async codes => {
-      const pcm = await measuredDecodeCodes(codes, null);
+    const recoveryBudget = {generateCalls:0, lastRecoveryError:null, codecFreshFailureSeen:false};
+    await generateCodesWithAdaptiveEosRecovery(fragment, sourceSpanId, fragmentIndex, async (codes, context) => {
+      const pcm = await measuredDecodeCodes(codes, dispatchEvidence, sourceSpanId, fragmentIndex, context.recoveryPath, recoveryBudget);
       if (!parts.length) onFirstPcm();
       parts.push(pcm);
-    }, {generateCalls:0, lastRecoveryError:null});
+    }, recoveryBudget, 0, [], dispatchEvidence);
   }
-  return parts;
+  return {parts, dispatchEvidence};
 }
 
 async function dispose() {
+  const activeCodecWorker = codecWorker;
+  if (activeCodecWorker) {
+    try { await requestCodecWorker(activeCodecWorker, 'dispose'); }
+    catch {}
+    finally { terminateCodecWorker(activeCodecWorker); }
+  }
   for (const [key, session] of Object.entries(sessions)) { await session.release(); delete sessions[key]; }
   tokenizer = null;
 }
@@ -187,7 +379,8 @@ async function initialize({backend, probe, probeText, language='en', fixtureId='
     return {status:'unsupported', reason, backendEffective:'none', voice:'Reference-free synthesis; no preset voice', precision,
       settings:{language, fixtureId:route.fixtureId, fixtureSha256:route.sha256, executionProviders:[], codecExecutionProviders:[], voiceSelection:'Reference-free; no preset voice',
         frontend:'Audio8 TTS Realistic INT4 text-only prompt; language inferred from canonical source text; BCP-47 is fixture provenance only; no language control tokens injected',
-        eosRecovery:AUDIO8_ADAPTIVE_EOS_PROFILE, codecRecovery:AUDIO8_CODEC_RECOVERY_PROFILE},
+        eosRecovery:AUDIO8_ADAPTIVE_EOS_PROFILE, codecRecovery:AUDIO8_CODEC_RECOVERY_PROFILE,
+        codecReset:AUDIO8_CODEC_RESET_PROFILE},
       capability:{gpuDispatchVerified:false, description:reason}};
   }
   const gpu = backend === 'webgpu';
@@ -200,7 +393,7 @@ async function initialize({backend, probe, probeText, language='en', fixtureId='
     ...(!english ? {fixtureId:route.fixtureId, fixtureSha256:route.sha256,
       frontend:'Audio8 TTS Realistic INT4 tokenizer reference-free text prompt; language inferred from unchanged canonical source text; BCP-47 is fixture provenance only; no language control tokens injected',
       chunking:`${AUDIO8_SENTENCE_FRAGMENT_PROFILE}; sentence-first exact contiguous source slices; ${sentenceFragmentLimit(language)} Unicode code-point soft limit; long sentences split at whitespace outside numeric tokens; indivisible words and numbers stay whole${language === 'it' ? '; exact Italian EOS exception: matching 94-codepoint source request split at 74 code points' : ''}`, eosRecovery:AUDIO8_ADAPTIVE_EOS_PROFILE,
-      codecRecovery:AUDIO8_CODEC_RECOVERY_PROFILE} : {})};
+      codecRecovery:AUDIO8_CODEC_RECOVERY_PROFILE, codecReset:AUDIO8_CODEC_RESET_PROFILE} : {})};
   let adapter, description;
   if (gpu) {
     const hardware = await requestHardwareWebGpuAdapter(navigator.gpu);
@@ -224,11 +417,10 @@ async function initialize({backend, probe, probeText, language='en', fixtureId='
   sessions.slow = await loadSession('slow_ar_int4', providers);
   sessions.fast = await loadSession('fast_ar_int4', providers);
   sessions.decoder = await loadSession('codec_decoder_fp16', policy.codec);
-  let dispatchCount = 0;
+  let dispatchCount = 0, codecDispatches = 0, codecDecodeAttempts = 0, codecRuntimeResets = 0;
   if (probe) {
     const text = probeText || 'Hello.';
     const request = english ? text : sentenceRequests(text)[0];
-    let codecDispatches = 0;
     if (english) {
       const observation = gpu ? observeComputeDispatches(self) : null;
       let codes;
@@ -240,19 +432,29 @@ async function initialize({backend, probe, probeText, language='en', fixtureId='
         checkSignal(pcmSignal(pcm), 44100);
       } finally { codecDispatches = codecObservation?.stop() ?? 0; }
     } else {
-      const dispatchCounts = {ar:0, codec:0};
-      await generateCodesWithAdaptiveEosRecovery(request, 'capability-probe', 0, async codes => {
-        const pcm = await measuredDecodeCodes(codes, dispatchCounts);
+      const dispatchCounts = {
+        observeGpu:true,
+        arWebGpuDispatches:0,
+        codecWebGpuDispatches:0,
+        codecDecodeAttempts:0,
+        codecRuntimeResets:0,
+      };
+      const recoveryBudget = {generateCalls:0, lastRecoveryError:null, codecFreshFailureSeen:false};
+      await generateCodesWithAdaptiveEosRecovery(request, 'capability-probe', 0, async (codes, context) => {
+        const pcm = await measuredDecodeCodes(codes, dispatchCounts, 'capability-probe', 0, context.recoveryPath, recoveryBudget);
         checkSignal(pcmSignal(pcm), 44100);
-      }, {generateCalls:0, lastRecoveryError:null}, 0, [], dispatchCounts);
-      dispatchCount = dispatchCounts.ar;
-      codecDispatches = dispatchCounts.codec;
+      }, recoveryBudget, 0, [], dispatchCounts);
+      dispatchCount = dispatchCounts.arWebGpuDispatches;
+      codecDispatches = dispatchCounts.codecWebGpuDispatches;
+      codecDecodeAttempts = dispatchCounts.codecDecodeAttempts;
+      codecRuntimeResets = dispatchCounts.codecRuntimeResets;
     }
     if (codecDispatches) throw new Error('Audio8 WASM-only codec submitted GPU dispatches');
     if (gpu && !dispatchCount) throw new Error('Audio8 compatibility probe observed zero GPU dispatches');
   }
+  const capability = audio8CapabilityReceipt({english, gpu, dispatchCount, codecDispatches, codecDecodeAttempts, codecRuntimeResets});
   return {status:'measured', backendEffective:gpu ? 'webgpu+wasm' : 'cpu/wasm', voice:selectedVoice, precision, settings,
-    capability:{gpuDispatchVerified:dispatchCount>0, description:gpu ? `${dispatchCount} autoregressive dispatches in separate capability probe; WASM-only codec (0 dispatches).` : 'Six-thread WebAssembly.'}, ...(gpu ? {gpu:description} : {})};
+    capability, ...(gpu ? {gpu:description} : {})};
 }
 // Diagnostic only. Replay the identical GPU-generated codebooks through both
 // decoder placements, with counters scoped to each stage and CPU-readable PCM.
@@ -296,8 +498,8 @@ self.onmessage = async ({data}) => {
         self.postMessage({id:data.id, event:'first-pcm'});
         value = {parts:[pcm], sampleRate:44100, completedChunkId:chunk.id};
       } else {
-        const parts = await generateSentenceFragmentParts(chunk.text, chunk.id, () => self.postMessage({id:data.id, event:'first-pcm'}));
-        value = {parts, sampleRate:44100, completedChunkId:chunk.id};
+        const generated = await generateSentenceFragmentParts(chunk.text, chunk.id, () => self.postMessage({id:data.id, event:'first-pcm'}));
+        value = {parts:generated.parts, sampleRate:44100, completedChunkId:chunk.id, codecResetEvidence:generated.dispatchEvidence};
       }
     } else if (data.action === 'dispose') {await dispose(); value = true;}
     else throw new Error('Unknown Audio8 worker request');
