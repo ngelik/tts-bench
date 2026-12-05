@@ -123,6 +123,8 @@ Use the same fixture ID for WebGPU and for any requested cached memory runs. Cam
   process-tree RSS at 500 ms during the excluded full article and measures one
   full scored article with the sampler disabled. The same native receipt holds
   the warm-up memory and the single scored timing, first PCM and audio digest.
+  If the memory samples miss the coverage requirements, the runner saves the
+  warm-up evidence and ends that attempt before the scored article.
   Use the scored article for the 30-second clip. Treat the single result as one
   observation and keep comparisons within its protocol. Skip the separate cached
   memory run for this protocol.

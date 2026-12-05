@@ -68,6 +68,14 @@ test('Audio8 requests cover every approved non-English canonical chunk', async (
         assert.deepEqual(split.map(request => [...request].length), [74, 20]);
         assert.ok(split[0].includes('1,8 milioni'));
         assert.deepEqual(actual, [fragments[0], ...split, ...fragments.slice(2)]);
+      } else if (language === 'ar' && id === 18) {
+        const original = 'وَتِسْعِمِائَةٍ وَأَرْبَعَةٍ وَسَبْعِينَ"،';
+        const replacement = ['وَتِسْعِمِائَةٍ ', 'وَأَرْبَعَةٍ وَسَبْعِينَ"،'];
+        assert.equal(article.split(original).length - 1, 1);
+        assert.equal(fragments[5], original);
+        assert.deepEqual(replacement.map(request => [...request].length), [16, 26]);
+        assert.equal(replacement.join(''), original);
+        assert.deepEqual(actual, [...fragments.slice(0, 5), ...replacement, ...fragments.slice(6)]);
       } else {
         assert.deepEqual(actual, fragments, `${fixtureId} chunk ${id}`);
       }
