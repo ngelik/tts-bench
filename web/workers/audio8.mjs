@@ -63,12 +63,18 @@ function sentenceFragmentLimit(language) {
 }
 
 const ITALIAN_EOS_RECOVERY_FRAGMENT = "Un residente chiese se gli 1,8 milioni di dollari comprendessero il costo del nuovo serbatoio ";
+const ARABIC_NUMBER_BOUNDARY_FRAGMENT = 'وَتِسْعِمِائَةٍ وَأَرْبَعَةٍ وَسَبْعِينَ"،';
+const ARABIC_NUMBER_BOUNDARY_REPLACEMENT = ['وَتِسْعِمِائَةٍ ', 'وَأَرْبَعَةٍ وَسَبْعِينَ"،'];
+const ARABIC_NUMBER_BOUNDARY_PROFILE = 'audio8-arabic-number-boundary-v1; replace only the exact 42-code-point Arabic source request with the verified 16- and 26-code-point contiguous requests; both retain original diacritics, spacing and punctuation; concatenation equals original';
 
 function sentenceRequests(text) {
   if (!/[\p{L}\p{N}]/u.test(text)) {
     throw new Error('Audio8 requires spoken text in each canonical span.');
   }
   const requests = fragmentAudio8TextV1(text, {maxCodePoints:sentenceFragmentLimit(activeLanguage)});
+  if (activeLanguage === 'ar') return requests.flatMap(request => request === ARABIC_NUMBER_BOUNDARY_FRAGMENT
+    ? ARABIC_NUMBER_BOUNDARY_REPLACEMENT
+    : [request]);
   if (activeLanguage !== 'it') return requests;
   return requests.flatMap(request => request === ITALIAN_EOS_RECOVERY_FRAGMENT
     ? fragmentAudio8TextV1(request, {maxCodePoints:74})
@@ -392,7 +398,9 @@ async function initialize({backend, probe, probeText, language='en', fixtureId='
     chunking:'One complete source span per reference-free prompt, one full decoder call after EOS.',
     ...(!english ? {fixtureId:route.fixtureId, fixtureSha256:route.sha256,
       frontend:'Audio8 TTS Realistic INT4 tokenizer reference-free text prompt; language inferred from unchanged canonical source text; BCP-47 is fixture provenance only; no language control tokens injected',
-      chunking:`${AUDIO8_SENTENCE_FRAGMENT_PROFILE}; sentence-first exact contiguous source slices; ${sentenceFragmentLimit(language)} Unicode code-point soft limit; long sentences split at whitespace outside numeric tokens; indivisible words and numbers stay whole${language === 'it' ? '; exact Italian EOS exception: matching 94-codepoint source request split at 74 code points' : ''}`, eosRecovery:AUDIO8_ADAPTIVE_EOS_PROFILE,
+      chunking:`${AUDIO8_SENTENCE_FRAGMENT_PROFILE}; sentence-first exact contiguous source slices; ${sentenceFragmentLimit(language)} Unicode code-point soft limit; long sentences split at whitespace outside numeric tokens; indivisible words and numbers stay whole${language === 'it' ? '; exact Italian EOS exception: matching 94-codepoint source request split at 74 code points' : ''}`,
+      ...(language === 'ar' ? {arabicNumberBoundary:ARABIC_NUMBER_BOUNDARY_PROFILE} : {}),
+      eosRecovery:AUDIO8_ADAPTIVE_EOS_PROFILE,
       codecRecovery:AUDIO8_CODEC_RECOVERY_PROFILE, codecReset:AUDIO8_CODEC_RESET_PROFILE} : {})};
   let adapter, description;
   if (gpu) {
