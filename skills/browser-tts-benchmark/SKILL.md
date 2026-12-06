@@ -125,6 +125,9 @@ Use the same fixture ID for WebGPU and for any requested cached memory runs. Cam
   the warm-up memory and the single scored timing, first PCM and audio digest.
   If the memory samples miss the coverage requirements, the runner saves the
   warm-up evidence and ends that attempt before the scored article.
+  A reference macOS run can select the compiled `lib/darwin-rss-helper.c`
+  sampler with `BROWSER_TTS_DARWIN_RSS_HELPER` and
+  `BROWSER_TTS_DARWIN_RSS_SHA256`. The receipt records the executable hash.
   Use the scored article for the 30-second clip. Treat the single result as one
   observation and keep comparisons within its protocol. Skip the separate cached
   memory run for this protocol.
