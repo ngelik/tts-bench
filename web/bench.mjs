@@ -109,6 +109,10 @@ const FACTORIES = {
   'tiny-voca-french': createTinyVocaFrenchAdapter,
   'tiny-swara': createTinySwaraAdapter,
   'tiny-voca-hindi': createTinyVocaHindiAdapter,
+  'lux-tts-int8': () => createRpcAdapter(new URL('./workers/lux-tts.mjs', import.meta.url), 'LuxTTS'),
+  'tiny-voca-indic-30m': () => createRpcAdapter(
+    new URL('./workers/tiny-voca-indic.mjs', import.meta.url), 'Tiny Voca Indic 30M',
+  ),
   'tiny-voca-ptbr': createTinyVocaPtbrAdapter,
   'tiny-voca-ptpt': createTinyVocaPtptAdapter,
   'tiny-voca-ptbr-kokoro': createTinyVocaPtbrKokoroAdapter,
@@ -348,7 +352,7 @@ export async function initialize({ model = 'phonon', backend = 'cpu', smoke = fa
         (model === 'tiny-voca-es' && fixtureId === 'es-es-article-v1') ||
         (model === 'tiny-voca-fr' && fixtureId === 'fr-article-v1') ||
         (model === 'tiny-swara' && fixtureId === 'bn-article-v1') ||
-        (model === 'tiny-voca-hindi' && fixtureId === 'hi-article-v1') ||
+        (['tiny-voca-hindi', 'tiny-voca-indic-30m'].includes(model) && fixtureId === 'hi-article-v1') ||
         (model === 'tiny-voca-ptbr' && fixtureId === 'pt-br-article-v1') ||
         (model === 'tiny-voca-ptbr-kokoro' && fixtureId === 'pt-br-article-v1') ||
         (model === 'tiny-voca-ptpt' && fixtureId === 'pt-pt-article-v1') ||
@@ -356,7 +360,7 @@ export async function initialize({ model = 'phonon', backend = 'cpu', smoke = fa
         (model === 'tiny-urdu' && fixtureId === 'ur-latn-article-v1') ||
         (model === 'tiny-voca-swahili' && fixtureId === 'sw-article-v1') ||
         (model === 'tiny-voca-sinhala' && fixtureId === 'si-article-v1') ||
-        (['tiny-voca-english', 'wilga-en', 'smollertts', 'pawp-tts-1p5m', 'nano-edge-tts-standalone-v23', 'nano-edge-tts-kokoro-v1', 'paradee-8m-v13-int8', 'sobbie-tts'].includes(model) && fixtureId === 'english-20k-v1') ||
+        (['tiny-voca-english', 'wilga-en', 'smollertts', 'pawp-tts-1p5m', 'nano-edge-tts-standalone-v23', 'nano-edge-tts-kokoro-v1', 'paradee-8m-v13-int8', 'sobbie-tts', 'lux-tts-int8'].includes(model) && fixtureId === 'english-20k-v1') ||
         (model === 'alpa-sanskrit' && fixtureId === 'sa-article-v1') ||
         (model === 'fiato' && fixtureId === 'english-20k-v1') ||
         (model === 'tiny-broca' && fixtureId === 'pt-br-article-v1') ||

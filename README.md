@@ -2478,6 +2478,8 @@ Counts describe the pinned model/catalog, not the number of voices or languages 
 | Nano Edge TTS Standalone 3.27M v2.3 | 28 | 28 | 1 (en) | [Details](docs/MODEL_SUPPORT.md#nano-edge-tts-standalone-v23) |
 | Paradee 8M v1.3 (INT8) | 8 | 8 | 4 (en, hi, fr, es) | [Details](docs/MODEL_SUPPORT.md#paradee-8m-v13-int8) |
 | Nano Edge TTS (Kokoro) | 28 | 28 | 1 (en) | [Details](docs/MODEL_SUPPORT.md#nano-edge-tts-kokoro-v1) |
+| Tiny Voca Indic 30M Q8_0 | 14 | 14 | 14 | [Details](docs/MODEL_SUPPORT.md#tiny-voca-indic-30m) |
+| LuxTTS INT8 / 48 kHz | Unknown | 0 | 1 (en) | [Details](docs/MODEL_SUPPORT.md#lux-tts-int8) |
 
 ### Controlled native comparisons
 
