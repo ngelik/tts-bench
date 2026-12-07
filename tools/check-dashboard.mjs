@@ -576,15 +576,22 @@ try {
   await page.evaluate(() => {window.scrollTo(0,0);document.activeElement?.blur();});
   await page.screenshot({path:`${review}/desktop.png`,fullPage:true});
   await page.locator('#search').fill('KOKORO');
-  assert.equal(await page.locator('#model-rows tr').count(), 1);
-  await page.locator('.model-name').click();
+  const expectedKokoroMatches = expectedResultModels
+    .filter(model => /kokoro/i.test(`${model.name} ${model.id}`))
+    .map(model => model.id).sort();
+  const kokoroMatches = await page.locator('#model-rows tr').evaluateAll(
+    rows => rows.map(row => row.dataset.model).sort(),
+  );
+  assert.deepEqual(kokoroMatches, expectedKokoroMatches);
+  const kokoroButton = page.locator('#model-rows tr[data-model="kokoro-82m"] .model-name');
+  await kokoroButton.click();
   assert.equal(await page.locator('#details').evaluate(d => d.open), true);
   assert.match(await page.locator('#detail-content').innerText(), /Sampled generation peak/);
   assert.ok((await page.locator('#detail-content').innerText()).includes(number(expected.models.find(m=>m.id==='kokoro-82m').memory.webgpu.peakMB)));
   await page.screenshot({path:`${review}/details.png`});
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('#details').evaluate(d => d.open), false);
-  assert.equal(await page.locator('.model-name').evaluate(b => b === document.activeElement), true);
+  assert.equal(await kokoroButton.evaluate(b => b === document.activeElement), true);
   await page.locator('#search').fill('');
   await selectLanguage(page, 'de');
   await page.waitForFunction(() => document.querySelector('#language-de')?.getAttribute('aria-current') === 'page');

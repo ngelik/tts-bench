@@ -203,6 +203,10 @@ Warm and memory tables prefer native receipts that verify the registered model a
 | Tiny Voca DE/EN 4.6M (Voca64) | E14 | 21.49 | [52.09 s (n=3)](results/2026-11-22t07-18-39-233z-tiny-voca-de-en-cpu-warm-f0321520/summary.md) | [17.76 s (n=3)](results/2026-11-22t07-22-17-062z-tiny-voca-de-en-webgpu-warm-94bbf192/summary.md) | Native; matched configuration |
 | Browser Voice English INT6 (Nivedita) | E16 | 2.66 | [92.96 s (n=3)](results/2026-11-25t06-15-45-084z-browser-voice-en-int6-cpu-warm-c5fd3db2/summary.md) | — | Native; independent attempts |
 | Kale TTS 1 Tiny 45.7M (INT8) | E18 | 79.90 | [77.06 s (n=5)](results/2026-12-07t13-58-52-265z-kale-tts-1-tiny-int8-cpu-warm-85556f1c/summary.md) | — | Native; independent attempts |
+| Nano Edge TTS (Kokoro) | E18 | 125.15 | [160.51 s (n=5)](results/2026-12-07t14-28-54-935z-nano-edge-tts-kokoro-v1-cpu-warm-cd28ff37/summary.md) | — | Native; independent attempts |
+| Nano Edge TTS Standalone 3.27M v2.3 | E18 | 17.83 | [39.82 s (n=5)](results/2026-12-07t14-16-14-548z-nano-edge-tts-standalone-v23-cpu-warm-3f6cec60/summary.md) | — | Native; independent attempts |
+| Paradee 8M v1.3 (INT8) | E18 | 8.46 | [82.76 s (n=5)](results/2026-12-07t14-20-29-041z-paradee-8m-v13-int8-cpu-warm-0a53c5f0/summary.md) | — | Native; independent attempts |
+| PAWP-TTS 1.5M English | E18 | 5.29 | [33.57 s (n=5)](results/2026-12-07t14-12-42-295z-pawp-tts-1p5m-cpu-warm-a4fea1ae/summary.md) | — | Native; independent attempts |
 | SmollerTTS 2.81M | E18 | 11.34 | [131.98 s (n=5)](results/2026-12-07t13-45-30-682z-smollertts-cpu-warm-03c0ab83/summary.md) | — | Native; independent attempts |
 | Tiny Voca English 4.54M (oddadmix) | E18 | 21.40 | [56.04 s (n=5)](results/2026-12-07t12-58-01-698z-tiny-voca-english-cpu-warm-e03cae53/summary.md) | — | Native; independent attempts |
 | Wilga English 5.95M | E18 | 24.20 | [165.72 s (n=5)](results/2026-12-07t13-04-06-404z-wilga-en-cpu-warm-01521c67/summary.md) | — | Native; independent attempts |
@@ -2515,6 +2519,10 @@ Only compatible receipts enter these comparisons; source, settings, fixture and 
 
 ![oddadmix-tiny-voca-wilga-english-cpu](comparisons/oddadmix-tiny-voca-wilga-english-cpu/chart.svg)
 
+[pawp-nano-edge-paradee-english-cpu — table and input receipts](comparisons/pawp-nano-edge-paradee-english-cpu/summary.md)
+
+![pawp-nano-edge-paradee-english-cpu](comparisons/pawp-nano-edge-paradee-english-cpu/chart.svg)
+
 [sano-heartnano-f32-m1 — table and input receipts](comparisons/sano-heartnano-f32-m1/summary.md)
 
 ![sano-heartnano-f32-m1](comparisons/sano-heartnano-f32-m1/chart.svg)
@@ -4222,6 +4230,10 @@ Synthetic speech from the actual recorded runs. [Listening instructions and attr
 | 637 · 2026-12-07 | wilga-en/cpu | en / english-20k-v1 | warm / browser-tts-warm-v1 | measured | [Report](results/2026-12-07t13-04-06-404z-wilga-en-cpu-warm-01521c67/summary.md) | [SVG](results/2026-12-07t13-04-06-404z-wilga-en-cpu-warm-01521c67/chart.svg) |
 | 638 · 2026-12-07 | smollertts/cpu | en / english-20k-v1 | warm / browser-tts-warm-v1 | measured | [Report](results/2026-12-07t13-45-30-682z-smollertts-cpu-warm-03c0ab83/summary.md) | [SVG](results/2026-12-07t13-45-30-682z-smollertts-cpu-warm-03c0ab83/chart.svg) |
 | 639 · 2026-12-07 | kale-tts-1-tiny-int8/cpu | en / english-20k-v1 | warm / browser-tts-warm-v1 | measured | [Report](results/2026-12-07t13-58-52-265z-kale-tts-1-tiny-int8-cpu-warm-85556f1c/summary.md) | [SVG](results/2026-12-07t13-58-52-265z-kale-tts-1-tiny-int8-cpu-warm-85556f1c/chart.svg) |
+| 640 · 2026-12-07 | pawp-tts-1p5m/cpu | en / english-20k-v1 | warm / browser-tts-warm-v1 | measured | [Report](results/2026-12-07t14-12-42-295z-pawp-tts-1p5m-cpu-warm-a4fea1ae/summary.md) | [SVG](results/2026-12-07t14-12-42-295z-pawp-tts-1p5m-cpu-warm-a4fea1ae/chart.svg) |
+| 641 · 2026-12-07 | nano-edge-tts-standalone-v23/cpu | en / english-20k-v1 | warm / browser-tts-warm-v1 | measured | [Report](results/2026-12-07t14-16-14-548z-nano-edge-tts-standalone-v23-cpu-warm-3f6cec60/summary.md) | [SVG](results/2026-12-07t14-16-14-548z-nano-edge-tts-standalone-v23-cpu-warm-3f6cec60/chart.svg) |
+| 642 · 2026-12-07 | paradee-8m-v13-int8/cpu | en / english-20k-v1 | warm / browser-tts-warm-v1 | measured | [Report](results/2026-12-07t14-20-29-041z-paradee-8m-v13-int8-cpu-warm-0a53c5f0/summary.md) | [SVG](results/2026-12-07t14-20-29-041z-paradee-8m-v13-int8-cpu-warm-0a53c5f0/chart.svg) |
+| 643 · 2026-12-07 | nano-edge-tts-kokoro-v1/cpu | en / english-20k-v1 | warm / browser-tts-warm-v1 | measured | [Report](results/2026-12-07t14-28-54-935z-nano-edge-tts-kokoro-v1-cpu-warm-cd28ff37/summary.md) | [SVG](results/2026-12-07t14-28-54-935z-nano-edge-tts-kokoro-v1-cpu-warm-cd28ff37/chart.svg) |
 
 </details>
 
