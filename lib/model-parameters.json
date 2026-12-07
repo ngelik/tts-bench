@@ -466,5 +466,18 @@
     "parameterCountSource": "https://huggingface.co/lion-ai/wilga/blob/21dc156d4550354d88b2d47da02da6f18b86a87c/en/model.onnx",
     "scope": "The publisher reports approximately 5.95M inference parameters per language. The lower bound sums 180 named FP32 weight and bias initializers (187,659 values) and the 94 MatMul, Conv and ConvTranspose kernel initializers (5,764,448 values). It excludes the 12 harmonic-phase values.",
     "upstreamModelCard": "https://huggingface.co/lion-ai/wilga/blob/21dc156d4550354d88b2d47da02da6f18b86a87c/README.md"
+  },
+  "smollertts": {
+    "parameterCount": 2808792,
+    "countKind": "exact",
+    "parameterCountSource": "https://huggingface.co/dunli5107/SmollerTTS/blob/c046ac7b52d71e28c56510b70a811e62e9b4363d/README.md",
+    "scope": "Publisher reports the total including the speech model and waveform decoder."
+  },
+  "kale-tts-1-tiny-int8": {
+    "parameterCount": 1174550,
+    "countKind": "lower-bound",
+    "parameterCountSource": "https://huggingface.co/KaleComputer/kale-tts-1-tiny/blob/ceb608294c99428dafb093b4a12613415b215720/kale-tts-1-tiny.onnx",
+    "upstreamModelCard": "https://huggingface.co/KaleComputer/kale-tts-1-tiny/blob/ceb608294c99428dafb093b4a12613415b215720/README.md",
+    "scope": "The publisher reports approximately 45.7M parameters. The ONNX lower bound counts 47 explicitly named weight initializers by shape, excluding unnamed and quantized initializers."
   }
 }

@@ -1082,3 +1082,15 @@ The English graph has eight embedded voices. The benchmark selects assistant voi
 ### Wilga English 5.95M
 
 Wilga 0.3.0 ships separate English and Polish graphs. The English graph has three voices and the benchmark uses its default, `emma`. The Polish graph has seven voices. This profile uses the publisher's English WASM phonemizer, browser sentence handling and peak limiter. Inference uses one WASM thread, speed 1, neutral expression and the benchmark's local ONNX Runtime Web 1.23.2. First PCM is measured when the worker receives the first complete graph waveform. [English configuration](https://huggingface.co/lion-ai/wilga/blob/21dc156d4550354d88b2d47da02da6f18b86a87c/en/config.json) · [Browser implementation](https://huggingface.co/lion-ai/wilga/blob/21dc156d4550354d88b2d47da02da6f18b86a87c/web/wilga.js)
+
+<a id="smollertts"></a>
+
+### SmollerTTS 2.81M
+
+The pinned English release has one LJSpeech voice. The benchmark uses the official v27 frontend and lexicon, Natural delivery settings and the three FP32 ONNX graphs at 22.05 kHz. ONNX Runtime Web uses one WASM thread and disables graph optimizations as required for arithmetic parity. The benchmark calls the official engine directly so every article generates fresh audio. [Model card](https://huggingface.co/dunli5107/SmollerTTS/blob/c046ac7b52d71e28c56510b70a811e62e9b4363d/README.md)
+
+<a id="kale-tts-1-tiny-int8"></a>
+
+### Kale TTS 1 Tiny 45.7M (INT8)
+
+The pinned English release lists ten synthetic voices. This profile stages Kenzie (s057b), the official US English frontend and the Ettin tokenizer. The CPU export combines INT8 and FP16 weights with FP32 timing and runs on one ONNX Runtime Web WASM thread. The matched Kale adapter uses a 120 ms pause after each internal utterance. [Model card](https://huggingface.co/KaleComputer/kale-tts-1-tiny/blob/ceb608294c99428dafb093b4a12613415b215720/README.md)

@@ -20449,6 +20449,485 @@
         }
       ],
       "g2pModelCardRevision": "596e9b915f2973ac476a32b4c8558c6544eb53db"
+    },
+    "smollertts": {
+      "displayName": "SmollerTTS 2.81M",
+      "modelRevision": "c046ac7b52d71e28c56510b70a811e62e9b4363d",
+      "runtime": {
+        "package": "onnxruntime-web",
+        "version": "1.31.1",
+        "license": "MIT",
+        "files": []
+      },
+      "assets": [
+        {
+          "id": "smollertts-hifigan-license",
+          "target": "models/smollertts/c046ac7b52d71e28c56510b70a811e62e9b4363d/HIFIGAN-LICENSE",
+          "url": "https://huggingface.co/dunli5107/SmollerTTS/resolve/c046ac7b52d71e28c56510b70a811e62e9b4363d/HIFIGAN-LICENSE",
+          "bytes": 1067,
+          "sha256": "5eec017ce442989e01a46cd9cd6aeb13cd0aa3b3943f681577bda00475afaa23",
+          "kind": "license"
+        },
+        {
+          "id": "smollertts-license",
+          "target": "models/smollertts/c046ac7b52d71e28c56510b70a811e62e9b4363d/LICENSE",
+          "url": "https://huggingface.co/dunli5107/SmollerTTS/resolve/c046ac7b52d71e28c56510b70a811e62e9b4363d/LICENSE",
+          "bytes": 1068,
+          "sha256": "612548d433aca55a5a7a3d8045b391546d9e91ed54a0fcce13405765a60bc351",
+          "kind": "license"
+        },
+        {
+          "id": "smollertts-onnxruntime-license",
+          "target": "models/smollertts/c046ac7b52d71e28c56510b70a811e62e9b4363d/ONNXRUNTIME-LICENSE",
+          "url": "https://huggingface.co/dunli5107/SmollerTTS/resolve/c046ac7b52d71e28c56510b70a811e62e9b4363d/ONNXRUNTIME-LICENSE",
+          "bytes": 1073,
+          "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+          "kind": "license"
+        },
+        {
+          "id": "smollertts-phonemize-license",
+          "target": "models/smollertts/c046ac7b52d71e28c56510b70a811e62e9b4363d/PHONEMIZE-LICENSE",
+          "url": "https://huggingface.co/dunli5107/SmollerTTS/resolve/c046ac7b52d71e28c56510b70a811e62e9b4363d/PHONEMIZE-LICENSE",
+          "bytes": 1061,
+          "sha256": "5162b31ceb965e5a5fb2e144dd968790279f927cd4fdf3c2512d1f814f16d84b",
+          "kind": "license"
+        },
+        {
+          "id": "smollertts-readme.md",
+          "target": "models/smollertts/c046ac7b52d71e28c56510b70a811e62e9b4363d/README.md",
+          "url": "https://huggingface.co/dunli5107/SmollerTTS/resolve/c046ac7b52d71e28c56510b70a811e62e9b4363d/README.md",
+          "bytes": 7998,
+          "sha256": "304ebe8d760cdb8ee1253b3fdb52c530353fa4a1a1271155e01d78e363cca511",
+          "kind": "provenance"
+        },
+        {
+          "id": "smollertts-sha256sums",
+          "target": "models/smollertts/c046ac7b52d71e28c56510b70a811e62e9b4363d/SHA256SUMS",
+          "url": "https://huggingface.co/dunli5107/SmollerTTS/resolve/c046ac7b52d71e28c56510b70a811e62e9b4363d/SHA256SUMS",
+          "bytes": 2634,
+          "sha256": "710361e74b4886bb5976aab39052592ae6a4cb271d2f49c6a7b94e905d967a04",
+          "kind": "provenance"
+        },
+        {
+          "id": "smollertts-third_party.md",
+          "target": "models/smollertts/c046ac7b52d71e28c56510b70a811e62e9b4363d/THIRD_PARTY.md",
+          "url": "https://huggingface.co/dunli5107/SmollerTTS/resolve/c046ac7b52d71e28c56510b70a811e62e9b4363d/THIRD_PARTY.md",
+          "bytes": 1375,
+          "sha256": "6a9d035e12d431f43feb09da4b46bae71acbc938a8be6a443292e3631e9f0db3",
+          "kind": "license"
+        },
+        {
+          "id": "smollertts-to-words-license",
+          "target": "models/smollertts/c046ac7b52d71e28c56510b70a811e62e9b4363d/TO-WORDS-LICENSE",
+          "url": "https://huggingface.co/dunli5107/SmollerTTS/resolve/c046ac7b52d71e28c56510b70a811e62e9b4363d/TO-WORDS-LICENSE",
+          "bytes": 1072,
+          "sha256": "b4d406ca7d8cd6489bed8db86c9988b78dae6f4ab1b0ca90c9a7c7de62505b37",
+          "kind": "license"
+        },
+        {
+          "id": "smollertts-assets.json",
+          "target": "models/smollertts/c046ac7b52d71e28c56510b70a811e62e9b4363d/assets.json",
+          "url": "https://huggingface.co/dunli5107/SmollerTTS/resolve/c046ac7b52d71e28c56510b70a811e62e9b4363d/assets.json",
+          "bytes": 2793,
+          "sha256": "440c227de6d9f635f726eae057b4b956a29c0f20ee26bafeb5ae9a21b01d5ca7",
+          "kind": "model-support"
+        },
+        {
+          "id": "smollertts-audio.mjs",
+          "target": "models/smollertts/c046ac7b52d71e28c56510b70a811e62e9b4363d/audio.mjs",
+          "url": "https://huggingface.co/dunli5107/SmollerTTS/resolve/c046ac7b52d71e28c56510b70a811e62e9b4363d/audio.mjs",
+          "bytes": 2038,
+          "sha256": "98a8c416d21ee9f06d49078d3e88321865cb2d7a0414b7f4b48fb69a7cddd600",
+          "kind": "model-support"
+        },
+        {
+          "id": "smollertts-controls-v19.mjs",
+          "target": "models/smollertts/c046ac7b52d71e28c56510b70a811e62e9b4363d/controls-v19.mjs",
+          "url": "https://huggingface.co/dunli5107/SmollerTTS/resolve/c046ac7b52d71e28c56510b70a811e62e9b4363d/controls-v19.mjs",
+          "bytes": 2218,
+          "sha256": "b0a26b734d8e54805db73859af286b1eae2baf4ae94029366603441ab3b53837",
+          "kind": "model-support"
+        },
+        {
+          "id": "smollertts-en.lex",
+          "target": "models/smollertts/c046ac7b52d71e28c56510b70a811e62e9b4363d/en.lex",
+          "url": "https://huggingface.co/dunli5107/SmollerTTS/resolve/c046ac7b52d71e28c56510b70a811e62e9b4363d/en.lex",
+          "bytes": 1796819,
+          "sha256": "5af81452f8fad10e1d13d9c58d0a5d07ab8eaff678f68b078d8e11ce00405a4b",
+          "kind": "model-support"
+        },
+        {
+          "id": "smollertts-encoder.onnx",
+          "target": "models/smollertts/c046ac7b52d71e28c56510b70a811e62e9b4363d/encoder.onnx",
+          "url": "https://huggingface.co/dunli5107/SmollerTTS/resolve/c046ac7b52d71e28c56510b70a811e62e9b4363d/encoder.onnx",
+          "bytes": 5002113,
+          "sha256": "0872d67a5ebb0e3fb64e225f0c551c7f41dae65d5b97c1e7814da21163e40a22",
+          "kind": "model-weights"
+        },
+        {
+          "id": "smollertts-engine.mjs",
+          "target": "models/smollertts/c046ac7b52d71e28c56510b70a811e62e9b4363d/engine.mjs",
+          "url": "https://huggingface.co/dunli5107/SmollerTTS/resolve/c046ac7b52d71e28c56510b70a811e62e9b4363d/engine.mjs",
+          "bytes": 3721,
+          "sha256": "0d8208db83ede119f4c422f3a496a39df85b94bfadd1273e8b81a9beff04a3d6",
+          "kind": "model-support"
+        },
+        {
+          "id": "smollertts-frames.onnx",
+          "target": "models/smollertts/c046ac7b52d71e28c56510b70a811e62e9b4363d/frames.onnx",
+          "url": "https://huggingface.co/dunli5107/SmollerTTS/resolve/c046ac7b52d71e28c56510b70a811e62e9b4363d/frames.onnx",
+          "bytes": 2592343,
+          "sha256": "7177cd29420ca1a65aa30bc79f33cd11f5ca26b96a6d0052fc80b961bc01784b",
+          "kind": "model-weights"
+        },
+        {
+          "id": "smollertts-frontend-v27.bundle.mjs",
+          "target": "models/smollertts/c046ac7b52d71e28c56510b70a811e62e9b4363d/frontend-v27.bundle.mjs",
+          "url": "https://huggingface.co/dunli5107/SmollerTTS/resolve/c046ac7b52d71e28c56510b70a811e62e9b4363d/frontend-v27.bundle.mjs",
+          "bytes": 2065502,
+          "sha256": "923e307f5ab200bd178ffdae44f5f49699667130952dcf68f8bdb763a62ed0b3",
+          "kind": "model-support"
+        },
+        {
+          "id": "smollertts-frontend.json",
+          "target": "models/smollertts/c046ac7b52d71e28c56510b70a811e62e9b4363d/frontend.json",
+          "url": "https://huggingface.co/dunli5107/SmollerTTS/resolve/c046ac7b52d71e28c56510b70a811e62e9b4363d/frontend.json",
+          "bytes": 1248,
+          "sha256": "f9e0294b1589fa16c978cc3d67d6ae39a7e10fa8438c54bff14432fa94ed51ef",
+          "kind": "model-support"
+        },
+        {
+          "id": "smollertts-lexicon.mjs",
+          "target": "models/smollertts/c046ac7b52d71e28c56510b70a811e62e9b4363d/lexicon.mjs",
+          "url": "https://huggingface.co/dunli5107/SmollerTTS/resolve/c046ac7b52d71e28c56510b70a811e62e9b4363d/lexicon.mjs",
+          "bytes": 1837,
+          "sha256": "955490d6418fe8c3a050da9b66501990be6a92c1ba39256112a0bc78506cffe7",
+          "kind": "model-support"
+        },
+        {
+          "id": "smollertts-model.json",
+          "target": "models/smollertts/c046ac7b52d71e28c56510b70a811e62e9b4363d/model.json",
+          "url": "https://huggingface.co/dunli5107/SmollerTTS/resolve/c046ac7b52d71e28c56510b70a811e62e9b4363d/model.json",
+          "bytes": 1547,
+          "sha256": "f8e4dd73f5d548ab7cf1c71389b85e376a46d594d3cdeb5a915f049fce6a1360",
+          "kind": "model-support"
+        },
+        {
+          "id": "smollertts-ort-ort-wasm-simd-threaded.mjs",
+          "target": "models/smollertts/c046ac7b52d71e28c56510b70a811e62e9b4363d/ort/ort-wasm-simd-threaded.mjs",
+          "url": "https://huggingface.co/dunli5107/SmollerTTS/resolve/c046ac7b52d71e28c56510b70a811e62e9b4363d/ort/ort-wasm-simd-threaded.mjs",
+          "bytes": 24738,
+          "sha256": "30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3",
+          "kind": "runtime"
+        },
+        {
+          "id": "smollertts-ort-ort-wasm-simd-threaded.wasm",
+          "target": "models/smollertts/c046ac7b52d71e28c56510b70a811e62e9b4363d/ort/ort-wasm-simd-threaded.wasm",
+          "url": "https://huggingface.co/dunli5107/SmollerTTS/resolve/c046ac7b52d71e28c56510b70a811e62e9b4363d/ort/ort-wasm-simd-threaded.wasm",
+          "bytes": 14848852,
+          "sha256": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d",
+          "kind": "runtime"
+        },
+        {
+          "id": "smollertts-ort-ort.wasm.min.mjs",
+          "target": "models/smollertts/c046ac7b52d71e28c56510b70a811e62e9b4363d/ort/ort.wasm.min.mjs",
+          "url": "https://huggingface.co/dunli5107/SmollerTTS/resolve/c046ac7b52d71e28c56510b70a811e62e9b4363d/ort/ort.wasm.min.mjs",
+          "bytes": 53725,
+          "sha256": "c21d9c326d453a4a61398270c804d5979e118540597cb0c07f7b3d64e6098234",
+          "kind": "runtime"
+        },
+        {
+          "id": "smollertts-punctuation.mjs",
+          "target": "models/smollertts/c046ac7b52d71e28c56510b70a811e62e9b4363d/punctuation.mjs",
+          "url": "https://huggingface.co/dunli5107/SmollerTTS/resolve/c046ac7b52d71e28c56510b70a811e62e9b4363d/punctuation.mjs",
+          "bytes": 2079,
+          "sha256": "cf95560d884f90345ceb696f6ca390b71cfe552687277e6ae80d45763619a7de",
+          "kind": "model-support"
+        },
+        {
+          "id": "smollertts-vocoder.onnx",
+          "target": "models/smollertts/c046ac7b52d71e28c56510b70a811e62e9b4363d/vocoder.onnx",
+          "url": "https://huggingface.co/dunli5107/SmollerTTS/resolve/c046ac7b52d71e28c56510b70a811e62e9b4363d/vocoder.onnx",
+          "bytes": 3743259,
+          "sha256": "fad5accf376f23db956395fee1523f9cf1ffd99d53b5b0dbc4666d3f1b9ae743",
+          "kind": "model-weights"
+        },
+        {
+          "id": "smollertts-worker.mjs",
+          "target": "models/smollertts/c046ac7b52d71e28c56510b70a811e62e9b4363d/worker.mjs",
+          "url": "https://huggingface.co/dunli5107/SmollerTTS/resolve/c046ac7b52d71e28c56510b70a811e62e9b4363d/worker.mjs",
+          "bytes": 4799,
+          "sha256": "b2793667b389f7e1de0a255efffd29b4238965dce1e1bd4cb52f565f3ded2583",
+          "kind": "model-support"
+        }
+      ],
+      "license": {
+        "model": "MIT",
+        "requiresAcceptance": false,
+        "runtime": "MIT ONNX Runtime Web; frontend notices in the model assets"
+      },
+      "backends": [
+        "cpu"
+      ],
+      "support": {
+        "voiceCount": 1,
+        "bundledVoiceCount": 1,
+        "languageCount": 1,
+        "languages": [
+          "en"
+        ],
+        "scope": "Pinned English checkpoint and CPU browser profile",
+        "sources": [
+          "https://huggingface.co/dunli5107/SmollerTTS/blob/c046ac7b52d71e28c56510b70a811e62e9b4363d/README.md"
+        ],
+        "notes": "Pinned English LJSpeech voice. Uses the publisher browser runtime."
+      }
+    },
+    "kale-tts-1-tiny-int8": {
+      "displayName": "Kale TTS 1 Tiny 45.7M (INT8)",
+      "modelRevision": "ceb608294c99428dafb093b4a12613415b215720",
+      "runtime": {
+        "package": "onnxruntime-web-pocket",
+        "version": "1.31.1",
+        "license": "MIT ONNX Runtime Web with third-party notices",
+        "files": [
+          {
+            "path": "dist/ort.wasm.min.mjs",
+            "target": "runtimes/onnxruntime-web/1.31.1/ort.wasm.min.mjs",
+            "bytes": 53725,
+            "sha256": "c21d9c326d453a4a61398270c804d5979e118540597cb0c07f7b3d64e6098234",
+            "package": "onnxruntime-web-pocket",
+            "version": "1.31.1"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.mjs",
+            "target": "runtimes/onnxruntime-web/1.31.1/ort-wasm-simd-threaded.mjs",
+            "bytes": 24738,
+            "sha256": "30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3",
+            "package": "onnxruntime-web-pocket",
+            "version": "1.31.1"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.wasm",
+            "target": "runtimes/onnxruntime-web/1.31.1/ort-wasm-simd-threaded.wasm",
+            "bytes": 14848852,
+            "sha256": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d",
+            "package": "onnxruntime-web-pocket",
+            "version": "1.31.1"
+          },
+          {
+            "path": "LICENSE",
+            "target": "licenses/onnxruntime-web-1.31.1/LICENSE",
+            "bytes": 1073,
+            "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+            "package": "onnxruntime-web-pocket",
+            "version": "1.31.1",
+            "kind": "license",
+            "sourcePath": "docs/runtime-notices/onnxruntime-web-1.31.1/LICENSE.txt"
+          },
+          {
+            "path": "ThirdPartyNotices.txt",
+            "target": "licenses/onnxruntime-web-1.31.1/ThirdPartyNotices.txt",
+            "bytes": 338088,
+            "sha256": "143764b952fdb1a7c69ce653bfba74a7744d6a8a573bfb73e235fba356c83de3",
+            "package": "onnxruntime-web-pocket",
+            "version": "1.31.1",
+            "kind": "license",
+            "sourcePath": "docs/runtime-notices/onnxruntime-web-1.31.1/ThirdPartyNotices.txt"
+          }
+        ]
+      },
+      "assets": [
+        {
+          "id": "kale-tts-1-tiny-int8-license",
+          "target": "models/kale-tts-1-tiny-int8/ceb608294c99428dafb093b4a12613415b215720/LICENSE",
+          "url": "https://huggingface.co/KaleComputer/kale-tts-1-tiny/resolve/ceb608294c99428dafb093b4a12613415b215720/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "kind": "license"
+        },
+        {
+          "id": "kale-tts-1-tiny-int8-readme.md",
+          "target": "models/kale-tts-1-tiny-int8/ceb608294c99428dafb093b4a12613415b215720/README.md",
+          "url": "https://huggingface.co/KaleComputer/kale-tts-1-tiny/resolve/ceb608294c99428dafb093b4a12613415b215720/README.md",
+          "bytes": 24612,
+          "sha256": "7992a711a9046d0900c85233bc81dbc4d9a3e908743aafefef4c4afe2fd2bc11",
+          "kind": "provenance"
+        },
+        {
+          "id": "kale-tts-1-tiny-int8-third_party_notices.md",
+          "target": "models/kale-tts-1-tiny-int8/ceb608294c99428dafb093b4a12613415b215720/THIRD_PARTY_NOTICES.md",
+          "url": "https://huggingface.co/KaleComputer/kale-tts-1-tiny/resolve/ceb608294c99428dafb093b4a12613415b215720/THIRD_PARTY_NOTICES.md",
+          "bytes": 7149,
+          "sha256": "d732919e8cacdfd200cf11a61c12cc8c272e103bf235f060aa99a339a92b8474",
+          "kind": "license"
+        },
+        {
+          "id": "kale-tts-1-tiny-int8-ettin-tokenizer.json",
+          "target": "models/kale-tts-1-tiny-int8/ceb608294c99428dafb093b4a12613415b215720/ettin-tokenizer.json",
+          "url": "https://huggingface.co/KaleComputer/kale-tts-1-tiny/resolve/ceb608294c99428dafb093b4a12613415b215720/ettin-tokenizer.json",
+          "bytes": 2132967,
+          "sha256": "9fd55248d51d33976b324fc11592e28071da7d41e0e9401dfb7082e30574b7b1",
+          "kind": "model-support"
+        },
+        {
+          "id": "kale-tts-1-tiny-int8-frontend-dizione-license",
+          "target": "models/kale-tts-1-tiny-int8/ceb608294c99428dafb093b4a12613415b215720/frontend/dizione/LICENSE",
+          "url": "https://huggingface.co/KaleComputer/kale-tts-1-tiny/resolve/ceb608294c99428dafb093b4a12613415b215720/frontend/dizione/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "kind": "license"
+        },
+        {
+          "id": "kale-tts-1-tiny-int8-frontend-dizione-homographs.data.js",
+          "target": "models/kale-tts-1-tiny-int8/ceb608294c99428dafb093b4a12613415b215720/frontend/dizione/homographs.data.js",
+          "url": "https://huggingface.co/KaleComputer/kale-tts-1-tiny/resolve/ceb608294c99428dafb093b4a12613415b215720/frontend/dizione/homographs.data.js",
+          "bytes": 46920,
+          "sha256": "1dc45e2e5ca7ee6d4b6035f1fb66f4c5b0c0e9bce7f0ce6cb5468481989a1cb0",
+          "kind": "model-support"
+        },
+        {
+          "id": "kale-tts-1-tiny-int8-frontend-dizione-homographs.js",
+          "target": "models/kale-tts-1-tiny-int8/ceb608294c99428dafb093b4a12613415b215720/frontend/dizione/homographs.js",
+          "url": "https://huggingface.co/KaleComputer/kale-tts-1-tiny/resolve/ceb608294c99428dafb093b4a12613415b215720/frontend/dizione/homographs.js",
+          "bytes": 7296,
+          "sha256": "dfb3e1f170d18b31053609a3ce944919105b65678a441804f053a9fae22d9125",
+          "kind": "model-support"
+        },
+        {
+          "id": "kale-tts-1-tiny-int8-frontend-dizione-spoken.js",
+          "target": "models/kale-tts-1-tiny-int8/ceb608294c99428dafb093b4a12613415b215720/frontend/dizione/spoken.js",
+          "url": "https://huggingface.co/KaleComputer/kale-tts-1-tiny/resolve/ceb608294c99428dafb093b4a12613415b215720/frontend/dizione/spoken.js",
+          "bytes": 45518,
+          "sha256": "2ba64d8740c3d30efc04e6f964f4e5e3342dc93671b0d3f0feabf20c2a44cdfd",
+          "kind": "model-support"
+        },
+        {
+          "id": "kale-tts-1-tiny-int8-frontend-dizione-tables.js",
+          "target": "models/kale-tts-1-tiny-int8/ceb608294c99428dafb093b4a12613415b215720/frontend/dizione/tables.js",
+          "url": "https://huggingface.co/KaleComputer/kale-tts-1-tiny/resolve/ceb608294c99428dafb093b4a12613415b215720/frontend/dizione/tables.js",
+          "bytes": 9929,
+          "sha256": "7fa8e0f95c3080e28946534fba42b4008905568c2eae553359b49aecc65380c6",
+          "kind": "model-support"
+        },
+        {
+          "id": "kale-tts-1-tiny-int8-frontend-ettin.js",
+          "target": "models/kale-tts-1-tiny-int8/ceb608294c99428dafb093b4a12613415b215720/frontend/ettin.js",
+          "url": "https://huggingface.co/KaleComputer/kale-tts-1-tiny/resolve/ceb608294c99428dafb093b4a12613415b215720/frontend/ettin.js",
+          "bytes": 6702,
+          "sha256": "53a50173f4131df186462a9b1d56a66df27c569b6e35d5cc2c82d9077da46135",
+          "kind": "model-support"
+        },
+        {
+          "id": "kale-tts-1-tiny-int8-frontend-words-g2p.bin",
+          "target": "models/kale-tts-1-tiny-int8/ceb608294c99428dafb093b4a12613415b215720/frontend/words/g2p.bin",
+          "url": "https://huggingface.co/KaleComputer/kale-tts-1-tiny/resolve/ceb608294c99428dafb093b4a12613415b215720/frontend/words/g2p.bin",
+          "bytes": 1745840,
+          "sha256": "aba532e5e07fb6887e78148957ab29c890374ead77bf555c247d99b2dc0f51f5",
+          "kind": "model-support"
+        },
+        {
+          "id": "kale-tts-1-tiny-int8-frontend-words-kaletts.js",
+          "target": "models/kale-tts-1-tiny-int8/ceb608294c99428dafb093b4a12613415b215720/frontend/words/kaleTts.js",
+          "url": "https://huggingface.co/KaleComputer/kale-tts-1-tiny/resolve/ceb608294c99428dafb093b4a12613415b215720/frontend/words/kaleTts.js",
+          "bytes": 36656,
+          "sha256": "d237965b50e6ffeb2772ab91aa3f01fa5bf2af4e3c41c53442197e4812f8dde9",
+          "kind": "model-support"
+        },
+        {
+          "id": "kale-tts-1-tiny-int8-frontend-words-lexicon.tsv",
+          "target": "models/kale-tts-1-tiny-int8/ceb608294c99428dafb093b4a12613415b215720/frontend/words/lexicon.tsv",
+          "url": "https://huggingface.co/KaleComputer/kale-tts-1-tiny/resolve/ceb608294c99428dafb093b4a12613415b215720/frontend/words/lexicon.tsv",
+          "bytes": 2786691,
+          "sha256": "26b698662e26a8cead3dbc766fbdd25ff6a747e73c52681df11f194587b4501a",
+          "kind": "model-support"
+        },
+        {
+          "id": "kale-tts-1-tiny-int8-frontend-words-override.public.tsv",
+          "target": "models/kale-tts-1-tiny-int8/ceb608294c99428dafb093b4a12613415b215720/frontend/words/override.public.tsv",
+          "url": "https://huggingface.co/KaleComputer/kale-tts-1-tiny/resolve/ceb608294c99428dafb093b4a12613415b215720/frontend/words/override.public.tsv",
+          "bytes": 76579,
+          "sha256": "dfda0f2738c3dfa29923c555ff6c6a2977d7ca8e258a0bb6a1b40bae5de60ae0",
+          "kind": "model-support"
+        },
+        {
+          "id": "kale-tts-1-tiny-int8-frontend-words-terms.tsv",
+          "target": "models/kale-tts-1-tiny-int8/ceb608294c99428dafb093b4a12613415b215720/frontend/words/terms.tsv",
+          "url": "https://huggingface.co/KaleComputer/kale-tts-1-tiny/resolve/ceb608294c99428dafb093b4a12613415b215720/frontend/words/terms.tsv",
+          "bytes": 5718,
+          "sha256": "6e42a40cbb9cfcf01748f47ff47bbab356e98b7f6fa92084ca79d7dc35d6beac",
+          "kind": "model-support"
+        },
+        {
+          "id": "kale-tts-1-tiny-int8-js-kale-tts.mjs",
+          "target": "models/kale-tts-1-tiny-int8/ceb608294c99428dafb093b4a12613415b215720/js/kale-tts.mjs",
+          "url": "https://huggingface.co/KaleComputer/kale-tts-1-tiny/resolve/ceb608294c99428dafb093b4a12613415b215720/js/kale-tts.mjs",
+          "bytes": 21175,
+          "sha256": "f4e9916197be000d5909035682da83051fb767ecb4d5162d89b77f23f9bb0039",
+          "kind": "model-support"
+        },
+        {
+          "id": "kale-tts-1-tiny-int8-kale-tts-1-tiny.onnx",
+          "target": "models/kale-tts-1-tiny-int8/ceb608294c99428dafb093b4a12613415b215720/kale-tts-1-tiny.onnx",
+          "url": "https://huggingface.co/KaleComputer/kale-tts-1-tiny/resolve/ceb608294c99428dafb093b4a12613415b215720/kale-tts-1-tiny.onnx",
+          "bytes": 79902853,
+          "sha256": "8f255ef6f2b22c130cce15bdf92c5d420a821b2e5e39dbdef34064d52d6dc495",
+          "kind": "model-weights"
+        },
+        {
+          "id": "kale-tts-1-tiny-int8-tokenizer.json",
+          "target": "models/kale-tts-1-tiny-int8/ceb608294c99428dafb093b4a12613415b215720/tokenizer.json",
+          "url": "https://huggingface.co/KaleComputer/kale-tts-1-tiny/resolve/ceb608294c99428dafb093b4a12613415b215720/tokenizer.json",
+          "bytes": 1789,
+          "sha256": "61188314434d9972e42677fb71dba9e19aa8698e980541b1c06a1f9f16086e60",
+          "kind": "model-support"
+        },
+        {
+          "id": "kale-tts-1-tiny-int8-voices.json",
+          "target": "models/kale-tts-1-tiny-int8/ceb608294c99428dafb093b4a12613415b215720/voices.json",
+          "url": "https://huggingface.co/KaleComputer/kale-tts-1-tiny/resolve/ceb608294c99428dafb093b4a12613415b215720/voices.json",
+          "bytes": 4155,
+          "sha256": "4875793c25eb5378bdf74c0fd49f3e1dc643ede4b9bb2db58721e39b0db689cd",
+          "kind": "model-support"
+        },
+        {
+          "id": "kale-tts-1-tiny-int8-voices-s057b.bin",
+          "target": "models/kale-tts-1-tiny-int8/ceb608294c99428dafb093b4a12613415b215720/voices/s057b.bin",
+          "url": "https://huggingface.co/KaleComputer/kale-tts-1-tiny/resolve/ceb608294c99428dafb093b4a12613415b215720/voices/s057b.bin",
+          "bytes": 522240,
+          "sha256": "6efc770ae27fcbe0ba68b3a8c67b4a7fb86fe7c8b364a4f2b3f2c729e377b4c1",
+          "kind": "model-support"
+        },
+        {
+          "id": "kale-tts-1-tiny-int8-voices-s057b.extra.bin",
+          "target": "models/kale-tts-1-tiny-int8/ceb608294c99428dafb093b4a12613415b215720/voices/s057b.extra.bin",
+          "url": "https://huggingface.co/KaleComputer/kale-tts-1-tiny/resolve/ceb608294c99428dafb093b4a12613415b215720/voices/s057b.extra.bin",
+          "bytes": 80,
+          "sha256": "1414630e357da14a528d4d6153c7e3eb2b2f2bc7b92f29c56c61718fc1405e9e",
+          "kind": "model-support"
+        }
+      ],
+      "license": {
+        "model": "Apache-2.0",
+        "requiresAcceptance": false,
+        "runtime": "MIT ONNX Runtime Web; frontend notices in the model assets"
+      },
+      "backends": [
+        "cpu"
+      ],
+      "support": {
+        "voiceCount": 10,
+        "bundledVoiceCount": 1,
+        "languageCount": 1,
+        "languages": [
+          "en"
+        ],
+        "scope": "Pinned English checkpoint and CPU browser profile",
+        "sources": [
+          "https://huggingface.co/KaleComputer/kale-tts-1-tiny/blob/ceb608294c99428dafb093b4a12613415b215720/README.md"
+        ],
+        "notes": "Ten voices in the pinned release. The benchmark downloads and uses Kenzie only."
+      }
     }
   }
 }
