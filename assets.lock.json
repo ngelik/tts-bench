@@ -5633,6 +5633,584 @@
         "notes": "Five English and two Chinese voice presets are enumerated by the pinned WASM voices() export. The base checkpoint supports seven languages. Only English is evaluated."
       }
     },
+    "tiny-voca-english": {
+      "displayName": "Tiny Voca English 4.54M (oddadmix)",
+      "modelRevision": "fdc1245c29917d7fc71192ebf7103370ca2a3195",
+      "runtime": {
+        "package": "onnxruntime-web",
+        "version": "1.23.2",
+        "license": "MIT; bundled third-party notices apply",
+        "files": [
+          {
+            "path": "dist/ort.wasm.min.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort.wasm.min.mjs",
+            "bytes": 49856,
+            "sha256": "69751720f611e37d1ce2fa3c6ebaa80f949014752636c5f8887a63d40feadcc7"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.mjs",
+            "bytes": 20321,
+            "sha256": "90a557d15c02bac4504d95b67f431d8594635ed2a0a62a7f2cd83d090ff91d3e"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.wasm",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.wasm",
+            "bytes": 11905541,
+            "sha256": "45eaee27761ad883742a8d4b8fce1538d60ce43b51adf1726fafccc59b8c1a15"
+          },
+          {
+            "path": "LICENSE",
+            "target": "licenses/onnxruntime-web-1.23.2/LICENSE",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/LICENSE.txt",
+            "bytes": 1073,
+            "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          },
+          {
+            "path": "ThirdPartyNotices.txt",
+            "target": "licenses/onnxruntime-web-1.23.2/ThirdPartyNotices.txt",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/ThirdPartyNotices.txt",
+            "bytes": 326866,
+            "sha256": "e9e90971a8e75a9a8ac0c6412e29c1202d079998389915aa485f46c816c3b4cc",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          }
+        ]
+      },
+      "assets": [
+        {
+          "id": "tiny-voca-english-license",
+          "target": "models/tiny-voca-english/fdc1245c29917d7fc71192ebf7103370ca2a3195/LICENSE",
+          "url": "https://huggingface.co/oddadmix/tiny-voca-english/resolve/fdc1245c29917d7fc71192ebf7103370ca2a3195/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "kind": "license"
+        },
+        {
+          "id": "tiny-voca-english-readme.md",
+          "target": "models/tiny-voca-english/fdc1245c29917d7fc71192ebf7103370ca2a3195/README.md",
+          "url": "https://huggingface.co/oddadmix/tiny-voca-english/resolve/fdc1245c29917d7fc71192ebf7103370ca2a3195/README.md",
+          "bytes": 11810,
+          "sha256": "55dd58ef234cf2b36cb8489637dd635f20ab2b222eb57a268b248848ab3e51cf",
+          "kind": "provenance"
+        },
+        {
+          "id": "tiny-voca-english-code-dizione-license",
+          "target": "models/tiny-voca-english/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/LICENSE",
+          "url": "https://huggingface.co/oddadmix/tiny-voca-english/resolve/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "kind": "license"
+        },
+        {
+          "id": "tiny-voca-english-code-dizione-__init__.py",
+          "target": "models/tiny-voca-english/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/__init__.py",
+          "url": "https://huggingface.co/oddadmix/tiny-voca-english/resolve/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/__init__.py",
+          "bytes": 2503,
+          "sha256": "24217fbe139a40de36a7cbb73dafb771559c87194c9ce9098e8e65b9d7f4a4f3",
+          "kind": "model-support"
+        },
+        {
+          "id": "tiny-voca-english-code-dizione-__main__.py",
+          "target": "models/tiny-voca-english/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/__main__.py",
+          "url": "https://huggingface.co/oddadmix/tiny-voca-english/resolve/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/__main__.py",
+          "bytes": 1756,
+          "sha256": "7283fe453b4d25042748b617a0b5f436d2965dac1f2cddc2d1d6c859fff5a3b1",
+          "kind": "model-support"
+        },
+        {
+          "id": "tiny-voca-english-code-dizione-align.py",
+          "target": "models/tiny-voca-english/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/align.py",
+          "url": "https://huggingface.co/oddadmix/tiny-voca-english/resolve/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/align.py",
+          "bytes": 6351,
+          "sha256": "9c14ba39de859f8008df6138dbd8cbed50f254043ddadfd4ebfef1dd3ca9b794",
+          "kind": "model-support"
+        },
+        {
+          "id": "tiny-voca-english-code-dizione-convert.py",
+          "target": "models/tiny-voca-english/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/convert.py",
+          "url": "https://huggingface.co/oddadmix/tiny-voca-english/resolve/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/convert.py",
+          "bytes": 19987,
+          "sha256": "a88320f514615ec5e790983ddd800f9de6849af096fa36d0b4c962122d986405",
+          "kind": "model-support"
+        },
+        {
+          "id": "tiny-voca-english-code-dizione-data-abbreviations.txt",
+          "target": "models/tiny-voca-english/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/data/abbreviations.txt",
+          "url": "https://huggingface.co/oddadmix/tiny-voca-english/resolve/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/data/abbreviations.txt",
+          "bytes": 3265,
+          "sha256": "89064821a56c06aa38756642b9774b561edc53399b433f2b2dbc07156c6df2f7",
+          "kind": "model-support"
+        },
+        {
+          "id": "tiny-voca-english-code-dizione-data-chat.txt",
+          "target": "models/tiny-voca-english/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/data/chat.txt",
+          "url": "https://huggingface.co/oddadmix/tiny-voca-english/resolve/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/data/chat.txt",
+          "bytes": 2504,
+          "sha256": "6b8e80ffca0c15917aff103d5805a0a62b43d7e3fbce5a7c9a4ca0b707eec1ce",
+          "kind": "model-support"
+        },
+        {
+          "id": "tiny-voca-english-code-dizione-data-endings.txt",
+          "target": "models/tiny-voca-english/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/data/endings.txt",
+          "url": "https://huggingface.co/oddadmix/tiny-voca-english/resolve/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/data/endings.txt",
+          "bytes": 2657,
+          "sha256": "ce4ab4798e96b6adec09d3bd5d1d0413976460cb8d02092377d67bd18f34d9c3",
+          "kind": "model-support"
+        },
+        {
+          "id": "tiny-voca-english-code-dizione-data-exceptions.txt",
+          "target": "models/tiny-voca-english/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/data/exceptions.txt",
+          "url": "https://huggingface.co/oddadmix/tiny-voca-english/resolve/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/data/exceptions.txt",
+          "bytes": 8151,
+          "sha256": "978f6687c0c919b59ef391f29d64d2f82ef43d37150ef4b5a88a6c9394c1fcbd",
+          "kind": "model-support"
+        },
+        {
+          "id": "tiny-voca-english-code-dizione-data-function_words.txt",
+          "target": "models/tiny-voca-english/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/data/function_words.txt",
+          "url": "https://huggingface.co/oddadmix/tiny-voca-english/resolve/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/data/function_words.txt",
+          "bytes": 5845,
+          "sha256": "d74956771ca5dcd8247b2eb9c2ceadcf525ad3e6df621361071a3e1ee6f9e148",
+          "kind": "model-support"
+        },
+        {
+          "id": "tiny-voca-english-code-dizione-data-homograph_fixes.txt",
+          "target": "models/tiny-voca-english/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/data/homograph_fixes.txt",
+          "url": "https://huggingface.co/oddadmix/tiny-voca-english/resolve/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/data/homograph_fixes.txt",
+          "bytes": 2880,
+          "sha256": "fcaa38ab846ed3f9122c90a027b770e59f37d46581295acb2a797f33e7e5e504",
+          "kind": "model-support"
+        },
+        {
+          "id": "tiny-voca-english-code-dizione-data-homograph_rules.txt",
+          "target": "models/tiny-voca-english/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/data/homograph_rules.txt",
+          "url": "https://huggingface.co/oddadmix/tiny-voca-english/resolve/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/data/homograph_rules.txt",
+          "bytes": 2710,
+          "sha256": "7971282ac2f3ed80934881f4c9f9a2348b2f1e7634df6947cb5f1847a87782ec",
+          "kind": "model-support"
+        },
+        {
+          "id": "tiny-voca-english-code-dizione-data-letters.txt",
+          "target": "models/tiny-voca-english/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/data/letters.txt",
+          "url": "https://huggingface.co/oddadmix/tiny-voca-english/resolve/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/data/letters.txt",
+          "bytes": 406,
+          "sha256": "1cb533378c70c437b952b3938df48f5e94e18187bf612f4881b339ccf5b06882",
+          "kind": "model-support"
+        },
+        {
+          "id": "tiny-voca-english-code-dizione-data-phrases.txt",
+          "target": "models/tiny-voca-english/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/data/phrases.txt",
+          "url": "https://huggingface.co/oddadmix/tiny-voca-english/resolve/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/data/phrases.txt",
+          "bytes": 2506,
+          "sha256": "9cd5e6b2ed62cfe838738aae88287a163055ae09493a56568ccdd9daab9183bd",
+          "kind": "model-support"
+        },
+        {
+          "id": "tiny-voca-english-code-dizione-data-units.txt",
+          "target": "models/tiny-voca-english/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/data/units.txt",
+          "url": "https://huggingface.co/oddadmix/tiny-voca-english/resolve/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/data/units.txt",
+          "bytes": 3342,
+          "sha256": "b1ebe3d00c9da9579e9d6dcef6cd6a843505c82f1553fa7ec111a740b7a06e5a",
+          "kind": "model-support"
+        },
+        {
+          "id": "tiny-voca-english-code-dizione-engine.py",
+          "target": "models/tiny-voca-english/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/engine.py",
+          "url": "https://huggingface.co/oddadmix/tiny-voca-english/resolve/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/engine.py",
+          "bytes": 14588,
+          "sha256": "2d85a4a9d6295c085caf3676a791e470b613abcf4ddaf284d6afce84288a1c1a",
+          "kind": "model-support"
+        },
+        {
+          "id": "tiny-voca-english-code-dizione-g2p.py",
+          "target": "models/tiny-voca-english/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/g2p.py",
+          "url": "https://huggingface.co/oddadmix/tiny-voca-english/resolve/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/g2p.py",
+          "bytes": 4096,
+          "sha256": "7eae21ddbb9722f45e68f514eeaf6720cec9b7b230b9215b2dd05b84a80ea79a",
+          "kind": "model-support"
+        },
+        {
+          "id": "tiny-voca-english-code-dizione-homographs.py",
+          "target": "models/tiny-voca-english/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/homographs.py",
+          "url": "https://huggingface.co/oddadmix/tiny-voca-english/resolve/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/homographs.py",
+          "bytes": 9701,
+          "sha256": "3d194cedfaab6351e7f70690b22fe46ca30d29edac56ce0c07b0b19cf6eee2b9",
+          "kind": "model-support"
+        },
+        {
+          "id": "tiny-voca-english-code-dizione-morphology.py",
+          "target": "models/tiny-voca-english/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/morphology.py",
+          "url": "https://huggingface.co/oddadmix/tiny-voca-english/resolve/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/morphology.py",
+          "bytes": 10411,
+          "sha256": "4f529bc6f6e42f5ada13ff4abb9219559d0d405e999ed0814df117e08e679ced",
+          "kind": "model-support"
+        },
+        {
+          "id": "tiny-voca-english-code-dizione-normalize.py",
+          "target": "models/tiny-voca-english/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/normalize.py",
+          "url": "https://huggingface.co/oddadmix/tiny-voca-english/resolve/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/normalize.py",
+          "bytes": 86565,
+          "sha256": "1bc131f6de7afcdc713d162f9a5f186caf3f2a36b3d89a1887913530b8a09bf9",
+          "kind": "model-support"
+        },
+        {
+          "id": "tiny-voca-english-code-dizione-sentence.py",
+          "target": "models/tiny-voca-english/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/sentence.py",
+          "url": "https://huggingface.co/oddadmix/tiny-voca-english/resolve/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/sentence.py",
+          "bytes": 4895,
+          "sha256": "e2f973a67d7d681d6fc88a28d3337687b095da297dbfa2fcd7f0f1c2e131876b",
+          "kind": "model-support"
+        },
+        {
+          "id": "tiny-voca-english-code-dizione-symbols.py",
+          "target": "models/tiny-voca-english/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/symbols.py",
+          "url": "https://huggingface.co/oddadmix/tiny-voca-english/resolve/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/symbols.py",
+          "bytes": 2810,
+          "sha256": "e66f42fc7f14f7971151abd28b1c1c4c080e2697552a934ee445afd91e8ee879",
+          "kind": "model-support"
+        },
+        {
+          "id": "tiny-voca-english-code-dizione-tables.py",
+          "target": "models/tiny-voca-english/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/tables.py",
+          "url": "https://huggingface.co/oddadmix/tiny-voca-english/resolve/fdc1245c29917d7fc71192ebf7103370ca2a3195/code/dizione/tables.py",
+          "bytes": 4439,
+          "sha256": "3ea77dd4ce7eb1c11af4ea59befff912c64ab0810c44048acd2f7ac4638ec567",
+          "kind": "model-support"
+        },
+        {
+          "id": "tiny-voca-english-config.json",
+          "target": "models/tiny-voca-english/fdc1245c29917d7fc71192ebf7103370ca2a3195/config.json",
+          "url": "https://huggingface.co/oddadmix/tiny-voca-english/resolve/fdc1245c29917d7fc71192ebf7103370ca2a3195/config.json",
+          "bytes": 748,
+          "sha256": "837d29be7ff835d0cbf58d403b78d3b72416f773c493fef8fe782db2be5f0108",
+          "kind": "model-support"
+        },
+        {
+          "id": "tiny-voca-english-onnx-model.json",
+          "target": "models/tiny-voca-english/fdc1245c29917d7fc71192ebf7103370ca2a3195/onnx/model.json",
+          "url": "https://huggingface.co/oddadmix/tiny-voca-english/resolve/fdc1245c29917d7fc71192ebf7103370ca2a3195/onnx/model.json",
+          "bytes": 1102,
+          "sha256": "b9dead564033c20ecddb0effcc34a1b6c0f1d272a8593cb9fa8b4463beb1a801",
+          "kind": "model-support"
+        },
+        {
+          "id": "tiny-voca-english-onnx-model.onnx",
+          "target": "models/tiny-voca-english/fdc1245c29917d7fc71192ebf7103370ca2a3195/onnx/model.onnx",
+          "url": "https://huggingface.co/oddadmix/tiny-voca-english/resolve/fdc1245c29917d7fc71192ebf7103370ca2a3195/onnx/model.onnx",
+          "bytes": 21395588,
+          "sha256": "2c84805b5982956c35f26095d3649449bbff40f4c6a018bc1e02354c716a7adf",
+          "kind": "model-weights"
+        },
+        {
+          "id": "tiny-voca-english-phonemizer-license.cmudict",
+          "target": "models/tiny-voca-english/fdc1245c29917d7fc71192ebf7103370ca2a3195/phonemizer/LICENSE.cmudict",
+          "url": "https://huggingface.co/oddadmix/tiny-voca-english/resolve/fdc1245c29917d7fc71192ebf7103370ca2a3195/phonemizer/LICENSE.cmudict",
+          "bytes": 1754,
+          "sha256": "bd4ce8e44170a5f9f481310ca85c51de3c4f851a65e679b40e603b143bd3542a",
+          "kind": "license"
+        },
+        {
+          "id": "tiny-voca-english-phonemizer-license.homograph-data",
+          "target": "models/tiny-voca-english/fdc1245c29917d7fc71192ebf7103370ca2a3195/phonemizer/LICENSE.homograph-data",
+          "url": "https://huggingface.co/oddadmix/tiny-voca-english/resolve/fdc1245c29917d7fc71192ebf7103370ca2a3195/phonemizer/LICENSE.homograph-data",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "kind": "license"
+        },
+        {
+          "id": "tiny-voca-english-phonemizer-align.json",
+          "target": "models/tiny-voca-english/fdc1245c29917d7fc71192ebf7103370ca2a3195/phonemizer/align.json",
+          "url": "https://huggingface.co/oddadmix/tiny-voca-english/resolve/fdc1245c29917d7fc71192ebf7103370ca2a3195/phonemizer/align.json",
+          "bytes": 29729,
+          "sha256": "864763dbd558a864950266b2c30627f1cad203e75062ee842ee63c653e823b75",
+          "kind": "model-support"
+        },
+        {
+          "id": "tiny-voca-english-phonemizer-g2p.json",
+          "target": "models/tiny-voca-english/fdc1245c29917d7fc71192ebf7103370ca2a3195/phonemizer/g2p.json",
+          "url": "https://huggingface.co/oddadmix/tiny-voca-english/resolve/fdc1245c29917d7fc71192ebf7103370ca2a3195/phonemizer/g2p.json",
+          "bytes": 834,
+          "sha256": "c518fd839ea0109c0b2b4f778c17506bf0d7653557b8b8c97a4c8dd9883d4432",
+          "kind": "model-support"
+        },
+        {
+          "id": "tiny-voca-english-phonemizer-g2p.npz",
+          "target": "models/tiny-voca-english/fdc1245c29917d7fc71192ebf7103370ca2a3195/phonemizer/g2p.npz",
+          "url": "https://huggingface.co/oddadmix/tiny-voca-english/resolve/fdc1245c29917d7fc71192ebf7103370ca2a3195/phonemizer/g2p.npz",
+          "bytes": 1840104,
+          "sha256": "eb3fd519ff00e72d850928d2fccb968adc36134bca2f3bda09de7e794c2ed01b",
+          "kind": "model-support"
+        },
+        {
+          "id": "tiny-voca-english-phonemizer-homographs.json",
+          "target": "models/tiny-voca-english/fdc1245c29917d7fc71192ebf7103370ca2a3195/phonemizer/homographs.json",
+          "url": "https://huggingface.co/oddadmix/tiny-voca-english/resolve/fdc1245c29917d7fc71192ebf7103370ca2a3195/phonemizer/homographs.json",
+          "bytes": 51956,
+          "sha256": "9c3a96fcdf79fa27d1b3686dc6a507c37e4f754966928608ee9ddb617ba39192",
+          "kind": "model-support"
+        },
+        {
+          "id": "tiny-voca-english-phonemizer-lexicon.json",
+          "target": "models/tiny-voca-english/fdc1245c29917d7fc71192ebf7103370ca2a3195/phonemizer/lexicon.json",
+          "url": "https://huggingface.co/oddadmix/tiny-voca-english/resolve/fdc1245c29917d7fc71192ebf7103370ca2a3195/phonemizer/lexicon.json",
+          "bytes": 245,
+          "sha256": "4d67c1f94b86405a5b8766fb13b8cd92a1371204767dd709582a337e8e0ab334",
+          "kind": "model-support"
+        },
+        {
+          "id": "tiny-voca-english-phonemizer-lexicon.tsv",
+          "target": "models/tiny-voca-english/fdc1245c29917d7fc71192ebf7103370ca2a3195/phonemizer/lexicon.tsv",
+          "url": "https://huggingface.co/oddadmix/tiny-voca-english/resolve/fdc1245c29917d7fc71192ebf7103370ca2a3195/phonemizer/lexicon.tsv",
+          "bytes": 3454357,
+          "sha256": "3fc930345c6b3cabc533981c4b212fa309eec83913fcdbd42919338270d64b06",
+          "kind": "model-support"
+        },
+        {
+          "id": "tiny-voca-english-phonemizer-sources.json",
+          "target": "models/tiny-voca-english/fdc1245c29917d7fc71192ebf7103370ca2a3195/phonemizer/sources.json",
+          "url": "https://huggingface.co/oddadmix/tiny-voca-english/resolve/fdc1245c29917d7fc71192ebf7103370ca2a3195/phonemizer/sources.json",
+          "bytes": 213,
+          "sha256": "f4c54924d30a5bc0bc1e3d7b058adb924484b3fab8541bc8d8bcecfb028fdbad",
+          "kind": "model-support"
+        },
+        {
+          "id": "tiny-voca-english-pyodide-pyodide.js",
+          "target": "runtimes/pyodide/0.26.4/pyodide.js",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js",
+          "bytes": 14761,
+          "sha256": "c0069107621d5b942a659e737a12e774cc0451feaa2256f475d72e071d844ec7",
+          "kind": "runtime"
+        },
+        {
+          "id": "tiny-voca-english-pyodide-pyodide.asm.js",
+          "target": "runtimes/pyodide/0.26.4/pyodide.asm.js",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.asm.js",
+          "bytes": 1229099,
+          "sha256": "919560652ed3dad3707cb3a394785da1e046fb13dc0defa162058ff230cb7eed",
+          "kind": "runtime"
+        },
+        {
+          "id": "tiny-voca-english-pyodide-pyodide.asm.wasm",
+          "target": "runtimes/pyodide/0.26.4/pyodide.asm.wasm",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.asm.wasm",
+          "bytes": 10088051,
+          "sha256": "b7e66a19427a55010ac3367c1b6c64b893f9826f783412945fdf0c3337f3bc94",
+          "kind": "runtime"
+        },
+        {
+          "id": "tiny-voca-english-pyodide-python_stdlib.zip",
+          "target": "runtimes/pyodide/0.26.4/python_stdlib.zip",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/python_stdlib.zip",
+          "bytes": 2341872,
+          "sha256": "72894522b791858b9d613ac786b951d8b5094035dcf376313ea24a466810f336",
+          "kind": "runtime"
+        },
+        {
+          "id": "tiny-voca-english-pyodide-pyodide-lock.json",
+          "target": "runtimes/pyodide/0.26.4/pyodide-lock.json",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide-lock.json",
+          "bytes": 106335,
+          "sha256": "cd50b49de944c579045e122fe8628b31f9ce446379f032f36c05e273d38766e0",
+          "kind": "runtime"
+        },
+        {
+          "id": "tiny-voca-english-pyodide-numpy-1.26.4-cp312-cp312-pyodide_2024_0_wasm32.whl",
+          "target": "runtimes/pyodide/0.26.4/numpy-1.26.4-cp312-cp312-pyodide_2024_0_wasm32.whl",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/numpy-1.26.4-cp312-cp312-pyodide_2024_0_wasm32.whl",
+          "bytes": 11959269,
+          "sha256": "4a2f5303a88a0747c5e6c80701e0ff4ff5667e487c0c9f9c73875e4d88f4cf9a",
+          "kind": "runtime"
+        },
+        {
+          "id": "tiny-voca-english-pyodide-license",
+          "target": "licenses/tiny-voca/PYODIDE-MPL-2.0.txt",
+          "url": "https://raw.githubusercontent.com/pyodide/pyodide/0.26.4/LICENSE",
+          "bytes": 16725,
+          "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+          "kind": "license"
+        },
+        {
+          "id": "tiny-voca-english-cpython-license",
+          "target": "licenses/tiny-voca/CPYTHON-LICENSE.txt",
+          "url": "https://raw.githubusercontent.com/python/cpython/v3.12.1/LICENSE",
+          "bytes": 13936,
+          "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+          "kind": "license"
+        }
+      ],
+      "license": {
+        "model": "Apache-2.0",
+        "requiresAcceptance": false,
+        "runtime": "Apache-2.0 Tiny Voca and Dizione; MIT ONNX Runtime Web; MPL-2.0 Pyodide; PSF Python, BSD NumPy and CMUdict; homograph data Apache-2.0"
+      },
+      "backends": [
+        "cpu"
+      ],
+      "support": {
+        "voiceCount": 8,
+        "bundledVoiceCount": 8,
+        "languageCount": 1,
+        "languages": [
+          "en"
+        ],
+        "scope": "Pinned English checkpoint",
+        "sources": [
+          "https://huggingface.co/oddadmix/tiny-voca-english/blob/fdc1245c29917d7fc71192ebf7103370ca2a3195/README.md",
+          "https://huggingface.co/oddadmix/tiny-voca-english/blob/fdc1245c29917d7fc71192ebf7103370ca2a3195/onnx/model.json"
+        ],
+        "notes": "All eight voices are embedded in the English graph. This profile uses a000."
+      }
+    },
+    "wilga-en": {
+      "displayName": "Wilga English 5.95M",
+      "modelRevision": "21dc156d4550354d88b2d47da02da6f18b86a87c",
+      "runtime": {
+        "package": "onnxruntime-web",
+        "version": "1.23.2",
+        "license": "MIT; bundled third-party notices apply",
+        "files": [
+          {
+            "path": "dist/ort.wasm.min.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort.wasm.min.mjs",
+            "bytes": 49856,
+            "sha256": "69751720f611e37d1ce2fa3c6ebaa80f949014752636c5f8887a63d40feadcc7"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.mjs",
+            "bytes": 20321,
+            "sha256": "90a557d15c02bac4504d95b67f431d8594635ed2a0a62a7f2cd83d090ff91d3e"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.wasm",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.wasm",
+            "bytes": 11905541,
+            "sha256": "45eaee27761ad883742a8d4b8fce1538d60ce43b51adf1726fafccc59b8c1a15"
+          },
+          {
+            "path": "LICENSE",
+            "target": "licenses/onnxruntime-web-1.23.2/LICENSE",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/LICENSE.txt",
+            "bytes": 1073,
+            "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          },
+          {
+            "path": "ThirdPartyNotices.txt",
+            "target": "licenses/onnxruntime-web-1.23.2/ThirdPartyNotices.txt",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/ThirdPartyNotices.txt",
+            "bytes": 326866,
+            "sha256": "e9e90971a8e75a9a8ac0c6412e29c1202d079998389915aa485f46c816c3b4cc",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          }
+        ]
+      },
+      "assets": [
+        {
+          "id": "wilga-en-license",
+          "target": "models/wilga-en/21dc156d4550354d88b2d47da02da6f18b86a87c/LICENSE",
+          "url": "https://huggingface.co/lion-ai/wilga/resolve/21dc156d4550354d88b2d47da02da6f18b86a87c/LICENSE",
+          "bytes": 19325,
+          "sha256": "9860b1b7987283dcc66421503a4c70c2f2d69127e34409f5d609198026d4f490",
+          "kind": "license"
+        },
+        {
+          "id": "wilga-en-notice",
+          "target": "models/wilga-en/21dc156d4550354d88b2d47da02da6f18b86a87c/NOTICE",
+          "url": "https://huggingface.co/lion-ai/wilga/resolve/21dc156d4550354d88b2d47da02da6f18b86a87c/NOTICE",
+          "bytes": 2181,
+          "sha256": "fd74754f524572ebd8ed840354d369b31a45cfff3b5b20db65acfd68b5c771ed",
+          "kind": "license"
+        },
+        {
+          "id": "wilga-en-readme.md",
+          "target": "models/wilga-en/21dc156d4550354d88b2d47da02da6f18b86a87c/README.md",
+          "url": "https://huggingface.co/lion-ai/wilga/resolve/21dc156d4550354d88b2d47da02da6f18b86a87c/README.md",
+          "bytes": 13524,
+          "sha256": "6be5c32e272d42b4831ff59ffca86aac373c5cbb71b0ff23de33cefe637a6492",
+          "kind": "provenance"
+        },
+        {
+          "id": "wilga-en-config.json",
+          "target": "models/wilga-en/21dc156d4550354d88b2d47da02da6f18b86a87c/config.json",
+          "url": "https://huggingface.co/lion-ai/wilga/resolve/21dc156d4550354d88b2d47da02da6f18b86a87c/config.json",
+          "bytes": 606,
+          "sha256": "213b0b3f24df4f38318679d9bbce5e31dbec25f958705478c58aa4b1e778f7bc",
+          "kind": "model-support"
+        },
+        {
+          "id": "wilga-en-en-config.json",
+          "target": "models/wilga-en/21dc156d4550354d88b2d47da02da6f18b86a87c/en/config.json",
+          "url": "https://huggingface.co/lion-ai/wilga/resolve/21dc156d4550354d88b2d47da02da6f18b86a87c/en/config.json",
+          "bytes": 1123,
+          "sha256": "9477e608d2f58178aeef579cbac8de724b525224c39d0cebce99810cdd2e15f6",
+          "kind": "model-support"
+        },
+        {
+          "id": "wilga-en-en-model.onnx",
+          "target": "models/wilga-en/21dc156d4550354d88b2d47da02da6f18b86a87c/en/model.onnx",
+          "url": "https://huggingface.co/lion-ai/wilga/resolve/21dc156d4550354d88b2d47da02da6f18b86a87c/en/model.onnx",
+          "bytes": 24199023,
+          "sha256": "dd28943b71552ce64eb83f6b81af76c88d707d952f6da9963952b508a427a9ad",
+          "kind": "model-weights"
+        },
+        {
+          "id": "wilga-en-licenses-cmudict.txt",
+          "target": "models/wilga-en/21dc156d4550354d88b2d47da02da6f18b86a87c/licenses/CMUdict.txt",
+          "url": "https://huggingface.co/lion-ai/wilga/resolve/21dc156d4550354d88b2d47da02da6f18b86a87c/licenses/CMUdict.txt",
+          "bytes": 1754,
+          "sha256": "bd4ce8e44170a5f9f481310ca85c51de3c4f851a65e679b40e603b143bd3542a",
+          "kind": "license"
+        },
+        {
+          "id": "wilga-en-web-wilga.js",
+          "target": "models/wilga-en/21dc156d4550354d88b2d47da02da6f18b86a87c/web/wilga.js",
+          "url": "https://huggingface.co/lion-ai/wilga/resolve/21dc156d4550354d88b2d47da02da6f18b86a87c/web/wilga.js",
+          "bytes": 11356,
+          "sha256": "9a5b82136b8aec1cefaa8474f6a3809d150fd646aad1891fe466ee646a26e069",
+          "kind": "model-support"
+        },
+        {
+          "id": "wilga-en-web-wilga_en.wasm",
+          "target": "models/wilga-en/21dc156d4550354d88b2d47da02da6f18b86a87c/web/wilga_en.wasm",
+          "url": "https://huggingface.co/lion-ai/wilga/resolve/21dc156d4550354d88b2d47da02da6f18b86a87c/web/wilga_en.wasm",
+          "bytes": 15954470,
+          "sha256": "4d4c550d20caeb57ae67faacdb6f1371235fefc402ae18e26d08a1c820f6922b",
+          "kind": "model-support"
+        }
+      ],
+      "license": {
+        "model": "CC BY-NC 4.0",
+        "requiresAcceptance": true,
+        "runtime": "Wilga frontend and browser code CC BY-NC 4.0; ONNX Runtime Web MIT; CMUdict BSD-style"
+      },
+      "backends": [
+        "cpu"
+      ],
+      "support": {
+        "voiceCount": 3,
+        "bundledVoiceCount": 3,
+        "languageCount": 1,
+        "languages": [
+          "en"
+        ],
+        "scope": "Pinned English checkpoint",
+        "sources": [
+          "https://huggingface.co/lion-ai/wilga/blob/21dc156d4550354d88b2d47da02da6f18b86a87c/README.md",
+          "https://huggingface.co/lion-ai/wilga/blob/21dc156d4550354d88b2d47da02da6f18b86a87c/en/config.json"
+        ],
+        "notes": "The English graph contains emma, james and henry. The separate Polish graph contains seven other voices. This profile uses emma."
+      }
+    },
     "tiny-voca": {
       "displayName": "Tiny Voca 4.5M",
       "modelRevision": "a46fbe0c8514cb32f5e80be987e6c96ef0540f8d",

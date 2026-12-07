@@ -2392,6 +2392,8 @@ Counts describe the pinned model/catalog, not the number of voices or languages 
 | Audio8 TTS Realistic 0.6B INT4 | Unknown | 0 | 23 | [Details](docs/MODEL_SUPPORT.md#audio8-realistic-0.6b-int4) |
 | Ming 3.0 TTS 0.5B (Q8_0 GGUF) | 117 | 1 | 7 | [Details](docs/MODEL_SUPPORT.md#ming-3.0-tts-0.5b-gguf) |
 | Ming 3.0 TTS 0.5B (Fusor mixed quantization / CPU) | 117 | 7 | 7 | [Details](docs/MODEL_SUPPORT.md#ming-3.0-tts-0.5b-fusor-mix-cpu) |
+| Tiny Voca English 4.54M (oddadmix) | 8 | 8 | 1 (en) | [Details](docs/MODEL_SUPPORT.md#tiny-voca-english) |
+| Wilga English 5.95M | 3 | 3 | 1 (en) | [Details](docs/MODEL_SUPPORT.md#wilga-en) |
 | Tiny Voca 4.5M | 2 | 2 | 1 (en) | [Details](docs/MODEL_SUPPORT.md#tiny-voca) |
 | Korean TTS (KSS / Dizione F2) | 3 | 3 | 2 (ko, en) | [Details](docs/MODEL_SUPPORT.md#korean-tts) |
 | Słyszę Głosy V1 (Polish F) | 2 | 2 | 1 (pl) | [Details](docs/MODEL_SUPPORT.md#slyszeglosy-v1) |
