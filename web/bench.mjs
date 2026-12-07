@@ -1,4 +1,5 @@
 import { createSoproAdapter } from './adapters/sopro.mjs';
+import { createEnglishVocaAdapter } from './adapters/english-voca-onnx.mjs';
 import { createTinyVocaAdapter } from './adapters/tiny-voca.mjs';
 import { createTinyVocaDeEnAdapter } from './adapters/tiny-voca-de-en.mjs';
 import { createTinyVocaItAdapter } from './adapters/tiny-voca-it.mjs';
@@ -90,6 +91,8 @@ const state = { fixture: null, fixtureId: null, chunks: null, engine: null, mode
 const FACTORIES = {
   'sopro-v2-turbo': createSoproAdapter,
   'tiny-voca': createTinyVocaAdapter,
+  'tiny-voca-english': () => createEnglishVocaAdapter('tiny-voca-english'),
+  'wilga-en': () => createEnglishVocaAdapter('wilga-en'),
   'tiny-voca-de-en': createTinyVocaDeEnAdapter,
   'tiny-voca-it': createTinyVocaItAdapter,
   'tiny-voca-ja-tsukuyomi-chan': createTinyVocaJaTsukuyomiChanAdapter,
@@ -346,7 +349,7 @@ export async function initialize({ model = 'phonon', backend = 'cpu', smoke = fa
         (model === 'tiny-urdu' && fixtureId === 'ur-latn-article-v1') ||
         (model === 'tiny-voca-swahili' && fixtureId === 'sw-article-v1') ||
         (model === 'tiny-voca-sinhala' && fixtureId === 'si-article-v1') ||
-        (model === 'sobbie-tts' && fixtureId === 'english-20k-v1') ||
+        (['tiny-voca-english', 'wilga-en', 'sobbie-tts'].includes(model) && fixtureId === 'english-20k-v1') ||
         (model === 'alpa-sanskrit' && fixtureId === 'sa-article-v1') ||
         (model === 'fiato' && fixtureId === 'english-20k-v1') ||
         (model === 'tiny-broca' && fixtureId === 'pt-br-article-v1') ||

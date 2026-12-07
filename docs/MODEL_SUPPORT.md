@@ -1070,3 +1070,15 @@ The pinned Mandarin checkpoint contains two voices, F and M. This browser profil
 Native Python and headed Chrome produced identical pronunciation plans for all 30 article spans. The adapter splits them into 92 utterances of up to 240 tokens. The longest duration prediction was 2,003 frames against the model limit of 3,000. [Per-span measurements](campaigns/tiny-voca-community/mandarin-duration.json) The asset build verifies the checkpoint, generated graph, seed streams, packaged frontend and third-party notices.
 
 [Model checkpoint](https://huggingface.co/songLucasXXX/tiny-voca-zh/tree/9d6b4631bd59b1fa69b398913b852d03f22071d2) · [Inference source](https://github.com/blue-buff/tiny-voca-zh/tree/8b3fb5b460e828a90913edc28f3f1ddc51a66127) · [Rebuild the browser assets](../tools/build-blue-buff/README.md)
+
+<a id="tiny-voca-english"></a>
+
+### Tiny Voca English 4.54M (oddadmix)
+
+The English graph has eight embedded voices. The benchmark selects assistant voice `a000`, runs the checkpoint's Dizione reading fixes in Pyodide and synthesizes FP32 audio on one WASM thread. It follows the demo's sentence punctuation and 120 ms gaps between utterances within each source span. It saves raw graph PCM at 24 kHz before playback normalization. [Checkpoint and voices](https://huggingface.co/oddadmix/tiny-voca-english/blob/fdc1245c29917d7fc71192ebf7103370ca2a3195/README.md) · [Publisher's demo](https://huggingface.co/spaces/oddadmix/tiny-voca-english/blob/c5dd0f2358baa62b27b1c3ee63c20b4b2eecdee3/app.py)
+
+<a id="wilga-en"></a>
+
+### Wilga English 5.95M
+
+Wilga 0.3.0 ships separate English and Polish graphs. The English graph has three voices and the benchmark uses its default, `emma`. The Polish graph has seven voices. This profile uses the publisher's English WASM phonemizer, browser sentence handling and peak limiter. Inference uses one WASM thread, speed 1, neutral expression and the benchmark's local ONNX Runtime Web 1.23.2. First PCM is measured when the worker receives the first complete graph waveform. [English configuration](https://huggingface.co/lion-ai/wilga/blob/21dc156d4550354d88b2d47da02da6f18b86a87c/en/config.json) · [Browser implementation](https://huggingface.co/lion-ai/wilga/blob/21dc156d4550354d88b2d47da02da6f18b86a87c/web/wilga.js)
