@@ -1,5 +1,4 @@
 import {matchesAuditedWav} from '../audio/waveform-integrity.mjs?v=__TTS_BENCH_SITE_VERSION__';
-import {HOSTED_ONLY_LANGUAGES} from './coverage.mjs?v=__TTS_BENCH_SITE_VERSION__';
 
 const siteVersion = '__TTS_BENCH_SITE_VERSION__';
 
@@ -53,9 +52,6 @@ const foldSearch = value => String(value ?? '').normalize('NFKD')
 function languageGroup(id = state.language) {
   return id === 'en' ? state.data : state.data?.byLanguage?.[id];
 }
-function hostedOnlyCoverage(id = state.language) {
-  return HOSTED_ONLY_LANGUAGES[id] && !languageGroup(id)?.models?.some(hasEligibleResult) ? HOSTED_ONLY_LANGUAGES[id] : null;
-}
 function languageDetails(id, registryLabel = '') {
   if (id === 'bn-Latn') return {
     englishName: 'Romanized Bengali',
@@ -69,16 +65,12 @@ function languageDetails(id, registryLabel = '') {
     meta: 'Latin script',
     aliases: ['Romanized Urdu', 'Romanised Urdu', 'Urdu (Latin)', 'اردو'],
   };
-  const hostedCoverage = HOSTED_ONLY_LANGUAGES[id];
-  const englishName = hostedCoverage?.label ?? languageLabel(id);
-  let nativeName = null;
-  if (!hostedCoverage) {
-    // Chrome may lack the locale data used to build the dashboard registry.
-    nativeName = registryLabel && registryLabel !== id ? registryLabel : null;
-    if (!nativeName) {
-      try { nativeName = new Intl.DisplayNames([id], {type:'language'}).of(id); } catch {}
-      if (!nativeName || nativeName === id) nativeName = englishName;
-    }
+  const englishName = languageLabel(id);
+  // Chrome may lack the locale data used to build the dashboard registry.
+  let nativeName = registryLabel && registryLabel !== id ? registryLabel : null;
+  if (!nativeName) {
+    try { nativeName = new Intl.DisplayNames([id], {type:'language'}).of(id); } catch {}
+    if (!nativeName || nativeName === id) nativeName = englishName;
   }
   if (nativeName) nativeName = Array.from(nativeName).map((part,index)=>index===0?part.toLocaleUpperCase(id):part).join('');
   const subtags = id.split('-').slice(1);
@@ -87,9 +79,9 @@ function languageDetails(id, registryLabel = '') {
   let scriptName = '', regionName = '';
   try { if (script) scriptName = new Intl.DisplayNames(['en'], {type:'script'}).of(script) || script; } catch {}
   try { if (region) regionName = new Intl.DisplayNames(['en'], {type:'region'}).of(region) || region; } catch {}
-  const meta = hostedCoverage ? '' : [scriptName && `${scriptName} script`, regionName].filter(Boolean).join(' · ');
-  const aliases = hostedCoverage ? hostedCoverage.aliases : [...(LANGUAGE_SEARCH_ALIASES[id] ?? [])];
-  if (script === 'Latn' && !hostedCoverage) {
+  const meta = [scriptName && `${scriptName} script`, regionName].filter(Boolean).join(' · ');
+  const aliases = [...(LANGUAGE_SEARCH_ALIASES[id] ?? [])];
+  if (script === 'Latn') {
     const spoken = languageLabel(id.split('-')[0]);
     aliases.push(`Roman ${spoken}`, `Romanized ${spoken}`, `Romanised ${spoken}`, `${spoken} Latin`);
   }
@@ -104,11 +96,6 @@ function registeredLanguages() {
     if (registryLabel.length > 80) registryLabel = '';
     const details = languageDetails(entry.id, registryLabel);
     records.set(entry.id, {id:entry.id, ...details});
-  }
-  for (const [id, coverage] of Object.entries(HOSTED_ONLY_LANGUAGES)) {
-    const existing = records.get(id);
-    if (existing) records.set(id, {...existing, coverage});
-    else records.set(id, {id, ...languageDetails(id), coverage});
   }
   return [...records.values()].map(record => ({...record, count:languageGroup(record.id)?.models?.filter(hasEligibleResult).length ?? 0}))
     .sort((a,b) => Number(b.count > 0) - Number(a.count > 0) || a.englishName.localeCompare(b.englishName, 'en') || a.id.localeCompare(b.id));
@@ -176,7 +163,7 @@ function languagePickerLink(language) {
   const tag = document.createElement('span'); tag.className = 'language-option-tag'; tag.textContent = language.id;
   if (language.id !== 'all') names.append(tag);
   const count = document.createElement('span'); count.className = 'language-option-count'; count.dataset.languageCount = language.id;
-  count.textContent = language.count > 0 ? `${language.count} ${language.count === 1 ? 'model' : 'models'}` : language.coverage ? language.coverage.status : 'Awaiting results';
+  count.textContent = language.count > 0 ? `${language.count} ${language.count === 1 ? 'model' : 'models'}` : 'Awaiting results';
   link.append(names, count);
   link.dataset.search = foldSearch([language.id, language.englishName, language.nativeName, language.meta, ...language.aliases].join(' '));
   return link;
@@ -208,7 +195,6 @@ function renderLanguageChoice() {
 function fixtureLink() {
   const fixture = languageGroup()?.fixture, file = fixture?.articleFile;
   // The server supplies a registry basename, never an arbitrary URL or path.
-  if (hostedOnlyCoverage()) return null;
   if (fixture?.language !== state.language || typeof file !== 'string' || file.length > 255 || !/^[a-z0-9][a-z0-9._-]*\.txt$/i.test(file)) return null;
   return `${repo}/blob/main/fixtures/${encodeURIComponent(file)}`;
 }
@@ -240,7 +226,6 @@ function capabilitySummary(model) {
 function fixtureDescription(language = state.language) {
   if (language === 'all') return `${state.editions.length} benchmark languages`;
   const group = languageGroup(language);
-  if (hostedOnlyCoverage(language)) return languageLabel(language);
   const characters = group?.fixture?.characters ?? (language === 'en' ? 20000 : null);
   return Number.isSafeInteger(characters) && characters > 0
     ? `${characters.toLocaleString('en-US')} ${languageLabel(language)} characters`
@@ -298,7 +283,7 @@ function setLanguage(language, { push = true } = {}) {
   if (push) syncUrl({ push: true, removeModel: true });
   const selected = state.editions.find(entry => entry.id === state.language);
   const count = new Set(activeModels().filter(hasEligibleResult).map(model => model.id)).size;
-  const status = hostedOnlyCoverage() ? 'Hosted demo available. Local benchmark results are unavailable.' : `${count} ${count === 1 ? 'model' : 'models'} have eligible results.`;
+  const status = `${count} ${count === 1 ? 'model' : 'models'} have eligible results.`;
   $('#language-announcement').textContent = `Benchmark language changed to ${selected?.englishName ?? 'All languages'}. ${status}`;
   if ($('#language-picker').open) $('#language-picker').close();
   $('#language-picker-trigger').focus();
@@ -500,7 +485,7 @@ function renderTable(models, boards) {
   body.innerHTML = boards ? '' : tableRows(models);
   if (boards) {
     const groups = boards.map(({edition, rows}) => {
-      const status = rows.length ? '' : ` · ${edition.coverage ? 'Hosted demo' : 'Awaiting results'}`;
+      const status = rows.length ? '' : ' · Awaiting results';
       return `<tbody class="edition-rows"><tr class="board-heading"><th colspan="8" scope="rowgroup">${boardHeading(edition)}${status}</th></tr>${tableRows(rows)}</tbody>`;
     });
     body.insertAdjacentHTML('afterend', groups.join(''));
@@ -555,45 +540,27 @@ function chartPanels(models) {
 function boardHeading(edition) {
   return `<a href="${escape(languageHref(edition.id))}">${escape(edition.englishName)} <span aria-hidden="true">↗</span></a>`;
 }
-function diagnosticAudioGroup(models) {
-  const rows = models.filter(model => !hasEligibleResult(model) && model.diagnosticAudio?.length);
-  if (!rows.length) return '';
-  const examples = rows.flatMap(model => model.diagnosticAudio.map(sample => `<li data-diagnostic-model="${escape(model.id)}">
-    <button class="listen-button diagnostic-listen-button" data-diagnostic-play="${escape(model.id)}" data-diagnostic-id="${escape(sample.id)}" aria-label="Play ${escape(model.name)} diagnostic audio, excluded from rankings" title="Diagnostic audio · excluded from scores and rankings"><span class="play-symbol" aria-hidden="true">▶</span> ${escape(model.name)} · ${escape(sample.clip.seconds)}s</button>
-    <span>${escape(sample.voice)} · ${escape(sample.diagnosticStatus)}</span>
-  </li>`)).join('');
-  return `<section class="diagnostic-audio-group" aria-label="Unranked diagnostic audio"><h4>Diagnostic audio · not ranked</h4><p>These short clips are supported-prefix examples. They do not count as full-article scores or ranking results.</p><ul>${examples}</ul></section>`;
-}
 function renderCharts(models, boards) {
   const kind = state.metric;
   $('#chart-order').textContent = kind === 'coverage' ? 'Reported support · broadest first' : 'Eligible results · lowest first';
   $('#charts').classList.toggle('single', kind === 'size');
   $('#charts').classList.toggle('by-edition', Boolean(boards));
   $('#charts').innerHTML = boards ? boards.map(({edition, rows}) => {
-    const panels = rows.length ? `<div class="charts ${kind === 'size' ? 'single' : ''}">${chartPanels(rows)}</div>` : '';
-    const missing = rows.filter(model => {
-      if (kind === 'size') return weightValue(model) === null;
-      if (kind === 'coverage') return countValue(model.support?.languageCount) === null && countValue(model.support?.voiceCount) === null;
-      return !['cpu','webgpu'].some(backend => kind === 'generation' ? isEligibleWarm(model.warm[backend]) : isEligibleMemory(model.memory[backend]));
-    });
-    const unavailable = missing.length ? `<details class="missing-values"><summary>Without a published value (${missing.length})</summary>${missing.map(model => `<button data-detail="${escape(model.id)}">${escape(model.name)}</button>`).join('')}</details>` : '';
-    const diagnosticExamples = kind === 'generation' ? diagnosticAudioGroup(rows) : '';
-    return `<section class="edition-section" data-edition="${escape(edition.id)}"><h3>${boardHeading(edition)}</h3>${panels || `<p class="chart-empty">${edition.coverage ? 'Hosted demo available' : 'Awaiting results'}</p>`}${diagnosticExamples}${unavailable}</section>`;
-  }).join('') : `${chartPanels(models)}${kind === 'generation' ? diagnosticAudioGroup(models) : ''}`;
+    const panels = rows.length ? `<div class="charts ${kind === 'size' ? 'single' : ''}">${chartPanels(rows)}</div>` : '<p class="chart-empty">Awaiting results</p>';
+    return `<section class="edition-section" data-edition="${escape(edition.id)}"><h3>${boardHeading(edition)}</h3>${panels}</section>`;
+  }).join('') : chartPanels(models);
 }
 function render() {
   if (!state.data) return;
   const models = visibleModels();
   renderLanguageChoice();
   $('#fixture-language').textContent = fixtureDescription();
-  $('#method-fixture').textContent = state.language === 'all' ? 'each language’s benchmark article' : hostedOnlyCoverage() ? 'a local benchmark article fixture' : fixtureDescription();
-  $('#language-hint').hidden = Boolean(hostedOnlyCoverage());
+  $('#method-fixture').textContent = state.language === 'all' ? 'each language’s benchmark article' : fixtureDescription();
   const fixtureUrl = fixtureLink(), fixtureAnchor = $('#fixture-link');
   fixtureAnchor.hidden = !fixtureUrl;
   if (fixtureUrl) fixtureAnchor.href = fixtureUrl; else fixtureAnchor.removeAttribute('href');
   const overview = state.language === 'all';
   const modelCount = overview ? new Set(state.allModels.map(model => model.id)).size : activeModels().filter(hasEligibleResult).length;
-  $('#language-hint').textContent = overview ? 'Results grouped by benchmark language' : 'Results use the selected article edition';
   const scoreCount = activeModels().reduce((sum, model) => sum + ['cpu', 'webgpu'].filter(backend => isEligibleWarm(model.warm[backend])).length, 0);
   $('#model-count').textContent = modelCount;
   $('#model-count-label').textContent = modelCount === 1 ? 'configuration' : 'configurations';
@@ -601,10 +568,7 @@ function render() {
   $('#score-count-label').textContent = scoreCount === 1 ? 'eligible timing' : 'eligible timings';
   $$('[data-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === state.view)));
   $$('[data-metric]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.metric === state.metric)));
-  const latest = state.language === 'en' ? state.data.updatedAt : activeModels().flatMap(model => ['warm', 'memory'].flatMap(kind => ['cpu', 'webgpu'].map(backend => model[kind][backend]?.createdAt))).filter(Boolean).sort().at(-1);
-  $('#updated').textContent = latest ? `Latest receipt ${latest.slice(0, 10)} UTC` : '';
   const emptyLanguage = activeModels().filter(hasEligibleResult).length === 0;
-  const hostedOnly = emptyLanguage ? hostedOnlyCoverage() : null;
   const scope = selectedModelScope();
   const filtersApplied = Boolean($('#search').value.trim() || $('#license').value !== 'all' || state.modelIds !== null || capabilityFilters.some(id=>$(`#${id}`).value!=='all'));
   $('#visible-count').hidden = !filtersApplied;
@@ -615,13 +579,10 @@ function render() {
   $('.sort-field').hidden = state.view !== 'table';
   $('#no-results').hidden = models.length > 0;
   const unresolvedSelection = scope !== null && scope.models.length === 0;
-  $('#no-results h3').textContent = hostedOnly ? 'Kurdish Behdînî Voice' : emptyLanguage ? `No published ${languageName()} results yet.` : unresolvedSelection ? 'No recognized configurations in this subset.' : 'No models match these filters.';
-  $('#no-results p').textContent = hostedOnly ? `The hosted demo offers ${hostedOnly.voiceCount} voices. Local benchmark results are unavailable.` : emptyLanguage ? 'Results will appear here when a benchmark in this language is published.' : unresolvedSelection
+  $('#no-results h3').textContent = emptyLanguage ? `No published ${languageName()} results yet.` : unresolvedSelection ? 'No recognized configurations in this subset.' : 'No models match these filters.';
+  $('#no-results p').textContent = emptyLanguage ? 'Results will appear here when a benchmark in this language is published.' : unresolvedSelection
     ? `${scope.unknown.length ? `Unknown model IDs: ${scope.unknown.join(', ')}. ` : ''}${scope.excluded.length ? `No eligible published measurements for: ${scope.excluded.map(model => model.name).join(', ')}. ` : ''}${!scope.unknown.length && !scope.excluded.length ? 'No model IDs were selected. ' : ''}Clear the subset to see all configurations.`
     : 'Try a different name, size, language, voice count or license.';
-  const hostedLink = $('#hosted-only-demo-link');
-  hostedLink.hidden = !hostedOnly;
-  if (hostedOnly) hostedLink.href = hostedOnly.demoUrl; else hostedLink.removeAttribute('href');
   $('#clear-filters').hidden = emptyLanguage;
   $('#clear-filters').textContent = unresolvedSelection ? 'Clear subset and filters' : 'Clear filters';
   const chartScopeNotes = {
@@ -631,9 +592,10 @@ function render() {
     coverage: 'Counts reflect the reported model support.',
   };
   const metricNote = state.view === 'charts' ? `${chartScopeNotes[state.metric]} ` : '';
-  const scopeNote = overview ? 'Each language uses its own benchmark article. Compare measurements within an edition.' : `${metricNote}Open a model for settings, source receipts and full support details.`;
+  const scopeNote = overview ? '' : `${metricNote}Open a model for settings, source receipts and full support details.`;
   const selection = scope === null ? '' : ` <span class="evidence-tag">Subset · ${scope.models.length}</span> ${scope.models.map(model => escape(model.name)).join(', ') || 'No eligible configurations'}${scope.excluded.length ? ` · No eligible result: ${scope.excluded.map(model => escape(model.name)).join(', ')}` : ''}${scope.unknown.length ? ` · Unknown: ${scope.unknown.map(escape).join(', ')}` : ''} <button type="button" class="text-button" data-clear-model-scope>Clear subset</button>`;
   $('#scope-note').innerHTML = `${escape(scopeNote)}${selection}`;
+  $('.comparison-note').hidden = !scopeNote && !selection;
   const boards = overview ? state.editions.map(edition => ({edition, rows:models.filter(model => model.edition === edition.id)}))
     .filter(board => board.rows.length || !filtersApplied) : null;
   for (const body of $$('.edition-rows')) body.remove();
@@ -814,4 +776,10 @@ try {
   buildLanguagePicker();
   restoreLocation();
   $('#language-picker-trigger').disabled = false;
-} catch (error) { $('#load-error').hidden = false; $('#table-view').hidden = true; $('#updated').textContent = 'Results unavailable'; console.error('Dashboard failed:', error); }
+} catch (error) {
+  $('#load-error').hidden = false;
+  $('#table-view').hidden = true;
+  console.error('Dashboard failed:', error);
+} finally {
+  $('#results-loading').hidden = true;
+}
