@@ -485,3 +485,19 @@ Dun Li Chan publishes the model and browser engine under MIT. The release includ
 ### Kale TTS 1 Tiny
 
 Kale Computer publishes the weights and runtime source under Apache-2.0. The English dataset uses CC BY 4.0. The pinned release includes terms for Ettin, the pronunciation dictionaries and the Dizione rules. [Publisher notices](https://huggingface.co/KaleComputer/kale-tts-1-tiny/blob/ceb608294c99428dafb093b4a12613415b215720/THIRD_PARTY_NOTICES.md)
+
+### PAWP-TTS 1.5M English
+
+Firoj Paudel publishes the weights and ONNX graphs under CC BY 4.0 and the frontend and streaming code under Apache-2.0. The English profile uses the publisher's English lexicon, browser eSpeak NG (GPL-3.0-or-later), the phonemizer package (Apache-2.0), Pyodide (MPL-2.0), Python (PSF), NumPy (BSD), and ONNX Runtime Web (MIT). [Model license and credit](https://huggingface.co/Firoj112/pawp-tts-1.5m/blob/dfe0fd6f3034e498025844035fe92c68dbc1efea/NOTICE) · [Source license](https://github.com/Firojpaudel/PAWP_TTS/blob/4c61307ecefeb1ea42452f2575fc3f80514c5742/LICENSE)
+
+### Nano Edge TTS Standalone v2.3
+
+The release is Apache-2.0 and uses Kokoro voices and vocabulary, with the release's separate frontend notices. The frontend bundles data from spaCy, Misaki, eSpeak NG, and g2p_en. The benchmark runs the frontend using Pyodide (MPL-2.0), Python (PSF), and NumPy (BSD). The three synthesis graphs run on ONNX Runtime Web (MIT). [Publisher licensing and attribution](https://huggingface.co/drmhse/nano-edge-tts-standalone/blob/ad9bbdbd80e1e017f9c0a86856b62144594f5569/README.md#licence-and-credit)
+
+### Paradee 8M v1.3
+
+The v1.3 INT8 graph and checkpoint metadata are Apache-2.0. This English profile uses the existing Paradee frontend and its eSpeak NG and Misaki integration, whose notices are listed above. [Model terms](https://huggingface.co/sahilmahendrakar/Paradee-8M-v1.3/blob/b569f5efb789af5ba643a44af348427242ceb784/LICENSE)
+
+### Nano Edge TTS (Kokoro)
+
+The original decoder and Kokoro text/prosody checkpoint are Apache-2.0. The benchmark uses the same notices for the packaged front end as the Standalone v2.3 profile. The export tool uses the pinned releases for both sets of weights and the Kokoro voice. [Original decoder license](https://huggingface.co/drmhse/nano-edge-tts/blob/37b4935e4d1a986b149c3a299dbe9306e55cb2e5/LICENSE) · [Kokoro model and credits](https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987)

@@ -1,9 +1,11 @@
+import { sentences } from '../tiny-voca/frontend.mjs';
 import { phonemize } from '../paradee/frontend.js';
 import { toMisaki } from '../paradee/misaki.js';
 
 const RUNTIME = '/runtimes/onnxruntime-web/1.23.2/';
 const MODEL = '/models/paradee-8m-v1.2/';
-let ort, session, config;
+const V13 = '/models/paradee-8m-v13-int8/b569f5efb789af5ba643a44af348427242ceb784/';
+let ort, session, config, version13;
 const INFO = {
   voice: 'af_heart', precision: 'INT8',
   settings: { threads: 1, speed: 1, voiceIndex: 0, sampleRate: 24000,
@@ -29,14 +31,18 @@ function dispatchProbe() {
   return { stop() { for (const [proto, name, fn] of original) proto[name] = fn; return count; } };
 }
 
-async function generate(chunk) {
-  if (!session) throw new Error('Paradee has not been initialized');
-  const raw = await phonemize(chunk.text, 'a', true);
+async function tokenize(text) {
+  const raw = await phonemize(text, 'a', true);
   const phones = toMisaki(raw, false).replace(/\s+/gu, ' ').trim();
   const unknown = [...new Set(Array.from(phones).filter(symbol => config.vocab[symbol] === undefined))];
   if (unknown.length) throw new Error('Paradee frontend produced unknown symbols: ' + JSON.stringify(unknown));
   const tokenIds = Array.from(phones, symbol => config.vocab[symbol]);
   if (tokenIds.length + 2 > 512) throw new Error('Paradee exceeds its 512-token input limit');
+  return tokenIds;
+}
+
+async function synthesize(tokenIds) {
+  if (!session) throw new Error('Paradee has not been initialized');
   const inputs = {
     input_ids: new ort.Tensor('int64', BigInt64Array.from([0, ...tokenIds, 0], BigInt), [1, tokenIds.length + 2]),
     speed: new ort.Tensor('float32', Float32Array.of(1), [1]),
@@ -46,15 +52,28 @@ async function generate(chunk) {
   try {
     outputs = await session.run(inputs);
     // Default CPU output location ensures GPU completion/readback before returning.
-    const pcm = Float32Array.from(outputs.waveform.data);
-    return { parts: [pcm], sampleRate: 24000, completedChunkId: chunk.id };
+    return Float32Array.from(outputs.waveform.data);
   } finally {
     for (const tensor of Object.values(inputs)) tensor.dispose();
     if (outputs) for (const tensor of Object.values(outputs)) tensor.dispose?.();
   }
 }
 
-async function initialize({ backend, probe, probeText }) {
+async function generate(chunk, firstPcm) {
+  const parts = [];
+  for (const text of version13 ? sentences(chunk.text) : [chunk.text]) {
+    const pcm = await synthesize(await tokenize(text));
+    if (!pcm.length) throw new Error('Paradee returned an empty waveform');
+    parts.push(pcm);
+    if (parts.length === 1 && version13) firstPcm?.();
+  }
+  if (!parts.length) throw new Error('Paradee returned no utterances');
+  return { parts, sampleRate: 24000, completedChunkId: chunk.id };
+}
+
+async function initialize({ backend, probe, probeText, profile, auditTexts = [] }) {
+  version13 = profile === 'v1.3';
+  if (version13 && backend !== 'cpu') return unsupported('Paradee v1.3 is registered for CPU/WASM.');
   if (!['cpu', 'webgpu'].includes(backend)) return unsupported('Unknown backend');
   let gpu = null;
   if (backend === 'webgpu') {
@@ -71,9 +90,14 @@ async function initialize({ backend, probe, probeText }) {
   ort.env.logLevel = 'error';
   const wasm = backend === 'webgpu' ? 'ort-wasm-simd-threaded.asyncify' : 'ort-wasm-simd-threaded';
   ort.env.wasm.wasmPaths = { mjs: RUNTIME + wasm + '.mjs', wasm: RUNTIME + wasm + '.wasm' };
-  const responses = await Promise.all([fetch(MODEL + 'config.json'), fetch(MODEL + 'paradee_int8.onnx')]);
+  const root = version13 ? V13 : MODEL;
+  const graph = version13 ? 'onnx/paradee_int8.onnx' : 'paradee_int8.onnx';
+  const responses = await Promise.all([fetch(root + 'config.json'), fetch(root + graph)]);
   if (responses.some(response => !response.ok)) throw new Error('Paradee local assets could not be loaded');
   config = await responses[0].json();
+  if (version13 && (config.version !== '1.3' || config.voices[0] !== INFO.voice || config.sample_rate !== 24000)) {
+    throw new Error('Unexpected Paradee v1.3 model metadata');
+  }
   const model = await responses[1].arrayBuffer();
   const executionProviders = backend === 'cpu' ? ['wasm'] : ['webgpu', 'wasm'];
   try {
@@ -94,6 +118,14 @@ async function initialize({ backend, probe, probeText }) {
     const hooks = backend === 'webgpu' ? dispatchProbe() : null;
     let observed = 0;
     try {
+      if (version13) {
+        let utterances = 0;
+        for (const { text } of auditTexts) for (const sentence of sentences(text)) {
+          if (!(await tokenize(sentence)).length) throw new Error('Empty Paradee frontend audit utterance');
+          utterances++;
+        }
+        if (auditTexts.length) capability.description += ` Audited ${auditTexts.length} source spans and ${utterances} utterances.`;
+      }
       const output = await generate({ id: 0, text: probeText });
       if (!output.parts[0].length || !output.parts[0].every(Number.isFinite)) throw new Error('Capability probe did not produce finite PCM');
     } finally { observed = hooks?.stop() ?? 0; }
@@ -102,7 +134,9 @@ async function initialize({ backend, probe, probeText }) {
       capability = { gpuDispatchVerified: true, description: `Observed ${observed} compute dispatches in a separate untimed utterance. WebGPU + WASM operator fallback; CPU text preprocessing. Hooks removed before timing.` };
     }
   }
-  return { ...INFO, settings: { ...INFO.settings, executionProviders }, status: 'measured',
+  const settings = { ...INFO.settings, executionProviders };
+  if (version13) Object.assign(settings, { language: 'en', modelVersion: '1.3', segmentation: 'Sentences within each source span' });
+  return { ...INFO, settings, status: 'measured',
     backendEffective: backend === 'cpu' ? 'cpu/wasm' : 'webgpu+wasm', capability, gpu };
 }
 
@@ -110,7 +144,7 @@ self.onmessage = async ({ data }) => {
   try {
     let value;
     if (data.action === 'initialize') value = await initialize(data.options);
-    else if (data.action === 'generate') value = await generate(data.chunk);
+    else if (data.action === 'generate') value = await generate(data.chunk, () => self.postMessage({ id: data.id, event: 'first-pcm' }));
     else if (data.action === 'dispose') { await session?.release(); session = null; value = null; }
     else throw new Error('Unknown Paradee worker action');
     const buffers = value?.parts?.map(part => part.buffer) ?? [];

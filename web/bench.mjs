@@ -147,6 +147,7 @@ const FACTORIES = {
   'lfm3-omni-2b-gguf': () => createLiquidGgufAdapter('omni'),
   phonon: createPhononAdapter,
   paradee: createParadeeAdapter,
+  'paradee-8m-v13-int8': () => createParadeeAdapter('v1.3'),
   'leokani-7m': () => createLeokaniAdapter('leokani-7m'),
   'leokani-4.5m': () => createLeokaniAdapter('leokani-4.5m'),
   'pivo-curated': createPivoAdapter,
@@ -156,6 +157,9 @@ const FACTORIES = {
   'kokoro-82m': createKokoroAdapter,
   'mms-english': createMMSAdapter,
   'kitten-nano-0.8': createKittenAdapter,
+  'pawp-tts-1p5m': () => createRpcAdapter(new URL('./workers/pawp.mjs', import.meta.url), 'PAWP-TTS'),
+  'nano-edge-tts-kokoro-v1': () => createRpcAdapter(new URL('./workers/nano-edge-kokoro.mjs', import.meta.url), 'Nano Edge TTS (Kokoro)'),
+  'nano-edge-tts-standalone-v23': () => createRpcAdapter(new URL('./workers/nano-edge-standalone.mjs', import.meta.url), 'Nano Edge TTS Standalone'),
   smollertts: () => createRpcAdapter(new URL('./workers/smollertts.mjs', import.meta.url), 'SmollerTTS'),
   'kale-tts-1-tiny-int8': () => createKaleAdapter('tiny-int8'),
   'kale-tts-1-nano-int8': () => createKaleAdapter('int8'),
@@ -352,7 +356,7 @@ export async function initialize({ model = 'phonon', backend = 'cpu', smoke = fa
         (model === 'tiny-urdu' && fixtureId === 'ur-latn-article-v1') ||
         (model === 'tiny-voca-swahili' && fixtureId === 'sw-article-v1') ||
         (model === 'tiny-voca-sinhala' && fixtureId === 'si-article-v1') ||
-        (['tiny-voca-english', 'wilga-en', 'smollertts', 'sobbie-tts'].includes(model) && fixtureId === 'english-20k-v1') ||
+        (['tiny-voca-english', 'wilga-en', 'smollertts', 'pawp-tts-1p5m', 'nano-edge-tts-standalone-v23', 'nano-edge-tts-kokoro-v1', 'paradee-8m-v13-int8', 'sobbie-tts'].includes(model) && fixtureId === 'english-20k-v1') ||
         (model === 'alpa-sanskrit' && fixtureId === 'sa-article-v1') ||
         (model === 'fiato' && fixtureId === 'english-20k-v1') ||
         (model === 'tiny-broca' && fixtureId === 'pt-br-article-v1') ||
