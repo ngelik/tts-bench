@@ -1155,11 +1155,11 @@ NG, and matches the ONNX reference's flow update and crossover configuration.
 
 | Profile | Fixed fixture | Publisher path and controls |
 | --- | --- | --- |
-| Aria | `it-article-v1` | Publisher's browser demo and its native Italian frontend. Default automatic emotion, mean melody, speed 1, seed 0. |
-| TinyVoca-Vi v0.2.2 | `vi-article-v1` | Publisher's HN-Vocos FP16-weight browser graph, Vietnamese G2P, default Quỳnh Anh voice and clause splitting. |
-| Xiaoliukuailiu Tiny Voca Mandarin | `zh-hans-article-v1` | Publisher's ZH_F1 checkpoint and tone-aware pypinyin frontend. This checkpoint is independent of Blue-Buff's Mandarin profile. |
-| Tiny Vanya v0.4.14 | `ru-article-v1`, `english-20k-v1` | Publisher's mixed-precision M1 browser graph, eSpeak and Dizione frontends, default speed 1.2 and three-semitone pitch reduction. Both frontends are loaded at initialization so a failure loading Dizione cannot silently change the pronunciation path. |
-| Pitput | `he-article-v1` | Publisher’s six speech graphs and its browser pronunciation model. Default style, seed 0, speed 1 and temperature 0.55. Numerals pass through the publisher’s RenikudPlus normalization before pronunciation. |
+| <a id="aria-it"></a>Aria | `it-article-v1` | Publisher's browser demo and its native Italian frontend. Default automatic emotion, mean melody, speed 1, seed 0. |
+| <a id="tiny-voca-vi"></a>TinyVoca-Vi v0.2.2 | `vi-article-v1` | Publisher's HN-Vocos FP16-weight browser graph, Vietnamese G2P, default Quỳnh Anh voice and clause splitting. |
+| <a id="tiny-voca-zh-xiaoliukuailiu"></a>Xiaoliukuailiu Tiny Voca Mandarin | `zh-hans-article-v1` | Publisher's ZH_F1 checkpoint and tone-aware pypinyin frontend. This checkpoint is independent of Blue-Buff's Mandarin profile. |
+| <a id="tiny-vanya"></a>Tiny Vanya v0.4.14 | `ru-article-v1`, `english-20k-v1` | Publisher's mixed-precision M1 browser graph, eSpeak and Dizione frontends, default speed 1.2 and three-semitone pitch reduction. Both frontends are loaded at initialization so a failure loading Dizione cannot silently change the pronunciation path. |
+| <a id="pitput"></a>Pitput | `he-article-v1` | Publisher’s six speech graphs and its browser pronunciation model. Default style, seed 0, speed 1 and temperature 0.55. Numerals pass through the publisher’s RenikudPlus normalization before pronunciation. |
 
 All five profiles use one CPU/WASM thread. Pitput uses the publisher Space’s
 ONNX Runtime Web 1.31.1 release. The other four profiles use 1.23.2.

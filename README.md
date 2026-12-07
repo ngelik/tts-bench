@@ -2495,6 +2495,11 @@ Counts describe the pinned model/catalog, not the number of voices or languages 
 | Nano Edge TTS (Kokoro) | 28 | 28 | 1 (en) | [Details](docs/MODEL_SUPPORT.md#nano-edge-tts-kokoro-v1) |
 | Tiny Voca Indic 30M Q8_0 | 14 | 14 | 14 | [Details](docs/MODEL_SUPPORT.md#tiny-voca-indic-30m) |
 | LuxTTS INT8 / 48 kHz | Unknown | 0 | 1 (en) | [Details](docs/MODEL_SUPPORT.md#lux-tts-int8) |
+| Aria (Italian) | 1 | 1 | 1 (it) | [Details](docs/MODEL_SUPPORT.md#aria-it) |
+| TinyVoca-Vi v0.2.2 (Quỳnh Anh) | 3 | 3 | 1 (vi) | [Details](docs/MODEL_SUPPORT.md#tiny-voca-vi) |
+| Tiny Voca Mandarin (Xiaoliukuailiu ZH_F1) | 2 | 2 | 1 (zh-Hans) | [Details](docs/MODEL_SUPPORT.md#tiny-voca-zh-xiaoliukuailiu) |
+| Tiny Vanya v0.4.14 (M1) | 2 | 1 | 2 (ru, en) | [Details](docs/MODEL_SUPPORT.md#tiny-vanya) |
+| Pitput (Hebrew, default style) | 1 | 1 | 1 (he) | [Details](docs/MODEL_SUPPORT.md#pitput) |
 
 ### Controlled native comparisons
 
