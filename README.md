@@ -202,6 +202,8 @@ Warm and memory tables prefer native receipts that verify the registered model a
 | Tiny Voca Japanese v3 F2 4.54M FP32 | E13 | 21.39 | [73.10 s (n=3)](results/2026-11-22t16-35-31-457z-tiny-voca-ja-v3-cpu-warm-b71fc77a/summary.md) | [27.16 s (n=3)](results/2026-11-22t16-40-36-069z-tiny-voca-ja-v3-webgpu-warm-cd78835b/summary.md) | Native; matched configuration |
 | Tiny Voca DE/EN 4.6M (Voca64) | E14 | 21.49 | [52.09 s (n=3)](results/2026-11-22t07-18-39-233z-tiny-voca-de-en-cpu-warm-f0321520/summary.md) | [17.76 s (n=3)](results/2026-11-22t07-22-17-062z-tiny-voca-de-en-webgpu-warm-94bbf192/summary.md) | Native; matched configuration |
 | Browser Voice English INT6 (Nivedita) | E16 | 2.66 | [92.96 s (n=3)](results/2026-11-25t06-15-45-084z-browser-voice-en-int6-cpu-warm-c5fd3db2/summary.md) | — | Native; independent attempts |
+| Kale TTS 1 Tiny 45.7M (INT8) | E18 | 79.90 | [77.06 s (n=5)](results/2026-12-07t13-58-52-265z-kale-tts-1-tiny-int8-cpu-warm-85556f1c/summary.md) | — | Native; independent attempts |
+| SmollerTTS 2.81M | E18 | 11.34 | [131.98 s (n=5)](results/2026-12-07t13-45-30-682z-smollertts-cpu-warm-03c0ab83/summary.md) | — | Native; independent attempts |
 | Tiny Voca English 4.54M (oddadmix) | E18 | 21.40 | [56.04 s (n=5)](results/2026-12-07t12-58-01-698z-tiny-voca-english-cpu-warm-e03cae53/summary.md) | — | Native; independent attempts |
 | Wilga English 5.95M | E18 | 24.20 | [165.72 s (n=5)](results/2026-12-07t13-04-06-404z-wilga-en-cpu-warm-01521c67/summary.md) | — | Native; independent attempts |
 | Paradee 8M INT8 | E2 | 8.46 | [103.92 s (n=5)](results/2026-11-09t04-55-36-509z-paradee-cpu-warm-244b2a2f/summary.md) | [18.74 s (n=5)](results/2026-11-09t05-06-08-477z-paradee-webgpu-warm-c3836dc0/summary.md) | Native; matched configuration |
@@ -2521,6 +2523,10 @@ Only compatible receipts enter these comparisons; source, settings, fixture and 
 
 ![sano-kokopop-sizes-m1](comparisons/sano-kokopop-sizes-m1/chart.svg)
 
+[smoller-kale-tiny-english-cpu — table and input receipts](comparisons/smoller-kale-tiny-english-cpu/summary.md)
+
+![smoller-kale-tiny-english-cpu](comparisons/smoller-kale-tiny-english-cpu/chart.svg)
+
 [tiny-voca-english — table and input receipts](comparisons/tiny-voca-english/summary.md)
 
 ![tiny-voca-english](comparisons/tiny-voca-english/chart.svg)
@@ -4214,6 +4220,8 @@ Synthetic speech from the actual recorded runs. [Listening instructions and attr
 | 635 · 2026-12-07 | tiny-voca-english/cpu | en / english-20k-v1 | warm / browser-tts-warm-v1 | error | [Report](results/2026-12-07t12-55-59-268z-tiny-voca-english-cpu-warm-dc908613/summary.md) | [SVG](results/2026-12-07t12-55-59-268z-tiny-voca-english-cpu-warm-dc908613/chart.svg) |
 | 636 · 2026-12-07 | tiny-voca-english/cpu | en / english-20k-v1 | warm / browser-tts-warm-v1 | measured | [Report](results/2026-12-07t12-58-01-698z-tiny-voca-english-cpu-warm-e03cae53/summary.md) | [SVG](results/2026-12-07t12-58-01-698z-tiny-voca-english-cpu-warm-e03cae53/chart.svg) |
 | 637 · 2026-12-07 | wilga-en/cpu | en / english-20k-v1 | warm / browser-tts-warm-v1 | measured | [Report](results/2026-12-07t13-04-06-404z-wilga-en-cpu-warm-01521c67/summary.md) | [SVG](results/2026-12-07t13-04-06-404z-wilga-en-cpu-warm-01521c67/chart.svg) |
+| 638 · 2026-12-07 | smollertts/cpu | en / english-20k-v1 | warm / browser-tts-warm-v1 | measured | [Report](results/2026-12-07t13-45-30-682z-smollertts-cpu-warm-03c0ab83/summary.md) | [SVG](results/2026-12-07t13-45-30-682z-smollertts-cpu-warm-03c0ab83/chart.svg) |
+| 639 · 2026-12-07 | kale-tts-1-tiny-int8/cpu | en / english-20k-v1 | warm / browser-tts-warm-v1 | measured | [Report](results/2026-12-07t13-58-52-265z-kale-tts-1-tiny-int8-cpu-warm-85556f1c/summary.md) | [SVG](results/2026-12-07t13-58-52-265z-kale-tts-1-tiny-int8-cpu-warm-85556f1c/chart.svg) |
 
 </details>
 
