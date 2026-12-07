@@ -420,6 +420,11 @@ function visibleModels() {
 function exampleFor(model, backend) {
   return model?.playbackAudio?.[backend];
 }
+function warmChartRecording(model, backend) {
+  const resultId = model?.warm?.[backend]?.resultId;
+  return [model?.preferredAudio?.[backend], exampleFor(model, backend)].find(sample =>
+    sample?.matchesSelectedWarm && sample.resultId === resultId && !matchesAuditedWav(sample.full?.sha256));
+}
 function audioButtons(model) {
   const scored = ['cpu', 'webgpu'].map(backend => {
     const sample = exampleFor(model, backend);
@@ -518,14 +523,17 @@ function chartPanels(models) {
         ? `<a class="value metric-link${selected ? ' selection-report-link' : ''}" href="${escape(report)}" title="${selected ? escape(statusDetails(metric)) : warmupMemory ? 'Open excluded warm-up memory receipt' : 'Open benchmark receipt'}" aria-label="${escape(model.name)} · ${labels[backend]} · ${fmt(value)} ${units}${warmupMemory ? ' during excluded warm-up' : ''} · open receipt">${number}</a>`
         : `<span class="value">${number}</span>`;
       const edition = model.edition ?? state.language;
-      const sample = kind === 'generation' ? exampleFor(model, backend) : null;
-      const matchingRecording = sample?.matchesSelectedWarm && sample.resultId === metric?.resultId && !matchesAuditedWav(sample.full?.sha256);
+      const sample = kind === 'generation' ? warmChartRecording(model, backend) : null;
+      const separateSample = kind === 'generation' && !sample ? exampleFor(model, backend) : null;
       const editionName = languageLabel(edition);
       const chartPlayLabel = `Play or pause ${model.name} ${labels[backend]} recording for the ${editionName} edition, matching the displayed warm result`;
-      const chartPlayPressed = matchingRecording && sameRecording(sample, state.playing) && !audio.paused;
-      const playControl = matchingRecording
+      const chartPlayPressed = sameRecording(sample, state.playing) && !audio.paused;
+      const separateSampleLabel = `Listen to a separate ${model.name} ${labels[backend]} recording for the ${editionName} edition`;
+      const playControl = sample
         ? `<button type="button" class="chart-play-button" data-chart-play data-play="${escape(model.id)}" data-backend="${backend}" data-edition="${escape(edition)}" aria-label="${escape(chartPlayLabel)}" title="${escape(chartPlayLabel)}" aria-pressed="${chartPlayPressed}"><span class="chart-play-icon" aria-hidden="true"></span></button>`
-        : '';
+        : separateSample && !matchesAuditedWav(separateSample.full?.sha256)
+          ? `<a class="chart-play-button" data-chart-separate-sample href="./audio/?sample=${encodeURIComponent(separateSample.clip.path.split('/').at(-1))}" aria-label="${escape(separateSampleLabel)}" title="${escape(separateSampleLabel)}">Separate sample</a>`
+          : '';
       return `<div class="bar-row" data-model="${escape(model.id)}"><div class="bar-label"><span class="bar-title"><button type="button" data-detail="${escape(model.id)}">${escape(model.name)}</button>${playControl}</span><span class="bar-value">${score}${countLabel}</span></div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:${value / max * 100}%"></div></div></div>`;
     }).join('');
     const hasWarmupMemory = kind === 'memory' && panelModels.some(model => model.memory[backend]?.measurementPhase === 'excluded-warmup');
@@ -679,7 +687,8 @@ function updatePlaybackButtons() {
   $$('[data-play]').forEach(button => {
     const edition = button.dataset.edition || button.closest('[data-edition]')?.dataset.edition || state.language;
     const m = activeModels(edition).find(m => m.id === button.dataset.play);
-    const sample = exampleFor(m, button.dataset.backend);
+    const sample = button.hasAttribute('data-chart-play')
+      ? warmChartRecording(m, button.dataset.backend) : exampleFor(m, button.dataset.backend);
     button.setAttribute('aria-pressed', String(sameRecording(sample, state.playing) && !audio.paused));
   });
   $$('[data-diagnostic-play]').forEach(button => {
@@ -689,9 +698,10 @@ function updatePlaybackButtons() {
     button.setAttribute('aria-pressed', String(sameRecording(sample, state.playing) && !audio.paused));
   });
 }
-async function play(id, backend, edition = state.language, diagnosticId = null) {
+async function play(id, backend, edition = state.language, { diagnosticId, chart } = {}) {
   const model = activeModels(edition).find(m => m.id === id);
-  const sample = diagnosticId ? (model?.diagnosticAudio ?? []).find(item => item.id === diagnosticId) : exampleFor(model, backend);
+  const sample = diagnosticId ? (model?.diagnosticAudio ?? []).find(item => item.id === diagnosticId)
+    : chart ? warmChartRecording(model, backend) : exampleFor(model, backend);
   if (!sample) return;
   const request = ++playRequest;
   const same = sameRecording(state.playing, sample);
@@ -735,8 +745,8 @@ document.addEventListener('click', event => {
   const clearModelScopeButton = event.target.closest('[data-clear-model-scope]');
   if (clearModelScopeButton) { clearModelScope(); render(); syncUrl(); return; }
   const detail = event.target.closest('[data-detail]'); if (detail) openDetails(detail.dataset.detail, detail.closest('[data-edition]')?.dataset.edition);
-  const playButton = event.target.closest('[data-play]'); if (playButton) play(playButton.dataset.play, playButton.dataset.backend, playButton.closest('[data-edition]')?.dataset.edition);
-  const diagnosticButton = event.target.closest('[data-diagnostic-play]'); if (diagnosticButton) play(diagnosticButton.dataset.diagnosticPlay, 'cpu', diagnosticButton.closest('[data-edition]')?.dataset.edition, diagnosticButton.dataset.diagnosticId);
+  const playButton = event.target.closest('[data-play]'); if (playButton) play(playButton.dataset.play, playButton.dataset.backend, playButton.dataset.edition || playButton.closest('[data-edition]')?.dataset.edition, { chart: playButton.hasAttribute('data-chart-play') });
+  const diagnosticButton = event.target.closest('[data-diagnostic-play]'); if (diagnosticButton) play(diagnosticButton.dataset.diagnosticPlay, 'cpu', diagnosticButton.closest('[data-edition]')?.dataset.edition, { diagnosticId: diagnosticButton.dataset.diagnosticId });
   const view = event.target.closest('[data-view]'); if (view) { state.view = view.dataset.view; render(); syncUrl(); }
   const metric = event.target.closest('[data-metric]'); if (metric) { state.metric = metric.dataset.metric; render(); syncUrl(); }
   const sort = event.target.closest('[data-sort]'); if (sort) { state.direction = state.sort === sort.dataset.sort ? -state.direction : 1; state.sort = sort.dataset.sort; $('#sort-select').value = state.sort; render(); syncUrl(); }
