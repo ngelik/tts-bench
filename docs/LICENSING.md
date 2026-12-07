@@ -477,3 +477,11 @@ Oddadmix releases its eight-voice checkpoint under Apache-2.0. The checkpoint in
 ### Wilga English
 
 Thelion.ai licenses Wilga's weights, frontend data and browser code under CC BY-NC 4.0. The benchmark fetches these assets with their license and notice for noncommercial evaluation. English training uses Hi-Fi TTS recordings from LibriVox under CC BY 4.0. The English frontend includes CMUdict with its BSD-style notice. The architecture derives from Muhammed Nazeem's Apache-2.0 Tiny Voca. ONNX Runtime Web is MIT with third-party notices. [Model license](https://huggingface.co/lion-ai/wilga/blob/21dc156d4550354d88b2d47da02da6f18b86a87c/LICENSE) · [Attribution notice](https://huggingface.co/lion-ai/wilga/blob/21dc156d4550354d88b2d47da02da6f18b86a87c/NOTICE)
+
+### SmollerTTS
+
+Dun Li Chan publishes the model and browser engine under MIT. The release includes notices for HiFi-GAN, phonemize, to-words and ONNX Runtime Web under MIT, and the adapted MFA pronunciation dictionary under CC BY 4.0. [Publisher notices](https://huggingface.co/dunli5107/SmollerTTS/blob/c046ac7b52d71e28c56510b70a811e62e9b4363d/THIRD_PARTY.md)
+
+### Kale TTS 1 Tiny
+
+Kale Computer publishes the weights and runtime source under Apache-2.0. The English dataset uses CC BY 4.0. The pinned release includes terms for Ettin, the pronunciation dictionaries and the Dizione rules. [Publisher notices](https://huggingface.co/KaleComputer/kale-tts-1-tiny/blob/ceb608294c99428dafb093b4a12613415b215720/THIRD_PARTY_NOTICES.md)

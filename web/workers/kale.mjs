@@ -1,7 +1,6 @@
 import { observeComputeDispatches, requestHardwareWebGpuAdapter } from '../piper/webgpu.mjs';
-import { KaleTTS } from '/models/kale-tts-1-nano/js/kale-tts.mjs';
 
-const ROOT = '/models/kale-tts-1-nano/';
+const NANO_ROOT = '/models/kale-tts-1-nano/';
 const RUNTIME = '/runtimes/onnxruntime-web/1.31.1/';
 const VOICE_ID = 's057b';
 const VOICE = 'Kenzie (s057b)';
@@ -9,6 +8,10 @@ const SAMPLE_RATE = 24000;
 const GAP_SAMPLES = 2880;
 const PROFILES = {
   int8: { backend: 'cpu', graph: 'kale-tts-1-nano.onnx', precision: 'INT8 decoder / FP32 timing' },
+  'tiny-int8': {
+    root: '/models/kale-tts-1-tiny-int8/ceb608294c99428dafb093b4a12613415b215720/',
+    backend: 'cpu', graph: 'kale-tts-1-tiny.onnx', precision: 'INT8/FP16 weights with FP32 timing',
+  },
   fp32: { backend: 'webgpu', graph: 'kale-tts-1-nano.fp32.onnx', precision: 'FP32' },
 };
 const CPU_LSTM_NODES = ['lstms.0', 'lstms.2', 'lstms.4', 'lstm', 'shared', 'lstm_1']
@@ -45,7 +48,7 @@ async function generate(chunk, firstPcm) {
 }
 
 async function initialize({ backend, profile, probe, probeText }) {
-  const { backend: requiredBackend, graph, precision } = PROFILES[profile];
+  const { backend: requiredBackend, graph, precision, root = NANO_ROOT } = PROFILES[profile];
   const useGpu = backend === 'webgpu';
   const settings = {
     language: 'en',
@@ -56,7 +59,9 @@ async function initialize({ backend, profile, probe, probeText }) {
     sampleRate: SAMPLE_RATE,
     runtime: 'ONNX Runtime Web 1.31.1',
     graphOptimizationLevel: 'all',
-    frontend: 'Official Kale normalization, English dictionary/G2P, and Kokoro-native tokenization',
+    frontend: profile === 'tiny-int8'
+      ? 'Official Kale English dictionary/G2P, Kokoro-native tokenization and Ettin word encoding'
+      : 'Official Kale normalization, English dictionary/G2P, and Kokoro-native tokenization',
     sentencePauseMs: 120,
     forcedCpuNodes: useGpu ? CPU_LSTM_NODES : [],
     executionProviders: useGpu ? ['webgpu', 'wasm'] : ['wasm'],
@@ -78,14 +83,15 @@ async function initialize({ backend, profile, probe, probeText }) {
   ort.env.wasm.wasmPaths = { mjs: RUNTIME + wasm + '.mjs', wasm: RUNTIME + wasm + '.wasm' };
   if (hardware) ort.env.webgpu.adapter = hardware.adapter;
 
-  frontend = await KaleTTS.prepare(ROOT, { frontend: ROOT + 'frontend/' });
+  const { KaleTTS } = await import(root + 'js/kale-tts.mjs');
+  frontend = await KaleTTS.prepare(root, { frontend: root + 'frontend/' });
   const voice = frontend.listVoices().find(candidate => candidate.id === VOICE_ID);
   if (voice?.name !== 'Kenzie' || voice.accent !== 'en-us' || frontend.sampleRate !== SAMPLE_RATE) {
     throw new Error('Pinned Kale voice or sample rate differs from the benchmark profile');
   }
   // The pinned frontend supplies one constant tensor set per voice.
   const voiceFeeds = (await frontend._loadVoice(VOICE_ID)).feeds;
-  const response = await fetch(ROOT + graph);
+  const response = await fetch(root + graph);
   if (!response.ok) throw new Error(`Missing Kale graph: ${response.status}`);
   const executionProviders = useGpu
     ? [{ name: 'webgpu', forceCpuNodeNames: CPU_LSTM_NODES }, 'wasm']

@@ -60,6 +60,7 @@ import { createSupertonicAdapter } from './adapters/supertonic.mjs';
 import { createKokoroAdapter } from './adapters/kokoro.mjs';
 import { createMMSAdapter } from './adapters/mms.mjs';
 import { createKittenAdapter } from './adapters/kitten.mjs';
+import { createRpcAdapter } from './adapters/rpc-bridge.mjs';
 import { createKaleAdapter } from './adapters/kale.mjs';
 
 import { createSanoRobotTrellisAdapter } from './adapters/sano-robot-trellis.mjs';
@@ -155,6 +156,8 @@ const FACTORIES = {
   'kokoro-82m': createKokoroAdapter,
   'mms-english': createMMSAdapter,
   'kitten-nano-0.8': createKittenAdapter,
+  smollertts: () => createRpcAdapter(new URL('./workers/smollertts.mjs', import.meta.url), 'SmollerTTS'),
+  'kale-tts-1-tiny-int8': () => createKaleAdapter('tiny-int8'),
   'kale-tts-1-nano-int8': () => createKaleAdapter('int8'),
   'kale-tts-1-nano-fp32': () => createKaleAdapter('fp32'),
   'sano-amy': createSanoAdapter,
@@ -349,7 +352,7 @@ export async function initialize({ model = 'phonon', backend = 'cpu', smoke = fa
         (model === 'tiny-urdu' && fixtureId === 'ur-latn-article-v1') ||
         (model === 'tiny-voca-swahili' && fixtureId === 'sw-article-v1') ||
         (model === 'tiny-voca-sinhala' && fixtureId === 'si-article-v1') ||
-        (['tiny-voca-english', 'wilga-en', 'sobbie-tts'].includes(model) && fixtureId === 'english-20k-v1') ||
+        (['tiny-voca-english', 'wilga-en', 'smollertts', 'sobbie-tts'].includes(model) && fixtureId === 'english-20k-v1') ||
         (model === 'alpa-sanskrit' && fixtureId === 'sa-article-v1') ||
         (model === 'fiato' && fixtureId === 'english-20k-v1') ||
         (model === 'tiny-broca' && fixtureId === 'pt-br-article-v1') ||
