@@ -37,6 +37,15 @@ const LANGUAGE_SEARCH_ALIASES = Object.freeze({
   bn: Object.freeze(['Bengali']),
   id: Object.freeze(['Bahasa Indonesia']),
 });
+const languageCardParents = {
+  'te-Latn': 'te',
+  'es-AR': 'es-ES',
+  'bn-Latn': 'ro',
+  'ml-Latn': 'ml',
+  'hi-Latn': 'hi',
+  'gu-Latn': 'gu',
+  'pt-BR': 'pt-PT',
+};
 const languageIdPattern = /^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/;
 // Match labels pasted with Latin accents, Hebrew marks, or Arabic marks and tatweel.
 const foldSearch = value => String(value ?? '').normalize('NFKD')
@@ -132,37 +141,52 @@ function buildLanguagePicker() {
   const measured = $('#measured-languages'), pending = $('#pending-languages');
   measured.replaceChildren(); pending.replaceChildren();
   const overview = {id: 'all', englishName: 'All languages', aliases: [], count: new Set(state.allModels.map(model => model.id)).size};
+  const cards = new Map();
   for (const language of [overview, ...state.editions]) {
-    const li = document.createElement('li'), link = document.createElement('a');
-    link.id = `language-${language.id}`; link.href = languageHref(language.id); link.dataset.language = language.id;
-    link.className = 'language-option';
-    if (language.id === state.language) link.setAttribute('aria-current','page');
-    const names = document.createElement('span'); names.className = 'language-option-names';
-    if (language.nativeName) {
-      const native = document.createElement('span'); native.className = 'language-option-native';
-      const nativeBdi = document.createElement('bdi'); nativeBdi.lang = language.id; nativeBdi.dir = 'auto'; nativeBdi.textContent = language.nativeName;
-      native.append(nativeBdi); names.append(native);
-    }
-    if (!language.nativeName || language.englishName !== language.nativeName) {
-      const english = document.createElement('span'); english.className = 'language-option-english';
-      english.textContent = language.englishName; names.append(english);
-    }
-    if (language.meta) { const meta = document.createElement('span'); meta.className = 'language-option-meta'; meta.textContent = language.meta; names.append(meta); }
-    const tag = document.createElement('span'); tag.className = 'language-option-tag'; tag.textContent = language.id;
-    if (language.id !== 'all') names.append(tag);
-    const count = document.createElement('span'); count.className = 'language-option-count'; count.dataset.languageCount = language.id;
-    count.textContent = language.count > 0 ? `${language.count} ${language.count === 1 ? 'model' : 'models'}` : language.coverage ? language.coverage.status : 'Awaiting results';
-    link.append(names, count);
-    link.dataset.search = foldSearch([language.id, language.englishName, language.nativeName, language.meta, ...language.aliases].join(' '));
-    li.append(link); (language.count > 0 ? measured : pending).append(li);
+    const parent = languageCardParents[language.id] ?? language.id;
+    if (!cards.has(parent)) cards.set(parent, []);
+    const languages = cards.get(parent);
+    if (language.id === parent) languages.unshift(language);
+    else languages.push(language);
   }
+  for (const languages of cards.values()) {
+    const card = document.createElement('li');
+    card.className = 'language-card';
+    card.classList.toggle('has-variants', languages.length > 1);
+    card.append(...languages.map(languagePickerLink));
+    (languages.some(language => language.count > 0) ? measured : pending).append(card);
+  }
+}
+function languagePickerLink(language) {
+  const link = document.createElement('a');
+  link.id = `language-${language.id}`; link.href = languageHref(language.id); link.dataset.language = language.id;
+  link.className = 'language-option';
+  if (language.id === state.language) link.setAttribute('aria-current','page');
+  const names = document.createElement('span'); names.className = 'language-option-names';
+  if (language.nativeName) {
+    const native = document.createElement('span'); native.className = 'language-option-native';
+    const nativeBdi = document.createElement('bdi'); nativeBdi.lang = language.id; nativeBdi.dir = 'auto'; nativeBdi.textContent = language.nativeName;
+    native.append(nativeBdi); names.append(native);
+  }
+  if (!language.nativeName || language.englishName !== language.nativeName) {
+    const english = document.createElement('span'); english.className = 'language-option-english';
+    english.textContent = language.englishName; names.append(english);
+  }
+  if (language.meta) { const meta = document.createElement('span'); meta.className = 'language-option-meta'; meta.textContent = language.meta; names.append(meta); }
+  const tag = document.createElement('span'); tag.className = 'language-option-tag'; tag.textContent = language.id;
+  if (language.id !== 'all') names.append(tag);
+  const count = document.createElement('span'); count.className = 'language-option-count'; count.dataset.languageCount = language.id;
+  count.textContent = language.count > 0 ? `${language.count} ${language.count === 1 ? 'model' : 'models'}` : language.coverage ? language.coverage.status : 'Awaiting results';
+  link.append(names, count);
+  link.dataset.search = foldSearch([language.id, language.englishName, language.nativeName, language.meta, ...language.aliases].join(' '));
+  return link;
 }
 function filterLanguagePicker() {
   const query = foldSearch($('#language-search').value.trim());
   let visible = 0;
-  for (const link of $$('#language-options [data-language]')) {
-    const show = !query || link.dataset.search.includes(query);
-    link.closest('li').hidden = !show; if (show) visible++;
+  for (const card of $$('#language-options .language-card')) {
+    card.hidden = ![...card.children].some(link => link.dataset.search.includes(query));
+    if (!card.hidden) visible++;
   }
   for (const group of $$('.language-option-group')) group.hidden = !group.querySelector('li:not([hidden])');
   $('#language-no-match').hidden = visible > 0;
@@ -428,21 +452,13 @@ function audioButtons(model) {
     : '';
   return `<div class="audio-buttons">${scored}${diagnosticButton}</div>`;
 }
-function showWarmCounts(model) {
-  return ['cpu', 'webgpu'].some(backend => {
-    const score = model.warm[backend];
-    return isEligibleWarm(score) && (score.n === 1 || score.selectionKind);
-  });
-}
-function warmCountLabel(metric) {
-  if (!Number.isInteger(metric?.n)) return '';
-  const label = metric.selectionKind
-    ? `${metric.n} selected from ${metric.originalPlannedRepetitions} planned repetitions`
-    : `${metric.n} scored ${metric.n === 1 ? 'article' : 'articles'}`;
-  const count = metric.selectionKind ? `n=${metric.n}/${metric.originalPlannedRepetitions} · partial` : `n=${metric.n}`;
+function partialWarmCountLabel(metric) {
+  if (!metric?.selectionKind || !Number.isInteger(metric.n)) return '';
+  const label = `${metric.n} selected from ${metric.originalPlannedRepetitions} planned repetitions`;
+  const count = `n=${metric.n}/${metric.originalPlannedRepetitions} · partial`;
   return `<small class="metric-count" aria-label="${escape(label)}">${escape(count)}</small>`;
 }
-function metricCell(metric, key, max, backend, label, withBar = true, showRunCount = false) {
+function metricCell(metric, key, max, backend, label, withBar = true) {
   const value = metric?.[key];
   const warm = key === 'medianSeconds';
   const eligible = warm ? isEligibleWarm(metric) : isEligibleMemory(metric);
@@ -458,17 +474,16 @@ function metricCell(metric, key, max, backend, label, withBar = true, showRunCou
   const title = metric?.selectionKind
     ? `Open reviewed selection report · ${statusDetails(metric)}`
     : `Open ${label} receipt · ${cohortName(metric)}`;
-  const sampleCount = showRunCount ? warmCountLabel(metric) : '';
+  const sampleCount = warm ? partialWarmCountLabel(metric) : '';
   return `<td data-label="${label}"><a class="value metric-link" href="${escape(href)}" title="${escape(title)}">${fmt(value)}</a>${sampleCount}${withBar ? `<div class="mini-track ${backend === 'webgpu' ? 'gpu' : ''}" aria-hidden="true"><span style="width:${max > 0 ? value / max * 100 : 0}%"></span></div>` : ''}</td>`;
 }
 function tableRows(models) {
   const maxTime = Math.max(1, ...models.flatMap(m => ['cpu', 'webgpu'].map(b => isEligibleWarm(m.warm[b]) ? m.warm[b].medianSeconds : 0)));
   return models.map(model => {
     const memoryOnly = !hasWarmScore(model) && hasHealthyCachedMemory(model);
-    const countPair = showWarmCounts(model);
     const memoryLabel = (backend, label) => `${model.memory[backend]?.measurementPhase === 'excluded-warmup' ? 'Warm-up' : 'Cached'} RAM · ${label} · avg MB`;
 
-    return `<tr data-edition="${escape(model.edition ?? state.language)}" data-model="${escape(model.id)}"><td data-label="Model"><div class="model-cell"><span class="model-monogram" aria-hidden="true">${escape(model.name.slice(0, 2).toUpperCase())}</span><div><button class="model-name" data-detail="${escape(model.id)}">${escape(model.name)}</button><div class="model-sub">${memoryOnly ? '<span class="evidence-tag cached-only">RAM only · cached</span>' : ''}${outputWarningTag(model)}</div>${capabilitySummary(model)}</div></div></td><td data-label="Weights · MB"><span class="value">${fmt(model.modelMB)}</span></td><td data-label="License"><button class="license-tag" data-detail="${escape(model.id)}" title="${escape(model.license.model)}" aria-label="Model license: ${escape(model.name)}. ${escape(model.license.model)}">${escape(shortLicense(model.license.model))}</button></td>${metricCell(model.warm.cpu, 'medianSeconds', maxTime, 'cpu', 'CPU · seconds', true, countPair)}${metricCell(model.warm.webgpu, 'medianSeconds', maxTime, 'webgpu', 'GPU · seconds', true, countPair)}${metricCell(model.memory.cpu, 'meanMB', 1, 'cpu', memoryLabel('cpu', 'CPU'), false)}${metricCell(model.memory.webgpu, 'meanMB', 1, 'webgpu', memoryLabel('webgpu', 'GPU'), false)}<td data-label="Listen · 30s">${audioButtons(model)}</td></tr>`;
+    return `<tr data-edition="${escape(model.edition ?? state.language)}" data-model="${escape(model.id)}"><td data-label="Model"><div class="model-cell"><span class="model-monogram" aria-hidden="true">${escape(model.name.slice(0, 2).toUpperCase())}</span><div><button class="model-name" data-detail="${escape(model.id)}">${escape(model.name)}</button><div class="model-sub">${memoryOnly ? '<span class="evidence-tag cached-only">RAM only · cached</span>' : ''}${outputWarningTag(model)}</div>${capabilitySummary(model)}</div></div></td><td data-label="Weights · MB"><span class="value">${fmt(model.modelMB)}</span></td><td data-label="License"><button class="license-tag" data-detail="${escape(model.id)}" title="${escape(model.license.model)}" aria-label="Model license: ${escape(model.name)}. ${escape(model.license.model)}">${escape(shortLicense(model.license.model))}</button></td>${metricCell(model.warm.cpu, 'medianSeconds', maxTime, 'cpu', 'CPU · seconds')}${metricCell(model.warm.webgpu, 'medianSeconds', maxTime, 'webgpu', 'GPU · seconds')}${metricCell(model.memory.cpu, 'meanMB', 1, 'cpu', memoryLabel('cpu', 'CPU'), false)}${metricCell(model.memory.webgpu, 'meanMB', 1, 'webgpu', memoryLabel('webgpu', 'GPU'), false)}<td data-label="Listen · 30s">${audioButtons(model)}</td></tr>`;
   }).join('');
 }
 function renderTable(models, boards) {
@@ -500,7 +515,7 @@ function chartPanels(models) {
     const chartRows = panelModels.map(model => {
       const value = get(model, backend);
       const metric = kind === 'size' || kind === 'coverage' ? null : model[kind === 'generation' ? 'warm' : 'memory'][backend];
-      const countLabel = kind === 'generation' && showWarmCounts(model) ? warmCountLabel(metric) : '';
+      const countLabel = kind === 'generation' ? partialWarmCountLabel(metric) : '';
       const selected = kind === 'generation' && metric?.selectionKind;
       const warmupMemory = kind === 'memory' && metric?.measurementPhase === 'excluded-warmup';
       const report = selected ? metric.selectionReportUrl : metric?.reportUrl;

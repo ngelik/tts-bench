@@ -127,6 +127,9 @@ try {
   page.on('request', r => {if (new URL(r.url()).origin !== new URL(base).origin) external.push(r.url());});
   page.on('response', r => {if (r.status() >= 400) failedResponses.push(r.status()+' '+r.url());});
   await page.goto(base);
+  const heading = page.getByRole('heading', {level:1});
+  assert.equal(await heading.innerText(), 'Browser TTS bench from TTS Buddy');
+  assert.equal(await heading.getByRole('link', {name:'TTS Buddy', exact:true}).getAttribute('href'), 'https://www.ttsbuddy.com/');
   await page.locator('#sample-audio').evaluate(audio => { audio.muted = true; });
   for (const language of ['de', 'uk']) {
     const model = expected.byLanguage[language].models.find(item => item.id === 'supertonic-3');
@@ -162,7 +165,7 @@ try {
     for (const query of ['Roman ' + name, 'Romanized ' + name, 'Romanised ' + name, name + ' Latin']) {
       await search.fill(query);
       assert.equal(await page.locator('#language-' + roman).isVisible(), true, query);
-      assert.equal(await page.locator('#language-' + language).isVisible(), false, query);
+      assert.equal(await page.locator('#language-' + language).isVisible(), true, query);
     }
   }
   await search.fill('');
@@ -223,7 +226,7 @@ try {
         : metric === 'generation' ? expectedGeneration(models, backend) : expectedMemory(models, backend);
       if (metric === 'generation') {
         for (const model of eligible.filter(model => model.warm[backend].n === 1 && !model.warm[backend].selectionKind)) {
-          assert.equal(await panel.locator(`.bar-row[data-model="${model.id}"] .metric-count`).innerText(), 'n=1');
+          assert.equal(await panel.locator(`.bar-row[data-model="${model.id}"] .metric-count`).count(), 0);
         }
       }
       assert.deepEqual(await panel.locator('.bar-row [data-detail]').evaluateAll(buttons => buttons.map(button => button.dataset.detail)), rankedIds(eligible, value, metric === 'coverage' ? -1 : 1));
@@ -338,7 +341,7 @@ try {
       const metric = model.warm[backend];
       if (!eligibleWarm(metric) || metric.n !== 1 || metric.selectionKind) continue;
       const row = page.locator(`tr[data-model="${model.id}"]`);
-      assert.equal(await row.locator(`td[data-label="${label} · seconds"] .metric-count`).innerText(), 'n=1');
+      assert.equal(await row.locator(`td[data-label="${label} · seconds"] .metric-count`).count(), 0);
     }
   }
   if (cosySelection?.selectionKind === 'operator-shortened-warm-selection') {
@@ -350,7 +353,7 @@ try {
     assert.match(await score.getAttribute('title'), /Reviewed selection: 2 completed scored articles from 5 planned/);
     assert.equal(await cpuCount.innerText(), `n=${cosySelection.n}/${cosySelection.originalPlannedRepetitions} · partial`, 'The selected count and planned denominator stay visible');
     const cosyGpu = expected.models.find(model => model.id === 'fun-cosyvoice3-0.5b-2512')?.warm.webgpu;
-    if (eligibleWarm(cosyGpu)) assert.equal(await gpuCount.innerText(), `n=${cosyGpu.n}`, 'The historical GPU score shows its actual scored count');
+    if (eligibleWarm(cosyGpu) && !cosyGpu.selectionKind) assert.equal(await gpuCount.count(), 0, 'The other backend keeps its count in model details');
     await row.locator('.model-name').click();
     const cpuDetails = page.locator('#detail-content .detail-card').filter({hasText: 'CPU warm generation'});
     assert.equal(await cpuDetails.locator(`a[href="${cosySelection.reportUrl}"]`).count(), 1, 'Details retain the raw native receipt link');
