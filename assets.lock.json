@@ -20928,6 +20928,977 @@
         ],
         "notes": "Ten voices in the pinned release. The benchmark downloads and uses Kenzie only."
       }
+    },
+    "pawp-tts-1p5m": {
+      "displayName": "PAWP-TTS 1.5M English",
+      "modelRevision": "dfe0fd6f3034e498025844035fe92c68dbc1efea",
+      "runtime": {
+        "package": "onnxruntime-web",
+        "version": "1.23.2",
+        "license": "MIT; bundled third-party notices apply",
+        "files": [
+          {
+            "path": "dist/ort.wasm.min.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort.wasm.min.mjs",
+            "bytes": 49856,
+            "sha256": "69751720f611e37d1ce2fa3c6ebaa80f949014752636c5f8887a63d40feadcc7"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.mjs",
+            "bytes": 20321,
+            "sha256": "90a557d15c02bac4504d95b67f431d8594635ed2a0a62a7f2cd83d090ff91d3e"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.wasm",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.wasm",
+            "bytes": 11905541,
+            "sha256": "45eaee27761ad883742a8d4b8fce1538d60ce43b51adf1726fafccc59b8c1a15"
+          },
+          {
+            "path": "LICENSE",
+            "target": "licenses/onnxruntime-web-1.23.2/LICENSE",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/LICENSE.txt",
+            "bytes": 1073,
+            "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          },
+          {
+            "path": "ThirdPartyNotices.txt",
+            "target": "licenses/onnxruntime-web-1.23.2/ThirdPartyNotices.txt",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/ThirdPartyNotices.txt",
+            "bytes": 326866,
+            "sha256": "e9e90971a8e75a9a8ac0c6412e29c1202d079998389915aa485f46c816c3b4cc",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          },
+          {
+            "package": "phonemizer",
+            "version": "1.2.1",
+            "path": "dist/phonemizer.js",
+            "target": "runtimes/phonemizer/1.2.1/phonemizer.js",
+            "bytes": 1322380,
+            "sha256": "193481f474f7c1ea81df3195d18b45df8ef7254dbdccb3f193d60215c4897bec"
+          },
+          {
+            "package": "phonemizer",
+            "version": "1.2.1",
+            "path": "LICENSE",
+            "target": "licenses/phonemizer-1.2.1/LICENSE",
+            "bytes": 11357,
+            "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+          }
+        ]
+      },
+      "assets": [
+        {
+          "id": "pawp-tts-1p5m-license",
+          "target": "models/pawp-tts-1p5m/dfe0fd6f3034e498025844035fe92c68dbc1efea/LICENSE",
+          "url": "https://huggingface.co/Firoj112/pawp-tts-1.5m/resolve/dfe0fd6f3034e498025844035fe92c68dbc1efea/LICENSE",
+          "bytes": 1796,
+          "sha256": "596730a87623e740864049260a69d2bf1a7d4b23b0653ebc5f15a8103b08fb69",
+          "kind": "license"
+        },
+        {
+          "id": "pawp-tts-1p5m-notice",
+          "target": "models/pawp-tts-1p5m/dfe0fd6f3034e498025844035fe92c68dbc1efea/NOTICE",
+          "url": "https://huggingface.co/Firoj112/pawp-tts-1.5m/resolve/dfe0fd6f3034e498025844035fe92c68dbc1efea/NOTICE",
+          "bytes": 565,
+          "sha256": "c5fa19b54bd2527674803fdf7d3af88d670388238aec06e9075315d85d2adf72",
+          "kind": "license"
+        },
+        {
+          "id": "pawp-tts-1p5m-readme.md",
+          "target": "models/pawp-tts-1p5m/dfe0fd6f3034e498025844035fe92c68dbc1efea/README.md",
+          "url": "https://huggingface.co/Firoj112/pawp-tts-1.5m/resolve/dfe0fd6f3034e498025844035fe92c68dbc1efea/README.md",
+          "bytes": 11143,
+          "sha256": "0564bfa0aa7f911a37882ecef64237a58d615db70aa8b6b48364648a1e135d50",
+          "kind": "provenance"
+        },
+        {
+          "id": "pawp-tts-1p5m-config.yaml",
+          "target": "models/pawp-tts-1p5m/dfe0fd6f3034e498025844035fe92c68dbc1efea/config.yaml",
+          "url": "https://huggingface.co/Firoj112/pawp-tts-1.5m/resolve/dfe0fd6f3034e498025844035fe92c68dbc1efea/config.yaml",
+          "bytes": 588,
+          "sha256": "ecd0d1fafe550e2469e40be7bbc688b3bd89b1bd6dc3338d0a1025ce0a9bd541",
+          "kind": "model-support"
+        },
+        {
+          "id": "pawp-tts-1p5m-onnx-pawp_en_encoder_dur.onnx",
+          "target": "models/pawp-tts-1p5m/dfe0fd6f3034e498025844035fe92c68dbc1efea/onnx/pawp_en_encoder_dur.onnx",
+          "url": "https://huggingface.co/Firoj112/pawp-tts-1.5m/resolve/dfe0fd6f3034e498025844035fe92c68dbc1efea/onnx/pawp_en_encoder_dur.onnx",
+          "bytes": 1277724,
+          "sha256": "e81775e1ac90a63cb529f43c661e85f2650fc3688a615ab16808fc43d2f4b1b8",
+          "kind": "model-weights"
+        },
+        {
+          "id": "pawp-tts-1p5m-onnx-pawp_en_frame_decoder.onnx",
+          "target": "models/pawp-tts-1p5m/dfe0fd6f3034e498025844035fe92c68dbc1efea/onnx/pawp_en_frame_decoder.onnx",
+          "url": "https://huggingface.co/Firoj112/pawp-tts-1.5m/resolve/dfe0fd6f3034e498025844035fe92c68dbc1efea/onnx/pawp_en_frame_decoder.onnx",
+          "bytes": 4007906,
+          "sha256": "b1b042abe807ef4ed848ff6a2f96a926d361ed3c02a219da3f31d97b55f21ae5",
+          "kind": "model-weights"
+        },
+        {
+          "id": "pawp-tts-1p5m-onnx-pawp_en_progress.npz",
+          "target": "models/pawp-tts-1p5m/dfe0fd6f3034e498025844035fe92c68dbc1efea/onnx/pawp_en_progress.npz",
+          "url": "https://huggingface.co/Firoj112/pawp-tts-1.5m/resolve/dfe0fd6f3034e498025844035fe92c68dbc1efea/onnx/pawp_en_progress.npz",
+          "bytes": 2042,
+          "sha256": "f1340e6a71ddab0529633dca4a9bb4ccc69e5bf8c82309bbad6453037dd9b12e",
+          "kind": "model-support"
+        },
+        {
+          "id": "pawp-tts-1p5m-source-license",
+          "target": "models/pawp-tts-1p5m/dfe0fd6f3034e498025844035fe92c68dbc1efea/source/LICENSE",
+          "url": "https://raw.githubusercontent.com/Firojpaudel/PAWP_TTS/4c61307ecefeb1ea42452f2575fc3f80514c5742/LICENSE",
+          "bytes": 11343,
+          "sha256": "85443a6e991f13fd56be3df4935285df24dfe9164ccb6d998244c3064c39898d",
+          "kind": "license"
+        },
+        {
+          "id": "pawp-tts-1p5m-source-pawp_tts-application-frontend_service.py",
+          "target": "models/pawp-tts-1p5m/dfe0fd6f3034e498025844035fe92c68dbc1efea/source/pawp_tts/application/frontend_service.py",
+          "url": "https://raw.githubusercontent.com/Firojpaudel/PAWP_TTS/4c61307ecefeb1ea42452f2575fc3f80514c5742/src/pawp_tts/application/frontend_service.py",
+          "bytes": 6491,
+          "sha256": "cf9b7c79d1151f00a3a8619e52360ab6deff9fd28833663bb736f578b006e731",
+          "kind": "model-support"
+        },
+        {
+          "id": "pawp-tts-1p5m-source-pawp_tts-domain-phonology-codemix.py",
+          "target": "models/pawp-tts-1p5m/dfe0fd6f3034e498025844035fe92c68dbc1efea/source/pawp_tts/domain/phonology/codemix.py",
+          "url": "https://raw.githubusercontent.com/Firojpaudel/PAWP_TTS/4c61307ecefeb1ea42452f2575fc3f80514c5742/src/pawp_tts/domain/phonology/codemix.py",
+          "bytes": 7026,
+          "sha256": "845bfcdd497c2fe53236bf4768c094591178aeb50ea31bdd223cac8db84a9570",
+          "kind": "model-support"
+        },
+        {
+          "id": "pawp-tts-1p5m-source-pawp_tts-domain-phonology-inventory.py",
+          "target": "models/pawp-tts-1p5m/dfe0fd6f3034e498025844035fe92c68dbc1efea/source/pawp_tts/domain/phonology/inventory.py",
+          "url": "https://raw.githubusercontent.com/Firojpaudel/PAWP_TTS/4c61307ecefeb1ea42452f2575fc3f80514c5742/src/pawp_tts/domain/phonology/inventory.py",
+          "bytes": 8352,
+          "sha256": "b56250d52311557653b85dec76ce8821a6518104ac04785e0d2027c66c9cdee6",
+          "kind": "model-support"
+        },
+        {
+          "id": "pawp-tts-1p5m-source-pawp_tts-domain-entities-models.py",
+          "target": "models/pawp-tts-1p5m/dfe0fd6f3034e498025844035fe92c68dbc1efea/source/pawp_tts/domain/entities/models.py",
+          "url": "https://raw.githubusercontent.com/Firojpaudel/PAWP_TTS/4c61307ecefeb1ea42452f2575fc3f80514c5742/src/pawp_tts/domain/entities/models.py",
+          "bytes": 4840,
+          "sha256": "782d38ad1d986f5a849280daaa0ea4f90845b9627e4e9dc9247496afa268981c",
+          "kind": "model-support"
+        },
+        {
+          "id": "pawp-tts-1p5m-source-pawp_tts-domain-ports-interfaces.py",
+          "target": "models/pawp-tts-1p5m/dfe0fd6f3034e498025844035fe92c68dbc1efea/source/pawp_tts/domain/ports/interfaces.py",
+          "url": "https://raw.githubusercontent.com/Firojpaudel/PAWP_TTS/4c61307ecefeb1ea42452f2575fc3f80514c5742/src/pawp_tts/domain/ports/interfaces.py",
+          "bytes": 2488,
+          "sha256": "1b87207162696dd1fa98d82abe392defce748062c4582cedbe4e2503286cce90",
+          "kind": "model-support"
+        },
+        {
+          "id": "pawp-tts-1p5m-source-pawp_tts-infrastructure-frontend-english_adapter.py",
+          "target": "models/pawp-tts-1p5m/dfe0fd6f3034e498025844035fe92c68dbc1efea/source/pawp_tts/infrastructure/frontend/english_adapter.py",
+          "url": "https://raw.githubusercontent.com/Firojpaudel/PAWP_TTS/4c61307ecefeb1ea42452f2575fc3f80514c5742/src/pawp_tts/infrastructure/frontend/english_adapter.py",
+          "bytes": 9185,
+          "sha256": "dff8291d5754775e85c33afac2a4b4ae9317d4d62fa9c30bd1018dd3e999adab",
+          "kind": "model-support"
+        },
+        {
+          "id": "pawp-tts-1p5m-source-pawp_tts-infrastructure-frontend-data-en_fast_lexicon.json",
+          "target": "models/pawp-tts-1p5m/dfe0fd6f3034e498025844035fe92c68dbc1efea/source/pawp_tts/infrastructure/frontend/data/en_fast_lexicon.json",
+          "url": "https://raw.githubusercontent.com/Firojpaudel/PAWP_TTS/4c61307ecefeb1ea42452f2575fc3f80514c5742/src/pawp_tts/infrastructure/frontend/data/en_fast_lexicon.json",
+          "bytes": 3473878,
+          "sha256": "8af0d2a0c447dfd4c7cd8d24504fefb2ee39562797c752624290ea2ee5556ba6",
+          "kind": "model-support"
+        },
+        {
+          "id": "pawp-tts-1p5m-source-pawp_tts-infrastructure-inference-streaming.py",
+          "target": "models/pawp-tts-1p5m/dfe0fd6f3034e498025844035fe92c68dbc1efea/source/pawp_tts/infrastructure/inference/streaming.py",
+          "url": "https://raw.githubusercontent.com/Firojpaudel/PAWP_TTS/4c61307ecefeb1ea42452f2575fc3f80514c5742/src/pawp_tts/infrastructure/inference/streaming.py",
+          "bytes": 14377,
+          "sha256": "96a646c29d0235fcc8e1edd47efe4650625789f716c30e032ce707fe92b5979e",
+          "kind": "model-support"
+        },
+        {
+          "id": "pawp-tts-1p5m-tiny-voca-english-pyodide-pyodide.js",
+          "target": "runtimes/pyodide/0.26.4/pyodide.js",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js",
+          "bytes": 14761,
+          "sha256": "c0069107621d5b942a659e737a12e774cc0451feaa2256f475d72e071d844ec7",
+          "kind": "runtime"
+        },
+        {
+          "id": "pawp-tts-1p5m-tiny-voca-english-pyodide-pyodide.asm.js",
+          "target": "runtimes/pyodide/0.26.4/pyodide.asm.js",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.asm.js",
+          "bytes": 1229099,
+          "sha256": "919560652ed3dad3707cb3a394785da1e046fb13dc0defa162058ff230cb7eed",
+          "kind": "runtime"
+        },
+        {
+          "id": "pawp-tts-1p5m-tiny-voca-english-pyodide-pyodide.asm.wasm",
+          "target": "runtimes/pyodide/0.26.4/pyodide.asm.wasm",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.asm.wasm",
+          "bytes": 10088051,
+          "sha256": "b7e66a19427a55010ac3367c1b6c64b893f9826f783412945fdf0c3337f3bc94",
+          "kind": "runtime"
+        },
+        {
+          "id": "pawp-tts-1p5m-tiny-voca-english-pyodide-python_stdlib.zip",
+          "target": "runtimes/pyodide/0.26.4/python_stdlib.zip",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/python_stdlib.zip",
+          "bytes": 2341872,
+          "sha256": "72894522b791858b9d613ac786b951d8b5094035dcf376313ea24a466810f336",
+          "kind": "runtime"
+        },
+        {
+          "id": "pawp-tts-1p5m-tiny-voca-english-pyodide-pyodide-lock.json",
+          "target": "runtimes/pyodide/0.26.4/pyodide-lock.json",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide-lock.json",
+          "bytes": 106335,
+          "sha256": "cd50b49de944c579045e122fe8628b31f9ce446379f032f36c05e273d38766e0",
+          "kind": "runtime"
+        },
+        {
+          "id": "pawp-tts-1p5m-tiny-voca-english-pyodide-numpy-1.26.4-cp312-cp312-pyodide_2024_0_wasm32.whl",
+          "target": "runtimes/pyodide/0.26.4/numpy-1.26.4-cp312-cp312-pyodide_2024_0_wasm32.whl",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/numpy-1.26.4-cp312-cp312-pyodide_2024_0_wasm32.whl",
+          "bytes": 11959269,
+          "sha256": "4a2f5303a88a0747c5e6c80701e0ff4ff5667e487c0c9f9c73875e4d88f4cf9a",
+          "kind": "runtime"
+        },
+        {
+          "id": "pawp-tts-1p5m-tiny-voca-english-pyodide-license",
+          "target": "licenses/tiny-voca/PYODIDE-MPL-2.0.txt",
+          "url": "https://raw.githubusercontent.com/pyodide/pyodide/0.26.4/LICENSE",
+          "bytes": 16725,
+          "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+          "kind": "license"
+        },
+        {
+          "id": "pawp-tts-1p5m-tiny-voca-english-cpython-license",
+          "target": "licenses/tiny-voca/CPYTHON-LICENSE.txt",
+          "url": "https://raw.githubusercontent.com/python/cpython/v3.12.1/LICENSE",
+          "bytes": 13936,
+          "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+          "kind": "license"
+        },
+        {
+          "id": "pawp-tts-1p5m-espeak-ng-license",
+          "target": "licenses/espeak-ng/npm-1.0.2/LICENSE",
+          "url": "https://cdn.jsdelivr.net/npm/espeak-ng@1.0.2/LICENSE",
+          "bytes": 35149,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "kind": "license"
+        }
+      ],
+      "license": {
+        "model": "CC BY 4.0",
+        "requiresAcceptance": false,
+        "runtime": "MIT ONNX Runtime Web; frontend notices in the model assets"
+      },
+      "backends": [
+        "cpu"
+      ],
+      "support": {
+        "voiceCount": 1,
+        "bundledVoiceCount": 1,
+        "languageCount": 1,
+        "languages": [
+          "en"
+        ],
+        "scope": "Pinned English checkpoint and CPU browser profile",
+        "sources": [
+          "https://huggingface.co/Firoj112/pawp-tts-1.5m/blob/dfe0fd6f3034e498025844035fe92c68dbc1efea/README.md"
+        ],
+        "notes": "Pinned folded English graphs. The release also supports Nepali in a separate ONNX profile."
+      }
+    },
+    "nano-edge-tts-standalone-v23": {
+      "displayName": "Nano Edge TTS Standalone 3.27M v2.3",
+      "modelRevision": "ad9bbdbd80e1e017f9c0a86856b62144594f5569",
+      "runtime": {
+        "package": "onnxruntime-web",
+        "version": "1.23.2",
+        "license": "MIT; bundled third-party notices apply",
+        "files": [
+          {
+            "path": "dist/ort.wasm.min.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort.wasm.min.mjs",
+            "bytes": 49856,
+            "sha256": "69751720f611e37d1ce2fa3c6ebaa80f949014752636c5f8887a63d40feadcc7"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.mjs",
+            "bytes": 20321,
+            "sha256": "90a557d15c02bac4504d95b67f431d8594635ed2a0a62a7f2cd83d090ff91d3e"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.wasm",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.wasm",
+            "bytes": 11905541,
+            "sha256": "45eaee27761ad883742a8d4b8fce1538d60ce43b51adf1726fafccc59b8c1a15"
+          },
+          {
+            "path": "LICENSE",
+            "target": "licenses/onnxruntime-web-1.23.2/LICENSE",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/LICENSE.txt",
+            "bytes": 1073,
+            "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          },
+          {
+            "path": "ThirdPartyNotices.txt",
+            "target": "licenses/onnxruntime-web-1.23.2/ThirdPartyNotices.txt",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/ThirdPartyNotices.txt",
+            "bytes": 326866,
+            "sha256": "e9e90971a8e75a9a8ac0c6412e29c1202d079998389915aa485f46c816c3b4cc",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          }
+        ]
+      },
+      "assets": [
+        {
+          "id": "nano-edge-tts-standalone-v23-license",
+          "target": "models/nano-edge-tts-standalone-v23/ad9bbdbd80e1e017f9c0a86856b62144594f5569/LICENSE",
+          "url": "https://huggingface.co/drmhse/nano-edge-tts-standalone/resolve/ad9bbdbd80e1e017f9c0a86856b62144594f5569/LICENSE",
+          "bytes": 11357,
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "kind": "license"
+        },
+        {
+          "id": "nano-edge-tts-standalone-v23-readme.md",
+          "target": "models/nano-edge-tts-standalone-v23/ad9bbdbd80e1e017f9c0a86856b62144594f5569/README.md",
+          "url": "https://huggingface.co/drmhse/nano-edge-tts-standalone/resolve/ad9bbdbd80e1e017f9c0a86856b62144594f5569/README.md",
+          "bytes": 15344,
+          "sha256": "89c3f51a09d2114074ccc7c6b1b220607e634ce6ff0baeb6b9e56357b2795b69",
+          "kind": "provenance"
+        },
+        {
+          "id": "nano-edge-tts-standalone-v23-config.json",
+          "target": "models/nano-edge-tts-standalone-v23/ad9bbdbd80e1e017f9c0a86856b62144594f5569/config.json",
+          "url": "https://huggingface.co/drmhse/nano-edge-tts-standalone/resolve/ad9bbdbd80e1e017f9c0a86856b62144594f5569/config.json",
+          "bytes": 2812,
+          "sha256": "9b754ca926a551f27bd6f000b8aa7bd91ecaa677ebabaded57d39569d079ac0a",
+          "kind": "model-support"
+        },
+        {
+          "id": "nano-edge-tts-standalone-v23-frontend-espeak-us.tsv.gz",
+          "target": "models/nano-edge-tts-standalone-v23/ad9bbdbd80e1e017f9c0a86856b62144594f5569/frontend/espeak-us.tsv.gz",
+          "url": "https://huggingface.co/drmhse/nano-edge-tts-standalone/resolve/ad9bbdbd80e1e017f9c0a86856b62144594f5569/frontend/espeak-us.tsv.gz",
+          "bytes": 5449429,
+          "sha256": "619bb09ef33f010dca599f1f1750e01fae31fc0cb5e1c275e6d6a0b6a25e334a",
+          "kind": "model-support"
+        },
+        {
+          "id": "nano-edge-tts-standalone-v23-frontend-g2p.license",
+          "target": "models/nano-edge-tts-standalone-v23/ad9bbdbd80e1e017f9c0a86856b62144594f5569/frontend/g2p.LICENSE",
+          "url": "https://huggingface.co/drmhse/nano-edge-tts-standalone/resolve/ad9bbdbd80e1e017f9c0a86856b62144594f5569/frontend/g2p.LICENSE",
+          "bytes": 11357,
+          "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+          "kind": "license"
+        },
+        {
+          "id": "nano-edge-tts-standalone-v23-frontend-lexicon-us.tsv.gz",
+          "target": "models/nano-edge-tts-standalone-v23/ad9bbdbd80e1e017f9c0a86856b62144594f5569/frontend/lexicon-us.tsv.gz",
+          "url": "https://huggingface.co/drmhse/nano-edge-tts-standalone/resolve/ad9bbdbd80e1e017f9c0a86856b62144594f5569/frontend/lexicon-us.tsv.gz",
+          "bytes": 1385785,
+          "sha256": "654a407e7b485982807cad5f521f9313c6f24c57a322b29cfe71a12de935a4b1",
+          "kind": "model-support"
+        },
+        {
+          "id": "nano-edge-tts-standalone-v23-frontend-tagger.json",
+          "target": "models/nano-edge-tts-standalone-v23/ad9bbdbd80e1e017f9c0a86856b62144594f5569/frontend/tagger.json",
+          "url": "https://huggingface.co/drmhse/nano-edge-tts-standalone/resolve/ad9bbdbd80e1e017f9c0a86856b62144594f5569/frontend/tagger.json",
+          "bytes": 521,
+          "sha256": "0298b01f19d2a6b54e3c7d52a372b9d16eafcfe41a8ea1dd1f5ee84867c8376a",
+          "kind": "model-support"
+        },
+        {
+          "id": "nano-edge-tts-standalone-v23-frontend-tokenizer.json",
+          "target": "models/nano-edge-tts-standalone-v23/ad9bbdbd80e1e017f9c0a86856b62144594f5569/frontend/tokenizer.json",
+          "url": "https://huggingface.co/drmhse/nano-edge-tts-standalone/resolve/ad9bbdbd80e1e017f9c0a86856b62144594f5569/frontend/tokenizer.json",
+          "bytes": 284979,
+          "sha256": "a77a7cd75d30205d793974c1f0630480d56c3f710fa43256dbb17861ea812202",
+          "kind": "model-support"
+        },
+        {
+          "id": "nano-edge-tts-standalone-v23-nano_frontend.py",
+          "target": "models/nano-edge-tts-standalone-v23/ad9bbdbd80e1e017f9c0a86856b62144594f5569/nano_frontend.py",
+          "url": "https://huggingface.co/drmhse/nano-edge-tts-standalone/resolve/ad9bbdbd80e1e017f9c0a86856b62144594f5569/nano_frontend.py",
+          "bytes": 60165,
+          "sha256": "b4fbb36dd9a9dcf08d58d673628f6881d3f0f6b5c75483123a305e45049edf3d",
+          "kind": "model-support"
+        },
+        {
+          "id": "nano-edge-tts-standalone-v23-onnx-decoder.onnx",
+          "target": "models/nano-edge-tts-standalone-v23/ad9bbdbd80e1e017f9c0a86856b62144594f5569/onnx/decoder.onnx",
+          "url": "https://huggingface.co/drmhse/nano-edge-tts-standalone/resolve/ad9bbdbd80e1e017f9c0a86856b62144594f5569/onnx/decoder.onnx",
+          "bytes": 699709,
+          "sha256": "8b0f87ce781e685aa0a0b77c1bd914056bd76ae36015540692b3fcc160c13c3d",
+          "kind": "model-weights"
+        },
+        {
+          "id": "nano-edge-tts-standalone-v23-onnx-decoder.onnx.data",
+          "target": "models/nano-edge-tts-standalone-v23/ad9bbdbd80e1e017f9c0a86856b62144594f5569/onnx/decoder.onnx.data",
+          "url": "https://huggingface.co/drmhse/nano-edge-tts-standalone/resolve/ad9bbdbd80e1e017f9c0a86856b62144594f5569/onnx/decoder.onnx.data",
+          "bytes": 10538520,
+          "sha256": "0c4ae0c94659aeefbcac0f89d6a277ec13f5a43b906767b8f04e5d75dbdf2774",
+          "kind": "model-weights"
+        },
+        {
+          "id": "nano-edge-tts-standalone-v23-onnx-text_encoder.onnx",
+          "target": "models/nano-edge-tts-standalone-v23/ad9bbdbd80e1e017f9c0a86856b62144594f5569/onnx/text_encoder.onnx",
+          "url": "https://huggingface.co/drmhse/nano-edge-tts-standalone/resolve/ad9bbdbd80e1e017f9c0a86856b62144594f5569/onnx/text_encoder.onnx",
+          "bytes": 406025,
+          "sha256": "c6f57777344433d69696e90854cea92ea95ef38256a5088d4279b9f258ec9e1f",
+          "kind": "model-weights"
+        },
+        {
+          "id": "nano-edge-tts-standalone-v23-onnx-text_encoder.onnx.data",
+          "target": "models/nano-edge-tts-standalone-v23/ad9bbdbd80e1e017f9c0a86856b62144594f5569/onnx/text_encoder.onnx.data",
+          "url": "https://huggingface.co/drmhse/nano-edge-tts-standalone/resolve/ad9bbdbd80e1e017f9c0a86856b62144594f5569/onnx/text_encoder.onnx.data",
+          "bytes": 5803008,
+          "sha256": "95816a1791695af0b566b8c9ff4adb6890d19c372154b21b9e54649e2e785b52",
+          "kind": "model-weights"
+        },
+        {
+          "id": "nano-edge-tts-standalone-v23-onnx-text_frames.onnx",
+          "target": "models/nano-edge-tts-standalone-v23/ad9bbdbd80e1e017f9c0a86856b62144594f5569/onnx/text_frames.onnx",
+          "url": "https://huggingface.co/drmhse/nano-edge-tts-standalone/resolve/ad9bbdbd80e1e017f9c0a86856b62144594f5569/onnx/text_frames.onnx",
+          "bytes": 109725,
+          "sha256": "161e9b1d400aa2ae4d52849f1851d4276200fda04893fc4cc0dfa159fb6c839a",
+          "kind": "model-weights"
+        },
+        {
+          "id": "nano-edge-tts-standalone-v23-onnx-text_frames.onnx.data",
+          "target": "models/nano-edge-tts-standalone-v23/ad9bbdbd80e1e017f9c0a86856b62144594f5569/onnx/text_frames.onnx.data",
+          "url": "https://huggingface.co/drmhse/nano-edge-tts-standalone/resolve/ad9bbdbd80e1e017f9c0a86856b62144594f5569/onnx/text_frames.onnx.data",
+          "bytes": 273664,
+          "sha256": "19ce2c56e8f990d74da1c50d051b840e9ab4dc15e0dcf2ff4be87c46fde40327",
+          "kind": "model-weights"
+        },
+        {
+          "id": "nano-edge-tts-standalone-v23-onnx_tts.py",
+          "target": "models/nano-edge-tts-standalone-v23/ad9bbdbd80e1e017f9c0a86856b62144594f5569/onnx_tts.py",
+          "url": "https://huggingface.co/drmhse/nano-edge-tts-standalone/resolve/ad9bbdbd80e1e017f9c0a86856b62144594f5569/onnx_tts.py",
+          "bytes": 4387,
+          "sha256": "5fca7b08baed165a143f6b951842af25d707fb3e0a74315dec1ac7fc654705b8",
+          "kind": "model-support"
+        },
+        {
+          "id": "nano-edge-tts-standalone-v23-voices.safetensors",
+          "target": "models/nano-edge-tts-standalone-v23/ad9bbdbd80e1e017f9c0a86856b62144594f5569/voices.safetensors",
+          "url": "https://huggingface.co/drmhse/nano-edge-tts-standalone/resolve/ad9bbdbd80e1e017f9c0a86856b62144594f5569/voices.safetensors",
+          "bytes": 14625000,
+          "sha256": "792976381ed89db1102fd8e07dd925d5225ec0689bec01ce4805b949b24c795c",
+          "kind": "model-support"
+        },
+        {
+          "id": "nano-edge-tts-standalone-v23-frontend-g2p.safetensors",
+          "target": "models/nano-edge-tts-standalone-v23/ad9bbdbd80e1e017f9c0a86856b62144594f5569/frontend/g2p.safetensors",
+          "url": "https://huggingface.co/drmhse/nano-edge-tts-standalone/resolve/ad9bbdbd80e1e017f9c0a86856b62144594f5569/frontend/g2p.safetensors",
+          "bytes": 3340544,
+          "sha256": "a6d11170f62732f85dd5187031320973a994cc2893697bab62512f488c44cd38",
+          "kind": "model-support"
+        },
+        {
+          "id": "nano-edge-tts-standalone-v23-frontend-tagger.safetensors",
+          "target": "models/nano-edge-tts-standalone-v23/ad9bbdbd80e1e017f9c0a86856b62144594f5569/frontend/tagger.safetensors",
+          "url": "https://huggingface.co/drmhse/nano-edge-tts-standalone/resolve/ad9bbdbd80e1e017f9c0a86856b62144594f5569/frontend/tagger.safetensors",
+          "bytes": 6284208,
+          "sha256": "f22b72c88cb801ad28621ace4b607815e87a08f3388a62d521773ebfb472ca4a",
+          "kind": "model-support"
+        },
+        {
+          "id": "nano-edge-tts-standalone-v23-tiny-voca-english-pyodide-pyodide.js",
+          "target": "runtimes/pyodide/0.26.4/pyodide.js",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js",
+          "bytes": 14761,
+          "sha256": "c0069107621d5b942a659e737a12e774cc0451feaa2256f475d72e071d844ec7",
+          "kind": "runtime"
+        },
+        {
+          "id": "nano-edge-tts-standalone-v23-tiny-voca-english-pyodide-pyodide.asm.js",
+          "target": "runtimes/pyodide/0.26.4/pyodide.asm.js",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.asm.js",
+          "bytes": 1229099,
+          "sha256": "919560652ed3dad3707cb3a394785da1e046fb13dc0defa162058ff230cb7eed",
+          "kind": "runtime"
+        },
+        {
+          "id": "nano-edge-tts-standalone-v23-tiny-voca-english-pyodide-pyodide.asm.wasm",
+          "target": "runtimes/pyodide/0.26.4/pyodide.asm.wasm",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.asm.wasm",
+          "bytes": 10088051,
+          "sha256": "b7e66a19427a55010ac3367c1b6c64b893f9826f783412945fdf0c3337f3bc94",
+          "kind": "runtime"
+        },
+        {
+          "id": "nano-edge-tts-standalone-v23-tiny-voca-english-pyodide-python_stdlib.zip",
+          "target": "runtimes/pyodide/0.26.4/python_stdlib.zip",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/python_stdlib.zip",
+          "bytes": 2341872,
+          "sha256": "72894522b791858b9d613ac786b951d8b5094035dcf376313ea24a466810f336",
+          "kind": "runtime"
+        },
+        {
+          "id": "nano-edge-tts-standalone-v23-tiny-voca-english-pyodide-pyodide-lock.json",
+          "target": "runtimes/pyodide/0.26.4/pyodide-lock.json",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide-lock.json",
+          "bytes": 106335,
+          "sha256": "cd50b49de944c579045e122fe8628b31f9ce446379f032f36c05e273d38766e0",
+          "kind": "runtime"
+        },
+        {
+          "id": "nano-edge-tts-standalone-v23-tiny-voca-english-pyodide-numpy-1.26.4-cp312-cp312-pyodide_2024_0_wasm32.whl",
+          "target": "runtimes/pyodide/0.26.4/numpy-1.26.4-cp312-cp312-pyodide_2024_0_wasm32.whl",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/numpy-1.26.4-cp312-cp312-pyodide_2024_0_wasm32.whl",
+          "bytes": 11959269,
+          "sha256": "4a2f5303a88a0747c5e6c80701e0ff4ff5667e487c0c9f9c73875e4d88f4cf9a",
+          "kind": "runtime"
+        },
+        {
+          "id": "nano-edge-tts-standalone-v23-tiny-voca-english-pyodide-license",
+          "target": "licenses/tiny-voca/PYODIDE-MPL-2.0.txt",
+          "url": "https://raw.githubusercontent.com/pyodide/pyodide/0.26.4/LICENSE",
+          "bytes": 16725,
+          "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+          "kind": "license"
+        },
+        {
+          "id": "nano-edge-tts-standalone-v23-tiny-voca-english-cpython-license",
+          "target": "licenses/tiny-voca/CPYTHON-LICENSE.txt",
+          "url": "https://raw.githubusercontent.com/python/cpython/v3.12.1/LICENSE",
+          "bytes": 13936,
+          "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+          "kind": "license"
+        }
+      ],
+      "license": {
+        "model": "Apache-2.0",
+        "requiresAcceptance": false,
+        "runtime": "MIT ONNX Runtime Web; frontend notices in the model assets"
+      },
+      "backends": [
+        "cpu"
+      ],
+      "support": {
+        "voiceCount": 28,
+        "bundledVoiceCount": 28,
+        "languageCount": 1,
+        "languages": [
+          "en"
+        ],
+        "scope": "Pinned English checkpoint and CPU browser profile",
+        "sources": [
+          "https://huggingface.co/drmhse/nano-edge-tts-standalone/blob/ad9bbdbd80e1e017f9c0a86856b62144594f5569/README.md"
+        ],
+        "notes": "The voice pack includes 28 English voices. This profile uses af_heart with the American English frontend. The publisher reports about 3.27M model parameters."
+      }
+    },
+    "paradee-8m-v13-int8": {
+      "displayName": "Paradee 8M v1.3 (INT8)",
+      "modelRevision": "b569f5efb789af5ba643a44af348427242ceb784",
+      "runtime": {
+        "package": "onnxruntime-web",
+        "version": "1.23.2",
+        "license": "MIT; bundled third-party notices apply",
+        "files": [
+          {
+            "path": "dist/ort.wasm.min.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort.wasm.min.mjs",
+            "bytes": 49856,
+            "sha256": "69751720f611e37d1ce2fa3c6ebaa80f949014752636c5f8887a63d40feadcc7"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.mjs",
+            "bytes": 20321,
+            "sha256": "90a557d15c02bac4504d95b67f431d8594635ed2a0a62a7f2cd83d090ff91d3e"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.wasm",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.wasm",
+            "bytes": 11905541,
+            "sha256": "45eaee27761ad883742a8d4b8fce1538d60ce43b51adf1726fafccc59b8c1a15"
+          },
+          {
+            "package": "phonemizer",
+            "version": "1.2.1",
+            "path": "dist/phonemizer.js",
+            "target": "runtimes/phonemizer/1.2.1/phonemizer.js",
+            "bytes": 1322380,
+            "sha256": "193481f474f7c1ea81df3195d18b45df8ef7254dbdccb3f193d60215c4897bec"
+          },
+          {
+            "package": "phonemizer",
+            "version": "1.2.1",
+            "path": "LICENSE",
+            "target": "licenses/phonemizer-1.2.1/LICENSE",
+            "bytes": 11357,
+            "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+          },
+          {
+            "path": "LICENSE",
+            "target": "licenses/onnxruntime-web-1.23.2/LICENSE",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/LICENSE.txt",
+            "bytes": 1073,
+            "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          },
+          {
+            "path": "ThirdPartyNotices.txt",
+            "target": "licenses/onnxruntime-web-1.23.2/ThirdPartyNotices.txt",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/ThirdPartyNotices.txt",
+            "bytes": 326866,
+            "sha256": "e9e90971a8e75a9a8ac0c6412e29c1202d079998389915aa485f46c816c3b4cc",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          }
+        ]
+      },
+      "assets": [
+        {
+          "id": "paradee-8m-v13-int8-license",
+          "target": "models/paradee-8m-v13-int8/b569f5efb789af5ba643a44af348427242ceb784/LICENSE",
+          "url": "https://huggingface.co/sahilmahendrakar/Paradee-8M-v1.3/resolve/b569f5efb789af5ba643a44af348427242ceb784/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "kind": "license"
+        },
+        {
+          "id": "paradee-8m-v13-int8-readme.md",
+          "target": "models/paradee-8m-v13-int8/b569f5efb789af5ba643a44af348427242ceb784/README.md",
+          "url": "https://huggingface.co/sahilmahendrakar/Paradee-8M-v1.3/resolve/b569f5efb789af5ba643a44af348427242ceb784/README.md",
+          "bytes": 10165,
+          "sha256": "b019bca1a0a4ac418f400b0dcbe31347576018bd26dce5fb61f5c410a75b8d1c",
+          "kind": "provenance"
+        },
+        {
+          "id": "paradee-8m-v13-int8-config.json",
+          "target": "models/paradee-8m-v13-int8/b569f5efb789af5ba643a44af348427242ceb784/config.json",
+          "url": "https://huggingface.co/sahilmahendrakar/Paradee-8M-v1.3/resolve/b569f5efb789af5ba643a44af348427242ceb784/config.json",
+          "bytes": 2103,
+          "sha256": "021428dbdf35d2cc1d25f66e012ca2fef0439326eb3d60bea79955e223fdd713",
+          "kind": "model-support"
+        },
+        {
+          "id": "paradee-8m-v13-int8-onnx-paradee_int8.onnx",
+          "target": "models/paradee-8m-v13-int8/b569f5efb789af5ba643a44af348427242ceb784/onnx/paradee_int8.onnx",
+          "url": "https://huggingface.co/sahilmahendrakar/Paradee-8M-v1.3/resolve/b569f5efb789af5ba643a44af348427242ceb784/onnx/paradee_int8.onnx",
+          "bytes": 8462503,
+          "sha256": "f68ed87562d040693dd0dd34e99c11b35ca24294e2149b840503bd1f25a2199f",
+          "kind": "model-weights"
+        },
+        {
+          "id": "paradee-8m-v13-int8-tokenizer.json",
+          "target": "models/paradee-8m-v13-int8/b569f5efb789af5ba643a44af348427242ceb784/tokenizer.json",
+          "url": "https://huggingface.co/sahilmahendrakar/Paradee-8M-v1.3/resolve/b569f5efb789af5ba643a44af348427242ceb784/tokenizer.json",
+          "bytes": 3497,
+          "sha256": "77a02c8e164413299b4b4c403b14f8e0e1c1b727db4d46a09d6327b861060a34",
+          "kind": "model-support"
+        },
+        {
+          "id": "paradee-8m-v13-int8-espeak-license",
+          "target": "licenses/espeak-ng/COPYING",
+          "bytes": 35147,
+          "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+          "kind": "license",
+          "sourcePath": "web/licenses/ESPEAK-NG-COPYING.txt"
+        }
+      ],
+      "license": {
+        "model": "Apache-2.0",
+        "runtime": "MIT (ONNX Runtime Web); Apache-2.0 + GPL-3.0 eSpeak NG (phonemizer bundle)",
+        "requiresAcceptance": false
+      },
+      "backends": [
+        "cpu"
+      ],
+      "support": {
+        "voiceCount": 8,
+        "bundledVoiceCount": 8,
+        "languageCount": 4,
+        "languages": [
+          "en",
+          "hi",
+          "fr",
+          "es"
+        ],
+        "scope": "Pinned eight-voice v1.3 checkpoint",
+        "sources": [
+          "https://huggingface.co/sahilmahendrakar/Paradee-8M-v1.3/blob/b569f5efb789af5ba643a44af348427242ceb784/README.md",
+          "https://huggingface.co/sahilmahendrakar/Paradee-8M-v1.3/blob/b569f5efb789af5ba643a44af348427242ceb784/config.json"
+        ],
+        "notes": "Eight voices in one graph. This browser profile measures English with af_heart only."
+      }
+    },
+    "nano-edge-tts-kokoro-v1": {
+      "displayName": "Nano Edge TTS (Kokoro)",
+      "modelRevision": "37b4935e4d1a986b149c3a299dbe9306e55cb2e5",
+      "runtime": {
+        "package": "onnxruntime-web",
+        "version": "1.23.2",
+        "license": "MIT; bundled third-party notices apply",
+        "files": [
+          {
+            "path": "dist/ort.wasm.min.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort.wasm.min.mjs",
+            "bytes": 49856,
+            "sha256": "69751720f611e37d1ce2fa3c6ebaa80f949014752636c5f8887a63d40feadcc7"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.mjs",
+            "bytes": 20321,
+            "sha256": "90a557d15c02bac4504d95b67f431d8594635ed2a0a62a7f2cd83d090ff91d3e"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.wasm",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.wasm",
+            "bytes": 11905541,
+            "sha256": "45eaee27761ad883742a8d4b8fce1538d60ce43b51adf1726fafccc59b8c1a15"
+          },
+          {
+            "path": "LICENSE",
+            "target": "licenses/onnxruntime-web-1.23.2/LICENSE",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/LICENSE.txt",
+            "bytes": 1073,
+            "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          },
+          {
+            "path": "ThirdPartyNotices.txt",
+            "target": "licenses/onnxruntime-web-1.23.2/ThirdPartyNotices.txt",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/ThirdPartyNotices.txt",
+            "bytes": 326866,
+            "sha256": "e9e90971a8e75a9a8ac0c6412e29c1202d079998389915aa485f46c816c3b4cc",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          }
+        ]
+      },
+      "assets": [
+        {
+          "id": "nano-edge-tts-kokoro-v1-license",
+          "target": "models/nano-edge-tts-kokoro-v1/37b4935e4d1a986b149c3a299dbe9306e55cb2e5/LICENSE",
+          "url": "https://huggingface.co/drmhse/nano-edge-tts-standalone/resolve/ad9bbdbd80e1e017f9c0a86856b62144594f5569/LICENSE",
+          "bytes": 11357,
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "kind": "license"
+        },
+        {
+          "id": "nano-edge-tts-kokoro-v1-config.json",
+          "target": "models/nano-edge-tts-kokoro-v1/37b4935e4d1a986b149c3a299dbe9306e55cb2e5/config.json",
+          "url": "https://huggingface.co/drmhse/nano-edge-tts-standalone/resolve/ad9bbdbd80e1e017f9c0a86856b62144594f5569/config.json",
+          "bytes": 2812,
+          "sha256": "9b754ca926a551f27bd6f000b8aa7bd91ecaa677ebabaded57d39569d079ac0a",
+          "kind": "model-support"
+        },
+        {
+          "id": "nano-edge-tts-kokoro-v1-frontend-espeak-us.tsv.gz",
+          "target": "models/nano-edge-tts-kokoro-v1/37b4935e4d1a986b149c3a299dbe9306e55cb2e5/frontend/espeak-us.tsv.gz",
+          "url": "https://huggingface.co/drmhse/nano-edge-tts-standalone/resolve/ad9bbdbd80e1e017f9c0a86856b62144594f5569/frontend/espeak-us.tsv.gz",
+          "bytes": 5449429,
+          "sha256": "619bb09ef33f010dca599f1f1750e01fae31fc0cb5e1c275e6d6a0b6a25e334a",
+          "kind": "model-support"
+        },
+        {
+          "id": "nano-edge-tts-kokoro-v1-frontend-g2p.license",
+          "target": "models/nano-edge-tts-kokoro-v1/37b4935e4d1a986b149c3a299dbe9306e55cb2e5/frontend/g2p.LICENSE",
+          "url": "https://huggingface.co/drmhse/nano-edge-tts-standalone/resolve/ad9bbdbd80e1e017f9c0a86856b62144594f5569/frontend/g2p.LICENSE",
+          "bytes": 11357,
+          "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+          "kind": "license"
+        },
+        {
+          "id": "nano-edge-tts-kokoro-v1-frontend-lexicon-us.tsv.gz",
+          "target": "models/nano-edge-tts-kokoro-v1/37b4935e4d1a986b149c3a299dbe9306e55cb2e5/frontend/lexicon-us.tsv.gz",
+          "url": "https://huggingface.co/drmhse/nano-edge-tts-standalone/resolve/ad9bbdbd80e1e017f9c0a86856b62144594f5569/frontend/lexicon-us.tsv.gz",
+          "bytes": 1385785,
+          "sha256": "654a407e7b485982807cad5f521f9313c6f24c57a322b29cfe71a12de935a4b1",
+          "kind": "model-support"
+        },
+        {
+          "id": "nano-edge-tts-kokoro-v1-frontend-tagger.json",
+          "target": "models/nano-edge-tts-kokoro-v1/37b4935e4d1a986b149c3a299dbe9306e55cb2e5/frontend/tagger.json",
+          "url": "https://huggingface.co/drmhse/nano-edge-tts-standalone/resolve/ad9bbdbd80e1e017f9c0a86856b62144594f5569/frontend/tagger.json",
+          "bytes": 521,
+          "sha256": "0298b01f19d2a6b54e3c7d52a372b9d16eafcfe41a8ea1dd1f5ee84867c8376a",
+          "kind": "model-support"
+        },
+        {
+          "id": "nano-edge-tts-kokoro-v1-frontend-tokenizer.json",
+          "target": "models/nano-edge-tts-kokoro-v1/37b4935e4d1a986b149c3a299dbe9306e55cb2e5/frontend/tokenizer.json",
+          "url": "https://huggingface.co/drmhse/nano-edge-tts-standalone/resolve/ad9bbdbd80e1e017f9c0a86856b62144594f5569/frontend/tokenizer.json",
+          "bytes": 284979,
+          "sha256": "a77a7cd75d30205d793974c1f0630480d56c3f710fa43256dbb17861ea812202",
+          "kind": "model-support"
+        },
+        {
+          "id": "nano-edge-tts-kokoro-v1-nano_frontend.py",
+          "target": "models/nano-edge-tts-kokoro-v1/37b4935e4d1a986b149c3a299dbe9306e55cb2e5/nano_frontend.py",
+          "url": "https://huggingface.co/drmhse/nano-edge-tts-standalone/resolve/ad9bbdbd80e1e017f9c0a86856b62144594f5569/nano_frontend.py",
+          "bytes": 60165,
+          "sha256": "b4fbb36dd9a9dcf08d58d673628f6881d3f0f6b5c75483123a305e45049edf3d",
+          "kind": "model-support"
+        },
+        {
+          "id": "nano-edge-tts-kokoro-v1-onnx_tts.py",
+          "target": "models/nano-edge-tts-kokoro-v1/37b4935e4d1a986b149c3a299dbe9306e55cb2e5/onnx_tts.py",
+          "url": "https://huggingface.co/drmhse/nano-edge-tts-standalone/resolve/ad9bbdbd80e1e017f9c0a86856b62144594f5569/onnx_tts.py",
+          "bytes": 4387,
+          "sha256": "5fca7b08baed165a143f6b951842af25d707fb3e0a74315dec1ac7fc654705b8",
+          "kind": "model-support"
+        },
+        {
+          "id": "nano-edge-tts-kokoro-v1-voices.safetensors",
+          "target": "models/nano-edge-tts-kokoro-v1/37b4935e4d1a986b149c3a299dbe9306e55cb2e5/voices.safetensors",
+          "url": "https://huggingface.co/drmhse/nano-edge-tts-standalone/resolve/ad9bbdbd80e1e017f9c0a86856b62144594f5569/voices.safetensors",
+          "bytes": 14625000,
+          "sha256": "792976381ed89db1102fd8e07dd925d5225ec0689bec01ce4805b949b24c795c",
+          "kind": "model-support"
+        },
+        {
+          "id": "nano-edge-tts-kokoro-v1-frontend-g2p.safetensors",
+          "target": "models/nano-edge-tts-kokoro-v1/37b4935e4d1a986b149c3a299dbe9306e55cb2e5/frontend/g2p.safetensors",
+          "url": "https://huggingface.co/drmhse/nano-edge-tts-standalone/resolve/ad9bbdbd80e1e017f9c0a86856b62144594f5569/frontend/g2p.safetensors",
+          "bytes": 3340544,
+          "sha256": "a6d11170f62732f85dd5187031320973a994cc2893697bab62512f488c44cd38",
+          "kind": "model-support"
+        },
+        {
+          "id": "nano-edge-tts-kokoro-v1-frontend-tagger.safetensors",
+          "target": "models/nano-edge-tts-kokoro-v1/37b4935e4d1a986b149c3a299dbe9306e55cb2e5/frontend/tagger.safetensors",
+          "url": "https://huggingface.co/drmhse/nano-edge-tts-standalone/resolve/ad9bbdbd80e1e017f9c0a86856b62144594f5569/frontend/tagger.safetensors",
+          "bytes": 6284208,
+          "sha256": "f22b72c88cb801ad28621ace4b607815e87a08f3388a62d521773ebfb472ca4a",
+          "kind": "model-support"
+        },
+        {
+          "id": "nano-edge-tts-kokoro-v1-tiny-voca-english-pyodide-pyodide.js",
+          "target": "runtimes/pyodide/0.26.4/pyodide.js",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js",
+          "bytes": 14761,
+          "sha256": "c0069107621d5b942a659e737a12e774cc0451feaa2256f475d72e071d844ec7",
+          "kind": "runtime"
+        },
+        {
+          "id": "nano-edge-tts-kokoro-v1-tiny-voca-english-pyodide-pyodide.asm.js",
+          "target": "runtimes/pyodide/0.26.4/pyodide.asm.js",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.asm.js",
+          "bytes": 1229099,
+          "sha256": "919560652ed3dad3707cb3a394785da1e046fb13dc0defa162058ff230cb7eed",
+          "kind": "runtime"
+        },
+        {
+          "id": "nano-edge-tts-kokoro-v1-tiny-voca-english-pyodide-pyodide.asm.wasm",
+          "target": "runtimes/pyodide/0.26.4/pyodide.asm.wasm",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.asm.wasm",
+          "bytes": 10088051,
+          "sha256": "b7e66a19427a55010ac3367c1b6c64b893f9826f783412945fdf0c3337f3bc94",
+          "kind": "runtime"
+        },
+        {
+          "id": "nano-edge-tts-kokoro-v1-tiny-voca-english-pyodide-python_stdlib.zip",
+          "target": "runtimes/pyodide/0.26.4/python_stdlib.zip",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/python_stdlib.zip",
+          "bytes": 2341872,
+          "sha256": "72894522b791858b9d613ac786b951d8b5094035dcf376313ea24a466810f336",
+          "kind": "runtime"
+        },
+        {
+          "id": "nano-edge-tts-kokoro-v1-tiny-voca-english-pyodide-pyodide-lock.json",
+          "target": "runtimes/pyodide/0.26.4/pyodide-lock.json",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide-lock.json",
+          "bytes": 106335,
+          "sha256": "cd50b49de944c579045e122fe8628b31f9ce446379f032f36c05e273d38766e0",
+          "kind": "runtime"
+        },
+        {
+          "id": "nano-edge-tts-kokoro-v1-tiny-voca-english-pyodide-numpy-1.26.4-cp312-cp312-pyodide_2024_0_wasm32.whl",
+          "target": "runtimes/pyodide/0.26.4/numpy-1.26.4-cp312-cp312-pyodide_2024_0_wasm32.whl",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/numpy-1.26.4-cp312-cp312-pyodide_2024_0_wasm32.whl",
+          "bytes": 11959269,
+          "sha256": "4a2f5303a88a0747c5e6c80701e0ff4ff5667e487c0c9f9c73875e4d88f4cf9a",
+          "kind": "runtime"
+        },
+        {
+          "id": "nano-edge-tts-kokoro-v1-tiny-voca-english-pyodide-license",
+          "target": "licenses/tiny-voca/PYODIDE-MPL-2.0.txt",
+          "url": "https://raw.githubusercontent.com/pyodide/pyodide/0.26.4/LICENSE",
+          "bytes": 16725,
+          "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+          "kind": "license"
+        },
+        {
+          "id": "nano-edge-tts-kokoro-v1-tiny-voca-english-cpython-license",
+          "target": "licenses/tiny-voca/CPYTHON-LICENSE.txt",
+          "url": "https://raw.githubusercontent.com/python/cpython/v3.12.1/LICENSE",
+          "bytes": 13936,
+          "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+          "kind": "license"
+        },
+        {
+          "id": "nano-edge-tts-kokoro-v1-kokoro-planner.onnx",
+          "target": "models/nano-edge-tts-kokoro-v1/37b4935e4d1a986b149c3a299dbe9306e55cb2e5/export/kokoro-planner.onnx",
+          "bytes": 112059102,
+          "sha256": "798748df0f25e5ad256edbfea5a952892312c92a0399e4428a535e7ef6090dba",
+          "kind": "model-weights",
+          "generated": {
+            "artifactPath": "models/nano-edge-tts-kokoro-v1/37b4935e4d1a986b149c3a299dbe9306e55cb2e5/export/kokoro-planner.onnx",
+            "build": "python3 tools/build-nano-edge-kokoro-browser.py .cache/nano-kokoro-export-inputs .cache/nano-kokoro-export"
+          }
+        },
+        {
+          "id": "nano-edge-tts-kokoro-v1-nano-edge-renderer.onnx",
+          "target": "models/nano-edge-tts-kokoro-v1/37b4935e4d1a986b149c3a299dbe9306e55cb2e5/export/nano-edge-renderer.onnx",
+          "bytes": 13091856,
+          "sha256": "ec7c6d051ea4c73ac6387fed3210ae25f00f294a16e57576a51f518fa1ebb424",
+          "kind": "model-weights",
+          "generated": {
+            "artifactPath": "models/nano-edge-tts-kokoro-v1/37b4935e4d1a986b149c3a299dbe9306e55cb2e5/export/nano-edge-renderer.onnx",
+            "build": "python3 tools/build-nano-edge-kokoro-browser.py .cache/nano-kokoro-export-inputs .cache/nano-kokoro-export"
+          }
+        }
+      ],
+      "license": {
+        "model": "Apache-2.0",
+        "requiresAcceptance": false,
+        "runtime": "ONNX Runtime Web MIT; upstream Nano Edge frontend and Kokoro attribution; Pyodide MPL-2.0"
+      },
+      "backends": [
+        "cpu"
+      ],
+      "support": {
+        "voiceCount": 28,
+        "bundledVoiceCount": 28,
+        "languageCount": 1,
+        "languages": [
+          "en"
+        ],
+        "scope": "English Kokoro v1 with the original Nano Edge renderer and the released English voice pack",
+        "sources": [
+          "https://huggingface.co/drmhse/nano-edge-tts/blob/37b4935e4d1a986b149c3a299dbe9306e55cb2e5/README.md",
+          "https://huggingface.co/drmhse/nano-edge-tts-standalone/blob/ad9bbdbd80e1e017f9c0a86856b62144594f5569/README.md"
+        ],
+        "notes": "Benchmark uses af_heart and the bundled American English frontend."
+      }
     }
   }
 }

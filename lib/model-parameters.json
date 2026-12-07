@@ -479,5 +479,31 @@
     "parameterCountSource": "https://huggingface.co/KaleComputer/kale-tts-1-tiny/blob/ceb608294c99428dafb093b4a12613415b215720/kale-tts-1-tiny.onnx",
     "upstreamModelCard": "https://huggingface.co/KaleComputer/kale-tts-1-tiny/blob/ceb608294c99428dafb093b4a12613415b215720/README.md",
     "scope": "The publisher reports approximately 45.7M parameters. The ONNX lower bound counts 47 explicitly named weight initializers by shape, excluding unnamed and quantized initializers."
+  },
+  "pawp-tts-1p5m": {
+    "parameterCount": 1490390,
+    "countKind": "exact",
+    "parameterCountSource": "https://huggingface.co/Firoj112/pawp-tts-1.5m/blob/dfe0fd6f3034e498025844035fe92c68dbc1efea/README.md",
+    "scope": "Publisher reports the total including the speech model and waveform decoder."
+  },
+  "nano-edge-tts-standalone-v23": {
+    "parameterCount": 654336,
+    "countKind": "lower-bound",
+    "parameterCountSource": "https://huggingface.co/drmhse/nano-edge-tts-standalone/blob/ad9bbdbd80e1e017f9c0a86856b62144594f5569/onnx/text_encoder.onnx",
+    "upstreamModelCard": "https://huggingface.co/drmhse/nano-edge-tts-standalone/blob/ad9bbdbd80e1e017f9c0a86856b62144594f5569/README.md",
+    "scope": "Publisher reports approximately 3.27M model parameters. The lower bound counts the nine explicitly named weight tensors in text_encoder by shape and excludes the other graph and frontend weights."
+  },
+  "paradee-8m-v13-int8": {
+    "parameterCount": 7771136,
+    "countKind": "lower-bound",
+    "parameterCountSource": "https://huggingface.co/sahilmahendrakar/Paradee-8M-v1.3/blob/b569f5efb789af5ba643a44af348427242ceb784/onnx/paradee_int8.onnx",
+    "upstreamModelCard": "https://huggingface.co/sahilmahendrakar/Paradee-8M-v1.3/blob/b569f5efb789af5ba643a44af348427242ceb784/README.md",
+    "scope": "The publisher reports approximately 7.88M parameters. The lower bound sums 105 multidimensional INT8 initializers by tensor shape. FP32 and one-dimensional initializers are excluded."
+  },
+  "nano-edge-tts-kokoro-v1": {
+    "parameterCount": 2328064,
+    "countKind": "lower-bound",
+    "parameterCountSource": "https://huggingface.co/drmhse/nano-edge-tts/blob/37b4935e4d1a986b149c3a299dbe9306e55cb2e5/README.md",
+    "scope": "The publisher reports approximately 30.2M model parameters. The ONNX lower bound counts 50 explicitly named weight tensors, omitting the other learned initializers and the frontend."
   }
 }

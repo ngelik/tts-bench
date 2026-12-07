@@ -2468,6 +2468,10 @@ Counts describe the pinned model/catalog, not the number of voices or languages 
 | Tiny Ava Persian Parisa (FP32) | 1 | 1 | 1 (fa) | [Details](docs/MODEL_SUPPORT.md#tiny-voca-fa) |
 | SmollerTTS 2.81M | 1 | 1 | 1 (en) | [Details](docs/MODEL_SUPPORT.md#smollertts) |
 | Kale TTS 1 Tiny 45.7M (INT8) | 10 | 1 | 1 (en) | [Details](docs/MODEL_SUPPORT.md#kale-tts-1-tiny-int8) |
+| PAWP-TTS 1.5M English | 1 | 1 | 1 (en) | [Details](docs/MODEL_SUPPORT.md#pawp-tts-1p5m) |
+| Nano Edge TTS Standalone 3.27M v2.3 | 28 | 28 | 1 (en) | [Details](docs/MODEL_SUPPORT.md#nano-edge-tts-standalone-v23) |
+| Paradee 8M v1.3 (INT8) | 8 | 8 | 4 (en, hi, fr, es) | [Details](docs/MODEL_SUPPORT.md#paradee-8m-v13-int8) |
+| Nano Edge TTS (Kokoro) | 28 | 28 | 1 (en) | [Details](docs/MODEL_SUPPORT.md#nano-edge-tts-kokoro-v1) |
 
 ### Controlled native comparisons
 

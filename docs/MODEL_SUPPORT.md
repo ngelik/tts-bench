@@ -1094,3 +1094,27 @@ The pinned English release has one LJSpeech voice. The benchmark uses the offici
 ### Kale TTS 1 Tiny 45.7M (INT8)
 
 The pinned English release lists ten synthetic voices. This profile stages Kenzie (s057b), the official US English frontend and the Ettin tokenizer. The CPU export combines INT8 and FP16 weights with FP32 timing and runs on one ONNX Runtime Web WASM thread. The matched Kale adapter uses a 120 ms pause after each internal utterance. [Model card](https://huggingface.co/KaleComputer/kale-tts-1-tiny/blob/ceb608294c99428dafb093b4a12613415b215720/README.md)
+
+<a id="pawp-tts-1p5m"></a>
+
+### PAWP-TTS 1.5M English
+
+This profile runs the folded English encoder and frame decoder released with EXP-015a (v3) and the single target voice. PAWP's normalization, lexicon, token mapping and iSTFT run in browser NumPy/Pyodide. The eSpeak NG fallback uses the pinned browser build. The first streaming window contains three frames, followed by 16-frame windows with the publisher's halo and overlap rules. The model also supports Nepali through a separate folded graph. [Model card](https://huggingface.co/Firoj112/pawp-tts-1.5m/blob/dfe0fd6f3034e498025844035fe92c68dbc1efea/README.md) · [Frontend and streaming reference](https://github.com/Firojpaudel/PAWP_TTS/tree/4c61307ecefeb1ea42452f2575fc3f80514c5742)
+
+<a id="nano-edge-tts-standalone-v23"></a>
+
+### Nano Edge TTS Standalone 3.27M v2.3
+
+The pinned voice pack contains 28 English voices. The benchmark selects American English voice `af_heart` and runs the publisher's NumPy tokenization, POS tagging and fallback pronunciation pipeline through Pyodide. It uses the pinned three-graph FP32 ONNX release, including the original NumPy noise seeds. First PCM is available after each full frontend utterance, consistent with this release's ONNX path. [Model card](https://huggingface.co/drmhse/nano-edge-tts-standalone/blob/ad9bbdbd80e1e017f9c0a86856b62144594f5569/README.md) · [ONNX runner](https://huggingface.co/drmhse/nano-edge-tts-standalone/blob/ad9bbdbd80e1e017f9c0a86856b62144594f5569/onnx_tts.py)
+
+<a id="paradee-8m-v13-int8"></a>
+
+### Paradee 8M v1.3 (INT8)
+
+The pinned v1.3 graph contains eight embedded voices spanning English, Hindi, French and Spanish. This profile measures English with `af_heart`, using the same eSpeak and Misaki conversion as the prior Paradee profile and sentence splitting within each source span. The original benchmark used the separately pinned v1.2 graph. [Model and voice inventory](https://huggingface.co/sahilmahendrakar/Paradee-8M-v1.3/blob/b569f5efb789af5ba643a44af348427242ceb784/README.md)
+
+<a id="nano-edge-tts-kokoro-v1"></a>
+
+### Nano Edge TTS (Kokoro)
+
+The original Nano Edge v1 decoder replaces only the waveform generator. The browser profile keeps the official Kokoro v1 text and prosody networks and uses `af_heart`. The packaged American English frontend has the same Kokoro token IDs and the selected voice table is byte-identical to the original Kokoro voice after float32 serialization. The two FP32 ONNX graphs preserve the released weights. The browser supplies seeded NumPy breath and creak noise. [Original decoder release](https://huggingface.co/drmhse/nano-edge-tts/blob/37b4935e4d1a986b149c3a299dbe9306e55cb2e5/README.md) · [Export and replay](NANO_EDGE_KOKORO.md)
