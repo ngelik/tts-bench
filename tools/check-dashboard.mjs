@@ -130,6 +130,11 @@ try {
   const heading = page.getByRole('heading', {level:1});
   assert.equal(await heading.innerText(), 'Browser TTS bench from TTS Buddy');
   assert.equal(await heading.getByRole('link', {name:'TTS Buddy', exact:true}).getAttribute('href'), 'https://www.ttsbuddy.com/');
+  await page.locator('#charts .edition-section').first().waitFor();
+  assert.equal(await page.locator('.comparison-note').isVisible(), false, 'The overview omits the comparison note');
+  assert.equal(await page.locator('#language-hint, #updated, #language-ku-Arab-IQ, [data-edition="ku-Arab-IQ"]').count(), 0);
+  assert.equal(await page.getByText('Hosted demo available', {exact:true}).count(), 0);
+  assert.equal(await page.getByText(/^Latest receipt /).count(), 0);
   await page.locator('#sample-audio').evaluate(audio => { audio.muted = true; });
   for (const language of ['de', 'uk']) {
     const model = expected.byLanguage[language].models.find(item => item.id === 'supertonic-3');
@@ -290,7 +295,6 @@ try {
     const visibleModels = [...models, ...diagnosticOnlyModels];
     const displayName = new Intl.DisplayNames(['en'], {type:'language'}).of(language);
     const tabLabel = {
-      'ku-Arab-IQ': 'Kurdish Behdînî (Arabic script)',
       'bn-Latn': 'Romanized Bengali',
       'ur-Latn': 'Roman Urdu',
       sa: 'Sanskrit',
@@ -298,9 +302,6 @@ try {
     const tab = page.locator(`#language-${language}`);
     assert.equal(await tab.count(), 1, `A registered ${language} edition has a language tab`);
     assert.ok((await tab.textContent()).includes(tabLabel), `${language} picker link uses a human-readable language name`);
-    if (language === 'ku-Arab-IQ') {
-      assert.equal(await tab.locator('.language-option-english').textContent(), 'Kurdish Behdînî (Arabic script)');
-    }
     await selectLanguage(page, language);
     await page.waitForFunction(count => document.querySelectorAll('#model-rows tr').length === count, visibleModels.length);
     await expectLanguage(page, language);
@@ -706,7 +707,7 @@ try {
   assert.equal(await page.locator('audio').evaluate(a => a.paused), true);
   await page.setViewportSize({width:390,height:844});
   assert.equal(await page.locator('.overview').isVisible(), false, 'Duplicate overview counters are hidden on mobile');
-  assert.equal(await page.locator('#updated').isVisible(), false, 'The latest-receipt date is hidden on mobile');
+  assert.equal(await page.locator('#results-loading').isVisible(), false, 'The loading status clears after results appear');
   assert.equal(await page.locator('#visible-count').isVisible(), false, 'The unfiltered configuration count is not repeated');
   const mobileTitleLines = await page.locator('h1').evaluate(element => {
     const range = document.createRange();
@@ -926,28 +927,26 @@ try {
     await syntheticPage.waitForFunction(() => document.querySelector('#details')?.open);
     assert.equal(await syntheticPage.locator('#detail-title').innerText(), 'Synthetic no-result configuration', 'A direct model link still exposes its evidence details');
     await syntheticPage.goto(new URL('?lang=nl&view=charts',base).href);
-    await syntheticPage.locator('.diagnostic-audio-group').waitFor();
+    await syntheticPage.locator('#charts .chart-panel.cpu').waitFor();
     assert.equal(await syntheticPage.locator('#model-count').innerText(), String(originalDutchResultModels.length), 'Diagnostic-only Dutch configuration does not change the existing result count');
     assert.equal(await syntheticPage.locator('#score-count').innerText(), String(originalDutchScoreCount), 'Diagnostic-only audio does not change the existing eligible timing score count');
     assert.equal(await syntheticPage.locator('#charts .bar-row[data-model="synthetic-dutch-diagnostic-only"]').count(), 0, 'Diagnostic-only model has no chart bar');
-    assert.equal(await syntheticPage.locator('.diagnostic-audio-group [data-diagnostic-play="synthetic-dutch-diagnostic-only"]').count(), 1, 'Dutch chart exposes an unranked diagnostic player');
+    assert.equal(await syntheticPage.locator('#charts .diagnostic-audio-group, #charts [data-diagnostic-play]').count(), 0, 'Dutch charts omit the diagnostic audio section');
     await syntheticPage.goto(new URL('?view=charts',base).href);
-    await syntheticPage.locator('.edition-section[data-edition="nl"] .diagnostic-audio-group').waitFor();
+    await syntheticPage.locator('.edition-section[data-edition="nl"] .chart-panel.cpu').waitFor();
     assert.equal(await syntheticPage.locator('#model-count').innerText(), String(originalAllModelCount + 1), 'All Languages includes the unranked Dutch diagnostic configuration');
     assert.equal(await syntheticPage.locator('#score-count').innerText(), String(originalAllScoreCount), 'Adding a diagnostic configuration preserves all eligible timing counts');
-    assert.equal(await syntheticPage.locator('.edition-section[data-edition="nl"] .diagnostic-audio-group [data-diagnostic-play="synthetic-dutch-diagnostic-only"]').count(), 1, 'All Languages exposes Dutch diagnostic playback in its edition');
+    assert.equal(await syntheticPage.locator('#charts .diagnostic-audio-group, #charts [data-diagnostic-play], #charts .missing-values').count(), 0, 'The overview omits diagnostic audio and unpublished-value groups');
     assert.equal(await syntheticPage.locator('.edition-section[data-edition="nl"] .bar-row[data-model="synthetic-dutch-diagnostic-only"]').count(), 0, 'All Languages keeps the diagnostic configuration out of ranked bars');
-    const allLanguageClipResponse = syntheticPage.waitForResponse(response => new URL(response.url()).pathname.endsWith('/diagnostics/audio/synthetic-dutch-opening.wav'));
-    await syntheticPage.locator('.edition-section[data-edition="nl"] [data-diagnostic-play="synthetic-dutch-diagnostic-only"]').click();
-    assert.equal((await allLanguageClipResponse).status(),200,'All Languages diagnostic player serves its playable WAV');
-    await syntheticPage.waitForFunction(url => document.querySelector('#player-receipt')?.href === url, diagnosticOnly.diagnosticAudio[0].smokeReceiptUrl);
     await syntheticPage.goto(new URL('?lang=nl&view=table',base).href);
     await syntheticPage.waitForFunction(count => document.querySelectorAll('#model-rows tr').length === count, originalDutchResultModels.length + originalDutchDiagnosticModels.length + 1);
     const dutchDiagnosticRow = syntheticPage.locator('#model-rows tr[data-model="synthetic-dutch-diagnostic-only"]');
     assert.equal(await dutchDiagnosticRow.count(), 1, 'Dutch table keeps the diagnostic-only model discoverable');
     const dutchDiagnosticPlay = dutchDiagnosticRow.locator('[data-diagnostic-play="synthetic-dutch-diagnostic-only"]');
     assert.equal(await dutchDiagnosticPlay.count(), 1, 'Dutch table exposes diagnostic playback');
+    const diagnosticClipResponse = syntheticPage.waitForResponse(response => new URL(response.url()).pathname.endsWith('/diagnostics/audio/synthetic-dutch-opening.wav'));
     await dutchDiagnosticPlay.click();
+    assert.equal((await diagnosticClipResponse).status(),200,'The table diagnostic player serves its playable WAV');
     await syntheticPage.waitForFunction(url => document.querySelector('#player-receipt')?.href === url, diagnosticOnly.diagnosticAudio[0].smokeReceiptUrl);
     await dutchDiagnosticRow.getByRole('button', {name: diagnosticOnly.name, exact: true}).click();
     assert.ok((await syntheticPage.locator('#detail-content').innerText()).includes('Diagnostic only · excluded from scores and rankings'));

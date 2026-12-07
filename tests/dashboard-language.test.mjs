@@ -84,7 +84,6 @@ test('language picker isolates metrics, audio, URL state and empty datasets in h
   let data = {...original, models: en, languages: previewLanguages, byLanguage: previewByLanguage};
   const files = new Map([
     ['/', ['dashboard/index.html','text/html']], ['/assets/app.mjs',['dashboard/app.mjs','text/javascript']],
-    ['/assets/coverage.mjs',['dashboard/coverage.mjs','text/javascript']],
     ['/assets/style.css',['dashboard/style.css','text/css']], ['/audio/waveform-integrity.mjs',['audio/waveform-integrity.mjs','text/javascript']],
   ]);
   const server = http.createServer(async (req, res) => {
@@ -192,9 +191,9 @@ test('language picker isolates metrics, audio, URL state and empty datasets in h
   assert.equal(await page.locator('#language-picker').evaluate(dialog=>dialog.open),false,'Enter selects a locale link');
   assert.equal(await page.locator('#language-picker-trigger').evaluate(button=>button===document.activeElement),true,'Selection restores focus to the picker button');
   await page.locator('#language-picker-trigger').focus(); await page.keyboard.press('Enter');
-  assert.equal(await page.locator('#language-options [data-language]').count(),previewLanguages.length + 2,'The picker includes All languages, the hosted entry and every fixture edition');
+  assert.equal(await page.locator('#language-options [data-language]').count(),previewLanguages.length + 1,'The picker includes All languages and every fixture edition');
   assert.equal(await page.locator('[data-language-group=measured] [data-language]').count(),4);
-  assert.equal(await page.locator('[data-language-group=pending] [data-language]').count(),previewLanguages.length - 2);
+  assert.equal(await page.locator('[data-language-group=pending] [data-language]').count(),previewLanguages.length - 3);
   const pairs = [
     ['te', 'te-Latn', 'Romanized Telugu'],
     ['es-ES', 'es-AR', 'Spanish (Argentina)'],
@@ -213,10 +212,7 @@ test('language picker isolates metrics, audio, URL state and empty datasets in h
     assert.equal(await card.locator('a:visible').count(), 2, `${query} shows both choices on the shared card`);
   }
   await page.locator('#language-search').clear();
-  assert.ok((await page.locator('#language-ku-Arab-IQ').innerText()).includes('Kurdish Behdînî (Arabic script)'));
-  assert.equal(await page.locator('#language-ku-Arab-IQ .language-option-english').textContent(),'Kurdish Behdînî (Arabic script)');
-  assert.equal(await page.locator('#language-ku-Arab-IQ').getAttribute('lang'),null,'Kurdish English copy is not mislabeled as unverified native text');
-  assert.equal(await page.locator('#language-ku-Arab-IQ .language-option-native').count(),0);
+  assert.equal(await page.locator('#language-ku-Arab-IQ').count(),0,'The hosted demo is absent from the picker');
   assert.ok((await page.locator('#language-de-AT').innerText()).includes('Austria'),'Regional German editions retain their region label');
   assert.ok((await page.locator('#language-pt-BR').innerText()).includes('Brazil'),'Regional Portuguese editions retain their region label');
   assert.equal(await page.locator('#language-si .language-option-native').textContent(),'සිංහල');
@@ -244,12 +240,8 @@ test('language picker isolates metrics, audio, URL state and empty datasets in h
   assert.equal(await hebrewLabel.getAttribute('lang'), 'he');
   assert.equal(await hebrewLabel.getAttribute('dir'), 'auto');
   assert.equal(await hebrewLabel.evaluate(label => getComputedStyle(label).direction), 'rtl');
-  await page.locator('#language-search').fill('');
   await page.locator('#language-search').fill('Bahdini');
-  assert.equal(await page.locator('#language-ku-Arab-IQ').isVisible(),true,'Behdînî aliases are searchable');
-  assert.equal(await page.locator('#language-ku-Arab-IQ .language-option-count').textContent(),'Hosted demo');
-  await page.locator('#language-search').fill('Kurdish Badini');
-  assert.equal(await page.locator('#language-ku-Arab-IQ').isVisible(),true,'Expanded Kurdish/Badini alias is searchable');
+  assert.equal(await page.locator('#language-no-match').isVisible(),true,'The hosted demo does not appear in picker search');
   await page.locator('#language-search').fill('Bengali');
   assert.equal(await page.locator('#language-bn').isVisible(), true);
   assert.equal(await page.locator('#language-bn-Latn').isVisible(), true);
@@ -284,22 +276,18 @@ test('language picker isolates metrics, audio, URL state and empty datasets in h
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('#language-picker').isVisible(),false);
   assert.equal(await page.locator('#language-picker-trigger').evaluate(el=>el===document.activeElement),true,'Escape restores focus to the picker button');
-  await openLanguagePicker(page);
-  await page.locator('#language-ku-Arab-IQ').click();
-  assert.equal(await page.locator('#language-picker').isVisible(),false,'The picker is hidden after locale selection');
-  assert.equal(new URL(page.url()).searchParams.get('lang'),'ku-Arab-IQ','The exact language-script-region tag is selected');
-  assert.equal(await page.locator('#model-count').innerText(),'0','Unmeasured editions remain selectable and show no fabricated models');
-  assert.equal(await page.locator('#current-language').textContent(),'Kurdish Behdînî (Arabic script)','The English-only Behdînî label also appears in the current-language heading');
-  assert.equal(await page.locator('#no-results h3').innerText(),'Kurdish Behdînî Voice');
-  assert.equal(await page.locator('#no-results p').first().innerText(),'The hosted demo offers 21 voices. Local benchmark results are unavailable.');
-  assert.match(await page.locator('#language-announcement').textContent(),/Hosted demo available\. Local benchmark results are unavailable\./);
-  assert.equal(await page.locator('#hosted-only-demo-link').getAttribute('href'),'https://behdinan.com/');
-  assert.equal(await page.locator('#fixture-link').getAttribute('href'),null,'Hosted coverage does not expose a placeholder article fixture');
-  assert.equal(await page.locator('#language-hint').isVisible(),false,'The article edition hint is hidden for the hosted-only entry');
-  assert.equal(await page.locator('#model-rows tr').count(),0,'Hosted directory coverage does not create a ranked model row');
-  assert.equal(await page.locator('#no-results [data-play]').count(),0,'Hosted directory coverage does not publish audio controls');
+  await page.goto(new URL('?lang=ku-Arab-IQ&view=table',base).href);
+  await page.waitForFunction(() => !document.querySelector('#language-picker-trigger')?.disabled);
+  await expectLanguage(page,'all');
+  assert.equal(new URL(page.url()).searchParams.has('lang'),false,'Old Kurdish hosted demo links open the overview');
+  assert.equal(new URL(page.url()).searchParams.get('view'),'table');
+  assert.equal(await page.locator('#table-view a[href*="lang=ku-Arab-IQ"]').count(),0);
+  assert.equal(await page.getByText('Hosted demo available',{exact:true}).count(),0);
   await page.goBack();
   await page.waitForFunction(()=>document.querySelector('#current-language')?.textContent==='English');
+  await selectLanguage(page,'de-AT');
+  await expectLanguage(page,'de-AT');
+  assert.equal(await page.locator('#model-count').innerText(),'0','Registered editions awaiting measurements remain selectable');
   await selectLanguage(page,'fr');
   await expectLanguage(page,'fr');
   assert.equal(await page.locator('#model-count').innerText(),'1','A measured locale remains visible without a published recording');
@@ -558,7 +546,7 @@ test('language picker isolates metrics, audio, URL state and empty datasets in h
   assert.equal(await touchPage.locator('#close-language-picker').evaluate(button=>button===document.activeElement),true,'Touch opening focuses the close button instead of the search field');
   assert.notEqual(await touchPage.locator('#language-search').evaluate(input=>input===document.activeElement),true,'Touch opening does not focus search or summon the software keyboard');
   assert.ok(await touchPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'The picker does not cause page overflow at 320 px');
-  await touchPage.locator('#language-ku-Arab-IQ').waitFor({state:'attached'});
+  await touchPage.locator('#language-de-AT').waitFor({state:'attached'});
   assert.equal(await touchPage.locator('#language-picker').evaluate(dialog=>dialog.scrollHeight<=innerHeight),true,'Picker dialog remains within the viewport');
   await touchPage.keyboard.press('Escape');
   assert.equal(await touchPage.locator('#language-picker').isVisible(),false,'Touch preview dialog is hidden after Escape');
