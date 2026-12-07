@@ -1,5 +1,4 @@
-// Directory entries for public hosted TTS services that are not benchmark
-// configurations. Keep this metadata separate from measured result data.
+// Retained for cached dashboard versions that import the hosted demo directory.
 export const HOSTED_ONLY_LANGUAGES = Object.freeze({
   'ku-Arab-IQ': Object.freeze({
     label: 'Kurdish Behdînî (Arabic script)',

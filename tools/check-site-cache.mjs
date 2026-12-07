@@ -303,7 +303,7 @@ async function verifyDashboard(page,label) {
   assert.deepEqual(actualIds,expectedIds,`${label} visitor loaded the eligible published model IDs`);
   const rowCount=actualIds.length;
   assert.equal(await page.locator('#load-error').isVisible(),false,`${label} visitor has no dashboard load error`);
-  const resources=await assertResources(page,['/assets/app.mjs','/assets/coverage.mjs','/assets/style.css','/assets/data.json','/audio/waveform-integrity.mjs']);
+  const resources=await assertResources(page,['/assets/app.mjs','/assets/style.css','/assets/data.json','/audio/waveform-integrity.mjs']);
   const languageRows=await verifyLanguageRows(page,label);
   const playback=await verifyPlayback(page);
   return {rows:rowCount,resources,playback,languages:languageRows};
@@ -412,7 +412,7 @@ try {
     const publicPage=await publicContext.newPage();
     const publicErrors=[];
     const publicAssetResponses=[];
-    const publicAssetPaths=['/assets/app.mjs','/assets/coverage.mjs','/assets/style.css','/assets/data.json','/audio/waveform-integrity.mjs'];
+    const publicAssetPaths=['/assets/app.mjs','/assets/style.css','/assets/data.json','/audio/waveform-integrity.mjs'];
     publicPage.on('pageerror',error=>publicErrors.push(String(error)));
     publicPage.on('console',message=>{if(message.type()==='error')publicErrors.push(message.text());});
     publicPage.on('response',response=>{
