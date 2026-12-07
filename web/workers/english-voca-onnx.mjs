@@ -44,10 +44,12 @@ async function generate(chunk, onFirstPcm) {
   return { completedChunkId: chunk.id, sampleRate: config.sample_rate, parts };
 }
 
-async function initialize({ modelId, backend, language, probe, probeText, auditTexts = [] }) {
+async function initialize({ modelId, backend, fixtureId, language, probe, probeText, auditTexts = [] }) {
   profile = profiles[modelId];
-  if (!profile || language !== 'en') throw new Error('Expected an English speech profile');
-  const settings = { language, voiceId: 0, threads: 1, speed: 1, pitchShift: 0, pitchRange: 1,
+  // The original full English receipt predates the explicit language field.
+  const spokenLanguage = language ?? (fixtureId === 'english-20k-v1' ? 'en' : undefined);
+  if (!profile || spokenLanguage !== 'en') throw new Error('Expected an English speech profile');
+  const settings = { language: spokenLanguage, voiceId: 0, threads: 1, speed: 1, pitchShift: 0, pitchRange: 1,
     sampleRate: 24000, runtimeRelease: 'onnxruntime-web@1.23.2', ...profile.settings };
   const info = { voice: profile.voice, precision: 'FP32', settings };
   if (backend !== 'cpu') {
