@@ -505,5 +505,12 @@
     "countKind": "lower-bound",
     "parameterCountSource": "https://huggingface.co/drmhse/nano-edge-tts/blob/37b4935e4d1a986b149c3a299dbe9306e55cb2e5/README.md",
     "scope": "The publisher reports approximately 30.2M model parameters. The ONNX lower bound counts 50 explicitly named weight tensors, omitting the other learned initializers and the frontend."
+  },
+  "tiny-voca-indic-30m": {
+    "parameterCount": 29481259,
+    "countKind": "exact",
+    "parameterCountSource": "https://huggingface.co/RL10x/tiny-voca-indic-30m/blob/87dac47b8a2c3a3f51cdea0c3fbbd5e7a737a311/models/tts_indic_30m_q8_0.gguf",
+    "upstreamModelCard": "https://huggingface.co/RL10x/tiny-voca-indic-30m/blob/87dac47b8a2c3a3f51cdea0c3fbbd5e7a737a311/README.md",
+    "scope": "Exact scalar element count of the 346 pinned GGUF v3 tensor shapes, including learned voice and style embeddings."
   }
 }

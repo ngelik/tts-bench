@@ -1118,3 +1118,35 @@ The pinned v1.3 graph contains eight embedded voices spanning English, Hindi, Fr
 ### Nano Edge TTS (Kokoro)
 
 The original Nano Edge v1 decoder replaces only the waveform generator. The browser profile keeps the official Kokoro v1 text and prosody networks and uses `af_heart`. The packaged American English frontend has the same Kokoro token IDs and the selected voice table is byte-identical to the original Kokoro voice after float32 serialization. The two FP32 ONNX graphs preserve the released weights. The browser supplies seeded NumPy breath and creak noise. [Original decoder release](https://huggingface.co/drmhse/nano-edge-tts/blob/37b4935e4d1a986b149c3a299dbe9306e55cb2e5/README.md) · [Export and replay](NANO_EDGE_KOKORO.md)
+
+<a id="tiny-voca-indic-30m"></a>
+
+### Tiny Voca Indic 30M Q8_0
+
+The pinned RL10x checkpoint contains 29,481,259 scalar elements across 346
+GGUF tensors. It provides one female speaker for each of Hindi, Bengali, Urdu,
+Odia, Tamil, Kannada, Telugu, Malayalam, Sanskrit, Sindhi, Meiteilon, Punjabi,
+Marathi and Gujarati. The browser profile uses only Hindi and the fixed
+`hi_f` neutral voice at 24 kHz. The publisher's m22 frontend and GGML engine
+run in a single-threaded WASM SIMD worker.
+
+Rebuild with `bash tools/tiny-voca-indic/build.sh` after activating Emscripten
+4.0.9. Fetch the model assets with
+`node bin/bench.mjs assets fetch --model tiny-voca-indic-30m` and select
+`hi-article-v1` on the CPU backend. The builder checks the source and output
+hashes. The lock records the frontend, weights, and notices.
+[Checkpoint and documentation](https://huggingface.co/RL10x/tiny-voca-indic-30m/tree/87dac47b8a2c3a3f51cdea0c3fbbd5e7a737a311).
+
+<a id="lux-tts-int8"></a>
+
+### LuxTTS INT8 / 48 kHz
+
+This English CPU profile uses the publisher's INT8 text encoder and flow
+decoder, four flow steps, and the FP32 two-head Vocos ONNX export. The fixed
+reference is LJSpeech utterance `LJ002-0250`. The browser computes prompt
+features at setup and merges the 24 kHz and 48 kHz paths inside the worker.
+The profile uses the repository's English numeric frontend and browser eSpeak
+NG, and matches the ONNX reference's flow update and crossover configuration.
+[Checkpoint](https://huggingface.co/YatharthS/LuxTTS/tree/527f245a276a0eb42ea103a7a512bcfd771eb9b6) ·
+[Vocoder](https://huggingface.co/ProgCat/luxtts-onnx/tree/454a62c256d65e2afeb644d95e9fde16b09f590c) ·
+[Browser adaptation](../web/lux-tts/NOTICE.md).

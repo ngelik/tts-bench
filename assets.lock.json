@@ -21899,6 +21899,311 @@
         ],
         "notes": "Benchmark uses af_heart and the bundled American English frontend."
       }
+    },
+    "tiny-voca-indic-30m": {
+      "displayName": "Tiny Voca Indic 30M Q8_0",
+      "modelRevision": "87dac47b8a2c3a3f51cdea0c3fbbd5e7a737a311",
+      "sourceId": "RL10x/tiny-voca-indic-30m",
+      "sourceRevision": "87dac47b8a2c3a3f51cdea0c3fbbd5e7a737a311",
+      "parameterCount": 29481259,
+      "runtime": {
+        "package": "ggml-wasm",
+        "version": "0.29.0",
+        "license": "MIT ggml; Apache-2.0 RL10x C++ engine and m22 frontend.",
+        "files": [
+          {
+            "id": "tiny-voca-indic-30m-benchmark-indic.mjs",
+            "path": "benchmark-indic.mjs",
+            "target": "runtimes/tiny-voca-indic-30m/ggml-0.29.0/benchmark-indic.mjs",
+            "bytes": 62246,
+            "sha256": "409b385fa2bf06f4707a1ab4a9f5ee5d4a87a0a93ece3f179f6f5e4132cb301e",
+            "kind": "runtime",
+            "generated": {
+              "artifactPath": "runtimes/tiny-voca-indic-30m/ggml-0.29.0/benchmark-indic.mjs",
+              "build": "bash tools/tiny-voca-indic/build.sh"
+            }
+          },
+          {
+            "id": "tiny-voca-indic-30m-benchmark-indic.wasm",
+            "path": "benchmark-indic.wasm",
+            "target": "runtimes/tiny-voca-indic-30m/ggml-0.29.0/benchmark-indic.wasm",
+            "bytes": 2117962,
+            "sha256": "f47fdeb8b7b5c124c8f044fd3bf9b6b4253d166862b238ddedfea592eccb2e04",
+            "kind": "runtime",
+            "generated": {
+              "artifactPath": "runtimes/tiny-voca-indic-30m/ggml-0.29.0/benchmark-indic.wasm",
+              "build": "bash tools/tiny-voca-indic/build.sh"
+            }
+          }
+        ]
+      },
+      "assets": [
+        {
+          "id": "tiny-voca-indic-30m-q8-0-gguf",
+          "target": "models/tiny-voca-indic-30m/87dac47b8a2c3a3f51cdea0c3fbbd5e7a737a311/models/tts_indic_30m_q8_0.gguf",
+          "url": "https://huggingface.co/RL10x/tiny-voca-indic-30m/resolve/87dac47b8a2c3a3f51cdea0c3fbbd5e7a737a311/models/tts_indic_30m_q8_0.gguf",
+          "bytes": 39333408,
+          "sha256": "87a9b43251a04e85cd731d8e8c9e91e6c0e6a323cac409b96a83b614507019a9",
+          "kind": "model-weights"
+        },
+        {
+          "id": "tiny-voca-indic-30m-hindi-normalizer",
+          "target": "models/tiny-voca-indic-30m/87dac47b8a2c3a3f51cdea0c3fbbd5e7a737a311/web/hindi_norm.js",
+          "url": "https://huggingface.co/RL10x/tiny-voca-indic-30m/resolve/87dac47b8a2c3a3f51cdea0c3fbbd5e7a737a311/web/hindi_norm.js",
+          "bytes": 111293,
+          "sha256": "0a473a62b91fdc047646bc37d2030f98711151c60cdbf35335810f81c7fd98fa",
+          "kind": "frontend"
+        },
+        {
+          "id": "tiny-voca-indic-30m-license",
+          "target": "licenses/tiny-voca-indic-30m/87dac47b8a2c3a3f51cdea0c3fbbd5e7a737a311/LICENSE",
+          "url": "https://huggingface.co/RL10x/tiny-voca-indic-30m/resolve/87dac47b8a2c3a3f51cdea0c3fbbd5e7a737a311/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "kind": "license"
+        },
+        {
+          "id": "tiny-voca-indic-30m-notice",
+          "target": "licenses/tiny-voca-indic-30m/87dac47b8a2c3a3f51cdea0c3fbbd5e7a737a311/NOTICE",
+          "url": "https://huggingface.co/RL10x/tiny-voca-indic-30m/resolve/87dac47b8a2c3a3f51cdea0c3fbbd5e7a737a311/NOTICE",
+          "bytes": 2527,
+          "sha256": "4c072a2780defa0088f72ef8a21a5053539b40486d1f75acfa49c2603cb02aa0",
+          "kind": "license"
+        },
+        {
+          "id": "tiny-voca-indic-30m-model-card",
+          "target": "models/tiny-voca-indic-30m/87dac47b8a2c3a3f51cdea0c3fbbd5e7a737a311/README.md",
+          "url": "https://huggingface.co/RL10x/tiny-voca-indic-30m/resolve/87dac47b8a2c3a3f51cdea0c3fbbd5e7a737a311/README.md",
+          "bytes": 27986,
+          "sha256": "027f587491a1c295bd41deaf5a3cbf2ce5563a3f5b5f1b01093c67cf746d5f55",
+          "kind": "provenance"
+        }
+      ],
+      "license": {
+        "model": "CC BY 4.0",
+        "frontend": "Apache-2.0 publisher frontend and Hindi normalizer",
+        "runtime": "MIT ggml and Apache-2.0 RL10x C++ engine",
+        "requiresAcceptance": false
+      },
+      "backends": [
+        "cpu"
+      ],
+      "support": {
+        "voiceCount": 14,
+        "bundledVoiceCount": 14,
+        "languageCount": 14,
+        "languages": [
+          "hi",
+          "bn",
+          "ur",
+          "or",
+          "ta",
+          "kn",
+          "te",
+          "ml",
+          "sa",
+          "sd",
+          "mni",
+          "pa",
+          "mr",
+          "gu"
+        ],
+        "scope": "The pinned multilingual Q8_0 checkpoint has 14 voices. This CPU/WASM profile implements the hi-IN route with hi_f and neutral style on hi-article-v1.",
+        "sources": [
+          "https://huggingface.co/RL10x/tiny-voca-indic-30m/blob/87dac47b8a2c3a3f51cdea0c3fbbd5e7a737a311/README.md",
+          "https://huggingface.co/RL10x/tiny-voca-indic-30m/blob/87dac47b8a2c3a3f51cdea0c3fbbd5e7a737a311/models/tts_indic_30m_q8_0.gguf"
+        ],
+        "notes": "The package contains 22 Indic frontend routes and an English token route. Voice and quality coverage are limited to the 14 released speaker embeddings. This browser build uses the native Hindi G2P route."
+      }
+    },
+    "lux-tts-int8": {
+      "displayName": "LuxTTS INT8 / 48 kHz",
+      "modelRevision": "527f245a276a0eb42ea103a7a512bcfd771eb9b6",
+      "sourceId": "YatharthS/LuxTTS",
+      "sourceRevision": "527f245a276a0eb42ea103a7a512bcfd771eb9b6",
+      "runtime": {
+        "package": "onnxruntime-web",
+        "version": "1.23.2",
+        "license": "MIT; bundled third-party notices apply",
+        "files": [
+          {
+            "path": "dist/ort.wasm.min.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort.wasm.min.mjs",
+            "bytes": 49856,
+            "sha256": "69751720f611e37d1ce2fa3c6ebaa80f949014752636c5f8887a63d40feadcc7"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.mjs",
+            "bytes": 20321,
+            "sha256": "90a557d15c02bac4504d95b67f431d8594635ed2a0a62a7f2cd83d090ff91d3e"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.wasm",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.wasm",
+            "bytes": 11905541,
+            "sha256": "45eaee27761ad883742a8d4b8fce1538d60ce43b51adf1726fafccc59b8c1a15"
+          },
+          {
+            "path": "LICENSE",
+            "target": "licenses/onnxruntime-web-1.23.2/LICENSE",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/LICENSE.txt",
+            "bytes": 1073,
+            "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          },
+          {
+            "path": "ThirdPartyNotices.txt",
+            "target": "licenses/onnxruntime-web-1.23.2/ThirdPartyNotices.txt",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/ThirdPartyNotices.txt",
+            "bytes": 326866,
+            "sha256": "e9e90971a8e75a9a8ac0c6412e29c1202d079998389915aa485f46c816c3b4cc",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          },
+          {
+            "package": "phonemizer",
+            "version": "1.2.1",
+            "path": "dist/phonemizer.js",
+            "target": "runtimes/phonemizer/1.2.1/phonemizer.js",
+            "bytes": 1322380,
+            "sha256": "193481f474f7c1ea81df3195d18b45df8ef7254dbdccb3f193d60215c4897bec"
+          },
+          {
+            "package": "phonemizer",
+            "version": "1.2.1",
+            "path": "LICENSE",
+            "target": "licenses/phonemizer-1.2.1/LICENSE",
+            "bytes": 11357,
+            "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+          }
+        ]
+      },
+      "assets": [
+        {
+          "id": "lux-tts-int8-text_encoder_int8.onnx",
+          "target": "models/lux-tts-int8/527f245a276a0eb42ea103a7a512bcfd771eb9b6/text_encoder_int8.onnx",
+          "url": "https://huggingface.co/YatharthS/LuxTTS/resolve/527f245a276a0eb42ea103a7a512bcfd771eb9b6/text_encoder_int8.onnx",
+          "bytes": 5570211,
+          "sha256": "f2de9a761a85e5ddd125dee6e05bad1c7ee92c11b83b4d775dab216a6aa41379",
+          "kind": "model-weights"
+        },
+        {
+          "id": "lux-tts-int8-fm_decoder_int8.onnx",
+          "target": "models/lux-tts-int8/527f245a276a0eb42ea103a7a512bcfd771eb9b6/fm_decoder_int8.onnx",
+          "url": "https://huggingface.co/YatharthS/LuxTTS/resolve/527f245a276a0eb42ea103a7a512bcfd771eb9b6/fm_decoder_int8.onnx",
+          "bytes": 124657100,
+          "sha256": "3cc2e08a96610d7ea1b227398e97cdbbe0414499741d3aec0b8113db2a2ab251",
+          "kind": "model-weights"
+        },
+        {
+          "id": "lux-tts-int8-tokens.txt",
+          "target": "models/lux-tts-int8/527f245a276a0eb42ea103a7a512bcfd771eb9b6/tokens.txt",
+          "url": "https://huggingface.co/YatharthS/LuxTTS/resolve/527f245a276a0eb42ea103a7a512bcfd771eb9b6/tokens.txt",
+          "bytes": 2570,
+          "sha256": "ce98c1afc5f7a20c2484dffdd68a1fff0a4a2cc707328833750c4476c37cdbda",
+          "kind": "frontend"
+        },
+        {
+          "id": "lux-tts-int8-vocos.onnx",
+          "target": "models/lux-tts-int8/527f245a276a0eb42ea103a7a512bcfd771eb9b6/vocos.onnx",
+          "url": "https://huggingface.co/ProgCat/luxtts-onnx/resolve/454a62c256d65e2afeb644d95e9fde16b09f590c/vocos.onnx",
+          "bytes": 72194383,
+          "sha256": "8c00bfefb2ceb64247abd0a70b3ea4552e49c19fae60cbb037dbaf49cec3fd68",
+          "kind": "model-weights"
+        },
+        {
+          "id": "lux-tts-int8-LJ002-0250.wav",
+          "target": "models/lux-tts-int8/527f245a276a0eb42ea103a7a512bcfd771eb9b6/reference/LJ002-0250.wav",
+          "url": "https://huggingface.co/datasets/flexthink/ljspeech/resolve/7367bcc33648be329bbef057cc97d0b83cadee11/wavs/LJ002-0250.wav",
+          "bytes": 121702,
+          "sha256": "b86e3c7981ddf0f0e10fbf13467d12a43a6468812b3da2a6736d245c493e994d",
+          "kind": "voice"
+        },
+        {
+          "id": "lux-tts-int8-pyodide-pyodide.js",
+          "target": "runtimes/pyodide/0.26.4/pyodide.js",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js",
+          "bytes": 14761,
+          "sha256": "c0069107621d5b942a659e737a12e774cc0451feaa2256f475d72e071d844ec7",
+          "kind": "runtime"
+        },
+        {
+          "id": "lux-tts-int8-pyodide-pyodide.asm.js",
+          "target": "runtimes/pyodide/0.26.4/pyodide.asm.js",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.asm.js",
+          "bytes": 1229099,
+          "sha256": "919560652ed3dad3707cb3a394785da1e046fb13dc0defa162058ff230cb7eed",
+          "kind": "runtime"
+        },
+        {
+          "id": "lux-tts-int8-pyodide-pyodide.asm.wasm",
+          "target": "runtimes/pyodide/0.26.4/pyodide.asm.wasm",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.asm.wasm",
+          "bytes": 10088051,
+          "sha256": "b7e66a19427a55010ac3367c1b6c64b893f9826f783412945fdf0c3337f3bc94",
+          "kind": "runtime"
+        },
+        {
+          "id": "lux-tts-int8-pyodide-python_stdlib.zip",
+          "target": "runtimes/pyodide/0.26.4/python_stdlib.zip",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/python_stdlib.zip",
+          "bytes": 2341872,
+          "sha256": "72894522b791858b9d613ac786b951d8b5094035dcf376313ea24a466810f336",
+          "kind": "runtime"
+        },
+        {
+          "id": "lux-tts-int8-pyodide-pyodide-lock.json",
+          "target": "runtimes/pyodide/0.26.4/pyodide-lock.json",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide-lock.json",
+          "bytes": 106335,
+          "sha256": "cd50b49de944c579045e122fe8628b31f9ce446379f032f36c05e273d38766e0",
+          "kind": "runtime"
+        },
+        {
+          "id": "lux-tts-int8-pyodide-numpy-1.26.4-cp312-cp312-pyodide_2024_0_wasm32.whl",
+          "target": "runtimes/pyodide/0.26.4/numpy-1.26.4-cp312-cp312-pyodide_2024_0_wasm32.whl",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/numpy-1.26.4-cp312-cp312-pyodide_2024_0_wasm32.whl",
+          "bytes": 11959269,
+          "sha256": "4a2f5303a88a0747c5e6c80701e0ff4ff5667e487c0c9f9c73875e4d88f4cf9a",
+          "kind": "runtime"
+        },
+        {
+          "id": "lux-tts-int8-pyodide-PYODIDE-MPL-2.0.txt",
+          "target": "licenses/tiny-voca/PYODIDE-MPL-2.0.txt",
+          "url": "https://raw.githubusercontent.com/pyodide/pyodide/0.26.4/LICENSE",
+          "bytes": 16725,
+          "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+          "kind": "license"
+        }
+      ],
+      "license": {
+        "model": "Apache-2.0 LuxTTS; derived dual-rate Vocos attribution retained",
+        "referenceVoice": "Public-domain LJSpeech corpus, LJ002-0250",
+        "runtime": "ONNX Runtime Web MIT; phonemizer Apache-2.0 and eSpeak NG GPL-3.0-or-later; Pyodide MPL-2.0; NumPy BSD-3-Clause",
+        "requiresAcceptance": false
+      },
+      "backends": [
+        "cpu"
+      ],
+      "support": {
+        "voiceCount": null,
+        "bundledVoiceCount": 0,
+        "languageCount": 1,
+        "languages": [
+          "en"
+        ],
+        "scope": "Voice-conditioned base checkpoint. This browser adapter benchmarks English using one fixed LJSpeech reference and the dual-rate Vocos waveform at 48 kHz.",
+        "sources": [
+          "https://huggingface.co/YatharthS/LuxTTS/blob/527f245a276a0eb42ea103a7a512bcfd771eb9b6/README.md",
+          "https://huggingface.co/ProgCat/luxtts-onnx/tree/454a62c256d65e2afeb644d95e9fde16b09f590c",
+          "https://keithito.com/LJ-Speech-Dataset/"
+        ],
+        "notes": "The checkpoint card lists English. The set of possible reference voices has no fixed voice count."
+      }
     }
   }
 }

@@ -17,7 +17,7 @@ export function startOnnxCpuWorker(profile) {
 
   async function initialize({ backend, probe, probeText, auditTexts = [] }) {
     const settings = { language: 'en', threads: 1, runtimeRelease: 'onnxruntime-web@1.23.2', ...profile.settings };
-    const info = { voice: profile.voice, precision: 'FP32', settings };
+    const info = { voice: profile.voice, precision: profile.precision ?? 'FP32', settings };
     if (backend !== 'cpu') {
       const reason = 'The benchmark profile implements the single-thread WASM provider.';
       return { ...info, status: 'unsupported', backendEffective: 'none', reason,
