@@ -453,5 +453,18 @@
     "parameterCountSource": "https://github.com/tetsuo/tiny-voca-nl/tree/63566400b13c184d10d6da1a563c4f6c7f3ccac5",
     "upstreamModelCard": "https://huggingface.co/xxy998/tiny-voca-nl/tree/ba761f35b72b76d473af2f1daea079944601c69f",
     "scope": "The model card reports 4,537,291 base parameters. The calibrated graph adds 4,053 learned excitation values and contains 4,541,728 ONNX initializer elements, which also include non-parameter constants. This lower bound excludes calibrated values until their exact parameter accounting is confirmed."
+  },
+  "tiny-voca-english": {
+    "parameterCount": 4539595,
+    "countKind": "exact",
+    "parameterCountSource": "https://huggingface.co/oddadmix/tiny-voca-english/blob/fdc1245c29917d7fc71192ebf7103370ca2a3195/README.md",
+    "scope": "Publisher reports the total trained parameter count including the waveform generator."
+  },
+  "wilga-en": {
+    "parameterCount": 5952107,
+    "countKind": "lower-bound",
+    "parameterCountSource": "https://huggingface.co/lion-ai/wilga/blob/21dc156d4550354d88b2d47da02da6f18b86a87c/en/model.onnx",
+    "scope": "The publisher reports approximately 5.95M inference parameters per language. The lower bound sums 180 named FP32 weight and bias initializers (187,659 values) and the 94 MatMul, Conv and ConvTranspose kernel initializers (5,764,448 values). It excludes the 12 harmonic-phase values.",
+    "upstreamModelCard": "https://huggingface.co/lion-ai/wilga/blob/21dc156d4550354d88b2d47da02da6f18b86a87c/README.md"
   }
 }

@@ -469,3 +469,11 @@ The pinned English Voice Compact INT6 checkpoint declares Apache-2.0. The Englis
 ## Tiny Ava Persian
 
 Powered by tiny-ava (Mehdi Allahyari / OncillaAI). The Parisa model card specifies CC BY 4.0 for the acoustic weights and Apache-2.0 for the code. Its browser adaptation credits the upstream author and documents local changes. The Persian pronunciation model card specifies MIT. Generated listening samples carry the Parisa attribution. [Acoustic model card](https://huggingface.co/mehdi-hf/tiny-ava/blob/cd2a2217ac31447763cbb500bdc2433973e6e4f4/README.md) · [Pronunciation model card](https://huggingface.co/mehdi-hf/persian-g2p-tiny/blob/596e9b915f2973ac476a32b4c8558c6544eb53db/README.md) · [Local attribution and changes](../web/tiny-voca-fa/NOTICE.md)
+
+### Tiny Voca English (oddadmix)
+
+Oddadmix releases its eight-voice checkpoint under Apache-2.0. The checkpoint includes Muhammed Nazeem's Apache-2.0 Dizione phonemizer with reading fixes, a CMUdict-derived lexicon and separate homograph-data terms. The browser uses Pyodide (MPL-2.0), CPython (PSF), NumPy (BSD and bundled notices) and ONNX Runtime Web (MIT and third-party notices). The voices are synthetic. [Model card and credits](https://huggingface.co/oddadmix/tiny-voca-english/blob/fdc1245c29917d7fc71192ebf7103370ca2a3195/README.md)
+
+### Wilga English
+
+Thelion.ai licenses Wilga's weights, frontend data and browser code under CC BY-NC 4.0. The benchmark fetches these assets with their license and notice for noncommercial evaluation. English training uses Hi-Fi TTS recordings from LibriVox under CC BY 4.0. The English frontend includes CMUdict with its BSD-style notice. The architecture derives from Muhammed Nazeem's Apache-2.0 Tiny Voca. ONNX Runtime Web is MIT with third-party notices. [Model license](https://huggingface.co/lion-ai/wilga/blob/21dc156d4550354d88b2d47da02da6f18b86a87c/LICENSE) · [Attribution notice](https://huggingface.co/lion-ai/wilga/blob/21dc156d4550354d88b2d47da02da6f18b86a87c/NOTICE)
