@@ -9,7 +9,7 @@ const settings = {
   frontend: 'Publisher English v27 with its pronunciation lexicon',
 };
 const info = { voice: 'LJSpeech (single voice)', precision: 'FP32', settings };
-const asset = async name => (await fetchModelAsset(root + name, revision)).arrayBuffer();
+const asset = async name => (await fetchModelAsset(root + name, revision, { bufferBeforeCache: true })).arrayBuffer();
 let engine, lexicon, vocabulary, pronounce;
 
 function prepare(text) {
