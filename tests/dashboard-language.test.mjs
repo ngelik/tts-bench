@@ -47,7 +47,10 @@ test('language picker isolates metrics, audio, URL state and empty datasets in h
     matchesSelectedWarm, matchesSelectedMemory: false, reportUrl: `https://example.test/${resultId}`,
     clip: {path, seconds: 2}, full: {sha256},
   });
-  for (const model of en) model.playbackAudio = {cpu:null,webgpu:null};
+  for (const model of en) {
+    model.playbackAudio = {cpu:null,webgpu:null};
+    model.preferredAudio = {cpu:null,webgpu:null};
+  }
   en[0].warm.cpu.resultId = 'synthetic-en-warm';
   en[0].playbackAudio.cpu = syntheticWarmRecording(en[0], 'en', '/audio/qa-en.wav', 'synthetic-en-warm');
   en[1].warm.cpu.resultId = 'synthetic-flagged-warm';
@@ -75,6 +78,12 @@ test('language picker isolates metrics, audio, URL state and empty datasets in h
   frenchWithoutAudio.name = 'Synthetic French result without published audio';
   frenchWithoutAudio.playbackAudio = {cpu:null,webgpu:null};
   frenchWithoutAudio.audio = [];
+  en[0].preferredAudio.cpu = en[0].playbackAudio.cpu;
+  en[0].playbackAudio.cpu = {
+    ...syntheticWarmRecording(en[0], 'en', '/audio/qa-table.wav', 'synthetic-en-cached', 'c'.repeat(64), false),
+    scenario:'cached',
+    matchesSelectedMemory:true,
+  };
   const previewTags = ['ar','bn','bn-Latn','de','de-AT','el','es-AR','es-ES','fr','gu','gu-Latn','he','hi','hi-Latn','id','it','ja','ko','ml','ml-Latn','pl','pt-BR','pt-PT','ro','ru','sa','si','sw','te','te-Latn','tr','ur-Latn','zh-Hans','zh-Hant'];
   const nativeLabels = {id:'Indonesia', si:'සිංහල'};
   const previewLanguages = [{id:'en',label:'English'},{id:'uk',label:'Українська'},...previewTags.map(id=>({id,label:nativeLabels[id]}))];
@@ -90,7 +99,7 @@ test('language picker isolates metrics, audio, URL state and empty datasets in h
     const path = new URL(req.url, 'http://localhost').pathname;
     try {
       if (path === '/assets/data.json') { res.setHeader('Content-Type','application/json'); res.end(JSON.stringify(data)); return; }
-      if (['/audio/qa-en.wav','/audio/qa-uk.wav'].includes(path)) { res.setHeader('Content-Type','audio/wav'); res.end(tone()); return; }
+      if (['/audio/qa-en.wav','/audio/qa-uk.wav','/audio/qa-table.wav'].includes(path)) { res.setHeader('Content-Type','audio/wav'); res.end(tone()); return; }
       const file = files.get(path);
       if (!file) { res.writeHead(404).end(); return; }
       res.setHeader('Content-Type',file[1]); res.end(await readFile(resolve(root,file[0])));
@@ -128,6 +137,10 @@ test('language picker isolates metrics, audio, URL state and empty datasets in h
   assert.equal(await page.locator('#charts [data-chart-play]').count(),2,'Only edition recordings matching displayed warm results and passing waveform audit get chart controls');
   assert.equal(await page.locator(`#charts [data-edition=en] .bar-row[data-model="${en[1].id}"] [data-chart-play]`).count(),0,'Waveform-flagged audio is not offered from a chart bar');
   assert.equal(await page.locator(`#charts [data-edition=en] .bar-row[data-model="${en[2].id}"] [data-chart-play]`).count(),0,'A recording from another result is not offered from the displayed warm bar');
+  assert.equal(await page.locator('#charts [data-chart-separate-sample]').count(),1);
+  const separate = page.locator(`#charts [data-edition=en] .bar-row[data-model="${en[2].id}"] [data-chart-separate-sample]`);
+  assert.equal(await separate.innerText(),'Separate sample');
+  assert.equal(new URL(await separate.getAttribute('href'),base).searchParams.get('sample'),'qa-separate.wav');
   const ukrainianChartLabel = await ukrainianChartPlay.getAttribute('aria-label');
   assert.match(ukrainianChartLabel,/Ukrainian edition/,'All-languages playback identifies the edition in its accessible name');
   assert.equal(await ukrainianChartPlay.getAttribute('title'),ukrainianChartLabel,'The tooltip repeats the stable accessible name');
@@ -156,13 +169,21 @@ test('language picker isolates metrics, audio, URL state and empty datasets in h
   assert.equal(await ukrainianChartPlay.evaluate(button=>button===document.activeElement),true,'Closing chart playback restores focus to the same edition control');
   await englishChartPlay.focus(); await page.keyboard.press('Enter');
   await page.waitForFunction(() => document.querySelector('#sample-audio').readyState >= 2);
-  assert.match(await page.locator('#sample-audio').getAttribute('src'),/qa-en\.wav/,'The English bar uses the English edition recording for the repeated model');
+  assert.match(await page.locator('#sample-audio').getAttribute('src'),/qa-en\.wav/,'The English bar plays the exact timing clip even when the table prefers a different recording');
+  assert.match(await page.locator('#player-receipt').getAttribute('href'),/synthetic-en-warm$/);
+  assert.equal(await englishChartPlay.getAttribute('aria-pressed'),'true');
   assert.match(await page.locator('#player-title').textContent(),/English/);
   await page.locator('#close-player').click();
   assert.equal(await englishChartPlay.evaluate(button=>button===document.activeElement),true,'Closing English chart playback restores focus to its bar control');
+  await page.locator('[data-view=table]').click();
+  await page.locator(`#table-view tr[data-edition=en][data-model="${en[0].id}"] [data-play][data-backend=cpu]`).click();
+  await page.waitForFunction(() => document.querySelector('#sample-audio').readyState >= 2);
+  assert.match(await page.locator('#sample-audio').getAttribute('src'),/qa-table\.wav/,'The English table keeps its selected listening example');
+  await page.locator('#close-player').click();
+  await page.locator('[data-view=charts]').click();
   for (const metric of ['memory','size','coverage']) {
     await page.locator(`[data-metric=${metric}]`).click();
-    assert.equal(await page.locator('#charts [data-chart-play]').count(),0,`${metric} charts keep their existing controls`);
+    assert.equal(await page.locator('#charts [data-chart-play], #charts [data-chart-separate-sample]').count(),0,`${metric} charts keep their existing controls`);
   }
   await page.locator('[data-metric=generation]').click();
   const ukBoard = page.locator('#charts [data-edition=uk]');
