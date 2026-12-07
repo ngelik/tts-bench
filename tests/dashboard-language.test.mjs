@@ -75,7 +75,7 @@ test('language picker isolates metrics, audio, URL state and empty datasets in h
   frenchWithoutAudio.name = 'Synthetic French result without published audio';
   frenchWithoutAudio.playbackAudio = {cpu:null,webgpu:null};
   frenchWithoutAudio.audio = [];
-  const previewTags = ['ar','bn','bn-Latn','de','de-AT','el','es-AR','es-ES','fr','he','hi','hi-Latn','id','it','ja','ko','ml','pl','pt-BR','ru','sa','si','sw','tr','ur-Latn','zh-Hans','zh-Hant'];
+  const previewTags = ['ar','bn','bn-Latn','de','de-AT','el','es-AR','es-ES','fr','gu','gu-Latn','he','hi','hi-Latn','id','it','ja','ko','ml','ml-Latn','pl','pt-BR','pt-PT','ro','ru','sa','si','sw','te','te-Latn','tr','ur-Latn','zh-Hans','zh-Hant'];
   const nativeLabels = {id:'Indonesia', si:'සිංහල'};
   const previewLanguages = [{id:'en',label:'English'},{id:'uk',label:'Українська'},...previewTags.map(id=>({id,label:nativeLabels[id]}))];
   const previewByLanguage = Object.fromEntries(previewTags.map(id=>[id,{fixture:{id:`${id.toLowerCase()}-preview-v1`,language:id,characters:3000,articleFile:`${id.toLowerCase()}-preview-v1.txt`},models:[]} ]));
@@ -195,6 +195,24 @@ test('language picker isolates metrics, audio, URL state and empty datasets in h
   assert.equal(await page.locator('#language-options [data-language]').count(),previewLanguages.length + 2,'The picker includes All languages, the hosted entry and every fixture edition');
   assert.equal(await page.locator('[data-language-group=measured] [data-language]').count(),4);
   assert.equal(await page.locator('[data-language-group=pending] [data-language]').count(),previewLanguages.length - 2);
+  const pairs = [
+    ['te', 'te-Latn', 'Romanized Telugu'],
+    ['es-ES', 'es-AR', 'Spanish (Argentina)'],
+    ['ro', 'bn-Latn', 'Romanized Bengali'],
+    ['ml', 'ml-Latn', 'Romanized Malayalam'],
+    ['hi', 'hi-Latn', 'Romanized Hindi'],
+    ['gu', 'gu-Latn', 'Romanized Gujarati'],
+    ['pt-PT', 'pt-BR', 'Brazilian Portuguese'],
+  ];
+  const sharedCards = page.locator('#language-options .language-card.has-variants');
+  assert.equal(await sharedCards.count(), pairs.length);
+  for (const [baseTag, variantTag, query] of pairs) {
+    const card = sharedCards.filter({has: page.locator(`#language-${baseTag}`)});
+    assert.deepEqual(await card.locator('a').evaluateAll(links => links.map(link => new URL(link.href).searchParams.get('lang'))), [baseTag, variantTag]);
+    await page.locator('#language-search').fill(query);
+    assert.equal(await card.locator('a:visible').count(), 2, `${query} shows both choices on the shared card`);
+  }
+  await page.locator('#language-search').clear();
   assert.ok((await page.locator('#language-ku-Arab-IQ').innerText()).includes('Kurdish Behdînî (Arabic script)'));
   assert.equal(await page.locator('#language-ku-Arab-IQ .language-option-english').textContent(),'Kurdish Behdînî (Arabic script)');
   assert.equal(await page.locator('#language-ku-Arab-IQ').getAttribute('lang'),null,'Kurdish English copy is not mislabeled as unverified native text');
@@ -237,6 +255,7 @@ test('language picker isolates metrics, audio, URL state and empty datasets in h
   assert.equal(await page.locator('#language-bn-Latn').isVisible(), true);
   await page.locator('#language-search').fill('Romanised Bengali');
   assert.equal(await page.locator('#language-bn').isVisible(), false);
+  assert.equal(await page.locator('#language-ro').isVisible(), true);
   const romanBengali = page.locator('#language-bn-Latn');
   assert.equal(await romanBengali.isVisible(), true);
   assert.equal(await romanBengali.locator('.language-option-english').textContent(), 'Romanized Bengali');
@@ -252,7 +271,7 @@ test('language picker isolates metrics, audio, URL state and empty datasets in h
   for (const query of ['Roman Hindi', 'Romanized Hindi', 'Romanised Hindi', 'Hindi Latin']) {
     await page.locator('#language-search').fill(query);
     assert.equal(await page.locator('#language-hi-Latn').isVisible(), true);
-    assert.equal(await page.locator('#language-hi').isVisible(), false);
+    assert.equal(await page.locator('#language-hi').isVisible(), true);
   }
   await page.locator('#language-search').fill('Romanised Urdu');
   const romanUrdu = page.locator('#language-ur-Latn');

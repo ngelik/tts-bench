@@ -6,7 +6,7 @@
   <meta name="description" content="Explore reproducible browser TTS benchmarks: CPU and WebGPU generation, model size, Chrome memory, licenses and real audio recordings.">
   <meta name="theme-color" content="#f6f5f1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; media-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
-  <title>Browser TTS · Benchmark</title>
+  <title>Browser TTS bench from TTS Buddy</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%232b3933'/%3E%3Cpath d='M11 16v8m6-15v22m6-18v14m6-10v6' stroke='%23ecedce' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./assets/style.css?v=__TTS_BENCH_SITE_VERSION__">
   <script type="module" src="./assets/app.mjs?v=__TTS_BENCH_SITE_VERSION__"></script>
@@ -20,7 +20,7 @@
     </header>
     <main>
       <section class="intro dashboard-intro" aria-labelledby="page-title">
-        <div><h1 id="page-title">Browser TTS benchmark</h1><p class="intro-copy">Apple M1 Pro <span aria-hidden="true">/</span> Chrome <span aria-hidden="true">/</span> <span id="fixture-language">All benchmark editions</span></p></div>
+        <div><h1 id="page-title">Browser TTS bench from <a href="https://www.ttsbuddy.com/">TTS Buddy</a></h1><p class="intro-copy">Apple M1 Pro <span aria-hidden="true">/</span> Chrome <span aria-hidden="true">/</span> <span id="fixture-language">All benchmark editions</span></p></div>
         <div class="overview" aria-label="Benchmark overview"><div><strong id="model-count">—</strong><span id="model-count-label">configurations</span></div><div><strong id="score-count">—</strong><span id="score-count-label">eligible timings</span></div></div>
       </section>
       <div class="language-bar"><div class="language-choice"><span class="language-choice-label">Benchmark language</span><button id="language-picker-trigger" type="button" disabled aria-haspopup="dialog" aria-controls="language-picker"><span id="current-language">All languages</span><span class="language-choice-arrow" aria-hidden="true">⌄</span></button></div><p id="language-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p><span id="language-hint" class="language-hint">Results grouped by benchmark language</span></div>

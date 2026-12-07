@@ -37,6 +37,15 @@ const LANGUAGE_SEARCH_ALIASES = Object.freeze({
   bn: Object.freeze(['Bengali']),
   id: Object.freeze(['Bahasa Indonesia']),
 });
+const languageCardParents = {
+  'te-Latn': 'te',
+  'es-AR': 'es-ES',
+  'bn-Latn': 'ro',
+  'ml-Latn': 'ml',
+  'hi-Latn': 'hi',
+  'gu-Latn': 'gu',
+  'pt-BR': 'pt-PT',
+};
 const languageIdPattern = /^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/;
 // Match labels pasted with Latin accents, Hebrew marks, or Arabic marks and tatweel.
 const foldSearch = value => String(value ?? '').normalize('NFKD')
@@ -132,37 +141,52 @@ function buildLanguagePicker() {
   const measured = $('#measured-languages'), pending = $('#pending-languages');
   measured.replaceChildren(); pending.replaceChildren();
   const overview = {id: 'all', englishName: 'All languages', aliases: [], count: new Set(state.allModels.map(model => model.id)).size};
+  const cards = new Map();
   for (const language of [overview, ...state.editions]) {
-    const li = document.createElement('li'), link = document.createElement('a');
-    link.id = `language-${language.id}`; link.href = languageHref(language.id); link.dataset.language = language.id;
-    link.className = 'language-option';
-    if (language.id === state.language) link.setAttribute('aria-current','page');
-    const names = document.createElement('span'); names.className = 'language-option-names';
-    if (language.nativeName) {
-      const native = document.createElement('span'); native.className = 'language-option-native';
-      const nativeBdi = document.createElement('bdi'); nativeBdi.lang = language.id; nativeBdi.dir = 'auto'; nativeBdi.textContent = language.nativeName;
-      native.append(nativeBdi); names.append(native);
-    }
-    if (!language.nativeName || language.englishName !== language.nativeName) {
-      const english = document.createElement('span'); english.className = 'language-option-english';
-      english.textContent = language.englishName; names.append(english);
-    }
-    if (language.meta) { const meta = document.createElement('span'); meta.className = 'language-option-meta'; meta.textContent = language.meta; names.append(meta); }
-    const tag = document.createElement('span'); tag.className = 'language-option-tag'; tag.textContent = language.id;
-    if (language.id !== 'all') names.append(tag);
-    const count = document.createElement('span'); count.className = 'language-option-count'; count.dataset.languageCount = language.id;
-    count.textContent = language.count > 0 ? `${language.count} ${language.count === 1 ? 'model' : 'models'}` : language.coverage ? language.coverage.status : 'Awaiting results';
-    link.append(names, count);
-    link.dataset.search = foldSearch([language.id, language.englishName, language.nativeName, language.meta, ...language.aliases].join(' '));
-    li.append(link); (language.count > 0 ? measured : pending).append(li);
+    const parent = languageCardParents[language.id] ?? language.id;
+    if (!cards.has(parent)) cards.set(parent, []);
+    const languages = cards.get(parent);
+    if (language.id === parent) languages.unshift(language);
+    else languages.push(language);
   }
+  for (const languages of cards.values()) {
+    const card = document.createElement('li');
+    card.className = 'language-card';
+    card.classList.toggle('has-variants', languages.length > 1);
+    card.append(...languages.map(languagePickerLink));
+    (languages.some(language => language.count > 0) ? measured : pending).append(card);
+  }
+}
+function languagePickerLink(language) {
+  const link = document.createElement('a');
+  link.id = `language-${language.id}`; link.href = languageHref(language.id); link.dataset.language = language.id;
+  link.className = 'language-option';
+  if (language.id === state.language) link.setAttribute('aria-current','page');
+  const names = document.createElement('span'); names.className = 'language-option-names';
+  if (language.nativeName) {
+    const native = document.createElement('span'); native.className = 'language-option-native';
+    const nativeBdi = document.createElement('bdi'); nativeBdi.lang = language.id; nativeBdi.dir = 'auto'; nativeBdi.textContent = language.nativeName;
+    native.append(nativeBdi); names.append(native);
+  }
+  if (!language.nativeName || language.englishName !== language.nativeName) {
+    const english = document.createElement('span'); english.className = 'language-option-english';
+    english.textContent = language.englishName; names.append(english);
+  }
+  if (language.meta) { const meta = document.createElement('span'); meta.className = 'language-option-meta'; meta.textContent = language.meta; names.append(meta); }
+  const tag = document.createElement('span'); tag.className = 'language-option-tag'; tag.textContent = language.id;
+  if (language.id !== 'all') names.append(tag);
+  const count = document.createElement('span'); count.className = 'language-option-count'; count.dataset.languageCount = language.id;
+  count.textContent = language.count > 0 ? `${language.count} ${language.count === 1 ? 'model' : 'models'}` : language.coverage ? language.coverage.status : 'Awaiting results';
+  link.append(names, count);
+  link.dataset.search = foldSearch([language.id, language.englishName, language.nativeName, language.meta, ...language.aliases].join(' '));
+  return link;
 }
 function filterLanguagePicker() {
   const query = foldSearch($('#language-search').value.trim());
   let visible = 0;
-  for (const link of $$('#language-options [data-language]')) {
-    const show = !query || link.dataset.search.includes(query);
-    link.closest('li').hidden = !show; if (show) visible++;
+  for (const card of $$('#language-options .language-card')) {
+    card.hidden = ![...card.children].some(link => link.dataset.search.includes(query));
+    if (!card.hidden) visible++;
   }
   for (const group of $$('.language-option-group')) group.hidden = !group.querySelector('li:not([hidden])');
   $('#language-no-match').hidden = visible > 0;
@@ -435,7 +459,7 @@ function showWarmCounts(model) {
   });
 }
 function warmCountLabel(metric) {
-  if (!Number.isInteger(metric?.n)) return '';
+  if (!Number.isInteger(metric?.n) || (metric.n === 1 && !metric.selectionKind)) return '';
   const label = metric.selectionKind
     ? `${metric.n} selected from ${metric.originalPlannedRepetitions} planned repetitions`
     : `${metric.n} scored ${metric.n === 1 ? 'article' : 'articles'}`;
