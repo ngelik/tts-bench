@@ -15,8 +15,9 @@ export function startOnnxCpuWorker(profile) {
     return { parts, sampleRate: profile.sampleRate, completedChunkId: chunk.id };
   }
 
-  async function initialize({ backend, probe, probeText, auditTexts = [] }) {
+  async function initialize({ backend, probe, probeText, auditTexts = [], language }) {
     const settings = { language: 'en', threads: 1, runtimeRelease: 'onnxruntime-web@1.23.2', ...profile.settings };
+    if (profile.languages?.includes(language)) settings.language = language;
     const info = { voice: profile.voice, precision: profile.precision ?? 'FP32', settings };
     if (backend !== 'cpu') {
       const reason = 'The benchmark profile implements the single-thread WASM provider.';
@@ -27,19 +28,23 @@ export function startOnnxCpuWorker(profile) {
     const asset = async path => (
       await fetchModelAsset(root + path, profile.revision, { bufferBeforeCache: true })
     ).arrayBuffer();
-    const ortBase = '/runtimes/onnxruntime-web/1.23.2/';
+    const ortBase = profile.ortBase ?? '/runtimes/onnxruntime-web/1.23.2/';
     const ort = await import(ortBase + 'ort.wasm.min.mjs');
     ort.env.wasm.numThreads = 1;
     ort.env.wasm.proxy = false;
     ort.env.wasm.wasmPaths = {
       wasm: ortBase + 'ort-wasm-simd-threaded.wasm', mjs: ortBase + 'ort-wasm-simd-threaded.mjs',
     };
-    engine = await profile.open({ asset, ort });
+    if (profile.cacheWasmRuntime) {
+      const wasm = await fetchModelAsset(ort.env.wasm.wasmPaths.wasm, profile.revision, { bufferBeforeCache: true });
+      ort.env.wasm.wasmBinary = new Uint8Array(await wasm.arrayBuffer());
+    }
+    engine = await profile.open({ asset, ort, root, language: settings.language });
     let description = 'Explicit WASM provider, one thread. Frontend and synthesis run inside the browser worker.';
     if (probe) {
       let count = 0;
       for (const { text } of auditTexts) {
-        const inputs = await engine.prepare(text);
+        const inputs = await engine.prepare(text, true);
         if (!inputs.length) throw new Error('Empty frontend audit span');
         count += inputs.length;
       }

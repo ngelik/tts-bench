@@ -1150,3 +1150,32 @@ NG, and matches the ONNX reference's flow update and crossover configuration.
 [Checkpoint](https://huggingface.co/YatharthS/LuxTTS/tree/527f245a276a0eb42ea103a7a512bcfd771eb9b6) ·
 [Vocoder](https://huggingface.co/ProgCat/luxtts-onnx/tree/454a62c256d65e2afeb644d95e9fde16b09f590c) ·
 [Browser adaptation](../web/lux-tts/NOTICE.md).
+
+### Tiny Voca community browser profiles
+
+| Profile | Fixed fixture | Publisher path and controls |
+| --- | --- | --- |
+| <a id="aria-it"></a>Aria | `it-article-v1` | Publisher's browser demo and its native Italian frontend. Default automatic emotion, mean melody, speed 1, seed 0. |
+| <a id="tiny-voca-vi"></a>TinyVoca-Vi v0.2.2 | `vi-article-v1` | Publisher's HN-Vocos FP16-weight browser graph, Vietnamese G2P, default Quỳnh Anh voice and clause splitting. |
+| <a id="tiny-voca-zh-xiaoliukuailiu"></a>Xiaoliukuailiu Tiny Voca Mandarin | `zh-hans-article-v1` | Publisher's ZH_F1 checkpoint and tone-aware pypinyin frontend. This checkpoint is independent of Blue-Buff's Mandarin profile. |
+| <a id="tiny-vanya"></a>Tiny Vanya v0.4.14 | `ru-article-v1`, `english-20k-v1` | Publisher's mixed-precision M1 browser graph, eSpeak and Dizione frontends, default speed 1.2 and three-semitone pitch reduction. Both frontends are loaded at initialization so a failure loading Dizione cannot silently change the pronunciation path. |
+| <a id="pitput"></a>Pitput | `he-article-v1` | Publisher’s six speech graphs and its browser pronunciation model. Default style, seed 0, speed 1 and temperature 0.55. Numerals pass through the publisher’s RenikudPlus normalization before pronunciation. |
+
+All five profiles use one CPU/WASM thread. Pitput uses the publisher Space’s
+ONNX Runtime Web 1.31.1 release. The other four profiles use 1.23.2.
+Aria, Tiny Vanya and Pitput use the publisher’s waveform path for each source span.
+Vietnamese and Mandarin emit raw PCM as their internal utterances complete.
+Tiny Vanya's Dizione runs with the benchmark's Pyodide 0.26.4 and NumPy 1.26.4.
+
+To reproduce the Mandarin ONNX graph, download the publisher's complete pinned
+commit `f1f361831f4be8eab78ecec72991d92081752640` and use a Python 3.12 environment
+with PyTorch 2.10.0, ONNX 1.20.1 and pypinyin 0.55.0. From the benchmark checkout:
+
+```sh
+bash tools/tiny-voca-zh/export.sh /path/to/tiny-voca-zh /tmp/tiny-voca-mandarin
+```
+
+Copy `model.onnx` and `model.json` to the generated targets listed in
+`assets.lock.json`, under `.cache/public/`. `npm run assets -- fetch --model
+tiny-voca-zh-xiaoliukuailiu` verifies those two files and stages the remaining
+pinned assets.

@@ -122,6 +122,11 @@ const FACTORIES = {
   'tiny-voca-uz-navoiy': createTinyVocaUzAdapter,
   'tiny-voca-swahili': createTinyVocaSwahiliAdapter,
   'tiny-voca-zh-blue-buff': createBlueBuffAdapter,
+  'aria-it': () => createRpcAdapter(new URL('./workers/aria.mjs', import.meta.url), 'Aria'),
+  'tiny-voca-vi': () => createRpcAdapter(new URL('./workers/tiny-voca-vi.mjs', import.meta.url), 'TinyVoca-Vi'),
+  'tiny-voca-zh-xiaoliukuailiu': () => createRpcAdapter(new URL('./workers/tiny-voca-zh-xiaoliukuailiu.mjs', import.meta.url), 'Tiny Voca Mandarin'),
+  'tiny-vanya': () => createRpcAdapter(new URL('./workers/tiny-vanya.mjs', import.meta.url), 'Tiny Vanya'),
+  pitput: () => createRpcAdapter(new URL('./workers/pitput.mjs', import.meta.url), 'Pitput'),
   'tiny-voca-sinhala': createTinyVocaSinhalaAdapter,
   'sobbie-tts': createSobbieTTSAdapter,
   'alpa-sanskrit': createAlpaSanskritAdapter,
@@ -335,7 +340,11 @@ export async function initialize({ model = 'phonon', backend = 'cpu', smoke = fa
       control: smoke && model === 'tiny-voca-he',
       auditTexts: (model === 'tiny-voca-lg' && fixtureId === 'lg-article-v1') ? (await loadFixture(fixtureId)).chunks.map(({ id, text }) => ({ id, text })) : (model === 'tiny-voca-uz-navoiy' && fixtureId === 'uz-article-v1') ? (await loadFixture(fixtureId)).chunks.map(({ id, text }) => ({ id, text })) : (model === 'tiny-voca-zh-blue-buff' && fixtureId === 'zh-hans-article-v1') ? (await loadFixture(fixtureId)).chunks.map(({ id, text, sha256 }) => ({ id, text, sha256 })) : (model === 'tiny-voca-french' && fixtureId === 'fr-article-v1') ? (await loadFixture(fixtureId)).chunks.map(({ id, text, sha256 }) => ({ id, text, sha256 })) : ((smoke && (
         (model === 'tiny-voca-de-en' && ['de-article-v1', 'english-20k-v1'].includes(fixtureId)) ||
-        (model === 'tiny-voca-it' && fixtureId === 'it-article-v1') ||
+        (['tiny-voca-it', 'aria-it'].includes(model) && fixtureId === 'it-article-v1') ||
+        (model === 'tiny-voca-vi' && fixtureId === 'vi-article-v1') ||
+        (model === 'tiny-voca-zh-xiaoliukuailiu' && fixtureId === 'zh-hans-article-v1') ||
+        (model === 'tiny-vanya' && ['ru-article-v1', 'english-20k-v1'].includes(fixtureId)) ||
+        (model === 'pitput' && fixtureId === 'he-article-v1') ||
         (model === 'klein-tts-x1.5-pro' && loaded.fixture.language !== 'en') ||
         (model === 'tiny-voca-ja-tsukuyomi-chan' && fixtureId === 'ja-article-v1') ||
         (model === 'tiny-voca-ja-v3' && ['ja-article-v1', 'english-20k-v1'].includes(fixtureId)) ||
