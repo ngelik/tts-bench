@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-07t12-55-59-268z-tiny-voca-english-cpu-warm-dc908613",
+  "createdAt": "2026-12-07T12:56:10.836Z",
+  "origin": "native",
+  "protocol": {
+    "id": "browser-tts-warm-v1",
+    "scenario": "warm",
+    "timingBoundary": "First source-chunk request through final CPU-readable PCM; excludes initialization, validation, hashing, WAV encoding and save. Optional articleCallPeakRssBytes spans the entire browser call including post-timer validation/export.",
+    "warmupRuns": 1,
+    "repetitions": 5,
+    "smoke": false,
+    "networkMbps": null
+  },
+  "environment": {
+    "machineLabel": "MacBook Pro (Apple M1 Pro, 16 GB)",
+    "os": "Darwin 25.6.0",
+    "arch": "arm64",
+    "cpu": "Apple M1 Pro",
+    "logicalCores": 8,
+    "ramBytes": 17179869184,
+    "chromeVersion": "Google Chrome 158.0.8127.108",
+    "gpu": null,
+    "headless": false
+  },
+  "fixture": {
+    "id": "english-20k-v1",
+    "sha256": "4cd173ad03d14ba96df6eb1e58b193c0c796032c114cfb954838b5150651eb0b",
+    "characters": 20000,
+    "chunks": 93
+  },
+  "source": {
+    "gitCommit": "02979fb5414804b260a5065269ddfec36785f4a1",
+    "dirty": false,
+    "manifestSha256": "62e04c3ff5e0ba29f887f668d4959578c7f8e9cdbb264cc5674e97b80c6e5f4e"
+  },
+  "assets": [
+    {
+      "id": "runtime:tiny-voca-english:onnxruntime-web:dist/ort.wasm.min.mjs",
+      "sha256": "69751720f611e37d1ce2fa3c6ebaa80f949014752636c5f8887a63d40feadcc7",
+      "bytes": 49856
+    },
+    {
+      "id": "runtime:tiny-voca-english:onnxruntime-web:dist/ort-wasm-simd-threaded.mjs",
+      "sha256": "90a557d15c02bac4504d95b67f431d8594635ed2a0a62a7f2cd83d090ff91d3e",
+      "bytes": 20321
+    },
+    {
+      "id": "runtime:tiny-voca-english:onnxruntime-web:dist/ort-wasm-simd-threaded.wasm",
+      "sha256": "45eaee27761ad883742a8d4b8fce1538d60ce43b51adf1726fafccc59b8c1a15",
+      "bytes": 11905541
+    },
+    {
+      "id": "runtime:tiny-voca-english:onnxruntime-web:LICENSE",
+      "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+      "bytes": 1073
+    },
+    {
+      "id": "runtime:tiny-voca-english:onnxruntime-web:ThirdPartyNotices.txt",
+      "sha256": "e9e90971a8e75a9a8ac0c6412e29c1202d079998389915aa485f46c816c3b4cc",
+      "bytes": 326866
+    },
+    {
+      "id": "tiny-voca-english-license",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358
+    },
+    {
+      "id": "tiny-voca-english-readme.md",
+      "sha256": "55dd58ef234cf2b36cb8489637dd635f20ab2b222eb57a268b248848ab3e51cf",
+      "bytes": 11810
+    },
+    {
+      "id": "tiny-voca-english-code-dizione-license",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358
+    },
+    {
+      "id": "tiny-voca-english-code-dizione-__init__.py",
+      "sha256": "24217fbe139a40de36a7cbb73dafb771559c87194c9ce9098e8e65b9d7f4a4f3",
+      "bytes": 2503
+    },
+    {
+      "id": "tiny-voca-english-code-dizione-__main__.py",
+      "sha256": "7283fe453b4d25042748b617a0b5f436d2965dac1f2cddc2d1d6c859fff5a3b1",
+      "bytes": 1756
+    },
+    {
+      "id": "tiny-voca-english-code-dizione-align.py",
+      "sha256": "9c14ba39de859f8008df6138dbd8cbed50f254043ddadfd4ebfef1dd3ca9b794",
+      "bytes": 6351
+    },
+    {
+      "id": "tiny-voca-english-code-dizione-convert.py",
+      "sha256": "a88320f514615ec5e790983ddd800f9de6849af096fa36d0b4c962122d986405",
+      "bytes": 19987
+    },
+    {
+      "id": "tiny-voca-english-code-dizione-data-abbreviations.txt",
+      "sha256": "89064821a56c06aa38756642b9774b561edc53399b433f2b2dbc07156c6df2f7",
+      "bytes": 3265
+    },
+    {
+      "id": "tiny-voca-english-code-dizione-data-chat.txt",
+      "sha256": "6b8e80ffca0c15917aff103d5805a0a62b43d7e3fbce5a7c9a4ca0b707eec1ce",
+      "bytes": 2504
+    },
+    {
+      "id": "tiny-voca-english-code-dizione-data-endings.txt",
+      "sha256": "ce4ab4798e96b6adec09d3bd5d1d0413976460cb8d02092377d67bd18f34d9c3",
+      "bytes": 2657
+    },
+    {
+      "id": "tiny-voca-english-code-dizione-data-exceptions.txt",
+      "sha256": "978f6687c0c919b59ef391f29d64d2f82ef43d37150ef4b5a88a6c9394c1fcbd",
+      "bytes": 8151
+    },
+    {
+      "id": "tiny-voca-english-code-dizione-data-function_words.txt",
+      "sha256": "d74956771ca5dcd8247b2eb9c2ceadcf525ad3e6df621361071a3e1ee6f9e148",
+      "bytes": 5845
+    },
+    {
+      "id": "tiny-voca-english-code-dizione-data-homograph_fixes.txt",
+      "sha256": "fcaa38ab846ed3f9122c90a027b770e59f37d46581295acb2a797f33e7e5e504",
+      "bytes": 2880
+    },
+    {
+      "id": "tiny-voca-english-code-dizione-data-homograph_rules.txt",
+      "sha256": "7971282ac2f3ed80934881f4c9f9a2348b2f1e7634df6947cb5f1847a87782ec",
+      "bytes": 2710
+    },
+    {
+      "id": "tiny-voca-english-code-dizione-data-letters.txt",
+      "sha256": "1cb533378c70c437b952b3938df48f5e94e18187bf612f4881b339ccf5b06882",
+      "bytes": 406
+    },
+    {
+      "id": "tiny-voca-english-code-dizione-data-phrases.txt",
+      "sha256": "9cd5e6b2ed62cfe838738aae88287a163055ae09493a56568ccdd9daab9183bd",
+      "bytes": 2506
+    },
+    {
+      "id": "tiny-voca-english-code-dizione-data-units.txt",
+      "sha256": "b1ebe3d00c9da9579e9d6dcef6cd6a843505c82f1553fa7ec111a740b7a06e5a",
+      "bytes": 3342
+    },
+    {
+      "id": "tiny-voca-english-code-dizione-engine.py",
+      "sha256": "2d85a4a9d6295c085caf3676a791e470b613abcf4ddaf284d6afce84288a1c1a",
+      "bytes": 14588
+    },
+    {
+      "id": "tiny-voca-english-code-dizione-g2p.py",
+      "sha256": "7eae21ddbb9722f45e68f514eeaf6720cec9b7b230b9215b2dd05b84a80ea79a",
+      "bytes": 4096
+    },
+    {
+      "id": "tiny-voca-english-code-dizione-homographs.py",
+      "sha256": "3d194cedfaab6351e7f70690b22fe46ca30d29edac56ce0c07b0b19cf6eee2b9",
+      "bytes": 9701
+    },
+    {
+      "id": "tiny-voca-english-code-dizione-morphology.py",
+      "sha256": "4f529bc6f6e42f5ada13ff4abb9219559d0d405e999ed0814df117e08e679ced",
+      "bytes": 10411
+    },
+    {
+      "id": "tiny-voca-english-code-dizione-normalize.py",
+      "sha256": "1bc131f6de7afcdc713d162f9a5f186caf3f2a36b3d89a1887913530b8a09bf9",
+      "bytes": 86565
+    },
+    {
+      "id": "tiny-voca-english-code-dizione-sentence.py",
+      "sha256": "e2f973a67d7d681d6fc88a28d3337687b095da297dbfa2fcd7f0f1c2e131876b",
+      "bytes": 4895
+    },
+    {
+      "id": "tiny-voca-english-code-dizione-symbols.py",
+      "sha256": "e66f42fc7f14f7971151abd28b1c1c4c080e2697552a934ee445afd91e8ee879",
+      "bytes": 2810
+    },
+    {
+      "id": "tiny-voca-english-code-dizione-tables.py",
+      "sha256": "3ea77dd4ce7eb1c11af4ea59befff912c64ab0810c44048acd2f7ac4638ec567",
+      "bytes": 4439
+    },
+    {
+      "id": "tiny-voca-english-config.json",
+      "sha256": "837d29be7ff835d0cbf58d403b78d3b72416f773c493fef8fe782db2be5f0108",
+      "bytes": 748
+    },
+    {
+      "id": "tiny-voca-english-onnx-model.json",
+      "sha256": "b9dead564033c20ecddb0effcc34a1b6c0f1d272a8593cb9fa8b4463beb1a801",
+      "bytes": 1102
+    },
+    {
+      "id": "tiny-voca-english-onnx-model.onnx",
+      "sha256": "2c84805b5982956c35f26095d3649449bbff40f4c6a018bc1e02354c716a7adf",
+      "bytes": 21395588
+    },
+    {
+      "id": "tiny-voca-english-phonemizer-license.cmudict",
+      "sha256": "bd4ce8e44170a5f9f481310ca85c51de3c4f851a65e679b40e603b143bd3542a",
+      "bytes": 1754
+    },
+    {
+      "id": "tiny-voca-english-phonemizer-license.homograph-data",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358
+    },
+    {
+      "id": "tiny-voca-english-phonemizer-align.json",
+      "sha256": "864763dbd558a864950266b2c30627f1cad203e75062ee842ee63c653e823b75",
+      "bytes": 29729
+    },
+    {
+      "id": "tiny-voca-english-phonemizer-g2p.json",
+      "sha256": "c518fd839ea0109c0b2b4f778c17506bf0d7653557b8b8c97a4c8dd9883d4432",
+      "bytes": 834
+    },
+    {
+      "id": "tiny-voca-english-phonemizer-g2p.npz",
+      "sha256": "eb3fd519ff00e72d850928d2fccb968adc36134bca2f3bda09de7e794c2ed01b",
+      "bytes": 1840104
+    },
+    {
+      "id": "tiny-voca-english-phonemizer-homographs.json",
+      "sha256": "9c3a96fcdf79fa27d1b3686dc6a507c37e4f754966928608ee9ddb617ba39192",
+      "bytes": 51956
+    },
+    {
+      "id": "tiny-voca-english-phonemizer-lexicon.json",
+      "sha256": "4d67c1f94b86405a5b8766fb13b8cd92a1371204767dd709582a337e8e0ab334",
+      "bytes": 245
+    },
+    {
+      "id": "tiny-voca-english-phonemizer-lexicon.tsv",
+      "sha256": "3fc930345c6b3cabc533981c4b212fa309eec83913fcdbd42919338270d64b06",
+      "bytes": 3454357
+    },
+    {
+      "id": "tiny-voca-english-phonemizer-sources.json",
+      "sha256": "f4c54924d30a5bc0bc1e3d7b058adb924484b3fab8541bc8d8bcecfb028fdbad",
+      "bytes": 213
+    },
+    {
+      "id": "tiny-voca-english-pyodide-pyodide.js",
+      "sha256": "c0069107621d5b942a659e737a12e774cc0451feaa2256f475d72e071d844ec7",
+      "bytes": 14761
+    },
+    {
+      "id": "tiny-voca-english-pyodide-pyodide.asm.js",
+      "sha256": "919560652ed3dad3707cb3a394785da1e046fb13dc0defa162058ff230cb7eed",
+      "bytes": 1229099
+    },
+    {
+      "id": "tiny-voca-english-pyodide-pyodide.asm.wasm",
+      "sha256": "b7e66a19427a55010ac3367c1b6c64b893f9826f783412945fdf0c3337f3bc94",
+      "bytes": 10088051
+    },
+    {
+      "id": "tiny-voca-english-pyodide-python_stdlib.zip",
+      "sha256": "72894522b791858b9d613ac786b951d8b5094035dcf376313ea24a466810f336",
+      "bytes": 2341872
+    },
+    {
+      "id": "tiny-voca-english-pyodide-pyodide-lock.json",
+      "sha256": "cd50b49de944c579045e122fe8628b31f9ce446379f032f36c05e273d38766e0",
+      "bytes": 106335
+    },
+    {
+      "id": "tiny-voca-english-pyodide-numpy-1.26.4-cp312-cp312-pyodide_2024_0_wasm32.whl",
+      "sha256": "4a2f5303a88a0747c5e6c80701e0ff4ff5667e487c0c9f9c73875e4d88f4cf9a",
+      "bytes": 11959269
+    },
+    {
+      "id": "tiny-voca-english-pyodide-license",
+      "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+      "bytes": 16725
+    },
+    {
+      "id": "tiny-voca-english-cpython-license",
+      "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+      "bytes": 13936
+    }
+  ],
+  "cells": [
+    {
+      "model": "tiny-voca-english",
+      "support": {
+        "voiceCount": 8,
+        "bundledVoiceCount": 8,
+        "languageCount": 1,
+        "languages": [
+          "en"
+        ],
+        "scope": "Pinned English checkpoint",
+        "sources": [
+          "https://huggingface.co/oddadmix/tiny-voca-english/blob/fdc1245c29917d7fc71192ebf7103370ca2a3195/README.md",
+          "https://huggingface.co/oddadmix/tiny-voca-english/blob/fdc1245c29917d7fc71192ebf7103370ca2a3195/onnx/model.json"
+        ],
+        "notes": "All eight voices are embedded in the English graph. This profile uses a000."
+      },
+      "backendRequested": "cpu",
+      "backendEffective": "not initialized",
+      "status": "error",
+      "reason": "page.evaluate: Error: Expected an English speech profile\n    at worker.onmessage (http://127.0.0.1:56437/web/adapters/rpc-bridge.mjs:43:25)",
+      "voice": "unknown",
+      "precision": "unknown",
+      "settings": {},
+      "capability": {
+        "gpuDispatchVerified": null,
+        "description": "Capability probe has not completed."
+      },
+      "warmup": [],
+      "trials": []
+    }
+  ],
+  "notes": [
+    "Capability checks run separately before timing. GPU dispatch does not imply GPU-exclusive execution.",
+    "Raw WAV is saved locally; opt-in audio publication is separate from timing and automatic result submission.",
+    "First of two sequential English CPU profiles. AC power, other applications and background indexing active. Pre-run system CPU snapshot was 56% idle. Thermal state unmeasured."
+  ]
+}
