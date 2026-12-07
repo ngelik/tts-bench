@@ -1,0 +1,346 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-07t13-58-52-265z-kale-tts-1-tiny-int8-cpu-warm-85556f1c",
+  "createdAt": "2026-12-07T14:06:43.540Z",
+  "origin": "native",
+  "protocol": {
+    "id": "browser-tts-warm-v1",
+    "scenario": "warm",
+    "timingBoundary": "First source-chunk request through final CPU-readable PCM; excludes initialization, validation, hashing, WAV encoding and save. Optional articleCallPeakRssBytes spans the entire browser call including post-timer validation/export.",
+    "warmupRuns": 1,
+    "repetitions": 5,
+    "smoke": false,
+    "networkMbps": null
+  },
+  "environment": {
+    "machineLabel": "MacBook Pro (Apple M1 Pro, 16 GB)",
+    "os": "Darwin 25.6.0",
+    "arch": "arm64",
+    "cpu": "Apple M1 Pro",
+    "logicalCores": 8,
+    "ramBytes": 17179869184,
+    "chromeVersion": "Google Chrome 158.0.8127.108",
+    "gpu": null,
+    "headless": false
+  },
+  "fixture": {
+    "id": "english-20k-v1",
+    "sha256": "4cd173ad03d14ba96df6eb1e58b193c0c796032c114cfb954838b5150651eb0b",
+    "characters": 20000,
+    "chunks": 93
+  },
+  "source": {
+    "gitCommit": "f36444e15b1df3b2ba8df8426f69965b240991c7",
+    "dirty": false,
+    "manifestSha256": "61d3d84decdccb9fa32f6cc0c937045401d75124485d468934320acbca9ffc29"
+  },
+  "assets": [
+    {
+      "id": "runtime:kale-tts-1-tiny-int8:onnxruntime-web-pocket:dist/ort.wasm.min.mjs",
+      "sha256": "c21d9c326d453a4a61398270c804d5979e118540597cb0c07f7b3d64e6098234",
+      "bytes": 53725
+    },
+    {
+      "id": "runtime:kale-tts-1-tiny-int8:onnxruntime-web-pocket:dist/ort-wasm-simd-threaded.mjs",
+      "sha256": "30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3",
+      "bytes": 24738
+    },
+    {
+      "id": "runtime:kale-tts-1-tiny-int8:onnxruntime-web-pocket:dist/ort-wasm-simd-threaded.wasm",
+      "sha256": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d",
+      "bytes": 14848852
+    },
+    {
+      "id": "runtime:kale-tts-1-tiny-int8:onnxruntime-web-pocket:LICENSE",
+      "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+      "bytes": 1073
+    },
+    {
+      "id": "runtime:kale-tts-1-tiny-int8:onnxruntime-web-pocket:ThirdPartyNotices.txt",
+      "sha256": "143764b952fdb1a7c69ce653bfba74a7744d6a8a573bfb73e235fba356c83de3",
+      "bytes": 338088
+    },
+    {
+      "id": "kale-tts-1-tiny-int8-license",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358
+    },
+    {
+      "id": "kale-tts-1-tiny-int8-readme.md",
+      "sha256": "7992a711a9046d0900c85233bc81dbc4d9a3e908743aafefef4c4afe2fd2bc11",
+      "bytes": 24612
+    },
+    {
+      "id": "kale-tts-1-tiny-int8-third_party_notices.md",
+      "sha256": "d732919e8cacdfd200cf11a61c12cc8c272e103bf235f060aa99a339a92b8474",
+      "bytes": 7149
+    },
+    {
+      "id": "kale-tts-1-tiny-int8-ettin-tokenizer.json",
+      "sha256": "9fd55248d51d33976b324fc11592e28071da7d41e0e9401dfb7082e30574b7b1",
+      "bytes": 2132967
+    },
+    {
+      "id": "kale-tts-1-tiny-int8-frontend-dizione-license",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358
+    },
+    {
+      "id": "kale-tts-1-tiny-int8-frontend-dizione-homographs.data.js",
+      "sha256": "1dc45e2e5ca7ee6d4b6035f1fb66f4c5b0c0e9bce7f0ce6cb5468481989a1cb0",
+      "bytes": 46920
+    },
+    {
+      "id": "kale-tts-1-tiny-int8-frontend-dizione-homographs.js",
+      "sha256": "dfb3e1f170d18b31053609a3ce944919105b65678a441804f053a9fae22d9125",
+      "bytes": 7296
+    },
+    {
+      "id": "kale-tts-1-tiny-int8-frontend-dizione-spoken.js",
+      "sha256": "2ba64d8740c3d30efc04e6f964f4e5e3342dc93671b0d3f0feabf20c2a44cdfd",
+      "bytes": 45518
+    },
+    {
+      "id": "kale-tts-1-tiny-int8-frontend-dizione-tables.js",
+      "sha256": "7fa8e0f95c3080e28946534fba42b4008905568c2eae553359b49aecc65380c6",
+      "bytes": 9929
+    },
+    {
+      "id": "kale-tts-1-tiny-int8-frontend-ettin.js",
+      "sha256": "53a50173f4131df186462a9b1d56a66df27c569b6e35d5cc2c82d9077da46135",
+      "bytes": 6702
+    },
+    {
+      "id": "kale-tts-1-tiny-int8-frontend-words-g2p.bin",
+      "sha256": "aba532e5e07fb6887e78148957ab29c890374ead77bf555c247d99b2dc0f51f5",
+      "bytes": 1745840
+    },
+    {
+      "id": "kale-tts-1-tiny-int8-frontend-words-kaletts.js",
+      "sha256": "d237965b50e6ffeb2772ab91aa3f01fa5bf2af4e3c41c53442197e4812f8dde9",
+      "bytes": 36656
+    },
+    {
+      "id": "kale-tts-1-tiny-int8-frontend-words-lexicon.tsv",
+      "sha256": "26b698662e26a8cead3dbc766fbdd25ff6a747e73c52681df11f194587b4501a",
+      "bytes": 2786691
+    },
+    {
+      "id": "kale-tts-1-tiny-int8-frontend-words-override.public.tsv",
+      "sha256": "dfda0f2738c3dfa29923c555ff6c6a2977d7ca8e258a0bb6a1b40bae5de60ae0",
+      "bytes": 76579
+    },
+    {
+      "id": "kale-tts-1-tiny-int8-frontend-words-terms.tsv",
+      "sha256": "6e42a40cbb9cfcf01748f47ff47bbab356e98b7f6fa92084ca79d7dc35d6beac",
+      "bytes": 5718
+    },
+    {
+      "id": "kale-tts-1-tiny-int8-js-kale-tts.mjs",
+      "sha256": "f4e9916197be000d5909035682da83051fb767ecb4d5162d89b77f23f9bb0039",
+      "bytes": 21175
+    },
+    {
+      "id": "kale-tts-1-tiny-int8-kale-tts-1-tiny.onnx",
+      "sha256": "8f255ef6f2b22c130cce15bdf92c5d420a821b2e5e39dbdef34064d52d6dc495",
+      "bytes": 79902853
+    },
+    {
+      "id": "kale-tts-1-tiny-int8-tokenizer.json",
+      "sha256": "61188314434d9972e42677fb71dba9e19aa8698e980541b1c06a1f9f16086e60",
+      "bytes": 1789
+    },
+    {
+      "id": "kale-tts-1-tiny-int8-voices.json",
+      "sha256": "4875793c25eb5378bdf74c0fd49f3e1dc643ede4b9bb2db58721e39b0db689cd",
+      "bytes": 4155
+    },
+    {
+      "id": "kale-tts-1-tiny-int8-voices-s057b.bin",
+      "sha256": "6efc770ae27fcbe0ba68b3a8c67b4a7fb86fe7c8b364a4f2b3f2c729e377b4c1",
+      "bytes": 522240
+    },
+    {
+      "id": "kale-tts-1-tiny-int8-voices-s057b.extra.bin",
+      "sha256": "1414630e357da14a528d4d6153c7e3eb2b2f2bc7b92f29c56c61718fc1405e9e",
+      "bytes": 80
+    }
+  ],
+  "cells": [
+    {
+      "model": "kale-tts-1-tiny-int8",
+      "support": {
+        "voiceCount": 10,
+        "bundledVoiceCount": 1,
+        "languageCount": 1,
+        "languages": [
+          "en"
+        ],
+        "scope": "Pinned English checkpoint and CPU browser profile",
+        "sources": [
+          "https://huggingface.co/KaleComputer/kale-tts-1-tiny/blob/ceb608294c99428dafb093b4a12613415b215720/README.md"
+        ],
+        "notes": "Ten voices in the pinned release. The benchmark downloads and uses Kenzie only."
+      },
+      "backendRequested": "cpu",
+      "backendEffective": "cpu/wasm",
+      "status": "measured",
+      "reason": null,
+      "voice": "Kenzie (s057b)",
+      "precision": "INT8/FP16 weights with FP32 timing",
+      "settings": {
+        "language": "en",
+        "locale": "en-US",
+        "graph": "kale-tts-1-tiny.onnx",
+        "threads": 1,
+        "speed": 1,
+        "sampleRate": 24000,
+        "runtime": "ONNX Runtime Web 1.31.1",
+        "graphOptimizationLevel": "all",
+        "frontend": "Official Kale English dictionary/G2P, Kokoro-native tokenization and Ettin word encoding",
+        "sentencePauseMs": 120,
+        "forcedCpuNodes": [],
+        "executionProviders": [
+          "wasm"
+        ]
+      },
+      "capability": {
+        "gpuDispatchVerified": null,
+        "description": "Explicit single-thread WASM provider."
+      },
+      "warmup": [
+        {
+          "index": 1,
+          "generationMs": 77498.85500000045,
+          "samples": 28985400,
+          "sampleRate": 24000,
+          "pcmSha256": "d836d5d5554606c5dfef5c538be6faa5d3b1e832497b9b8e8f069f7958272a6b",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 93,
+            "nonemptyChunks": true
+          },
+          "metrics": {
+            "firstPcmMs": 279.1150000002235,
+            "firstSourceChunkCompletedMs": 954.464999999851,
+            "audioSeconds": 1207.725,
+            "realTimeFactor": 0.06416928936637102,
+            "minSamplesPerChunk": 246960,
+            "maxSamplesPerChunk": 395520
+          }
+        }
+      ],
+      "trials": [
+        {
+          "index": 1,
+          "generationMs": 77048.79000000004,
+          "samples": 28985400,
+          "sampleRate": 24000,
+          "pcmSha256": "55c89355ae262e569351d756c8ff068dd3657027280184f9fb1127ee63971166",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 93,
+            "nonemptyChunks": true
+          },
+          "metrics": {
+            "firstPcmMs": 243.10999999940395,
+            "firstSourceChunkCompletedMs": 895.9749999996275,
+            "audioSeconds": 1207.725,
+            "realTimeFactor": 0.06379663416754645,
+            "minSamplesPerChunk": 246960,
+            "maxSamplesPerChunk": 395520
+          }
+        },
+        {
+          "index": 2,
+          "generationMs": 76911.03500000015,
+          "samples": 28985400,
+          "sampleRate": 24000,
+          "pcmSha256": "aebdb51997863c5caee88c98116ece6913c3646fdd228984c9e22d5baedc8462",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 93,
+            "nonemptyChunks": true
+          },
+          "metrics": {
+            "firstPcmMs": 243.30499999970198,
+            "firstSourceChunkCompletedMs": 898.2599999997765,
+            "audioSeconds": 1207.725,
+            "realTimeFactor": 0.06368257260551877,
+            "minSamplesPerChunk": 246960,
+            "maxSamplesPerChunk": 395520
+          }
+        },
+        {
+          "index": 3,
+          "generationMs": 77106.79499999993,
+          "samples": 28985400,
+          "sampleRate": 24000,
+          "pcmSha256": "4481e1fd00f718ed95f0a04e6a61841c56aaadd335f254fada22843424962e69",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 93,
+            "nonemptyChunks": true
+          },
+          "metrics": {
+            "firstPcmMs": 245.88499999977648,
+            "firstSourceChunkCompletedMs": 901.6399999996647,
+            "audioSeconds": 1207.725,
+            "realTimeFactor": 0.06384466248525113,
+            "minSamplesPerChunk": 246960,
+            "maxSamplesPerChunk": 395520
+          }
+        },
+        {
+          "index": 4,
+          "generationMs": 77060.25,
+          "samples": 28985400,
+          "sampleRate": 24000,
+          "pcmSha256": "2fd6cc1682e37b00848dbab8e5769ee72555b0ae91b7f2f4e7672efa9563d3fc",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 93,
+            "nonemptyChunks": true
+          },
+          "metrics": {
+            "firstPcmMs": 248.20999999996275,
+            "firstSourceChunkCompletedMs": 910.929999999702,
+            "audioSeconds": 1207.725,
+            "realTimeFactor": 0.0638061230826554,
+            "minSamplesPerChunk": 246960,
+            "maxSamplesPerChunk": 395520
+          }
+        },
+        {
+          "index": 5,
+          "generationMs": 77079.28499999922,
+          "samples": 28985400,
+          "sampleRate": 24000,
+          "pcmSha256": "1c667f7002acb3c768db53547052d62d29a2ba6decb235a75efe39d44abb091d",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 93,
+            "nonemptyChunks": true
+          },
+          "metrics": {
+            "firstPcmMs": 244,
+            "firstSourceChunkCompletedMs": 900.4349999995902,
+            "audioSeconds": 1207.725,
+            "realTimeFactor": 0.0638218841209706,
+            "minSamplesPerChunk": 246960,
+            "maxSamplesPerChunk": 395520
+          },
+          "audio": {
+            "sha256": "8f0e32ee0e195a09794d40d0d7ed1070a87b8c241549bf625b88ea4131826708",
+            "bytes": 57970844
+          }
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Capability checks run separately before timing. GPU dispatch does not imply GPU-exclusive execution.",
+    "Raw WAV is saved locally; opt-in audio publication is separate from timing and automatic result submission.",
+    "AC power at campaign start. Kale Tiny ran after SmollerTTS; background applications remained active. Thermal state unmeasured."
+  ]
+}

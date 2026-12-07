@@ -1,0 +1,338 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-07t13-45-30-682z-smollertts-cpu-warm-03c0ab83",
+  "createdAt": "2026-12-07T13:58:51.631Z",
+  "origin": "native",
+  "protocol": {
+    "id": "browser-tts-warm-v1",
+    "scenario": "warm",
+    "timingBoundary": "First source-chunk request through final CPU-readable PCM; excludes initialization, validation, hashing, WAV encoding and save. Optional articleCallPeakRssBytes spans the entire browser call including post-timer validation/export.",
+    "warmupRuns": 1,
+    "repetitions": 5,
+    "smoke": false,
+    "networkMbps": null
+  },
+  "environment": {
+    "machineLabel": "MacBook Pro (Apple M1 Pro, 16 GB)",
+    "os": "Darwin 25.6.0",
+    "arch": "arm64",
+    "cpu": "Apple M1 Pro",
+    "logicalCores": 8,
+    "ramBytes": 17179869184,
+    "chromeVersion": "Google Chrome 158.0.8127.108",
+    "gpu": null,
+    "headless": false
+  },
+  "fixture": {
+    "id": "english-20k-v1",
+    "sha256": "4cd173ad03d14ba96df6eb1e58b193c0c796032c114cfb954838b5150651eb0b",
+    "characters": 20000,
+    "chunks": 93
+  },
+  "source": {
+    "gitCommit": "f36444e15b1df3b2ba8df8426f69965b240991c7",
+    "dirty": false,
+    "manifestSha256": "61d3d84decdccb9fa32f6cc0c937045401d75124485d468934320acbca9ffc29"
+  },
+  "assets": [
+    {
+      "id": "smollertts-hifigan-license",
+      "sha256": "5eec017ce442989e01a46cd9cd6aeb13cd0aa3b3943f681577bda00475afaa23",
+      "bytes": 1067
+    },
+    {
+      "id": "smollertts-license",
+      "sha256": "612548d433aca55a5a7a3d8045b391546d9e91ed54a0fcce13405765a60bc351",
+      "bytes": 1068
+    },
+    {
+      "id": "smollertts-onnxruntime-license",
+      "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+      "bytes": 1073
+    },
+    {
+      "id": "smollertts-phonemize-license",
+      "sha256": "5162b31ceb965e5a5fb2e144dd968790279f927cd4fdf3c2512d1f814f16d84b",
+      "bytes": 1061
+    },
+    {
+      "id": "smollertts-readme.md",
+      "sha256": "304ebe8d760cdb8ee1253b3fdb52c530353fa4a1a1271155e01d78e363cca511",
+      "bytes": 7998
+    },
+    {
+      "id": "smollertts-sha256sums",
+      "sha256": "710361e74b4886bb5976aab39052592ae6a4cb271d2f49c6a7b94e905d967a04",
+      "bytes": 2634
+    },
+    {
+      "id": "smollertts-third_party.md",
+      "sha256": "6a9d035e12d431f43feb09da4b46bae71acbc938a8be6a443292e3631e9f0db3",
+      "bytes": 1375
+    },
+    {
+      "id": "smollertts-to-words-license",
+      "sha256": "b4d406ca7d8cd6489bed8db86c9988b78dae6f4ab1b0ca90c9a7c7de62505b37",
+      "bytes": 1072
+    },
+    {
+      "id": "smollertts-assets.json",
+      "sha256": "440c227de6d9f635f726eae057b4b956a29c0f20ee26bafeb5ae9a21b01d5ca7",
+      "bytes": 2793
+    },
+    {
+      "id": "smollertts-audio.mjs",
+      "sha256": "98a8c416d21ee9f06d49078d3e88321865cb2d7a0414b7f4b48fb69a7cddd600",
+      "bytes": 2038
+    },
+    {
+      "id": "smollertts-controls-v19.mjs",
+      "sha256": "b0a26b734d8e54805db73859af286b1eae2baf4ae94029366603441ab3b53837",
+      "bytes": 2218
+    },
+    {
+      "id": "smollertts-en.lex",
+      "sha256": "5af81452f8fad10e1d13d9c58d0a5d07ab8eaff678f68b078d8e11ce00405a4b",
+      "bytes": 1796819
+    },
+    {
+      "id": "smollertts-encoder.onnx",
+      "sha256": "0872d67a5ebb0e3fb64e225f0c551c7f41dae65d5b97c1e7814da21163e40a22",
+      "bytes": 5002113
+    },
+    {
+      "id": "smollertts-engine.mjs",
+      "sha256": "0d8208db83ede119f4c422f3a496a39df85b94bfadd1273e8b81a9beff04a3d6",
+      "bytes": 3721
+    },
+    {
+      "id": "smollertts-frames.onnx",
+      "sha256": "7177cd29420ca1a65aa30bc79f33cd11f5ca26b96a6d0052fc80b961bc01784b",
+      "bytes": 2592343
+    },
+    {
+      "id": "smollertts-frontend-v27.bundle.mjs",
+      "sha256": "923e307f5ab200bd178ffdae44f5f49699667130952dcf68f8bdb763a62ed0b3",
+      "bytes": 2065502
+    },
+    {
+      "id": "smollertts-frontend.json",
+      "sha256": "f9e0294b1589fa16c978cc3d67d6ae39a7e10fa8438c54bff14432fa94ed51ef",
+      "bytes": 1248
+    },
+    {
+      "id": "smollertts-lexicon.mjs",
+      "sha256": "955490d6418fe8c3a050da9b66501990be6a92c1ba39256112a0bc78506cffe7",
+      "bytes": 1837
+    },
+    {
+      "id": "smollertts-model.json",
+      "sha256": "f8e4dd73f5d548ab7cf1c71389b85e376a46d594d3cdeb5a915f049fce6a1360",
+      "bytes": 1547
+    },
+    {
+      "id": "smollertts-ort-ort-wasm-simd-threaded.mjs",
+      "sha256": "30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3",
+      "bytes": 24738
+    },
+    {
+      "id": "smollertts-ort-ort-wasm-simd-threaded.wasm",
+      "sha256": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d",
+      "bytes": 14848852
+    },
+    {
+      "id": "smollertts-ort-ort.wasm.min.mjs",
+      "sha256": "c21d9c326d453a4a61398270c804d5979e118540597cb0c07f7b3d64e6098234",
+      "bytes": 53725
+    },
+    {
+      "id": "smollertts-punctuation.mjs",
+      "sha256": "cf95560d884f90345ceb696f6ca390b71cfe552687277e6ae80d45763619a7de",
+      "bytes": 2079
+    },
+    {
+      "id": "smollertts-vocoder.onnx",
+      "sha256": "fad5accf376f23db956395fee1523f9cf1ffd99d53b5b0dbc4666d3f1b9ae743",
+      "bytes": 3743259
+    },
+    {
+      "id": "smollertts-worker.mjs",
+      "sha256": "b2793667b389f7e1de0a255efffd29b4238965dce1e1bd4cb52f565f3ded2583",
+      "bytes": 4799
+    }
+  ],
+  "cells": [
+    {
+      "model": "smollertts",
+      "support": {
+        "voiceCount": 1,
+        "bundledVoiceCount": 1,
+        "languageCount": 1,
+        "languages": [
+          "en"
+        ],
+        "scope": "Pinned English checkpoint and CPU browser profile",
+        "sources": [
+          "https://huggingface.co/dunli5107/SmollerTTS/blob/c046ac7b52d71e28c56510b70a811e62e9b4363d/README.md"
+        ],
+        "notes": "Pinned English LJSpeech voice. Uses the publisher browser runtime."
+      },
+      "backendRequested": "cpu",
+      "backendEffective": "cpu/wasm",
+      "status": "measured",
+      "reason": null,
+      "voice": "LJSpeech (single voice)",
+      "precision": "FP32",
+      "settings": {
+        "language": "en",
+        "threads": 1,
+        "sampleRate": 22050,
+        "runtimeRelease": "onnxruntime-web@1.31.1",
+        "speed": 1,
+        "pitch": 0,
+        "energy": 0,
+        "splitCompounds": true,
+        "punctuation": true,
+        "graphOptimizationLevel": "disabled",
+        "frontend": "Publisher English v27 with its pronunciation lexicon"
+      },
+      "capability": {
+        "gpuDispatchVerified": null,
+        "description": "Explicit single-thread WASM using the published, unfused graphs. Every synthesis is fresh PCM."
+      },
+      "warmup": [
+        {
+          "index": 1,
+          "generationMs": 132685.63499999978,
+          "samples": 29077504,
+          "sampleRate": 22050,
+          "pcmSha256": "a5756c4bd43e7beb44c4d13e9eb6f2a7b0090a2ea026497129bdd39b971c21dc",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 93,
+            "nonemptyChunks": true
+          },
+          "metrics": {
+            "firstPcmMs": 433.089999999851,
+            "firstSourceChunkCompletedMs": 1560.574999999255,
+            "audioSeconds": 1318.707664399093,
+            "realTimeFactor": 0.10061792964588692,
+            "minSamplesPerChunk": 239104,
+            "maxSamplesPerChunk": 391936
+          }
+        }
+      ],
+      "trials": [
+        {
+          "index": 1,
+          "generationMs": 133133.54000000004,
+          "samples": 29077504,
+          "sampleRate": 22050,
+          "pcmSha256": "a5756c4bd43e7beb44c4d13e9eb6f2a7b0090a2ea026497129bdd39b971c21dc",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 93,
+            "nonemptyChunks": true
+          },
+          "metrics": {
+            "firstPcmMs": 386.4799999995157,
+            "firstSourceChunkCompletedMs": 1482.9399999994785,
+            "audioSeconds": 1318.707664399093,
+            "realTimeFactor": 0.10095758415165212,
+            "minSamplesPerChunk": 239104,
+            "maxSamplesPerChunk": 391936
+          }
+        },
+        {
+          "index": 2,
+          "generationMs": 132314.9950000001,
+          "samples": 29077504,
+          "sampleRate": 22050,
+          "pcmSha256": "a5756c4bd43e7beb44c4d13e9eb6f2a7b0090a2ea026497129bdd39b971c21dc",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 93,
+            "nonemptyChunks": true
+          },
+          "metrics": {
+            "firstPcmMs": 414.04000000003725,
+            "firstSourceChunkCompletedMs": 1667.519999999553,
+            "audioSeconds": 1318.707664399093,
+            "realTimeFactor": 0.10033686659453311,
+            "minSamplesPerChunk": 239104,
+            "maxSamplesPerChunk": 391936
+          }
+        },
+        {
+          "index": 3,
+          "generationMs": 131978.96499999985,
+          "samples": 29077504,
+          "sampleRate": 22050,
+          "pcmSha256": "a5756c4bd43e7beb44c4d13e9eb6f2a7b0090a2ea026497129bdd39b971c21dc",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 93,
+            "nonemptyChunks": true
+          },
+          "metrics": {
+            "firstPcmMs": 389.37999999988824,
+            "firstSourceChunkCompletedMs": 1494.125,
+            "audioSeconds": 1318.707664399093,
+            "realTimeFactor": 0.10008204893549312,
+            "minSamplesPerChunk": 239104,
+            "maxSamplesPerChunk": 391936
+          }
+        },
+        {
+          "index": 4,
+          "generationMs": 131480.84499999974,
+          "samples": 29077504,
+          "sampleRate": 22050,
+          "pcmSha256": "a5756c4bd43e7beb44c4d13e9eb6f2a7b0090a2ea026497129bdd39b971c21dc",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 93,
+            "nonemptyChunks": true
+          },
+          "metrics": {
+            "firstPcmMs": 386.3600000003353,
+            "firstSourceChunkCompletedMs": 1470.0250000003725,
+            "audioSeconds": 1318.707664399093,
+            "realTimeFactor": 0.09970431548216775,
+            "minSamplesPerChunk": 239104,
+            "maxSamplesPerChunk": 391936
+          }
+        },
+        {
+          "index": 5,
+          "generationMs": 131617.91500000004,
+          "samples": 29077504,
+          "sampleRate": 22050,
+          "pcmSha256": "a5756c4bd43e7beb44c4d13e9eb6f2a7b0090a2ea026497129bdd39b971c21dc",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 93,
+            "nonemptyChunks": true
+          },
+          "metrics": {
+            "firstPcmMs": 384.34500000067055,
+            "firstSourceChunkCompletedMs": 1475.910000000149,
+            "audioSeconds": 1318.707664399093,
+            "realTimeFactor": 0.09980825815551435,
+            "minSamplesPerChunk": 239104,
+            "maxSamplesPerChunk": 391936
+          },
+          "audio": {
+            "sha256": "aae122cfa66ee25e44e2a35e56930609a3862765a9d7ec247a700f9cc120faa5",
+            "bytes": 58155052
+          }
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Capability checks run separately before timing. GPU dispatch does not imply GPU-exclusive execution.",
+    "Raw WAV is saved locally; opt-in audio publication is separate from timing and automatic result submission.",
+    "AC power. SmollerTTS ran before Kale Tiny; background applications remained active. Thermal state unmeasured."
+  ]
+}
