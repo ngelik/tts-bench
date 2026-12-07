@@ -87,3 +87,31 @@ Times are minutes:seconds. The jobs verified the full WAV against the browser re
 [Listen to the five recordings in your browser](https://ngelik.github.io/tts-bench/diagnostics/erogol-small-tts/) or [download the listening comparison](https://github.com/ngelik/tts-bench/releases/download/small-tts-families-chrome-cpu-2026-11-17/listen-and-compare.zip) (5.4 MB). Extract the ZIP and open `index.html` for five 30-second examples, the duration chart and links to the full articles. [Full WAVs and credits](https://github.com/ngelik/tts-bench/releases/tag/small-tts-families-chrome-cpu-2026-11-17)
 
 For source-pinned replay plans whose upstream ONNX Runtime notice URLs return HTTP 404, use the [historical asset recovery instructions](../../REPLAY_ASSETS.md) before model fetch and verification. The restored notice bytes retain the original asset digests.
+
+## December 7 English CPU follow-up
+
+The selection uses the published one-thread `speed_x` values and a strict greater-than-10 threshold. The source uses five English prompts on an AMD EPYC Rome virtual machine, while the browser scores use the fixed 20,000-character English article on Apple M1 Pro. [Leaderboard](https://erogol.com/small_tts_bench/) · [Raw timing data](https://erogol.com/small_tts_bench/results/results.json)
+
+| Browser benchmark candidate | Source speed | Release or voice |
+| --- | ---: | --- |
+| PAWP-TTS 1.5M | 56.31× | EXP-015a folded English ONNX, single target voice |
+| Nano Edge TTS Standalone | 28.19× | v2.3, af_heart |
+| Kale TTS 1 Tiny | 22.65× | INT8, Kenzie |
+| Paradee 8M | 20.84× | v1.3 INT8, af_heart |
+| SmollerTTS | 11.97× | FP32, LJSpeech |
+| Nano Edge TTS (Kokoro) | 10.09× | Kokoro 0.9.4 with the original Nano Edge decoder, af_heart |
+
+Existing browser results cover Heart Nano, SupraTTS Preview, the original Tiny Voca, Kale Nano, Inflect Micro v3, and Wilga. The Inflect Micro v3 checkpoint has the same SHA-256 at the two compared revisions. The new Paradee v1.3 checkpoint differs from the published v1.2 result. Kitten TTS 2 Pico stays outside the selection at 9.84×.
+
+All six profiles ran on headed Google Chrome 158.0.8127.108 on the same native eight-core Apple M1 Pro MacBook Pro with 16 GiB RAM. The fixed English article contains 20,000 characters and 93 source spans. Each profile ran one excluded full article followed by five scored full articles on one WASM thread. The Mac ran on AC with other applications active. Each final WAV matched the sample count, byte count and SHA-256 recorded by the final scored trial. The recordings remain local.
+
+| Model | Median | Observed range | Real-time speed | First PCM |
+| --- | ---: | ---: | ---: | ---: |
+| [PAWP-TTS 1.5M English](../../../results/2026-12-07t14-12-42-295z-pawp-tts-1p5m-cpu-warm-a4fea1ae/summary.md) | 33.57 s | 33.34–33.64 s | 36.95× | 7 ms |
+| [Nano Edge TTS Standalone v2.3](../../../results/2026-12-07t14-16-14-548z-nano-edge-tts-standalone-v23-cpu-warm-3f6cec60/summary.md) | 39.82 s | 39.65–39.90 s | 32.75× | 158 ms |
+| [Kale TTS 1 Tiny INT8](../../../results/2026-12-07t13-58-52-265z-kale-tts-1-tiny-int8-cpu-warm-85556f1c/summary.md) | 77.06 s | 76.91–77.11 s | 15.67× | 244 ms |
+| [Paradee 8M v1.3 INT8](../../../results/2026-12-07t14-20-29-041z-paradee-8m-v13-int8-cpu-warm-0a53c5f0/summary.md) | 82.76 s | 82.49–82.92 s | 15.76× | 248 ms |
+| [SmollerTTS](../../../results/2026-12-07t13-45-30-682z-smollertts-cpu-warm-03c0ab83/summary.md) | 131.98 s | 131.48–133.13 s | 9.99× | 386 ms |
+| [Nano Edge TTS (Kokoro)](../../../results/2026-12-07t14-28-54-935z-nano-edge-tts-kokoro-v1-cpu-warm-cd28ff37/summary.md) | 160.51 s | 160.24–161.40 s | 8.19× | 538 ms |
+
+Both Nano Edge configurations use local FP32 ONNX with the published packaged English frontend and NumPy noise. The source Standalone timing uses PyTorch streaming, while the Chrome ONNX adapter yields a complete utterance at a time. The original Nano Edge Chrome profile uses the source-built Kokoro planner and v1 renderer. PAWP uses the official English streaming window sizes and browser eSpeak NG on lexicon misses. The source runs and browser runs use distinct machines and workloads.

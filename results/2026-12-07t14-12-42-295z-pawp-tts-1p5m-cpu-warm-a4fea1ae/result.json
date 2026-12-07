@@ -1,0 +1,375 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-07t14-12-42-295z-pawp-tts-1p5m-cpu-warm-a4fea1ae",
+  "createdAt": "2026-12-07T14:16:13.930Z",
+  "origin": "native",
+  "protocol": {
+    "id": "browser-tts-warm-v1",
+    "scenario": "warm",
+    "timingBoundary": "First source-chunk request through final CPU-readable PCM; excludes initialization, validation, hashing, WAV encoding and save. Optional articleCallPeakRssBytes spans the entire browser call including post-timer validation/export.",
+    "warmupRuns": 1,
+    "repetitions": 5,
+    "smoke": false,
+    "networkMbps": null
+  },
+  "environment": {
+    "machineLabel": "MacBook Pro (Apple M1 Pro, 16 GB)",
+    "os": "Darwin 25.6.0",
+    "arch": "arm64",
+    "cpu": "Apple M1 Pro",
+    "logicalCores": 8,
+    "ramBytes": 17179869184,
+    "chromeVersion": "Google Chrome 158.0.8127.108",
+    "gpu": null,
+    "headless": false
+  },
+  "fixture": {
+    "id": "english-20k-v1",
+    "sha256": "4cd173ad03d14ba96df6eb1e58b193c0c796032c114cfb954838b5150651eb0b",
+    "characters": 20000,
+    "chunks": 93
+  },
+  "source": {
+    "gitCommit": "bf8fa2da18eade8513a13d3f9a95b6b592dabbbf",
+    "dirty": false,
+    "manifestSha256": "44cb970e7181c34b176756c7fe54242c449e9ba8a077700aa3555831b85e58ac"
+  },
+  "assets": [
+    {
+      "id": "runtime:pawp-tts-1p5m:onnxruntime-web:dist/ort.wasm.min.mjs",
+      "sha256": "69751720f611e37d1ce2fa3c6ebaa80f949014752636c5f8887a63d40feadcc7",
+      "bytes": 49856
+    },
+    {
+      "id": "runtime:pawp-tts-1p5m:onnxruntime-web:dist/ort-wasm-simd-threaded.mjs",
+      "sha256": "90a557d15c02bac4504d95b67f431d8594635ed2a0a62a7f2cd83d090ff91d3e",
+      "bytes": 20321
+    },
+    {
+      "id": "runtime:pawp-tts-1p5m:onnxruntime-web:dist/ort-wasm-simd-threaded.wasm",
+      "sha256": "45eaee27761ad883742a8d4b8fce1538d60ce43b51adf1726fafccc59b8c1a15",
+      "bytes": 11905541
+    },
+    {
+      "id": "runtime:pawp-tts-1p5m:onnxruntime-web:LICENSE",
+      "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+      "bytes": 1073
+    },
+    {
+      "id": "runtime:pawp-tts-1p5m:onnxruntime-web:ThirdPartyNotices.txt",
+      "sha256": "e9e90971a8e75a9a8ac0c6412e29c1202d079998389915aa485f46c816c3b4cc",
+      "bytes": 326866
+    },
+    {
+      "id": "runtime:pawp-tts-1p5m:phonemizer:dist/phonemizer.js",
+      "sha256": "193481f474f7c1ea81df3195d18b45df8ef7254dbdccb3f193d60215c4897bec",
+      "bytes": 1322380
+    },
+    {
+      "id": "runtime:pawp-tts-1p5m:phonemizer:LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    {
+      "id": "pawp-tts-1p5m-license",
+      "sha256": "596730a87623e740864049260a69d2bf1a7d4b23b0653ebc5f15a8103b08fb69",
+      "bytes": 1796
+    },
+    {
+      "id": "pawp-tts-1p5m-notice",
+      "sha256": "c5fa19b54bd2527674803fdf7d3af88d670388238aec06e9075315d85d2adf72",
+      "bytes": 565
+    },
+    {
+      "id": "pawp-tts-1p5m-readme.md",
+      "sha256": "0564bfa0aa7f911a37882ecef64237a58d615db70aa8b6b48364648a1e135d50",
+      "bytes": 11143
+    },
+    {
+      "id": "pawp-tts-1p5m-config.yaml",
+      "sha256": "ecd0d1fafe550e2469e40be7bbc688b3bd89b1bd6dc3338d0a1025ce0a9bd541",
+      "bytes": 588
+    },
+    {
+      "id": "pawp-tts-1p5m-onnx-pawp_en_encoder_dur.onnx",
+      "sha256": "e81775e1ac90a63cb529f43c661e85f2650fc3688a615ab16808fc43d2f4b1b8",
+      "bytes": 1277724
+    },
+    {
+      "id": "pawp-tts-1p5m-onnx-pawp_en_frame_decoder.onnx",
+      "sha256": "b1b042abe807ef4ed848ff6a2f96a926d361ed3c02a219da3f31d97b55f21ae5",
+      "bytes": 4007906
+    },
+    {
+      "id": "pawp-tts-1p5m-onnx-pawp_en_progress.npz",
+      "sha256": "f1340e6a71ddab0529633dca4a9bb4ccc69e5bf8c82309bbad6453037dd9b12e",
+      "bytes": 2042
+    },
+    {
+      "id": "pawp-tts-1p5m-source-license",
+      "sha256": "85443a6e991f13fd56be3df4935285df24dfe9164ccb6d998244c3064c39898d",
+      "bytes": 11343
+    },
+    {
+      "id": "pawp-tts-1p5m-source-pawp_tts-application-frontend_service.py",
+      "sha256": "cf9b7c79d1151f00a3a8619e52360ab6deff9fd28833663bb736f578b006e731",
+      "bytes": 6491
+    },
+    {
+      "id": "pawp-tts-1p5m-source-pawp_tts-domain-phonology-codemix.py",
+      "sha256": "845bfcdd497c2fe53236bf4768c094591178aeb50ea31bdd223cac8db84a9570",
+      "bytes": 7026
+    },
+    {
+      "id": "pawp-tts-1p5m-source-pawp_tts-domain-phonology-inventory.py",
+      "sha256": "b56250d52311557653b85dec76ce8821a6518104ac04785e0d2027c66c9cdee6",
+      "bytes": 8352
+    },
+    {
+      "id": "pawp-tts-1p5m-source-pawp_tts-domain-entities-models.py",
+      "sha256": "782d38ad1d986f5a849280daaa0ea4f90845b9627e4e9dc9247496afa268981c",
+      "bytes": 4840
+    },
+    {
+      "id": "pawp-tts-1p5m-source-pawp_tts-domain-ports-interfaces.py",
+      "sha256": "1b87207162696dd1fa98d82abe392defce748062c4582cedbe4e2503286cce90",
+      "bytes": 2488
+    },
+    {
+      "id": "pawp-tts-1p5m-source-pawp_tts-infrastructure-frontend-english_adapter.py",
+      "sha256": "dff8291d5754775e85c33afac2a4b4ae9317d4d62fa9c30bd1018dd3e999adab",
+      "bytes": 9185
+    },
+    {
+      "id": "pawp-tts-1p5m-source-pawp_tts-infrastructure-frontend-data-en_fast_lexicon.json",
+      "sha256": "8af0d2a0c447dfd4c7cd8d24504fefb2ee39562797c752624290ea2ee5556ba6",
+      "bytes": 3473878
+    },
+    {
+      "id": "pawp-tts-1p5m-source-pawp_tts-infrastructure-inference-streaming.py",
+      "sha256": "96a646c29d0235fcc8e1edd47efe4650625789f716c30e032ce707fe92b5979e",
+      "bytes": 14377
+    },
+    {
+      "id": "pawp-tts-1p5m-tiny-voca-english-pyodide-pyodide.js",
+      "sha256": "c0069107621d5b942a659e737a12e774cc0451feaa2256f475d72e071d844ec7",
+      "bytes": 14761
+    },
+    {
+      "id": "pawp-tts-1p5m-tiny-voca-english-pyodide-pyodide.asm.js",
+      "sha256": "919560652ed3dad3707cb3a394785da1e046fb13dc0defa162058ff230cb7eed",
+      "bytes": 1229099
+    },
+    {
+      "id": "pawp-tts-1p5m-tiny-voca-english-pyodide-pyodide.asm.wasm",
+      "sha256": "b7e66a19427a55010ac3367c1b6c64b893f9826f783412945fdf0c3337f3bc94",
+      "bytes": 10088051
+    },
+    {
+      "id": "pawp-tts-1p5m-tiny-voca-english-pyodide-python_stdlib.zip",
+      "sha256": "72894522b791858b9d613ac786b951d8b5094035dcf376313ea24a466810f336",
+      "bytes": 2341872
+    },
+    {
+      "id": "pawp-tts-1p5m-tiny-voca-english-pyodide-pyodide-lock.json",
+      "sha256": "cd50b49de944c579045e122fe8628b31f9ce446379f032f36c05e273d38766e0",
+      "bytes": 106335
+    },
+    {
+      "id": "pawp-tts-1p5m-tiny-voca-english-pyodide-numpy-1.26.4-cp312-cp312-pyodide_2024_0_wasm32.whl",
+      "sha256": "4a2f5303a88a0747c5e6c80701e0ff4ff5667e487c0c9f9c73875e4d88f4cf9a",
+      "bytes": 11959269
+    },
+    {
+      "id": "pawp-tts-1p5m-tiny-voca-english-pyodide-license",
+      "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+      "bytes": 16725
+    },
+    {
+      "id": "pawp-tts-1p5m-tiny-voca-english-cpython-license",
+      "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+      "bytes": 13936
+    },
+    {
+      "id": "pawp-tts-1p5m-espeak-ng-license",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "bytes": 35149
+    }
+  ],
+  "cells": [
+    {
+      "model": "pawp-tts-1p5m",
+      "support": {
+        "voiceCount": 1,
+        "bundledVoiceCount": 1,
+        "languageCount": 1,
+        "languages": [
+          "en"
+        ],
+        "scope": "Pinned English checkpoint and CPU browser profile",
+        "sources": [
+          "https://huggingface.co/Firoj112/pawp-tts-1.5m/blob/dfe0fd6f3034e498025844035fe92c68dbc1efea/README.md"
+        ],
+        "notes": "Pinned folded English graphs. The release also supports Nepali in a separate ONNX profile."
+      },
+      "backendRequested": "cpu",
+      "backendEffective": "cpu/wasm",
+      "status": "measured",
+      "reason": null,
+      "voice": "PAWP target voice",
+      "precision": "FP32",
+      "settings": {
+        "language": "en",
+        "threads": 1,
+        "runtimeRelease": "onnxruntime-web@1.23.2",
+        "sampleRate": 24000,
+        "pacingFactor": 1,
+        "firstChunkFrames": 3,
+        "chunkFrames": 16,
+        "leftHaloFrames": 24,
+        "rightHaloFrames": 11,
+        "nFft": 1024,
+        "hop": 240,
+        "frontend": "PAWP English normalization, lexicon and IPA mappings in Pyodide; eSpeak NG WASM fallback",
+        "waveform": "Released streaming overlap-add in browser NumPy"
+      },
+      "capability": {
+        "gpuDispatchVerified": null,
+        "description": "Explicit WASM provider, one thread. Frontend and synthesis run inside the browser worker."
+      },
+      "warmup": [
+        {
+          "index": 1,
+          "generationMs": 34227.52499999944,
+          "samples": 29774880,
+          "sampleRate": 24000,
+          "pcmSha256": "6b67fe0bf626731a760eda9aaacb25cb80054285f815dfbddaedf394ab4694d7",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 93,
+            "nonemptyChunks": true
+          },
+          "metrics": {
+            "firstPcmMs": 48.244999999180436,
+            "firstSourceChunkCompletedMs": 501.8849999997765,
+            "audioSeconds": 1240.62,
+            "realTimeFactor": 0.02758904821782612,
+            "minSamplesPerChunk": 253920,
+            "maxSamplesPerChunk": 406800
+          }
+        }
+      ],
+      "trials": [
+        {
+          "index": 1,
+          "generationMs": 33408.49500000011,
+          "samples": 29774880,
+          "sampleRate": 24000,
+          "pcmSha256": "6b67fe0bf626731a760eda9aaacb25cb80054285f815dfbddaedf394ab4694d7",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 93,
+            "nonemptyChunks": true
+          },
+          "metrics": {
+            "firstPcmMs": 7.014999999664724,
+            "firstSourceChunkCompletedMs": 382.5,
+            "audioSeconds": 1240.62,
+            "realTimeFactor": 0.026928870242298297,
+            "minSamplesPerChunk": 253920,
+            "maxSamplesPerChunk": 406800
+          }
+        },
+        {
+          "index": 2,
+          "generationMs": 33630.544999999925,
+          "samples": 29774880,
+          "sampleRate": 24000,
+          "pcmSha256": "6b67fe0bf626731a760eda9aaacb25cb80054285f815dfbddaedf394ab4694d7",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 93,
+            "nonemptyChunks": true
+          },
+          "metrics": {
+            "firstPcmMs": 8.054999999701977,
+            "firstSourceChunkCompletedMs": 397.4550000000745,
+            "audioSeconds": 1240.62,
+            "realTimeFactor": 0.027107853331398757,
+            "minSamplesPerChunk": 253920,
+            "maxSamplesPerChunk": 406800
+          }
+        },
+        {
+          "index": 3,
+          "generationMs": 33341.515000000596,
+          "samples": 29774880,
+          "sampleRate": 24000,
+          "pcmSha256": "6b67fe0bf626731a760eda9aaacb25cb80054285f815dfbddaedf394ab4694d7",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 93,
+            "nonemptyChunks": true
+          },
+          "metrics": {
+            "firstPcmMs": 8.535000000149012,
+            "firstSourceChunkCompletedMs": 400.1800000006333,
+            "audioSeconds": 1240.62,
+            "realTimeFactor": 0.026874881107833662,
+            "minSamplesPerChunk": 253920,
+            "maxSamplesPerChunk": 406800
+          }
+        },
+        {
+          "index": 4,
+          "generationMs": 33574.49500000104,
+          "samples": 29774880,
+          "sampleRate": 24000,
+          "pcmSha256": "6b67fe0bf626731a760eda9aaacb25cb80054285f815dfbddaedf394ab4694d7",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 93,
+            "nonemptyChunks": true
+          },
+          "metrics": {
+            "firstPcmMs": 6.759999999776483,
+            "firstSourceChunkCompletedMs": 392.089999999851,
+            "audioSeconds": 1240.62,
+            "realTimeFactor": 0.027062674308008128,
+            "minSamplesPerChunk": 253920,
+            "maxSamplesPerChunk": 406800
+          }
+        },
+        {
+          "index": 5,
+          "generationMs": 33643.77500000037,
+          "samples": 29774880,
+          "sampleRate": 24000,
+          "pcmSha256": "6b67fe0bf626731a760eda9aaacb25cb80054285f815dfbddaedf394ab4694d7",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 93,
+            "nonemptyChunks": true
+          },
+          "metrics": {
+            "firstPcmMs": 6.134999999776483,
+            "firstSourceChunkCompletedMs": 403.34999999962747,
+            "audioSeconds": 1240.62,
+            "realTimeFactor": 0.027118517354226414,
+            "minSamplesPerChunk": 253920,
+            "maxSamplesPerChunk": 406800
+          },
+          "audio": {
+            "sha256": "5bb4dad7be19a626d5661f7dfaa9cc276557b0500d55da0f92dcbbe9f960c42f",
+            "bytes": 59549804
+          }
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Capability checks run separately before timing. GPU dispatch does not imply GPU-exclusive execution.",
+    "Raw WAV is saved locally; opt-in audio publication is separate from timing and automatic result submission.",
+    "Single-thread CPU run in the sequential Small TTS Bench follow-up. AC attached at campaign start; background applications remained active. Thermal state unmeasured."
+  ]
+}
