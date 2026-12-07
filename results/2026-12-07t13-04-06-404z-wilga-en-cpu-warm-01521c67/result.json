@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-07t13-04-06-404z-wilga-en-cpu-warm-01521c67",
+  "createdAt": "2026-12-07T13:21:31.631Z",
+  "origin": "native",
+  "protocol": {
+    "id": "browser-tts-warm-v1",
+    "scenario": "warm",
+    "timingBoundary": "First source-chunk request through final CPU-readable PCM; excludes initialization, validation, hashing, WAV encoding and save. Optional articleCallPeakRssBytes spans the entire browser call including post-timer validation/export.",
+    "warmupRuns": 1,
+    "repetitions": 5,
+    "smoke": false,
+    "networkMbps": null
+  },
+  "environment": {
+    "machineLabel": "MacBook Pro (Apple M1 Pro, 16 GB)",
+    "os": "Darwin 25.6.0",
+    "arch": "arm64",
+    "cpu": "Apple M1 Pro",
+    "logicalCores": 8,
+    "ramBytes": 17179869184,
+    "chromeVersion": "Google Chrome 158.0.8127.108",
+    "gpu": null,
+    "headless": false
+  },
+  "fixture": {
+    "id": "english-20k-v1",
+    "sha256": "4cd173ad03d14ba96df6eb1e58b193c0c796032c114cfb954838b5150651eb0b",
+    "characters": 20000,
+    "chunks": 93
+  },
+  "source": {
+    "gitCommit": "e760fa62e5f233eaa541c202b695edb50e05d409",
+    "dirty": false,
+    "manifestSha256": "87c1dc19fde23d850d223b31fe7b6a7959b97afa79b86926a107b3b9cd91e76d"
+  },
+  "assets": [
+    {
+      "id": "runtime:wilga-en:onnxruntime-web:dist/ort.wasm.min.mjs",
+      "sha256": "69751720f611e37d1ce2fa3c6ebaa80f949014752636c5f8887a63d40feadcc7",
+      "bytes": 49856
+    },
+    {
+      "id": "runtime:wilga-en:onnxruntime-web:dist/ort-wasm-simd-threaded.mjs",
+      "sha256": "90a557d15c02bac4504d95b67f431d8594635ed2a0a62a7f2cd83d090ff91d3e",
+      "bytes": 20321
+    },
+    {
+      "id": "runtime:wilga-en:onnxruntime-web:dist/ort-wasm-simd-threaded.wasm",
+      "sha256": "45eaee27761ad883742a8d4b8fce1538d60ce43b51adf1726fafccc59b8c1a15",
+      "bytes": 11905541
+    },
+    {
+      "id": "runtime:wilga-en:onnxruntime-web:LICENSE",
+      "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+      "bytes": 1073
+    },
+    {
+      "id": "runtime:wilga-en:onnxruntime-web:ThirdPartyNotices.txt",
+      "sha256": "e9e90971a8e75a9a8ac0c6412e29c1202d079998389915aa485f46c816c3b4cc",
+      "bytes": 326866
+    },
+    {
+      "id": "wilga-en-license",
+      "sha256": "9860b1b7987283dcc66421503a4c70c2f2d69127e34409f5d609198026d4f490",
+      "bytes": 19325
+    },
+    {
+      "id": "wilga-en-notice",
+      "sha256": "fd74754f524572ebd8ed840354d369b31a45cfff3b5b20db65acfd68b5c771ed",
+      "bytes": 2181
+    },
+    {
+      "id": "wilga-en-readme.md",
+      "sha256": "6be5c32e272d42b4831ff59ffca86aac373c5cbb71b0ff23de33cefe637a6492",
+      "bytes": 13524
+    },
+    {
+      "id": "wilga-en-config.json",
+      "sha256": "213b0b3f24df4f38318679d9bbce5e31dbec25f958705478c58aa4b1e778f7bc",
+      "bytes": 606
+    },
+    {
+      "id": "wilga-en-en-config.json",
+      "sha256": "9477e608d2f58178aeef579cbac8de724b525224c39d0cebce99810cdd2e15f6",
+      "bytes": 1123
+    },
+    {
+      "id": "wilga-en-en-model.onnx",
+      "sha256": "dd28943b71552ce64eb83f6b81af76c88d707d952f6da9963952b508a427a9ad",
+      "bytes": 24199023
+    },
+    {
+      "id": "wilga-en-licenses-cmudict.txt",
+      "sha256": "bd4ce8e44170a5f9f481310ca85c51de3c4f851a65e679b40e603b143bd3542a",
+      "bytes": 1754
+    },
+    {
+      "id": "wilga-en-web-wilga.js",
+      "sha256": "9a5b82136b8aec1cefaa8474f6a3809d150fd646aad1891fe466ee646a26e069",
+      "bytes": 11356
+    },
+    {
+      "id": "wilga-en-web-wilga_en.wasm",
+      "sha256": "4d4c550d20caeb57ae67faacdb6f1371235fefc402ae18e26d08a1c820f6922b",
+      "bytes": 15954470
+    }
+  ],
+  "cells": [
+    {
+      "model": "wilga-en",
+      "support": {
+        "voiceCount": 3,
+        "bundledVoiceCount": 3,
+        "languageCount": 1,
+        "languages": [
+          "en"
+        ],
+        "scope": "Pinned English checkpoint",
+        "sources": [
+          "https://huggingface.co/lion-ai/wilga/blob/21dc156d4550354d88b2d47da02da6f18b86a87c/README.md",
+          "https://huggingface.co/lion-ai/wilga/blob/21dc156d4550354d88b2d47da02da6f18b86a87c/en/config.json"
+        ],
+        "notes": "The English graph contains emma, james and henry. The separate Polish graph contains seven other voices. This profile uses emma."
+      },
+      "backendRequested": "cpu",
+      "backendEffective": "cpu/wasm",
+      "status": "measured",
+      "reason": null,
+      "voice": "emma",
+      "precision": "FP32",
+      "settings": {
+        "language": "en",
+        "voiceId": 0,
+        "threads": 1,
+        "speed": 1,
+        "pitchShift": 0,
+        "pitchRange": 1,
+        "sampleRate": 24000,
+        "runtimeRelease": "onnxruntime-web@1.23.2",
+        "frontend": "Wilga 0.3.0 English WebAssembly frontend and official browser sentence handling",
+        "express": [
+          0,
+          0
+        ],
+        "sentenceGapSeconds": 0,
+        "peakLimit": 0.99
+      },
+      "capability": {
+        "gpuDispatchVerified": null,
+        "description": "ONNX Runtime Web with the explicit WASM provider and one thread."
+      },
+      "warmup": [
+        {
+          "index": 1,
+          "generationMs": 177962.16500000004,
+          "samples": 28256256,
+          "sampleRate": 24000,
+          "pcmSha256": "b646476ca0fc8adcd7775020a2195cc50000d939419b282019a0b648d6b6c35a",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 93,
+            "nonemptyChunks": true
+          },
+          "metrics": {
+            "firstPcmMs": 722.8999999999069,
+            "firstSourceChunkCompletedMs": 2243.679999999702,
+            "audioSeconds": 1177.344,
+            "realTimeFactor": 0.15115562231599264,
+            "minSamplesPerChunk": 243456,
+            "maxSamplesPerChunk": 388352
+          }
+        }
+      ],
+      "trials": [
+        {
+          "index": 1,
+          "generationMs": 188420.02000000048,
+          "samples": 28256256,
+          "sampleRate": 24000,
+          "pcmSha256": "e90643c572ff8befa2a8150842095d9aaf1f20a38d695d6c3af0f4e5b65a5b9d",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 93,
+            "nonemptyChunks": true
+          },
+          "metrics": {
+            "firstPcmMs": 544.3349999999627,
+            "firstSourceChunkCompletedMs": 1981.1550000002608,
+            "audioSeconds": 1177.344,
+            "realTimeFactor": 0.16003820463687798,
+            "minSamplesPerChunk": 243456,
+            "maxSamplesPerChunk": 388352
+          }
+        },
+        {
+          "index": 2,
+          "generationMs": 165723.03500000015,
+          "samples": 28256256,
+          "sampleRate": 24000,
+          "pcmSha256": "1cdaba3459e24318ecb4a2bf4dba7166a6d6779bfb2e69e1fe3bd38b2dc11b23",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 93,
+            "nonemptyChunks": true
+          },
+          "metrics": {
+            "firstPcmMs": 499.0100000007078,
+            "firstSourceChunkCompletedMs": 1895.460000000894,
+            "audioSeconds": 1177.344,
+            "realTimeFactor": 0.14076007946700383,
+            "minSamplesPerChunk": 243456,
+            "maxSamplesPerChunk": 388352
+          }
+        },
+        {
+          "index": 3,
+          "generationMs": 162354.59499999974,
+          "samples": 28256256,
+          "sampleRate": 24000,
+          "pcmSha256": "e8980866f9a06e0ca3f508718879eb3829f64d2e17c4391cae49c093c55089fa",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 93,
+            "nonemptyChunks": true
+          },
+          "metrics": {
+            "firstPcmMs": 493.679999999702,
+            "firstSourceChunkCompletedMs": 1869.7400000002235,
+            "audioSeconds": 1177.344,
+            "realTimeFactor": 0.13789902951049118,
+            "minSamplesPerChunk": 243456,
+            "maxSamplesPerChunk": 388352
+          }
+        },
+        {
+          "index": 4,
+          "generationMs": 162681.9249999998,
+          "samples": 28256256,
+          "sampleRate": 24000,
+          "pcmSha256": "5c3dfa9a8597111623ee385779d43a7aff515868ced99c71ef0bbeffff741c54",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 93,
+            "nonemptyChunks": true
+          },
+          "metrics": {
+            "firstPcmMs": 465.6150000002235,
+            "firstSourceChunkCompletedMs": 1792.0400000000373,
+            "audioSeconds": 1177.344,
+            "realTimeFactor": 0.1381770536054032,
+            "minSamplesPerChunk": 243456,
+            "maxSamplesPerChunk": 388352
+          }
+        },
+        {
+          "index": 5,
+          "generationMs": 167611.61000000034,
+          "samples": 28256256,
+          "sampleRate": 24000,
+          "pcmSha256": "62bc0275dec199bb4c7b8132d552a9df441f5f4e905ca2311f1c29a1f2bcfc55",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 93,
+            "nonemptyChunks": true
+          },
+          "metrics": {
+            "firstPcmMs": 547.4700000006706,
+            "firstSourceChunkCompletedMs": 1985.5650000004098,
+            "audioSeconds": 1177.344,
+            "realTimeFactor": 0.14236417733474696,
+            "minSamplesPerChunk": 243456,
+            "maxSamplesPerChunk": 388352
+          },
+          "audio": {
+            "sha256": "4d9fc3f27bf5152122f779f9555f15e81b915072a87b6bf875da2d4adace3d4b",
+            "bytes": 56512556
+          }
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Capability checks run separately before timing. GPU dispatch does not imply GPU-exclusive execution.",
+    "Raw WAV is saved locally; opt-in audio publication is separate from timing and automatic result submission.",
+    "Second of two sequential English CPU profiles. AC attached at campaign start; other applications active; thermal state unmeasured."
+  ]
+}

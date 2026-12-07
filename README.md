@@ -67,6 +67,7 @@ Warm and memory tables prefer native receipts that verify the registered model a
 - **E15**: Apple M1 Pro / 16 GiB · Google Chrome 157.0.8103.79 · Darwin 25.6.0.
 - **E16**: MacBook Pro (Apple M1 Pro, 16 GB) · Google Chrome 158.0.8127.37 · Darwin 25.6.0.
 - **E17**: MacBook Pro (Apple M1 Pro, 16 GB) · Google Chrome 158.0.8127.89 · Darwin 25.6.0.
+- **E18**: MacBook Pro (Apple M1 Pro, 16 GB) · Google Chrome 158.0.8127.108 · Darwin 25.6.0.
 
 ### Arabic (ar) — ar-article-v1
 
@@ -201,6 +202,8 @@ Warm and memory tables prefer native receipts that verify the registered model a
 | Tiny Voca Japanese v3 F2 4.54M FP32 | E13 | 21.39 | [73.10 s (n=3)](results/2026-11-22t16-35-31-457z-tiny-voca-ja-v3-cpu-warm-b71fc77a/summary.md) | [27.16 s (n=3)](results/2026-11-22t16-40-36-069z-tiny-voca-ja-v3-webgpu-warm-cd78835b/summary.md) | Native; matched configuration |
 | Tiny Voca DE/EN 4.6M (Voca64) | E14 | 21.49 | [52.09 s (n=3)](results/2026-11-22t07-18-39-233z-tiny-voca-de-en-cpu-warm-f0321520/summary.md) | [17.76 s (n=3)](results/2026-11-22t07-22-17-062z-tiny-voca-de-en-webgpu-warm-94bbf192/summary.md) | Native; matched configuration |
 | Browser Voice English INT6 (Nivedita) | E16 | 2.66 | [92.96 s (n=3)](results/2026-11-25t06-15-45-084z-browser-voice-en-int6-cpu-warm-c5fd3db2/summary.md) | — | Native; independent attempts |
+| Tiny Voca English 4.54M (oddadmix) | E18 | 21.40 | [56.04 s (n=5)](results/2026-12-07t12-58-01-698z-tiny-voca-english-cpu-warm-e03cae53/summary.md) | — | Native; independent attempts |
+| Wilga English 5.95M | E18 | 24.20 | [165.72 s (n=5)](results/2026-12-07t13-04-06-404z-wilga-en-cpu-warm-01521c67/summary.md) | — | Native; independent attempts |
 | Paradee 8M INT8 | E2 | 8.46 | [103.92 s (n=5)](results/2026-11-09t04-55-36-509z-paradee-cpu-warm-244b2a2f/summary.md) | [18.74 s (n=5)](results/2026-11-09t05-06-08-477z-paradee-webgpu-warm-c3836dc0/summary.md) | Native; matched configuration |
 | Piper en-GB Southern English Female low | E2 | 63.10 | [170.64 s (n=5)](results/2026-11-09t20-33-26-966z-piper-en-gb-southern-english-female-low-cpu-warm-9a0ba981/summary.md) | [12.07 s (n=5)](results/2026-11-09t20-52-18-629z-piper-en-gb-southern-english-female-low-webgpu-warm-d8fb8392/summary.md) | Native; matched configuration |
 | Supertonic 3 FP32 (M3) | E3 | 398.08 | [1332.06 s (n=5)](results/2026-11-10t07-43-34-755z-supertonic-3-cpu-warm-a07fded0/summary.md) | [67.09 s (n=5)](results/2026-11-10t09-58-29-882z-supertonic-3-webgpu-warm-97865808/summary.md) | Native; matched configuration |
@@ -2500,6 +2503,10 @@ Only compatible receipts enter these comparisons; source, settings, fixture and 
 
 ![nov17-ming-v3-warm-single](comparisons/nov17-ming-v3-warm-single/chart.svg)
 
+[oddadmix-tiny-voca-wilga-english-cpu — table and input receipts](comparisons/oddadmix-tiny-voca-wilga-english-cpu/summary.md)
+
+![oddadmix-tiny-voca-wilga-english-cpu](comparisons/oddadmix-tiny-voca-wilga-english-cpu/chart.svg)
+
 [sano-heartnano-f32-m1 — table and input receipts](comparisons/sano-heartnano-f32-m1/summary.md)
 
 ![sano-heartnano-f32-m1](comparisons/sano-heartnano-f32-m1/chart.svg)
@@ -4198,6 +4205,9 @@ Synthetic speech from the actual recorded runs. [Listening instructions and attr
 | 632 · 2026-12-02 | fun-cosyvoice3-0.5b-2512/webgpu | fr / fr-article-v1 | warm / browser-tts-warm-v3 | measured | [Report](results/2026-12-01t23-08-17-491z-fun-cosyvoice3-0.5b-2512-webgpu-warm-11637fa0/summary.md) | [SVG](results/2026-12-01t23-08-17-491z-fun-cosyvoice3-0.5b-2512-webgpu-warm-11637fa0/chart.svg) |
 | 633 · 2026-12-02 | fun-cosyvoice3-0.5b-2512/webgpu | it / it-article-v1 | warm / browser-tts-warm-v3 | measured | [Report](results/2026-12-02t00-15-01-302z-fun-cosyvoice3-0.5b-2512-webgpu-warm-0fd1631c/summary.md) | [SVG](results/2026-12-02t00-15-01-302z-fun-cosyvoice3-0.5b-2512-webgpu-warm-0fd1631c/chart.svg) |
 | 634 · 2026-12-02 | fun-cosyvoice3-0.5b-2512/webgpu | ru / ru-article-v1 | warm / browser-tts-warm-v3 | measured | [Report](results/2026-12-02t01-24-55-358z-fun-cosyvoice3-0.5b-2512-webgpu-warm-5935d36b/summary.md) | [SVG](results/2026-12-02t01-24-55-358z-fun-cosyvoice3-0.5b-2512-webgpu-warm-5935d36b/chart.svg) |
+| 635 · 2026-12-07 | tiny-voca-english/cpu | en / english-20k-v1 | warm / browser-tts-warm-v1 | error | [Report](results/2026-12-07t12-55-59-268z-tiny-voca-english-cpu-warm-dc908613/summary.md) | [SVG](results/2026-12-07t12-55-59-268z-tiny-voca-english-cpu-warm-dc908613/chart.svg) |
+| 636 · 2026-12-07 | tiny-voca-english/cpu | en / english-20k-v1 | warm / browser-tts-warm-v1 | measured | [Report](results/2026-12-07t12-58-01-698z-tiny-voca-english-cpu-warm-e03cae53/summary.md) | [SVG](results/2026-12-07t12-58-01-698z-tiny-voca-english-cpu-warm-e03cae53/chart.svg) |
+| 637 · 2026-12-07 | wilga-en/cpu | en / english-20k-v1 | warm / browser-tts-warm-v1 | measured | [Report](results/2026-12-07t13-04-06-404z-wilga-en-cpu-warm-01521c67/summary.md) | [SVG](results/2026-12-07t13-04-06-404z-wilga-en-cpu-warm-01521c67/chart.svg) |
 
 </details>
 
