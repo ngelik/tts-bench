@@ -503,3 +503,22 @@ The v1.3 INT8 graph and checkpoint metadata are Apache-2.0. This English profile
 ### Nano Edge TTS (Kokoro)
 
 The original decoder and Kokoro text/prosody checkpoint are Apache-2.0. The benchmark uses the same notices for the packaged front end as the Standalone v2.3 profile. The export tool uses the pinned releases for both sets of weights and the Kokoro voice. [Original decoder license](https://huggingface.co/drmhse/nano-edge-tts/blob/37b4935e4d1a986b149c3a299dbe9306e55cb2e5/LICENSE) · [Kokoro model and credits](https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987)
+
+### Tiny Voca community browser profiles
+
+Aria's pinned browser bundle is marked MIT. The TinyVoca-Vi publisher uses
+Apache-2.0 and supplies a third-party notice for the CMUdict-derived lexicon.
+Xiaoliukuailiu's Mandarin Tiny Voca uses Apache-2.0 and the MIT pypinyin wheel.
+
+Tiny Vanya v0.4.14 uses the Dialogs OpenRAIL terms for weights and the stress
+dictionary. Review the [pinned model-card terms](https://huggingface.co/region23/tiny-vanya/blob/4c2bd5ccae1fd397c192d4bcb2d9962a2c6acc20/README.md#license)
+and [use restrictions](https://huggingface.co/region23/tiny-vanya/blob/4c2bd5ccae1fd397c192d4bcb2d9962a2c6acc20/LICENSE-Dialogs-OpenRAIL.md)
+before running with `--accept-license`. The eSpeak NG runtime is GPL-3.0.
+The publisher's Dizione code is Apache-2.0. Its CMUdict and RUAccent data have
+separate terms linked in the pinned card. Publisher runtime files and weights
+are fetched to the ignored cache and are not checked into this repository.
+
+Pitput’s pinned card restricts its speech weights and audio samples to research
+use without redistribution or commercial use. The benchmark stages the local
+research runtime with `--accept-license`. The pronunciation model and code are
+Apache-2.0. See [Pitput’s pinned terms](https://huggingface.co/useless-ai/pitput/blob/f709514a0c325518306c4cb6adab1061cf08ae7a/README.md#license).

@@ -22204,6 +22204,1076 @@
         ],
         "notes": "The checkpoint card lists English. The set of possible reference voices has no fixed voice count."
       }
+    },
+    "aria-it": {
+      "displayName": "Aria (Italian)",
+      "modelRevision": "512ee9c9b09f750893cb96c1ee8f036bb9dee80b",
+      "sourceId": "manuel-ds/aria-tts",
+      "sourceRevision": "f0e96d04cb835a34aa6d8b99e1f91bbd277c5ed6",
+      "spaceId": "manueldona/aria-tts",
+      "spaceRevision": "512ee9c9b09f750893cb96c1ee8f036bb9dee80b",
+      "runtime": {
+        "package": "onnxruntime-web",
+        "version": "1.23.2",
+        "license": "MIT; bundled third-party notices apply",
+        "files": [
+          {
+            "path": "dist/ort.wasm.min.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort.wasm.min.mjs",
+            "bytes": 49856,
+            "sha256": "69751720f611e37d1ce2fa3c6ebaa80f949014752636c5f8887a63d40feadcc7"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.mjs",
+            "bytes": 20321,
+            "sha256": "90a557d15c02bac4504d95b67f431d8594635ed2a0a62a7f2cd83d090ff91d3e"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.wasm",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.wasm",
+            "bytes": 11905541,
+            "sha256": "45eaee27761ad883742a8d4b8fce1538d60ce43b51adf1726fafccc59b8c1a15"
+          },
+          {
+            "path": "LICENSE",
+            "target": "licenses/onnxruntime-web-1.23.2/LICENSE",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/LICENSE.txt",
+            "bytes": 1073,
+            "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          },
+          {
+            "path": "ThirdPartyNotices.txt",
+            "target": "licenses/onnxruntime-web-1.23.2/ThirdPartyNotices.txt",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/ThirdPartyNotices.txt",
+            "bytes": 326866,
+            "sha256": "e9e90971a8e75a9a8ac0c6412e29c1202d079998389915aa485f46c816c3b4cc",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          }
+        ]
+      },
+      "backends": [
+        "cpu"
+      ],
+      "license": {
+        "model": "MIT",
+        "frontend": "MIT",
+        "runtime": "MIT ONNX Runtime Web 1.23.2.",
+        "requiresAcceptance": false
+      },
+      "support": {
+        "voiceCount": 1,
+        "bundledVoiceCount": 1,
+        "languageCount": 1,
+        "languages": [
+          "it"
+        ],
+        "scope": "Official Aria browser pipeline with its Italian frontend, default automatic emotion, one voice, and 24 kHz mono audio.",
+        "notes": "Uses the publisher’s automatic text-emotion classifier and default controls.",
+        "sources": [
+          "https://github.com/manuel-ds/aria-tts/tree/f0e96d04cb835a34aa6d8b99e1f91bbd277c5ed6",
+          "https://huggingface.co/spaces/manueldona/aria-tts/tree/512ee9c9b09f750893cb96c1ee8f036bb9dee80b"
+        ]
+      },
+      "assets": [
+        {
+          "id": "aria-it-js-aria-js",
+          "target": "models/aria-it/512ee9c9b09f750893cb96c1ee8f036bb9dee80b/js/aria.js",
+          "url": "https://huggingface.co/spaces/manueldona/aria-tts/resolve/512ee9c9b09f750893cb96c1ee8f036bb9dee80b/js/aria.js",
+          "bytes": 17339,
+          "sha256": "4020d3c31dbde28fa831fc5db8932759e49a89793bd21ec945639f127247c12d",
+          "kind": "frontend"
+        },
+        {
+          "id": "aria-it-js-text-js",
+          "target": "models/aria-it/512ee9c9b09f750893cb96c1ee8f036bb9dee80b/js/text.js",
+          "url": "https://huggingface.co/spaces/manueldona/aria-tts/resolve/512ee9c9b09f750893cb96c1ee8f036bb9dee80b/js/text.js",
+          "bytes": 25641,
+          "sha256": "52a08115b266023d2c2033dca93965421a6306755a98adb92fe7088f4beb8b16",
+          "kind": "frontend"
+        },
+        {
+          "id": "aria-it-js-emotion-js",
+          "target": "models/aria-it/512ee9c9b09f750893cb96c1ee8f036bb9dee80b/js/emotion.js",
+          "url": "https://huggingface.co/spaces/manueldona/aria-tts/resolve/512ee9c9b09f750893cb96c1ee8f036bb9dee80b/js/emotion.js",
+          "bytes": 2922,
+          "sha256": "aaa02b1d4d42ce31266eb863fb3f1a28aff8d9731b2af7f23de673ed3cf42520",
+          "kind": "frontend"
+        },
+        {
+          "id": "aria-it-js-synth-js",
+          "target": "models/aria-it/512ee9c9b09f750893cb96c1ee8f036bb9dee80b/js/synth.js",
+          "url": "https://huggingface.co/spaces/manueldona/aria-tts/resolve/512ee9c9b09f750893cb96c1ee8f036bb9dee80b/js/synth.js",
+          "bytes": 7626,
+          "sha256": "f143eb224904e592c164a25d875ab46f4554d7cfbfe835bd5a193ef52170b748",
+          "kind": "frontend"
+        },
+        {
+          "id": "aria-it-model-aria-web-json",
+          "target": "models/aria-it/512ee9c9b09f750893cb96c1ee8f036bb9dee80b/model/aria.web.json",
+          "url": "https://huggingface.co/spaces/manueldona/aria-tts/resolve/512ee9c9b09f750893cb96c1ee8f036bb9dee80b/model/aria.web.json",
+          "bytes": 723,
+          "sha256": "ebfc788b1d0e360ebc20b76c11d0b457ecb7c609f8f18e761648984b552befc8",
+          "kind": "config"
+        },
+        {
+          "id": "aria-it-model-lexicon-json",
+          "target": "models/aria-it/512ee9c9b09f750893cb96c1ee8f036bb9dee80b/model/lexicon.json",
+          "url": "https://huggingface.co/spaces/manueldona/aria-tts/resolve/512ee9c9b09f750893cb96c1ee8f036bb9dee80b/model/lexicon.json",
+          "bytes": 66730,
+          "sha256": "b63835f481935f110a7ea47f2f9f781af74d8718b99f18c05ae811bed1bbae80",
+          "kind": "config"
+        },
+        {
+          "id": "aria-it-model-emotion_words-json",
+          "target": "models/aria-it/512ee9c9b09f750893cb96c1ee8f036bb9dee80b/model/emotion_words.json",
+          "url": "https://huggingface.co/spaces/manueldona/aria-tts/resolve/512ee9c9b09f750893cb96c1ee8f036bb9dee80b/model/emotion_words.json",
+          "bytes": 533,
+          "sha256": "90433bceabd5d136a800f9d668c352566695bdffb99eafa350214bbfec3c042a",
+          "kind": "config"
+        },
+        {
+          "id": "aria-it-model-emotion_words-bin",
+          "target": "models/aria-it/512ee9c9b09f750893cb96c1ee8f036bb9dee80b/model/emotion_words.bin",
+          "url": "https://huggingface.co/spaces/manueldona/aria-tts/resolve/512ee9c9b09f750893cb96c1ee8f036bb9dee80b/model/emotion_words.bin",
+          "bytes": 81920,
+          "sha256": "86856468c2e84acabfea2aaa4bb64879bbe8a835fed4777d9a039daa5c2b7b43",
+          "kind": "model-weights"
+        },
+        {
+          "id": "aria-it-model-text-onnx",
+          "target": "models/aria-it/512ee9c9b09f750893cb96c1ee8f036bb9dee80b/model/text.onnx",
+          "url": "https://huggingface.co/spaces/manueldona/aria-tts/resolve/512ee9c9b09f750893cb96c1ee8f036bb9dee80b/model/text.onnx",
+          "bytes": 2376381,
+          "sha256": "c0e67f8acedb01b57b10610fcc051e4d4397143b3b99f3cb5a2fa861f3eaa54a",
+          "kind": "model-weights"
+        },
+        {
+          "id": "aria-it-model-prosody-onnx",
+          "target": "models/aria-it/512ee9c9b09f750893cb96c1ee8f036bb9dee80b/model/prosody.onnx",
+          "url": "https://huggingface.co/spaces/manueldona/aria-tts/resolve/512ee9c9b09f750893cb96c1ee8f036bb9dee80b/model/prosody.onnx",
+          "bytes": 1153808,
+          "sha256": "a6603c15da63bf3997366392fdd2068d65381a96d350c37eb6904691d79000d0",
+          "kind": "model-weights"
+        },
+        {
+          "id": "aria-it-model-painter-onnx",
+          "target": "models/aria-it/512ee9c9b09f750893cb96c1ee8f036bb9dee80b/model/painter.onnx",
+          "url": "https://huggingface.co/spaces/manueldona/aria-tts/resolve/512ee9c9b09f750893cb96c1ee8f036bb9dee80b/model/painter.onnx",
+          "bytes": 594258,
+          "sha256": "e6597e7c4f76cb327adaafa02ed1abfb97dfdf4abdf481aadbb2724801eedcf8",
+          "kind": "model-weights"
+        },
+        {
+          "id": "aria-it-model-envelopes-onnx",
+          "target": "models/aria-it/512ee9c9b09f750893cb96c1ee8f036bb9dee80b/model/envelopes.onnx",
+          "url": "https://huggingface.co/spaces/manueldona/aria-tts/resolve/512ee9c9b09f750893cb96c1ee8f036bb9dee80b/model/envelopes.onnx",
+          "bytes": 2894450,
+          "sha256": "d620287b01822fa07c75cb4f97c71185815cc37e1e2d43d766630252f9b033d7",
+          "kind": "model-weights"
+        }
+      ]
+    },
+    "tiny-voca-vi": {
+      "displayName": "TinyVoca-Vi v0.2.2 (Quỳnh Anh)",
+      "modelRevision": "74caa6228cad0175eeb29c163af794a9f95176de",
+      "sourceId": "datmt/tiny-voca-vi",
+      "sourceRevision": "870251601de9276b480d0a0d9064f70b25e3bcb1",
+      "spaceId": "datmt24/tiny-voca-vi",
+      "spaceRevision": "46f30da24c86131780c875c444ae6f66a04e62b9",
+      "runtime": {
+        "package": "onnxruntime-web",
+        "version": "1.23.2",
+        "license": "MIT; bundled third-party notices apply",
+        "files": [
+          {
+            "path": "dist/ort.wasm.min.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort.wasm.min.mjs",
+            "bytes": 49856,
+            "sha256": "69751720f611e37d1ce2fa3c6ebaa80f949014752636c5f8887a63d40feadcc7"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.mjs",
+            "bytes": 20321,
+            "sha256": "90a557d15c02bac4504d95b67f431d8594635ed2a0a62a7f2cd83d090ff91d3e"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.wasm",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.wasm",
+            "bytes": 11905541,
+            "sha256": "45eaee27761ad883742a8d4b8fce1538d60ce43b51adf1726fafccc59b8c1a15"
+          },
+          {
+            "path": "LICENSE",
+            "target": "licenses/onnxruntime-web-1.23.2/LICENSE",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/LICENSE.txt",
+            "bytes": 1073,
+            "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          },
+          {
+            "path": "ThirdPartyNotices.txt",
+            "target": "licenses/onnxruntime-web-1.23.2/ThirdPartyNotices.txt",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/ThirdPartyNotices.txt",
+            "bytes": 326866,
+            "sha256": "e9e90971a8e75a9a8ac0c6412e29c1202d079998389915aa485f46c816c3b4cc",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          }
+        ]
+      },
+      "backends": [
+        "cpu"
+      ],
+      "license": {
+        "model": "Apache-2.0",
+        "frontend": "Apache-2.0",
+        "runtime": "MIT ONNX Runtime Web 1.23.2.",
+        "requiresAcceptance": false,
+        "phonemizer": "The browser G2P uses Apache-2.0 code and CMUdict-derived pronunciations under the terms in the pinned THIRD_PARTY_LICENSES.md."
+      },
+      "support": {
+        "voiceCount": 3,
+        "bundledVoiceCount": 3,
+        "languageCount": 1,
+        "languages": [
+          "vi"
+        ],
+        "scope": "Official Vietnamese browser G2P and HN-Vocos ONNX export. The profile uses Northern voice Quỳnh Anh (index 1), default prosody controls and one WebAssembly thread.",
+        "notes": "Other speakers and quantizations are outside the benchmark profile.",
+        "sources": [
+          "https://github.com/datmt/tiny-voca-vi/tree/870251601de9276b480d0a0d9064f70b25e3bcb1",
+          "https://huggingface.co/spaces/datmt24/tiny-voca-vi/tree/46f30da24c86131780c875c444ae6f66a04e62b9"
+        ]
+      },
+      "assets": [
+        {
+          "id": "tiny-voca-vi-en_lexicon-js",
+          "target": "models/tiny-voca-vi/74caa6228cad0175eeb29c163af794a9f95176de/en_lexicon.js",
+          "url": "https://huggingface.co/spaces/datmt24/tiny-voca-vi/resolve/46f30da24c86131780c875c444ae6f66a04e62b9/en_lexicon.js",
+          "bytes": 750929,
+          "sha256": "cb97fe4e535e56efbb0f3fbc47054652bd2ed30403bd00c4c5ca5b27d90f48bb",
+          "kind": "frontend"
+        },
+        {
+          "id": "tiny-voca-vi-g2p-js",
+          "target": "models/tiny-voca-vi/74caa6228cad0175eeb29c163af794a9f95176de/g2p.js",
+          "url": "https://huggingface.co/spaces/datmt24/tiny-voca-vi/resolve/46f30da24c86131780c875c444ae6f66a04e62b9/g2p.js",
+          "bytes": 42331,
+          "sha256": "445cd28ddf9f5d393be8b0a03b20c31a5856358f5ad3d7bff85d4afca81d7f4c",
+          "kind": "frontend"
+        },
+        {
+          "id": "tiny-voca-vi-THIRD_PARTY_LICENSES-md",
+          "target": "models/tiny-voca-vi/74caa6228cad0175eeb29c163af794a9f95176de/THIRD_PARTY_LICENSES.md",
+          "url": "https://huggingface.co/spaces/datmt24/tiny-voca-vi/resolve/46f30da24c86131780c875c444ae6f66a04e62b9/THIRD_PARTY_LICENSES.md",
+          "bytes": 1963,
+          "sha256": "5a999da4f7b7393c07cb12506d23ba1fb57cf6d4c85ebe0e1667f1fd9809cd1d",
+          "kind": "license"
+        },
+        {
+          "id": "tiny-voca-vi-model-onnx",
+          "target": "models/tiny-voca-vi/74caa6228cad0175eeb29c163af794a9f95176de/model.onnx",
+          "url": "https://huggingface.co/datmt24/tiny-voca-vi/resolve/74caa6228cad0175eeb29c163af794a9f95176de/onnx/tiny-voca-vi-v0.2.2-hnvocos-fp16.onnx",
+          "bytes": 14328012,
+          "sha256": "5364cbf35cd55d7546dce91d6d48b93a67c2bd2426bd952ab267362c07b8915c",
+          "kind": "model-weights"
+        }
+      ],
+      "modelId": "datmt24/tiny-voca-vi"
+    },
+    "tiny-voca-zh-xiaoliukuailiu": {
+      "displayName": "Tiny Voca Mandarin (Xiaoliukuailiu ZH_F1)",
+      "modelRevision": "f1f361831f4be8eab78ecec72991d92081752640",
+      "sourceId": "xiaoliukuailiu/tiny-voca-zh",
+      "sourceRevision": "f1f361831f4be8eab78ecec72991d92081752640",
+      "frontendFingerprint": "d77b4bac648e9767f2d024289cd1ed52331815538b0bf81a8665e2c981e600bb",
+      "runtime": {
+        "package": "onnxruntime-web",
+        "version": "1.23.2",
+        "license": "MIT; bundled third-party notices apply",
+        "files": [
+          {
+            "path": "dist/ort.wasm.min.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort.wasm.min.mjs",
+            "bytes": 49856,
+            "sha256": "69751720f611e37d1ce2fa3c6ebaa80f949014752636c5f8887a63d40feadcc7"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.mjs",
+            "bytes": 20321,
+            "sha256": "90a557d15c02bac4504d95b67f431d8594635ed2a0a62a7f2cd83d090ff91d3e"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.wasm",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.wasm",
+            "bytes": 11905541,
+            "sha256": "45eaee27761ad883742a8d4b8fce1538d60ce43b51adf1726fafccc59b8c1a15"
+          },
+          {
+            "path": "LICENSE",
+            "target": "licenses/onnxruntime-web-1.23.2/LICENSE",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/LICENSE.txt",
+            "bytes": 1073,
+            "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          },
+          {
+            "path": "ThirdPartyNotices.txt",
+            "target": "licenses/onnxruntime-web-1.23.2/ThirdPartyNotices.txt",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/ThirdPartyNotices.txt",
+            "bytes": 326866,
+            "sha256": "e9e90971a8e75a9a8ac0c6412e29c1202d079998389915aa485f46c816c3b4cc",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          }
+        ]
+      },
+      "backends": [
+        "cpu"
+      ],
+      "license": {
+        "model": "Apache-2.0",
+        "frontend": "Publisher Apache-2.0 frontend and MIT pypinyin 0.55.0.",
+        "runtime": "MIT ONNX Runtime Web 1.23.2 and MPL-2.0 Pyodide 0.26.4 with PSF CPython terms.",
+        "requiresAcceptance": false
+      },
+      "support": {
+        "voiceCount": 2,
+        "bundledVoiceCount": 2,
+        "languageCount": 1,
+        "languages": [
+          "zh-Hans"
+        ],
+        "scope": "Mandarin Tiny Voca checkpoint with the ZH_F1 preset and publisher tone-aware pypinyin frontend, 24 kHz mono, single-thread WASM.",
+        "sources": [
+          "https://github.com/xiaoliukuailiu/tiny-voca-zh/tree/f1f361831f4be8eab78ecec72991d92081752640",
+          "https://pypi.org/project/pypinyin/0.55.0/"
+        ],
+        "notes": "The checkpoint bundles two voices. ZH_F1 is selected for the fixed Simplified Chinese article."
+      },
+      "assets": [
+        {
+          "id": "tiny-voca-zh-xiaoliukuailiu-LICENSE",
+          "target": "models/tiny-voca-zh-xiaoliukuailiu/f1f361831f4be8eab78ecec72991d92081752640/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "kind": "license",
+          "url": "https://raw.githubusercontent.com/xiaoliukuailiu/tiny-voca-zh/f1f361831f4be8eab78ecec72991d92081752640/LICENSE"
+        },
+        {
+          "id": "tiny-voca-zh-xiaoliukuailiu-runs-zh-inference-pt",
+          "target": "models/tiny-voca-zh-xiaoliukuailiu/f1f361831f4be8eab78ecec72991d92081752640/runs/zh/inference.pt",
+          "bytes": 18323013,
+          "sha256": "7399dd4a87c82fb846d870e29419931cee06cf1a46be66e366fbfd6950e2b6e6",
+          "kind": "conversion-source",
+          "url": "https://raw.githubusercontent.com/xiaoliukuailiu/tiny-voca-zh/f1f361831f4be8eab78ecec72991d92081752640/runs/zh/inference.pt"
+        },
+        {
+          "id": "tiny-voca-zh-xiaoliukuailiu-zh_text-py",
+          "target": "models/tiny-voca-zh-xiaoliukuailiu/f1f361831f4be8eab78ecec72991d92081752640/zh_text.py",
+          "bytes": 15688,
+          "sha256": "a45ad5e6916c54065e41096fa9ea19c914d74f3f3762cdd1ca78f50fd1edaffa",
+          "kind": "frontend",
+          "url": "https://raw.githubusercontent.com/xiaoliukuailiu/tiny-voca-zh/f1f361831f4be8eab78ecec72991d92081752640/src/tiny_voca/zh_text.py"
+        },
+        {
+          "id": "tiny-voca-zh-xiaoliukuailiu-pypinyin-0-55-0-py2-py3-none-any-whl",
+          "target": "models/tiny-voca-zh-xiaoliukuailiu/f1f361831f4be8eab78ecec72991d92081752640/pypinyin-0.55.0-py2.py3-none-any.whl",
+          "bytes": 840203,
+          "sha256": "d53b1e8ad2cdb815fb2cb604ed3123372f5a28c6f447571244aca36fc62a286f",
+          "kind": "frontend",
+          "url": "https://files.pythonhosted.org/packages/b9/7b/4cabc76fcc21c3c7d5c671d8783984d30ac9d3bb387c4ba784fca3cdfa3a/pypinyin-0.55.0-py2.py3-none-any.whl"
+        },
+        {
+          "id": "tiny-voca-zh-xiaoliukuailiu-model-onnx",
+          "target": "models/tiny-voca-zh-xiaoliukuailiu/f1f361831f4be8eab78ecec72991d92081752640/model.onnx",
+          "bytes": 21506540,
+          "sha256": "01330cce4f382074acec4cec4206f029b1c6969903bffbdc4ba17cb109145c69",
+          "kind": "model-weights",
+          "generated": {
+            "artifactPath": "model.onnx",
+            "build": "Run tools/tiny-voca-zh/export.sh with the pinned publisher checkout, PyTorch 2.10.0, ONNX 1.20.1 and pypinyin 0.55.0."
+          }
+        },
+        {
+          "id": "tiny-voca-zh-xiaoliukuailiu-model-json",
+          "target": "models/tiny-voca-zh-xiaoliukuailiu/f1f361831f4be8eab78ecec72991d92081752640/model.json",
+          "bytes": 2377,
+          "sha256": "55748ebe634f2b100c9a0801e01471c087fe2158ca1d26f7e72e7f49f36d47cf",
+          "kind": "config",
+          "generated": {
+            "artifactPath": "model.json",
+            "build": "Run tools/tiny-voca-zh/export.sh with the pinned publisher checkout, PyTorch 2.10.0, ONNX 1.20.1 and pypinyin 0.55.0."
+          }
+        },
+        {
+          "id": "tiny-voca-zh-xiaoliukuailiu-pyodide-pyodide-js",
+          "target": "runtimes/pyodide/0.26.4/pyodide.js",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js",
+          "bytes": 14761,
+          "sha256": "c0069107621d5b942a659e737a12e774cc0451feaa2256f475d72e071d844ec7",
+          "kind": "runtime"
+        },
+        {
+          "id": "tiny-voca-zh-xiaoliukuailiu-pyodide-pyodide-asm-js",
+          "target": "runtimes/pyodide/0.26.4/pyodide.asm.js",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.asm.js",
+          "bytes": 1229099,
+          "sha256": "919560652ed3dad3707cb3a394785da1e046fb13dc0defa162058ff230cb7eed",
+          "kind": "runtime"
+        },
+        {
+          "id": "tiny-voca-zh-xiaoliukuailiu-pyodide-pyodide-asm-wasm",
+          "target": "runtimes/pyodide/0.26.4/pyodide.asm.wasm",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.asm.wasm",
+          "bytes": 10088051,
+          "sha256": "b7e66a19427a55010ac3367c1b6c64b893f9826f783412945fdf0c3337f3bc94",
+          "kind": "runtime"
+        },
+        {
+          "id": "tiny-voca-zh-xiaoliukuailiu-pyodide-python_stdlib-zip",
+          "target": "runtimes/pyodide/0.26.4/python_stdlib.zip",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/python_stdlib.zip",
+          "bytes": 2341872,
+          "sha256": "72894522b791858b9d613ac786b951d8b5094035dcf376313ea24a466810f336",
+          "kind": "runtime"
+        },
+        {
+          "id": "tiny-voca-zh-xiaoliukuailiu-pyodide-pyodide-lock-json",
+          "target": "runtimes/pyodide/0.26.4/pyodide-lock.json",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide-lock.json",
+          "bytes": 106335,
+          "sha256": "cd50b49de944c579045e122fe8628b31f9ce446379f032f36c05e273d38766e0",
+          "kind": "runtime"
+        },
+        {
+          "id": "tiny-voca-zh-xiaoliukuailiu-pyodide-license",
+          "target": "licenses/tiny-voca/PYODIDE-MPL-2.0.txt",
+          "url": "https://raw.githubusercontent.com/pyodide/pyodide/0.26.4/LICENSE",
+          "bytes": 16725,
+          "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+          "kind": "license"
+        },
+        {
+          "id": "tiny-voca-zh-xiaoliukuailiu-cpython-license",
+          "target": "licenses/tiny-voca/CPYTHON-LICENSE.txt",
+          "url": "https://raw.githubusercontent.com/python/cpython/v3.12.1/LICENSE",
+          "bytes": 13936,
+          "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+          "kind": "license"
+        }
+      ],
+      "parameterCount": 4564555
+    },
+    "tiny-vanya": {
+      "displayName": "Tiny Vanya v0.4.14 (M1)",
+      "modelRevision": "4c2bd5ccae1fd397c192d4bcb2d9962a2c6acc20",
+      "sourceId": "region23/tiny-vanya",
+      "sourceRevision": "4c2bd5ccae1fd397c192d4bcb2d9962a2c6acc20",
+      "frontendFingerprint": "17a1964b77701cd71a0dcdc4e9977bf65bd472fd00a8b3234275eb407ea84506",
+      "runtime": {
+        "package": "onnxruntime-web",
+        "version": "1.23.2",
+        "license": "MIT; bundled third-party notices apply",
+        "files": [
+          {
+            "path": "dist/ort.wasm.min.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort.wasm.min.mjs",
+            "bytes": 49856,
+            "sha256": "69751720f611e37d1ce2fa3c6ebaa80f949014752636c5f8887a63d40feadcc7"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.mjs",
+            "bytes": 20321,
+            "sha256": "90a557d15c02bac4504d95b67f431d8594635ed2a0a62a7f2cd83d090ff91d3e"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.wasm",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.wasm",
+            "bytes": 11905541,
+            "sha256": "45eaee27761ad883742a8d4b8fce1538d60ce43b51adf1726fafccc59b8c1a15"
+          },
+          {
+            "path": "LICENSE",
+            "target": "licenses/onnxruntime-web-1.23.2/LICENSE",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/LICENSE.txt",
+            "bytes": 1073,
+            "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          },
+          {
+            "path": "ThirdPartyNotices.txt",
+            "target": "licenses/onnxruntime-web-1.23.2/ThirdPartyNotices.txt",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/ThirdPartyNotices.txt",
+            "bytes": 326866,
+            "sha256": "e9e90971a8e75a9a8ac0c6412e29c1202d079998389915aa485f46c816c3b4cc",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          }
+        ]
+      },
+      "backends": [
+        "cpu"
+      ],
+      "license": {
+        "model": "Dialogs OpenRAIL. See the pinned model card and LICENSE-Dialogs-OpenRAIL.md.",
+        "frontend": "Apache-2.0 model code and Dizione, MIT RUAccent ё dictionary, Dialogs OpenRAIL stress dictionary, and BSD-style CMUdict terms.",
+        "runtime": "MIT ONNX Runtime Web 1.23.2, separately fetched GPL-3.0 eSpeak NG, MPL-2.0 Pyodide 0.26.4 and PSF CPython.",
+        "requiresAcceptance": true
+      },
+      "support": {
+        "voiceCount": 2,
+        "bundledVoiceCount": 1,
+        "languageCount": 2,
+        "languages": [
+          "ru",
+          "en"
+        ],
+        "scope": "M1 from the publisher browser export, 24 kHz mono. Russian eSpeak and English Dizione are both loaded in Chrome, with default speed 1.2 and lowered pitch.",
+        "sources": [
+          "https://huggingface.co/region23/tiny-vanya/tree/4c2bd5ccae1fd397c192d4bcb2d9962a2c6acc20",
+          "https://makeitbeta.ru/tinyvanya/"
+        ],
+        "notes": "The benchmark stages one of the two published voice graphs. The eSpeak/Dizione frontend uses the pinned v0.4.14 browser assets."
+      },
+      "assets": [
+        {
+          "id": "tiny-vanya-app-espeak-tv-espeak-data",
+          "target": "models/tiny-vanya/4c2bd5ccae1fd397c192d4bcb2d9962a2c6acc20/app/espeak/tv-espeak.data",
+          "bytes": 9365616,
+          "sha256": "5e67bfc89f50e2142be34728b3cce3361f8ca8d70d8a5e0465e742344bc03900",
+          "kind": "frontend",
+          "url": "https://makeitbeta.ru/tinyvanya/app/espeak/tv-espeak.data?v=20261202-espeak"
+        },
+        {
+          "id": "tiny-vanya-app-tinyvanya-frontend-mjs",
+          "target": "models/tiny-vanya/4c2bd5ccae1fd397c192d4bcb2d9962a2c6acc20/app/tinyvanya-frontend.mjs",
+          "bytes": 60023,
+          "sha256": "6c66b2f92c03b70d48cc87bc8baa6c2491b9c81549f308eb567c369b7ce044bb",
+          "kind": "frontend",
+          "url": "https://makeitbeta.ru/tinyvanya/app/tinyvanya-frontend.mjs?v=20261206-v0414"
+        },
+        {
+          "id": "tiny-vanya-app-tinyvanya-speech-mjs",
+          "target": "models/tiny-vanya/4c2bd5ccae1fd397c192d4bcb2d9962a2c6acc20/app/tinyvanya-speech.mjs",
+          "bytes": 4305,
+          "sha256": "b576f69ef60bb62c58e56d7a8c42117ef3ba9e0c95a4550965e0a6c343d0a2c3",
+          "kind": "frontend",
+          "url": "https://makeitbeta.ru/tinyvanya/app/tinyvanya-speech.mjs?v=20261206-v0414"
+        },
+        {
+          "id": "tiny-vanya-app-tinyvanya-intonation-mjs",
+          "target": "models/tiny-vanya/4c2bd5ccae1fd397c192d4bcb2d9962a2c6acc20/app/tinyvanya-intonation.mjs",
+          "bytes": 3185,
+          "sha256": "600f7fe5e2da08eae71f2222c5b7941b9fde185d8dfedb4903b91c6933e0aa21",
+          "kind": "frontend",
+          "url": "https://makeitbeta.ru/tinyvanya/app/tinyvanya-intonation.mjs?v=20261206-v0414"
+        },
+        {
+          "id": "tiny-vanya-app-tinyvanya-english-mjs",
+          "target": "models/tiny-vanya/4c2bd5ccae1fd397c192d4bcb2d9962a2c6acc20/app/tinyvanya-english.mjs",
+          "bytes": 1315,
+          "sha256": "b00197fd1014a38d939afdb4c586d6f8dc91bade89fab955d87d3daf3a92e19f",
+          "kind": "frontend",
+          "url": "https://makeitbeta.ru/tinyvanya/app/tinyvanya-english.mjs?v=20261206-v0414"
+        },
+        {
+          "id": "tiny-vanya-app-tinyvanya-meta-json",
+          "target": "models/tiny-vanya/4c2bd5ccae1fd397c192d4bcb2d9962a2c6acc20/app/tinyvanya-meta.json",
+          "bytes": 3609319,
+          "sha256": "e7efe73b7b58f055b40f783394589d6654dd5912cd2c754484aa24d45626685d",
+          "kind": "frontend",
+          "url": "https://makeitbeta.ru/tinyvanya/app/tinyvanya-meta.json?v=20261206-v0414"
+        },
+        {
+          "id": "tiny-vanya-app-homograph_defaults-json",
+          "target": "models/tiny-vanya/4c2bd5ccae1fd397c192d4bcb2d9962a2c6acc20/app/homograph_defaults.json",
+          "bytes": 16395,
+          "sha256": "2822b517f6550001bfd18e18ebf582b4ca1d713882da42d6b1701851c4c16cb2",
+          "kind": "frontend",
+          "url": "https://makeitbeta.ru/tinyvanya/app/homograph_defaults.json?v=20261206-v0414"
+        },
+        {
+          "id": "tiny-vanya-app-homograph_model-json",
+          "target": "models/tiny-vanya/4c2bd5ccae1fd397c192d4bcb2d9962a2c6acc20/app/homograph_model.json",
+          "bytes": 3749707,
+          "sha256": "1b2f577abb712508aeabf8c8034456d371d724acd298b2489721222c519d75a2",
+          "kind": "frontend",
+          "url": "https://makeitbeta.ru/tinyvanya/app/homograph_model.json?v=20261206-v0414"
+        },
+        {
+          "id": "tiny-vanya-app-stress_forms-json",
+          "target": "models/tiny-vanya/4c2bd5ccae1fd397c192d4bcb2d9962a2c6acc20/app/stress_forms.json",
+          "bytes": 2669443,
+          "sha256": "ef9f0734c54f5fae8558080b61a7a712bc4f4df5bf27cdf3aa01a31dc0568f53",
+          "kind": "frontend",
+          "url": "https://makeitbeta.ru/tinyvanya/app/stress_forms.json?v=20261206-v0414"
+        },
+        {
+          "id": "tiny-vanya-app-stress_variants-json",
+          "target": "models/tiny-vanya/4c2bd5ccae1fd397c192d4bcb2d9962a2c6acc20/app/stress_variants.json",
+          "bytes": 27531,
+          "sha256": "df91f0c1ce16736e9b5656bde4d64cfb45ea2ed0d9e8e97723221a1b4a12785b",
+          "kind": "frontend",
+          "url": "https://makeitbeta.ru/tinyvanya/app/stress_variants.json?v=20261206-v0414"
+        },
+        {
+          "id": "tiny-vanya-app-caps_words-json",
+          "target": "models/tiny-vanya/4c2bd5ccae1fd397c192d4bcb2d9962a2c6acc20/app/caps_words.json",
+          "bytes": 353775,
+          "sha256": "9c4979e625ec60dc7112de5b54f420d0d95af8e001e4edd901901ec16a12d0c8",
+          "kind": "frontend",
+          "url": "https://makeitbeta.ru/tinyvanya/app/caps_words.json?v=20261206-v0414"
+        },
+        {
+          "id": "tiny-vanya-app-yo_words-json",
+          "target": "models/tiny-vanya/4c2bd5ccae1fd397c192d4bcb2d9962a2c6acc20/app/yo_words.json",
+          "bytes": 2141692,
+          "sha256": "621a258c151d76dd8785a409a0a00cb34c2d63b07cf5d233c9621914957e7735",
+          "kind": "frontend",
+          "url": "https://makeitbeta.ru/tinyvanya/app/yo_words.json?v=20261206-v0414"
+        },
+        {
+          "id": "tiny-vanya-app-espeak-tv-espeak-mjs",
+          "target": "models/tiny-vanya/4c2bd5ccae1fd397c192d4bcb2d9962a2c6acc20/app/espeak/tv-espeak.mjs",
+          "bytes": 66210,
+          "sha256": "df8b3df22a926a58d65f7e5918f0907a6bd8a3c611cf892ee2977de735c07fa0",
+          "kind": "frontend",
+          "url": "https://makeitbeta.ru/tinyvanya/app/espeak/tv-espeak.mjs?v=20261206-v0414"
+        },
+        {
+          "id": "tiny-vanya-app-espeak-tv-espeak-wasm",
+          "target": "models/tiny-vanya/4c2bd5ccae1fd397c192d4bcb2d9962a2c6acc20/app/espeak/tv-espeak.wasm",
+          "bytes": 303419,
+          "sha256": "d03395982a8bf1c8f6628d7d3178b6b209ce2446a5d2fed031ce7f4891051c7c",
+          "kind": "frontend",
+          "url": "https://makeitbeta.ru/tinyvanya/app/espeak/tv-espeak.wasm?v=20261206-v0414"
+        },
+        {
+          "id": "tiny-vanya-app-dizione-web-zip",
+          "target": "models/tiny-vanya/4c2bd5ccae1fd397c192d4bcb2d9962a2c6acc20/app/dizione-web.zip",
+          "bytes": 2684472,
+          "sha256": "79a8b5edc5d14abc7f1a3561b2c6f0bfbdd17e488d80f013a053ff08d8b6fe03",
+          "kind": "frontend",
+          "url": "https://makeitbeta.ru/tinyvanya/app/dizione-web.zip?v=20261206-v0414"
+        },
+        {
+          "id": "tiny-vanya-web-v0-4-2-m1-onnx",
+          "target": "models/tiny-vanya/4c2bd5ccae1fd397c192d4bcb2d9962a2c6acc20/web/v0.4.2/m1.onnx",
+          "bytes": 43792080,
+          "sha256": "3eb516a2baa03e33f2a4462d88aa3b379bd5274c0036847194a9aed11cf5d625",
+          "kind": "model-weights",
+          "url": "https://huggingface.co/region23/tiny-vanya/resolve/4c2bd5ccae1fd397c192d4bcb2d9962a2c6acc20/web/v0.4.2/m1.onnx"
+        },
+        {
+          "id": "tiny-vanya-LICENSE",
+          "target": "models/tiny-vanya/4c2bd5ccae1fd397c192d4bcb2d9962a2c6acc20/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "kind": "license",
+          "url": "https://huggingface.co/region23/tiny-vanya/resolve/4c2bd5ccae1fd397c192d4bcb2d9962a2c6acc20/LICENSE"
+        },
+        {
+          "id": "tiny-vanya-LICENSE-Dialogs-OpenRAIL-md",
+          "target": "models/tiny-vanya/4c2bd5ccae1fd397c192d4bcb2d9962a2c6acc20/LICENSE-Dialogs-OpenRAIL.md",
+          "bytes": 3736,
+          "sha256": "e136a6af001dd43a9002f20f39dd56d200afa9a6d408e28a625d90c9a0c22143",
+          "kind": "license",
+          "url": "https://huggingface.co/region23/tiny-vanya/resolve/4c2bd5ccae1fd397c192d4bcb2d9962a2c6acc20/LICENSE-Dialogs-OpenRAIL.md"
+        },
+        {
+          "id": "tiny-vanya-pyodide-pyodide-js",
+          "target": "runtimes/pyodide/0.26.4/pyodide.js",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js",
+          "bytes": 14761,
+          "sha256": "c0069107621d5b942a659e737a12e774cc0451feaa2256f475d72e071d844ec7",
+          "kind": "runtime"
+        },
+        {
+          "id": "tiny-vanya-pyodide-pyodide-asm-js",
+          "target": "runtimes/pyodide/0.26.4/pyodide.asm.js",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.asm.js",
+          "bytes": 1229099,
+          "sha256": "919560652ed3dad3707cb3a394785da1e046fb13dc0defa162058ff230cb7eed",
+          "kind": "runtime"
+        },
+        {
+          "id": "tiny-vanya-pyodide-pyodide-asm-wasm",
+          "target": "runtimes/pyodide/0.26.4/pyodide.asm.wasm",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.asm.wasm",
+          "bytes": 10088051,
+          "sha256": "b7e66a19427a55010ac3367c1b6c64b893f9826f783412945fdf0c3337f3bc94",
+          "kind": "runtime"
+        },
+        {
+          "id": "tiny-vanya-pyodide-python_stdlib-zip",
+          "target": "runtimes/pyodide/0.26.4/python_stdlib.zip",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/python_stdlib.zip",
+          "bytes": 2341872,
+          "sha256": "72894522b791858b9d613ac786b951d8b5094035dcf376313ea24a466810f336",
+          "kind": "runtime"
+        },
+        {
+          "id": "tiny-vanya-pyodide-pyodide-lock-json",
+          "target": "runtimes/pyodide/0.26.4/pyodide-lock.json",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide-lock.json",
+          "bytes": 106335,
+          "sha256": "cd50b49de944c579045e122fe8628b31f9ce446379f032f36c05e273d38766e0",
+          "kind": "runtime"
+        },
+        {
+          "id": "tiny-vanya-pyodide-numpy-1-26-4-cp312-cp312-pyodide_2024_0_wasm32-whl",
+          "target": "runtimes/pyodide/0.26.4/numpy-1.26.4-cp312-cp312-pyodide_2024_0_wasm32.whl",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/numpy-1.26.4-cp312-cp312-pyodide_2024_0_wasm32.whl",
+          "bytes": 11959269,
+          "sha256": "4a2f5303a88a0747c5e6c80701e0ff4ff5667e487c0c9f9c73875e4d88f4cf9a",
+          "kind": "runtime"
+        },
+        {
+          "id": "tiny-vanya-pyodide-license",
+          "target": "licenses/tiny-voca/PYODIDE-MPL-2.0.txt",
+          "url": "https://raw.githubusercontent.com/pyodide/pyodide/0.26.4/LICENSE",
+          "bytes": 16725,
+          "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+          "kind": "license"
+        },
+        {
+          "id": "tiny-vanya-cpython-license",
+          "target": "licenses/tiny-voca/CPYTHON-LICENSE.txt",
+          "url": "https://raw.githubusercontent.com/python/cpython/v3.12.1/LICENSE",
+          "bytes": 13936,
+          "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+          "kind": "license"
+        }
+      ]
+    },
+    "pitput": {
+      "displayName": "Pitput (Hebrew, default style)",
+      "modelRevision": "f709514a0c325518306c4cb6adab1061cf08ae7a",
+      "sourceId": "useless-ai/pitput",
+      "sourceRevision": "ec87535dbecbe2b8620b948d03028c97ce011681",
+      "spaceId": "useless-ai/pitput",
+      "spaceRevision": "ec87535dbecbe2b8620b948d03028c97ce011681",
+      "parameterCount": 4991888,
+      "frontendFingerprint": "d78567bd1892b2dec5a33d791fa537c1e0b0223742141cd5420335f73142fc13",
+      "runtime": {
+        "package": "onnxruntime-web-pocket",
+        "version": "1.31.1",
+        "integrity": "sha512-5GeH+bWQ+HxM10z7erGlsWqryrwMbSvm/1tkIsKTT48g0fI19VXVVC435t4t7VsPdSQeS7NmuZPXrQ73k82URw==",
+        "license": "MIT ONNX Runtime Web 1.31.1 with retained license and third-party notices.",
+        "files": [
+          {
+            "id": "pitput-ort-ort-wasm-min-mjs",
+            "kind": "runtime",
+            "path": "dist/ort.wasm.min.mjs",
+            "target": "runtimes/onnxruntime-web-pocket/1.31.1/ort.wasm.min.mjs",
+            "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web-pocket@1.31.1/dist/ort.wasm.min.mjs",
+            "bytes": 53725,
+            "sha256": "c21d9c326d453a4a61398270c804d5979e118540597cb0c07f7b3d64e6098234",
+            "package": "onnxruntime-web-pocket",
+            "version": "1.31.1"
+          },
+          {
+            "id": "pitput-ort-ort-wasm-simd-threaded-mjs",
+            "kind": "runtime",
+            "path": "dist/ort-wasm-simd-threaded.mjs",
+            "target": "runtimes/onnxruntime-web-pocket/1.31.1/ort-wasm-simd-threaded.mjs",
+            "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web-pocket@1.31.1/dist/ort-wasm-simd-threaded.mjs",
+            "bytes": 24738,
+            "sha256": "30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3",
+            "package": "onnxruntime-web-pocket",
+            "version": "1.31.1"
+          },
+          {
+            "id": "pitput-ort-ort-wasm-simd-threaded-wasm",
+            "kind": "runtime",
+            "path": "dist/ort-wasm-simd-threaded.wasm",
+            "target": "runtimes/onnxruntime-web-pocket/1.31.1/ort-wasm-simd-threaded.wasm",
+            "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web-pocket@1.31.1/dist/ort-wasm-simd-threaded.wasm",
+            "bytes": 14848852,
+            "sha256": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d",
+            "package": "onnxruntime-web-pocket",
+            "version": "1.31.1"
+          },
+          {
+            "id": "pitput-ort-ort-webgpu-min-mjs",
+            "kind": "runtime",
+            "path": "dist/ort.webgpu.min.mjs",
+            "target": "runtimes/onnxruntime-web-pocket/1.31.1/ort.webgpu.min.mjs",
+            "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web-pocket@1.31.1/dist/ort.webgpu.min.mjs",
+            "bytes": 70742,
+            "sha256": "329cd956772397a1aedd668e911195d39afefb182f6fc14aafa4f08ac8d8f379",
+            "package": "onnxruntime-web-pocket",
+            "version": "1.31.1"
+          },
+          {
+            "id": "pitput-ort-license",
+            "kind": "license",
+            "path": "LICENSE.txt",
+            "target": "licenses/onnxruntime-web-1.31.1/LICENSE.txt",
+            "bytes": 1073,
+            "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+            "package": "onnxruntime-web-pocket",
+            "version": "1.31.1",
+            "sourcePath": "docs/runtime-notices/onnxruntime-web-1.31.1/LICENSE.txt"
+          },
+          {
+            "id": "pitput-ort-third-party-notices",
+            "kind": "license",
+            "path": "ThirdPartyNotices.txt",
+            "target": "licenses/onnxruntime-web-1.31.1/ThirdPartyNotices.txt",
+            "bytes": 338088,
+            "sha256": "143764b952fdb1a7c69ce653bfba74a7744d6a8a573bfb73e235fba356c83de3",
+            "package": "onnxruntime-web-pocket",
+            "version": "1.31.1",
+            "sourcePath": "docs/runtime-notices/onnxruntime-web-1.31.1/ThirdPartyNotices.txt"
+          }
+        ]
+      },
+      "backends": [
+        "cpu"
+      ],
+      "license": {
+        "model": "Research use only, no redistribution or any commercial use of TTS weights or audio samples.",
+        "frontend": "Pitput phonemizer weights and code are Apache-2.0, with separate RenikudPlus attribution.",
+        "runtime": "MIT ONNX Runtime Web 1.31.1 and MPL-2.0 Pyodide 0.26.4 with PSF CPython terms.",
+        "requiresAcceptance": true
+      },
+      "support": {
+        "voiceCount": 1,
+        "bundledVoiceCount": 1,
+        "languageCount": 1,
+        "languages": [
+          "he"
+        ],
+        "scope": "One Hebrew voice using the default delivery style and the official browser speech and phonemizer graphs at 24 kHz mono.",
+        "notes": "The profile preserves the article’s numeric text through the publisher’s Python number normalizer, ahead of the stock browser frontend.",
+        "sources": [
+          "https://huggingface.co/useless-ai/pitput/tree/f709514a0c325518306c4cb6adab1061cf08ae7a",
+          "https://huggingface.co/spaces/useless-ai/pitput/tree/ec87535dbecbe2b8620b948d03028c97ce011681",
+          "https://huggingface.co/useless-ai/pitput-phonemizer/tree/b9dac4dad96f97336e41fad33095353459bb17d6"
+        ]
+      },
+      "assets": [
+        {
+          "id": "pitput-js-synth-js",
+          "target": "models/pitput/f709514a0c325518306c4cb6adab1061cf08ae7a/js/synth.js",
+          "bytes": 15934,
+          "sha256": "dd55e3f2a419ca5a0cf4143704f605d6faef97ac47f21665087b6ebd6a2a1ae8",
+          "kind": "frontend",
+          "url": "https://huggingface.co/spaces/useless-ai/pitput/resolve/ec87535dbecbe2b8620b948d03028c97ce011681/js/synth.js"
+        },
+        {
+          "id": "pitput-js-student-js",
+          "target": "models/pitput/f709514a0c325518306c4cb6adab1061cf08ae7a/js/student.js",
+          "bytes": 7796,
+          "sha256": "31c5eed02723ec82f9603ab3d126a19f3b360c5727e0b22ab77118751dff2d30",
+          "kind": "frontend",
+          "url": "https://huggingface.co/spaces/useless-ai/pitput/resolve/ec87535dbecbe2b8620b948d03028c97ce011681/js/student.js"
+        },
+        {
+          "id": "pitput-js-hebrew-js",
+          "target": "models/pitput/f709514a0c325518306c4cb6adab1061cf08ae7a/js/hebrew.js",
+          "bytes": 31779,
+          "sha256": "55eb34fec79894c3a2fb77f390f2bd12a5b254f5c8586936c3ea9d57c55f0a8a",
+          "kind": "frontend",
+          "url": "https://huggingface.co/spaces/useless-ai/pitput/resolve/ec87535dbecbe2b8620b948d03028c97ce011681/js/hebrew.js"
+        },
+        {
+          "id": "pitput-onnx-pitput-json",
+          "target": "models/pitput/f709514a0c325518306c4cb6adab1061cf08ae7a/onnx/pitput.json",
+          "bytes": 132156,
+          "sha256": "d4cc9c2bcab47e956deb60a05f293f0c081d8e37fb3032f0371b3b2a87d9cd6a",
+          "kind": "config",
+          "url": "https://huggingface.co/useless-ai/pitput/resolve/f709514a0c325518306c4cb6adab1061cf08ae7a/onnx/pitput.json"
+        },
+        {
+          "id": "pitput-onnx-encoder-onnx",
+          "target": "models/pitput/f709514a0c325518306c4cb6adab1061cf08ae7a/onnx/encoder.onnx",
+          "bytes": 6505897,
+          "sha256": "59bd22a3d4dea4d34f1d2204d6e98bf39c5148970ec23aead0ab8567115348b0",
+          "kind": "model-weights",
+          "url": "https://huggingface.co/useless-ai/pitput/resolve/f709514a0c325518306c4cb6adab1061cf08ae7a/onnx/encoder.onnx"
+        },
+        {
+          "id": "pitput-onnx-planner-onnx",
+          "target": "models/pitput/f709514a0c325518306c4cb6adab1061cf08ae7a/onnx/planner.onnx",
+          "bytes": 534536,
+          "sha256": "7f6896fa0985b24a20fb5df3f47bad56b618f791bd5ab3fda0a24e37be87e8bb",
+          "kind": "model-weights",
+          "url": "https://huggingface.co/useless-ai/pitput/resolve/f709514a0c325518306c4cb6adab1061cf08ae7a/onnx/planner.onnx"
+        },
+        {
+          "id": "pitput-onnx-duration_flow-onnx",
+          "target": "models/pitput/f709514a0c325518306c4cb6adab1061cf08ae7a/onnx/duration_flow.onnx",
+          "bytes": 417933,
+          "sha256": "40bad16b52217471db46e48affe04bc7d5088a1d1f508c57cc1ec2417073bc27",
+          "kind": "model-weights",
+          "url": "https://huggingface.co/useless-ai/pitput/resolve/f709514a0c325518306c4cb6adab1061cf08ae7a/onnx/duration_flow.onnx"
+        },
+        {
+          "id": "pitput-onnx-frames-onnx",
+          "target": "models/pitput/f709514a0c325518306c4cb6adab1061cf08ae7a/onnx/frames.onnx",
+          "bytes": 3251425,
+          "sha256": "e18b57c2bd1f1e53d7e64bf1fd54627b2c597868097e46536eabfe98c82d6340",
+          "kind": "model-weights",
+          "url": "https://huggingface.co/useless-ai/pitput/resolve/f709514a0c325518306c4cb6adab1061cf08ae7a/onnx/frames.onnx"
+        },
+        {
+          "id": "pitput-onnx-prosody_flow-onnx",
+          "target": "models/pitput/f709514a0c325518306c4cb6adab1061cf08ae7a/onnx/prosody_flow.onnx",
+          "bytes": 966400,
+          "sha256": "3fa1cb997d1bd151d09b97068ce5fd35326968a575b55d85161faafeda1d171d",
+          "kind": "model-weights",
+          "url": "https://huggingface.co/useless-ai/pitput/resolve/f709514a0c325518306c4cb6adab1061cf08ae7a/onnx/prosody_flow.onnx"
+        },
+        {
+          "id": "pitput-onnx-decoder-onnx",
+          "target": "models/pitput/f709514a0c325518306c4cb6adab1061cf08ae7a/onnx/decoder.onnx",
+          "bytes": 11159624,
+          "sha256": "e09861ce8c95c1047b1d5e550b495bbdcdc54af3288f7db2a991a90ea0af8416",
+          "kind": "model-weights",
+          "url": "https://huggingface.co/useless-ai/pitput/resolve/f709514a0c325518306c4cb6adab1061cf08ae7a/onnx/decoder.onnx"
+        },
+        {
+          "id": "pitput-phonemizer-model-onnx",
+          "target": "models/pitput/f709514a0c325518306c4cb6adab1061cf08ae7a/phonemizer/model.onnx",
+          "bytes": 40413345,
+          "sha256": "fddd888ad5c72ccc9745fa9b81827f4b28338b82c515723b7109dd5364a2c65c",
+          "kind": "phonemizer",
+          "url": "https://huggingface.co/useless-ai/pitput-phonemizer/resolve/b9dac4dad96f97336e41fad33095353459bb17d6/model.onnx"
+        },
+        {
+          "id": "pitput-phonemizer-config-json",
+          "target": "models/pitput/f709514a0c325518306c4cb6adab1061cf08ae7a/phonemizer/config.json",
+          "bytes": 7810,
+          "sha256": "0629fb01c740a09c15b0641df191da13885acfd83dd2dacde016a4f7db8671fb",
+          "kind": "config",
+          "url": "https://huggingface.co/useless-ai/pitput-phonemizer/resolve/b9dac4dad96f97336e41fad33095353459bb17d6/config.json"
+        },
+        {
+          "id": "pitput-phonemizer-LICENSE",
+          "target": "models/pitput/f709514a0c325518306c4cb6adab1061cf08ae7a/phonemizer/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "kind": "license",
+          "url": "https://huggingface.co/useless-ai/pitput-phonemizer/resolve/b9dac4dad96f97336e41fad33095353459bb17d6/LICENSE"
+        },
+        {
+          "id": "pitput-phonemizer-NOTICE",
+          "target": "models/pitput/f709514a0c325518306c4cb6adab1061cf08ae7a/phonemizer/NOTICE",
+          "bytes": 487,
+          "sha256": "9a13b17d8a7179fadac888eb6b553e76860fa9c637e527e5ba948f4e2ea4b6cc",
+          "kind": "license",
+          "url": "https://huggingface.co/useless-ai/pitput-phonemizer/resolve/b9dac4dad96f97336e41fad33095353459bb17d6/NOTICE"
+        },
+        {
+          "id": "pitput-phonemizer-renikud_onnx-py",
+          "target": "models/pitput/f709514a0c325518306c4cb6adab1061cf08ae7a/phonemizer/renikud_onnx.py",
+          "bytes": 57698,
+          "sha256": "52ddeea0b86e4fac3f84045db5071b456ca41aed3ec2c2166bb847c89666709c",
+          "kind": "frontend",
+          "url": "https://huggingface.co/useless-ai/pitput/resolve/f709514a0c325518306c4cb6adab1061cf08ae7a/phonemizer/renikud_onnx.py"
+        },
+        {
+          "id": "pitput-LICENSE",
+          "target": "models/pitput/f709514a0c325518306c4cb6adab1061cf08ae7a/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "kind": "license",
+          "url": "https://huggingface.co/useless-ai/pitput/resolve/f709514a0c325518306c4cb6adab1061cf08ae7a/LICENSE"
+        },
+        {
+          "id": "pitput-NOTICE",
+          "target": "models/pitput/f709514a0c325518306c4cb6adab1061cf08ae7a/NOTICE",
+          "bytes": 1011,
+          "sha256": "cf230625fb97ca01907f3650b030aefd9966c1ad17b0ed7d69763dc779666528",
+          "kind": "license",
+          "url": "https://huggingface.co/useless-ai/pitput/resolve/f709514a0c325518306c4cb6adab1061cf08ae7a/NOTICE"
+        },
+        {
+          "id": "pitput-pyodide-pyodide-js",
+          "target": "runtimes/pyodide/0.26.4/pyodide.js",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js",
+          "bytes": 14761,
+          "sha256": "c0069107621d5b942a659e737a12e774cc0451feaa2256f475d72e071d844ec7",
+          "kind": "runtime"
+        },
+        {
+          "id": "pitput-pyodide-pyodide-asm-js",
+          "target": "runtimes/pyodide/0.26.4/pyodide.asm.js",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.asm.js",
+          "bytes": 1229099,
+          "sha256": "919560652ed3dad3707cb3a394785da1e046fb13dc0defa162058ff230cb7eed",
+          "kind": "runtime"
+        },
+        {
+          "id": "pitput-pyodide-pyodide-asm-wasm",
+          "target": "runtimes/pyodide/0.26.4/pyodide.asm.wasm",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.asm.wasm",
+          "bytes": 10088051,
+          "sha256": "b7e66a19427a55010ac3367c1b6c64b893f9826f783412945fdf0c3337f3bc94",
+          "kind": "runtime"
+        },
+        {
+          "id": "pitput-pyodide-python_stdlib-zip",
+          "target": "runtimes/pyodide/0.26.4/python_stdlib.zip",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/python_stdlib.zip",
+          "bytes": 2341872,
+          "sha256": "72894522b791858b9d613ac786b951d8b5094035dcf376313ea24a466810f336",
+          "kind": "runtime"
+        },
+        {
+          "id": "pitput-pyodide-pyodide-lock-json",
+          "target": "runtimes/pyodide/0.26.4/pyodide-lock.json",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide-lock.json",
+          "bytes": 106335,
+          "sha256": "cd50b49de944c579045e122fe8628b31f9ce446379f032f36c05e273d38766e0",
+          "kind": "runtime"
+        },
+        {
+          "id": "pitput-pyodide-numpy-1-26-4-cp312-cp312-pyodide_2024_0_wasm32-whl",
+          "target": "runtimes/pyodide/0.26.4/numpy-1.26.4-cp312-cp312-pyodide_2024_0_wasm32.whl",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/numpy-1.26.4-cp312-cp312-pyodide_2024_0_wasm32.whl",
+          "bytes": 11959269,
+          "sha256": "4a2f5303a88a0747c5e6c80701e0ff4ff5667e487c0c9f9c73875e4d88f4cf9a",
+          "kind": "runtime"
+        },
+        {
+          "id": "pitput-pyodide-license",
+          "target": "licenses/tiny-voca/PYODIDE-MPL-2.0.txt",
+          "url": "https://raw.githubusercontent.com/pyodide/pyodide/0.26.4/LICENSE",
+          "bytes": 16725,
+          "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+          "kind": "license"
+        },
+        {
+          "id": "pitput-cpython-license",
+          "target": "licenses/tiny-voca/CPYTHON-LICENSE.txt",
+          "url": "https://raw.githubusercontent.com/python/cpython/v3.12.1/LICENSE",
+          "bytes": 13936,
+          "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+          "kind": "license"
+        }
+      ]
     }
   }
 }
