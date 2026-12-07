@@ -353,7 +353,10 @@ try {
     assert.match(await score.getAttribute('title'), /Reviewed selection: 2 completed scored articles from 5 planned/);
     assert.equal(await cpuCount.innerText(), `n=${cosySelection.n}/${cosySelection.originalPlannedRepetitions} · partial`, 'The selected count and planned denominator stay visible');
     const cosyGpu = expected.models.find(model => model.id === 'fun-cosyvoice3-0.5b-2512')?.warm.webgpu;
-    if (eligibleWarm(cosyGpu) && !cosyGpu.selectionKind) assert.equal(await gpuCount.count(), 0, 'The other backend keeps its count in model details');
+    if (eligibleWarm(cosyGpu) && !cosyGpu.selectionKind) {
+      if (cosyGpu.n === 1) assert.equal(await gpuCount.count(), 0, 'A single scored article has no inline count');
+      else assert.equal(await gpuCount.innerText(), `n=${cosyGpu.n}`, 'The historical GPU score keeps its multi-article count');
+    }
     await row.locator('.model-name').click();
     const cpuDetails = page.locator('#detail-content .detail-card').filter({hasText: 'CPU warm generation'});
     assert.equal(await cpuDetails.locator(`a[href="${cosySelection.reportUrl}"]`).count(), 1, 'Details retain the raw native receipt link');

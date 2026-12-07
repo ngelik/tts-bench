@@ -452,13 +452,21 @@ function audioButtons(model) {
     : '';
   return `<div class="audio-buttons">${scored}${diagnosticButton}</div>`;
 }
-function partialWarmCountLabel(metric) {
-  if (!metric?.selectionKind || !Number.isInteger(metric.n)) return '';
-  const label = `${metric.n} selected from ${metric.originalPlannedRepetitions} planned repetitions`;
-  const count = `n=${metric.n}/${metric.originalPlannedRepetitions} · partial`;
+function showWarmCounts(model) {
+  return ['cpu', 'webgpu'].some(backend => {
+    const score = model.warm[backend];
+    return isEligibleWarm(score) && (score.n === 1 || score.selectionKind);
+  });
+}
+function warmCountLabel(metric) {
+  if (!Number.isInteger(metric?.n) || (metric.n === 1 && !metric.selectionKind)) return '';
+  const label = metric.selectionKind
+    ? `${metric.n} selected from ${metric.originalPlannedRepetitions} planned repetitions`
+    : `${metric.n} scored ${metric.n === 1 ? 'article' : 'articles'}`;
+  const count = metric.selectionKind ? `n=${metric.n}/${metric.originalPlannedRepetitions} · partial` : `n=${metric.n}`;
   return `<small class="metric-count" aria-label="${escape(label)}">${escape(count)}</small>`;
 }
-function metricCell(metric, key, max, backend, label, withBar = true) {
+function metricCell(metric, key, max, backend, label, withBar = true, showRunCount = false) {
   const value = metric?.[key];
   const warm = key === 'medianSeconds';
   const eligible = warm ? isEligibleWarm(metric) : isEligibleMemory(metric);
@@ -474,16 +482,17 @@ function metricCell(metric, key, max, backend, label, withBar = true) {
   const title = metric?.selectionKind
     ? `Open reviewed selection report · ${statusDetails(metric)}`
     : `Open ${label} receipt · ${cohortName(metric)}`;
-  const sampleCount = warm ? partialWarmCountLabel(metric) : '';
+  const sampleCount = showRunCount ? warmCountLabel(metric) : '';
   return `<td data-label="${label}"><a class="value metric-link" href="${escape(href)}" title="${escape(title)}">${fmt(value)}</a>${sampleCount}${withBar ? `<div class="mini-track ${backend === 'webgpu' ? 'gpu' : ''}" aria-hidden="true"><span style="width:${max > 0 ? value / max * 100 : 0}%"></span></div>` : ''}</td>`;
 }
 function tableRows(models) {
   const maxTime = Math.max(1, ...models.flatMap(m => ['cpu', 'webgpu'].map(b => isEligibleWarm(m.warm[b]) ? m.warm[b].medianSeconds : 0)));
   return models.map(model => {
     const memoryOnly = !hasWarmScore(model) && hasHealthyCachedMemory(model);
+    const countPair = showWarmCounts(model);
     const memoryLabel = (backend, label) => `${model.memory[backend]?.measurementPhase === 'excluded-warmup' ? 'Warm-up' : 'Cached'} RAM · ${label} · avg MB`;
 
-    return `<tr data-edition="${escape(model.edition ?? state.language)}" data-model="${escape(model.id)}"><td data-label="Model"><div class="model-cell"><span class="model-monogram" aria-hidden="true">${escape(model.name.slice(0, 2).toUpperCase())}</span><div><button class="model-name" data-detail="${escape(model.id)}">${escape(model.name)}</button><div class="model-sub">${memoryOnly ? '<span class="evidence-tag cached-only">RAM only · cached</span>' : ''}${outputWarningTag(model)}</div>${capabilitySummary(model)}</div></div></td><td data-label="Weights · MB"><span class="value">${fmt(model.modelMB)}</span></td><td data-label="License"><button class="license-tag" data-detail="${escape(model.id)}" title="${escape(model.license.model)}" aria-label="Model license: ${escape(model.name)}. ${escape(model.license.model)}">${escape(shortLicense(model.license.model))}</button></td>${metricCell(model.warm.cpu, 'medianSeconds', maxTime, 'cpu', 'CPU · seconds')}${metricCell(model.warm.webgpu, 'medianSeconds', maxTime, 'webgpu', 'GPU · seconds')}${metricCell(model.memory.cpu, 'meanMB', 1, 'cpu', memoryLabel('cpu', 'CPU'), false)}${metricCell(model.memory.webgpu, 'meanMB', 1, 'webgpu', memoryLabel('webgpu', 'GPU'), false)}<td data-label="Listen · 30s">${audioButtons(model)}</td></tr>`;
+    return `<tr data-edition="${escape(model.edition ?? state.language)}" data-model="${escape(model.id)}"><td data-label="Model"><div class="model-cell"><span class="model-monogram" aria-hidden="true">${escape(model.name.slice(0, 2).toUpperCase())}</span><div><button class="model-name" data-detail="${escape(model.id)}">${escape(model.name)}</button><div class="model-sub">${memoryOnly ? '<span class="evidence-tag cached-only">RAM only · cached</span>' : ''}${outputWarningTag(model)}</div>${capabilitySummary(model)}</div></div></td><td data-label="Weights · MB"><span class="value">${fmt(model.modelMB)}</span></td><td data-label="License"><button class="license-tag" data-detail="${escape(model.id)}" title="${escape(model.license.model)}" aria-label="Model license: ${escape(model.name)}. ${escape(model.license.model)}">${escape(shortLicense(model.license.model))}</button></td>${metricCell(model.warm.cpu, 'medianSeconds', maxTime, 'cpu', 'CPU · seconds', true, countPair)}${metricCell(model.warm.webgpu, 'medianSeconds', maxTime, 'webgpu', 'GPU · seconds', true, countPair)}${metricCell(model.memory.cpu, 'meanMB', 1, 'cpu', memoryLabel('cpu', 'CPU'), false)}${metricCell(model.memory.webgpu, 'meanMB', 1, 'webgpu', memoryLabel('webgpu', 'GPU'), false)}<td data-label="Listen · 30s">${audioButtons(model)}</td></tr>`;
   }).join('');
 }
 function renderTable(models, boards) {
@@ -515,7 +524,7 @@ function chartPanels(models) {
     const chartRows = panelModels.map(model => {
       const value = get(model, backend);
       const metric = kind === 'size' || kind === 'coverage' ? null : model[kind === 'generation' ? 'warm' : 'memory'][backend];
-      const countLabel = kind === 'generation' ? partialWarmCountLabel(metric) : '';
+      const countLabel = kind === 'generation' && showWarmCounts(model) ? warmCountLabel(metric) : '';
       const selected = kind === 'generation' && metric?.selectionKind;
       const warmupMemory = kind === 'memory' && metric?.measurementPhase === 'excluded-warmup';
       const report = selected ? metric.selectionReportUrl : metric?.reportUrl;
