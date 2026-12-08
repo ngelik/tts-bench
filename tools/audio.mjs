@@ -7,7 +7,8 @@ import {verifySource} from './provenance.mjs';
 import {fixtureLanguage} from './fixture-language.mjs';
 export function verifyAudioLanguage(entry,result){if(entry.language!==fixtureLanguage(result))throw new Error('Audio language does not match scored fixture');}
 const sourceCache=new Map();
-const playbackNotices = {'tiny-voca-ar': "Benchmark evaluation recording. Upstream has not cleared the reference voice for client work.", 'tiny-voca-ja-tsukuyomi-chan': 'Tsukuyomi-chan Corpus (CV Rei Yumesaki, © Rei Yumesaki). Listening only. Secondary use is prohibited.'};
+const playbackNotices = {'tiny-voca-ar': "Benchmark evaluation recording. Upstream has not cleared the reference voice for client work.", 'tiny-voca-ja-tsukuyomi-chan': 'Tsukuyomi-chan Corpus (CV Rei Yumesaki, © Rei Yumesaki). Listening only. Secondary use is prohibited.', 'tiny-vanya': 'Use and sharing require compliance with Section 2 of the Dialogs OpenRAIL license.'};
+const playbackTermsPaths = {'tiny-vanya': 'audio/licenses/tiny-vanya-openrail.md'};
 const promptedLiquidProfiles = new Set([
   'lfm3-audio-2b-gguf', 'lfm3-audio-2b-fusor-q7-cpu',
   'lfm3-omni-2b-gguf', 'lfm3-omni-2b-fusor-q7-cpu',
@@ -35,9 +36,10 @@ function audioAttribution(modelId, language, displayName) {
   return attribution[modelId] ?? displayName;
 }
 export function verifyAudioAttribution(entry) {
+  if (entry.model === 'pitput') throw new Error('Pitput’s audio terms prohibit redistribution');
   const model = getModel(entry.model);
   const notice = playbackNotices[entry.model];
-  if (entry.playbackNotice !== notice || (notice && entry.full?.url != null)) {
+  if (entry.playbackNotice !== notice || entry.playbackTermsPath !== playbackTermsPaths[entry.model] || (notice && entry.full?.url != null)) {
     throw new Error('Audio playback terms differ from verified model catalog');
   }
   if (entry.modelTerms !== model.license.model || entry.attribution !== audioAttribution(entry.model, entry.language, model.displayName) ||
@@ -136,15 +138,21 @@ attribution['tiny-voca-sinhala'] = 'AI-generated Sinhala benchmark narration usi
 attribution['browser-voice-te-preview-int8']='AI-generated Telugu benchmark narration using Tamal Hansda’s Browser Voice Sreekar preview. Publisher credits Tiny Voca by Muhammed Nazeem (Apache-2.0), Maya 2 Native (Apache-2.0) and Kyutai Mimi (CC BY 4.0). Hansda’s Telugu Maya 2 Native Sreekar 20h synthetic recordings and original release annotations are CC BY-SA 4.0. The dataset credits AI4Bharat Rasa, OpenSLR and Dakshina contributors for source prompts. Preview checkpoint terms are unspecified; this does not grant generated-audio reuse rights.';
 attribution['browser-voice-hi-int6']='AI-generated Hindi benchmark narration using Tamal Hansda’s Browser Voice Ishwari INT6. Publisher credits Tiny Voca by Muhammed Nazeem (Apache-2.0), Maya 2 Native (Apache-2.0) and Kyutai Mimi (CC BY 4.0), and the Hansda Hindi Maya 2 Native Ishwari 20h dataset. The synthetic training recordings and annotations are CC BY 4.0. Prompt sources include Common Voice (CC0) and AI4Bharat Rasa transcripts (CC BY 4.0).';
 attribution['browser-voice-hi-int7'] = 'AI-generated Hindi benchmark narration using Tamal Hansda’s Browser Voice Ishwari INT7. The Apache-2.0 INT7 checkpoint is separate from its training sources. The Hindi Maya 2 Native Ishwari 20h synthetic speech and original release annotations are CC BY 4.0; the dataset card credits Common Voice prompt material (CC0-1.0), Indic TTS Mini Hindi prompt material (CC BY 4.0), Mozilla Common Voice contributors, AI4Bharat and Rasa contributors, and the indic-tts-mini-24k transcript index publisher. Publisher credits include Tiny Voca by Muhammed Nazeem (Apache-2.0), Maya 2 Native (Apache-2.0) and Kyutai Mimi (CC BY 4.0). Source prompts retain original terms; no generated-audio reuse rights are inferred.';
+attribution['aria-it'] = 'AI-generated Italian benchmark narration using Manuel Dona’s Aria browser voice and automatic emotion setting. The publisher credits Qwen3-TTS and ChatterboxVC in its training pipeline.';
+attribution['tiny-voca-vi'] = 'AI-generated Vietnamese benchmark narration using datmt’s TinyVoca-Vi v0.2.2 Quỳnh Anh preset. The publisher credits Tiny Voca and retains the CMUdict-derived pronunciation lexicon notice.';
+attribution['tiny-voca-zh-xiaoliukuailiu'] = 'AI-generated Mandarin benchmark narration using Xiaoliukuailiu’s ZH_F1 voice. The Apache-2.0 checkpoint uses a synthetic Qwen3-TTS training corpus and credits Muhammed Nazeem’s Tiny Voca.';
+attribution['tiny-vanya'] = 'AI-generated benchmark narration using region23’s Tiny Vanya v0.4.14 M1 preset and the Langswap Dialogs dataset. Dialogs OpenRAIL use restrictions apply to this recording.';
 export async function addAudio({result,wav,model,backend,clipOnly=false}){
+ if (model === 'pitput') throw new Error('Pitput’s audio terms prohibit redistribution');
  const playbackNotice = playbackNotices[model];
+ const playbackTermsPath = playbackTermsPaths[model];
  if (playbackNotice && !clipOnly) throw new Error('This recording is restricted to clip-only listening');
  const d=await readResult(resolve(result),{publication:true});verifySource(d,process.cwd(),sourceCache);const c=d.cells.find(c=>c.model===model&&c.backendRequested===backend&&c.status==='measured');if(!c)throw new Error('No measured source cell');
  const b=await readFile(wav),digest=sha256(b),w=wavInfo(b);const t=c.trials.find(t=>t.audio?.sha256===digest&&t.audio.bytes===b.length);if(!t||t.samples!==w.samples||t.sampleRate!==w.sampleRate)throw new Error('Full audio does not match a scored receipt');
  const m=getModel(model),language=fixtureLanguage(d),clip=makeClip(b),key=`${d.id}--${model}--${backend}`,path=`audio/samples/${key}.wav`;if(key.length>230)throw new Error('Audio asset name too long');
  const data=await manifest();if(data.entries.some(a=>a.resultId===d.id&&a.model===model&&a.backend===backend))throw new Error('Audio already registered; do not overwrite');
  await mkdir(dirname(path),{recursive:true});await writeFile(path,clip,{flag:'wx'});
- data.entries.push({resultId:d.id,model,backend,trialIndex:t.index,voice:c.voice,language,attribution:audioAttribution(model,language,m.displayName),modelTerms:m.license.model,...(playbackNotice?{playbackNotice}:{}),sourceUrls:m.support.sources,clip:{path,sha256:sha256(clip),bytes:clip.length,startSample:0,...wavInfo(clip)},full:{url:clipOnly?null:BASE+key+'-full.wav',sha256:digest,bytes:b.length}});
+ data.entries.push({resultId:d.id,model,backend,trialIndex:t.index,voice:c.voice,language,attribution:audioAttribution(model,language,m.displayName),modelTerms:m.license.model,...(playbackNotice?{playbackNotice}:{}),...(playbackTermsPath?{playbackTermsPath}:{}),sourceUrls:m.support.sources,clip:{path,sha256:sha256(clip),bytes:clip.length,startSample:0,...wavInfo(clip)},full:{url:clipOnly?null:BASE+key+'-full.wav',sha256:digest,bytes:b.length}});
  data.entries.sort((a,b)=>(a.model+'/'+a.backend+'/'+a.resultId).localeCompare(b.model+'/'+b.backend+'/'+b.resultId));await writeFile('audio/manifest.json',JSON.stringify(data,null,2)+'\n');return data.entries.find(a=>a.clip.path===path);
 }
 export async function checkAudio(){
