@@ -725,6 +725,10 @@ async function play(id, backend, edition = state.language, { diagnosticId, chart
   if (sample.full?.url) $('#player-full').href = sample.full.url;
   else $('#player-full').removeAttribute('href');
   $('#player-error').textContent = sample.full?.url ? 'Playback failed. Try opening the full WAV.' : 'Playback failed.';
+  const terms = $('#player-terms');
+  terms.hidden = !sample.playbackTermsPath;
+  if (sample.playbackTermsPath) terms.href = `./${sample.playbackTermsPath}`;
+  else terms.removeAttribute('href');
   $('#player-receipt').href = sample.diagnosticOnly ? sample.smokeReceiptUrl : sample.reportUrl;
   $('#player-details').dataset.edition = edition;
   $('#player-details').dataset.detail = model.id;

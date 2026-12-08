@@ -78,6 +78,7 @@ try {
     evidence.className = 'evidence-links';
     if (entry.full?.url) evidence.append(link('Full article WAV', entry.full.url));
     evidence.append(link('Run receipt', entry.reportUrl ?? `${repo}results/${encodeURIComponent(entry.resultId)}/summary.md`));
+    if (entry.playbackTermsPath) evidence.append(link('Recording terms', `../${entry.playbackTermsPath}`));
     evidence.append(link('Link to this clip', recordingUrl(entry, `${location.origin}${location.pathname}`)));
     if (matchesAuditedWav(entry.full.sha256)) evidence.append(link('Waveform audit', waveformReport));
     for (const sourceUrl of entry.sourceUrls ?? []) evidence.append(link(shortName(sourceUrl), sourceUrl));

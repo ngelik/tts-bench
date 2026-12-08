@@ -25,6 +25,8 @@ remains local and has no public URL.
 
 Warm v3 clips come from the sole scored article (trial 1). Chrome RSS is recorded during the preceding excluded warm-up. The warm-up has no published recording.
 
+The two Tiny Vanya M1 clips are published under the [Dialogs OpenRAIL recording terms](licenses/tiny-vanya-openrail.md). Pitput’s publisher prohibits audio redistribution, so the Hebrew result has a timing receipt only.
+
 ## Publishing the listening page
 
 `npm run listen:build` verifies every recording and prepares only the player,
