@@ -64,27 +64,28 @@ function interceptProbeWorker() {
   };
 }
 
-async function loadRuntime(backend, cache, probe) {
-  const phonon = await import(RUNTIME + 'index.js');
+async function loadRuntime(backend, cache, probe, profile) {
+  const { runtime, root, normalizer } = profile;
+  const phonon = await import(runtime + 'index.js');
   const capture = probe && backend === 'webgpu' ? interceptProbeWorker() : null;
   let tts;
   try {
     tts = await phonon.PhononTTS.load({
-      lang: 'en',
+      lang: normalizer,
       model: {
-        weights: { q8: ROOT + 'model.q8.gguf' },
-        tokenizer: ROOT + 'tokenizer.json',
-        config: ROOT + 'config.json',
-        voices: { default: ROOT + 'default-voice.safetensors' },
+        weights: { q8: root + 'model.q8.gguf' },
+        tokenizer: root + 'tokenizer.json',
+        config: root + 'config.json',
+        voices: { default: root + 'default-voice.safetensors' },
         defaultVoice: 'default',
       },
       quant: 'q8',
       device: backend,
       threads: 1,
       cache,
-      workerUrl: new URL(probe && backend === 'webgpu' ? PROBE_WORKER : RUNTIME + 'worker.js', location.origin),
-      wasmUrl: new URL(RUNTIME + 'wasm/phonon_tts_bg.wasm', location.origin),
-      simdWasmUrl: new URL(RUNTIME + 'wasm/phonon_tts_simd_bg.wasm', location.origin),
+      workerUrl: new URL(probe && backend === 'webgpu' ? PROBE_WORKER : runtime + 'worker.js', location.origin),
+      wasmUrl: new URL(runtime + 'wasm/phonon_tts_bg.wasm', location.origin),
+      simdWasmUrl: new URL(runtime + 'wasm/phonon_tts_simd_bg.wasm', location.origin),
     });
   } finally {
     capture?.restore();
@@ -110,18 +111,31 @@ async function verifyDispatch(tts, worker, probeText) {
   return { total, counts };
 }
 
-export async function createPhononAdapter() {
+export function createPhonon40mAdapter(normalizer) {
+  return createPhononAdapter({
+    runtime: '/runtimes/phonon-tts/0.8.4/',
+    root: '/models/phonon-40m-' + normalizer + '/',
+    normalizer,
+    fixtureLanguage: normalizer === 'no' ? 'nb' : normalizer,
+  });
+}
+
+export async function createPhononAdapter(profile = { runtime: RUNTIME, root: ROOT, normalizer: 'en' }) {
   let tts = null;
   let worker = null;
   let initialized = false;
   let info = null;
 
   return {
-    async initialize({ backend, cache = true, probe = false, probeText = 'A short browser speech check.' }) {
-      if (!['cpu', 'webgpu'].includes(backend)) {
+    async initialize({ backend, language, cache = true, probe = false, probeText = 'A short browser speech check.' }) {
+      if (profile.fixtureLanguage && language !== profile.fixtureLanguage) {
+        throw new Error('Phonon checkpoint expects fixture language ' + profile.fixtureLanguage);
+      }
+      const supportedBackends = profile.fixtureLanguage ? ['cpu'] : ['cpu', 'webgpu'];
+      if (!supportedBackends.includes(backend)) {
         return {
           status: 'unsupported',
-          reason: 'Phonon supports explicit CPU/WASM and WebGPU backends.',
+          reason: 'Registered Phonon backends: ' + supportedBackends.join(', ') + '.',
           backendEffective: 'none',
           voice: 'default',
           precision: 'q8 GGUF',
@@ -145,10 +159,14 @@ export async function createPhononAdapter() {
         }
         adapterInfo = gpuAdapter.info;
       }
-      const loaded = await loadRuntime(backend, cache, probe);
+      const loaded = await loadRuntime(backend, cache, probe, profile);
       tts = loaded.tts;
       worker = loaded.probeWorker;
       initialized = true;
+      if (profile.fixtureLanguage && (tts.languages?.length !== 1 || tts.languages[0] !== profile.normalizer || tts.threads !== 1)) {
+        await this.dispose();
+        throw new Error('Loaded Phonon checkpoint language or runtime thread count differs from the registered profile.');
+      }
       if (tts.device !== backend) {
         await this.dispose();
         throw new Error('Phonon silently selected ' + tts.device + ' after ' + backend + ' was requested.');
@@ -182,7 +200,10 @@ export async function createPhononAdapter() {
         backendEffective: tts.device,
         voice: 'default',
         precision: 'q8 GGUF',
-        settings: { quant: 'q8', threads: 1, seed: String(SEED), cache },
+        settings: {
+          quant: 'q8', threads: 1, seed: String(SEED), cache,
+          ...(profile.fixtureLanguage && { language, checkpointLanguage: tts.languages[0], normalizer: profile.normalizer }),
+        },
         capability,
         gpu: adapterInfo?.description || adapterInfo?.vendor || null,
         sampleRate: tts.sampleRate,

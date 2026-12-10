@@ -6,6 +6,7 @@ their own licenses. A benchmark result is not a commercial-use clearance.
 
 | Component | Recorded license / publication boundary |
 |---|---|
+| Phonon 40M language checkpoints, tokenizers and bundled default voices | Gradium CC BY-NC 4.0, gated per checkpoint. Local noncommercial benchmark evaluation. The browser runtime is MIT OR Apache-2.0 and includes third-party notices. [Publisher release](https://huggingface.co/blog/phonon-15-languages) |
 | Phonon 31M weights, tokenizer, default voice | Apache-2.0 at the pinned revision |
 | Official `phonon-tts` runtime | MIT OR Apache-2.0; compiled dependencies retain notices |
 | Paradee weights | Apache-2.0 |
