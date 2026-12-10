@@ -49,7 +49,7 @@ import { createPocketAdapter } from './adapters/pocket.mjs';
 import { createMachBoomAdapter } from './adapters/mach-boom.mjs';
 import { createLiquidCpuAdapter } from './adapters/liquid-cpu.mjs';
 import { createLiquidGgufAdapter } from './adapters/liquid-gguf.mjs';
-import { createPhononAdapter } from './adapters/phonon.mjs';
+import { createPhononAdapter, createPhonon40mAdapter } from './adapters/phonon.mjs';
 import { createParadeeAdapter } from './adapters/paradee.mjs';
 import { createLeokaniAdapter } from './adapters/leokani.mjs';
 import { createPivoAdapter } from './adapters/pivo.mjs';
@@ -155,6 +155,9 @@ const FACTORIES = {
   'lfm3-audio-2b-gguf': () => createLiquidGgufAdapter('audio'),
   'lfm3-omni-2b-gguf': () => createLiquidGgufAdapter('omni'),
   phonon: createPhononAdapter,
+  ...Object.fromEntries(['ar', 'nl', 'fi', 'hi', 'it', 'ja', 'ko', 'no', 'pl', 'sv'].map(language => [
+    'phonon-40m-' + language, () => createPhonon40mAdapter(language),
+  ])),
   paradee: createParadeeAdapter,
   'paradee-8m-v13-int8': () => createParadeeAdapter('v1.3'),
   'leokani-7m': () => createLeokaniAdapter('leokani-7m'),

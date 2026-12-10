@@ -52,6 +52,44 @@ Pinned benchmark checkpoint plus separately pinned compatible voice catalog. 102
 
 [Primary source 1](https://huggingface.co/gradium/phonon-31m-en/raw/92741c5b07d085ff840e26fea8ce43110b87852f/README.md), [Primary source 2](https://huggingface.co/gradium/phonon-voices/resolve/0ee17205f254b5abc43b266c8a0f215565c352f7/voices.jsonl).
 
+<a id="phonon-40m-ar"></a>
+<a id="phonon-40m-nl"></a>
+<a id="phonon-40m-fi"></a>
+<a id="phonon-40m-hi"></a>
+<a id="phonon-40m-it"></a>
+<a id="phonon-40m-ja"></a>
+<a id="phonon-40m-ko"></a>
+<a id="phonon-40m-no"></a>
+<a id="phonon-40m-pl"></a>
+<a id="phonon-40m-sv"></a>
+
+## Phonon 40M language checkpoints
+
+Gradium publishes a separate model for each language. Each profile uses one bundled default voice, the publisher’s q8 GGUF, and the matching text normalizer in `phonon-tts` 0.8.4. The CPU profile requests one WASM worker thread and checks the loaded model’s language. Norwegian uses the Bokmål article (`nb`) with Gradium’s Norwegian checkpoint and normalizer (`no`). The separately downloadable voice catalog is outside the bundled count. [Gradium collection](https://huggingface.co/collections/gradium/phonon)
+
+| Checkpoint suffix | Article language |
+| --- | --- |
+| ar | Arabic |
+| nl | Dutch |
+| fi | Finnish |
+| hi | Hindi (Devanagari) |
+| it | Italian |
+| ja | Japanese |
+| ko | Korean |
+| no | Norwegian Bokmål |
+| pl | Polish |
+| sv | Swedish |
+
+After obtaining access to a checkpoint, download its four pinned files into a local import tree. For Swedish, run the following from the repository root with a Hugging Face CLI login and the dependencies installed.
+
+```sh
+model=phonon-40m-sv
+rev=$(jq -r --arg model "$model" '.models[$model].modelRevision' assets.lock.json)
+hf download "gradium/$model" --revision "$rev" --local-dir ".cache/phonon-import/models/$model" config.json tokenizer.json model.q8.gguf default-voice.safetensors
+npm run assets -- import --model "$model" --source .cache/phonon-import --accept-license
+npm run assets -- verify --model "$model" --accept-license
+```
+
 <a id="leokani-7m"></a>
 
 ## Leokani 7M INT8

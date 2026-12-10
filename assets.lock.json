@@ -23274,6 +23274,2096 @@
           "kind": "license"
         }
       ]
+    },
+    "phonon-40m-ar": {
+      "displayName": "Phonon 40M Arabic q8",
+      "modelRevision": "ca178996b704fe683460e475b7bdc4e409381382",
+      "license": {
+        "model": "CC BY-NC 4.0",
+        "runtime": "MIT OR Apache-2.0",
+        "requiresAcceptance": true
+      },
+      "backends": [
+        "cpu"
+      ],
+      "assets": [
+        {
+          "id": "phonon-40m-ar-weights-q8",
+          "target": "models/phonon-40m-ar/model.q8.gguf",
+          "url": "https://huggingface.co/gradium/phonon-40m-ar/resolve/ca178996b704fe683460e475b7bdc4e409381382/model.q8.gguf",
+          "bytes": 74553568,
+          "sha256": "116cf5247d91a9183950552a6f82ecfcbbec6ee1d2b10c4afce3bc9cfaa91385",
+          "kind": "model-weights"
+        },
+        {
+          "id": "phonon-40m-ar-tokenizer",
+          "target": "models/phonon-40m-ar/tokenizer.json",
+          "url": "https://huggingface.co/gradium/phonon-40m-ar/resolve/ca178996b704fe683460e475b7bdc4e409381382/tokenizer.json",
+          "bytes": 285221,
+          "sha256": "971bee545fecee3bdd96d542117c1bccab7bb2951684763d40b5beb450732845",
+          "kind": "model-support"
+        },
+        {
+          "id": "phonon-40m-ar-voice-default",
+          "target": "models/phonon-40m-ar/default-voice.safetensors",
+          "url": "https://huggingface.co/gradium/phonon-40m-ar/resolve/ca178996b704fe683460e475b7bdc4e409381382/default-voice.safetensors",
+          "bytes": 256136,
+          "sha256": "5e7ab363c3cc115106192eaa89e54e4f4be3a9d2e3f74036d8e7edf8cf50e452",
+          "kind": "voice"
+        },
+        {
+          "id": "phonon-40m-ar-config",
+          "target": "models/phonon-40m-ar/config.json",
+          "url": "https://huggingface.co/gradium/phonon-40m-ar/resolve/ca178996b704fe683460e475b7bdc4e409381382/config.json",
+          "bytes": 4241,
+          "sha256": "45fde111d1b399b00ff73436b11b00cf0f7a9ee72d3ed5964ee5968eb16ec22c",
+          "kind": "model-support"
+        }
+      ],
+      "runtime": {
+        "package": "phonon-tts-40m",
+        "version": "0.8.4",
+        "files": [
+          {
+            "path": "LICENSE-APACHE",
+            "target": "runtimes/phonon-tts/0.8.4/LICENSE-APACHE",
+            "bytes": 11357,
+            "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+          },
+          {
+            "path": "LICENSE-MIT",
+            "target": "runtimes/phonon-tts/0.8.4/LICENSE-MIT",
+            "bytes": 1023,
+            "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+          },
+          {
+            "path": "THIRD_PARTY_LICENSES.md",
+            "target": "runtimes/phonon-tts/0.8.4/THIRD_PARTY_LICENSES.md",
+            "bytes": 223724,
+            "sha256": "9432b6491132af55ab25acfc0b2597f3358932c12dfeeb70604f483de656388b"
+          },
+          {
+            "path": "client.js",
+            "target": "runtimes/phonon-tts/0.8.4/client.js",
+            "bytes": 4946,
+            "sha256": "11effb4d55c3640acb9ee05d9462f36c468a0f834fdce104aa68056448af1460"
+          },
+          {
+            "path": "device.js",
+            "target": "runtimes/phonon-tts/0.8.4/device.js",
+            "bytes": 3251,
+            "sha256": "db390629ec99f1ac53c4fa03a69f687adb11e0c4c53373184387f331e3b4ec38"
+          },
+          {
+            "path": "fetch.js",
+            "target": "runtimes/phonon-tts/0.8.4/fetch.js",
+            "bytes": 4622,
+            "sha256": "fe28ae73b476a1b014098843335141efad3a943c98939a72d2d907ee4596582c"
+          },
+          {
+            "path": "gpu/codec.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/codec.js",
+            "bytes": 8873,
+            "sha256": "9d8a060cf9dc4d7830d064bbfad063a2d30f73cd00023a909b16a1eb492cef6f"
+          },
+          {
+            "path": "gpu/dispatch.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/dispatch.js",
+            "bytes": 4609,
+            "sha256": "40eb25be815281defcd79e57e25379d382f8cf7df971578dd9dae6f86605a2c4"
+          },
+          {
+            "path": "gpu/engine.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/engine.js",
+            "bytes": 18455,
+            "sha256": "1560b9112ff420168dd86e4019b08aab38e6583d4cd26c15f32ceb085d65419c"
+          },
+          {
+            "path": "gpu/gguf.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/gguf.js",
+            "bytes": 4048,
+            "sha256": "bd3f277d0357c0b7ba1e16edae38a5d6fba43980293ef1ae0e2986160046f126"
+          },
+          {
+            "path": "gpu/kernels.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/kernels.js",
+            "bytes": 48371,
+            "sha256": "cd2b5c534fb84021ac4e7567782ee64619de3feb1c0a40b815b7fb01740d0e49"
+          },
+          {
+            "path": "gpu/lm.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/lm.js",
+            "bytes": 8782,
+            "sha256": "7fddcd2b848c963161c8e62c0dd88f912d3377b1c1190947f19811c0b9570145"
+          },
+          {
+            "path": "gpu/support.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/support.js",
+            "bytes": 5751,
+            "sha256": "411844132da76bfb9b3418b1b8513b2bca484e1a803dcb4ca47a1fc6483f2840"
+          },
+          {
+            "path": "gpu/weights.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/weights.js",
+            "bytes": 11577,
+            "sha256": "4d43f102d7650ec5bcffcd0887b714c5461b7f8c547b2e9e77d3e4461fdbf7a6"
+          },
+          {
+            "path": "hub.js",
+            "target": "runtimes/phonon-tts/0.8.4/hub.js",
+            "bytes": 5694,
+            "sha256": "eb500b1096901747d3fd57d2ebd687b4ea22a1432eeb73c4db655964ec8fcdfe"
+          },
+          {
+            "path": "index.js",
+            "target": "runtimes/phonon-tts/0.8.4/index.js",
+            "bytes": 13857,
+            "sha256": "c10070adeff5883037aab6b21baf2cfb274af89c2d74bf0fa182523af8995bee"
+          },
+          {
+            "path": "simd.js",
+            "target": "runtimes/phonon-tts/0.8.4/simd.js",
+            "bytes": 894,
+            "sha256": "002ae86d173038fe83449b623510c2e697f3837e3a9f39c2c7445525efd9fb3b"
+          },
+          {
+            "path": "stt.js",
+            "target": "runtimes/phonon-tts/0.8.4/stt.js",
+            "bytes": 6617,
+            "sha256": "89ecdeb52411b3b630aa70b0952adde77c347692a6ca81868378d266d6b57571"
+          },
+          {
+            "path": "threads.js",
+            "target": "runtimes/phonon-tts/0.8.4/threads.js",
+            "bytes": 1664,
+            "sha256": "19782737d03b71e028b7924d80cd5d14820f23e28ca352e65975c1a0dfccea0f"
+          },
+          {
+            "path": "wasm/phonon_tts.js",
+            "target": "runtimes/phonon-tts/0.8.4/wasm/phonon_tts.js",
+            "bytes": 38107,
+            "sha256": "2fdfd3986937b3ec5bfc5895590b7a9b7da27c74bfaaa3da6bf2327a67051e9e"
+          },
+          {
+            "path": "wasm/phonon_tts_bg.wasm",
+            "target": "runtimes/phonon-tts/0.8.4/wasm/phonon_tts_bg.wasm",
+            "bytes": 5197685,
+            "sha256": "694c149b29e19bd4e2e7815a31a1a980de504a78962a3a04411e77c9899a9345"
+          },
+          {
+            "path": "wasm/phonon_tts_simd_bg.wasm",
+            "target": "runtimes/phonon-tts/0.8.4/wasm/phonon_tts_simd_bg.wasm",
+            "bytes": 5178431,
+            "sha256": "ecea2213974e3be5e69561c453bc7ee7199d8d1692f252bfab58d62d45c9142e"
+          },
+          {
+            "path": "wav.js",
+            "target": "runtimes/phonon-tts/0.8.4/wav.js",
+            "bytes": 1519,
+            "sha256": "ffe180a940387cf3e5259e68b0a052934b9860034d2f9c82527c986e132d9ce1"
+          },
+          {
+            "path": "worker.js",
+            "target": "runtimes/phonon-tts/0.8.4/worker.js",
+            "bytes": 20781,
+            "sha256": "cb075b75c5242a455f46390a77ac82c4429278ba1f2f1b5c6501f42f371d7a05"
+          }
+        ]
+      },
+      "support": {
+        "voiceCount": 1,
+        "bundledVoiceCount": 1,
+        "languageCount": 1,
+        "languages": [
+          "ar"
+        ],
+        "scope": "Built-in voice and spoken language of the pinned monolingual checkpoint.",
+        "sources": [
+          "https://huggingface.co/gradium/phonon-40m-ar/blob/ca178996b704fe683460e475b7bdc4e409381382/README.md"
+        ],
+        "notes": "The default voice is bundled. The separate Gradium voice catalog is outside this count."
+      }
+    },
+    "phonon-40m-nl": {
+      "displayName": "Phonon 40M Dutch q8",
+      "modelRevision": "327dae12de9b8e6669f9a78ef0df08f13dc55b1d",
+      "license": {
+        "model": "CC BY-NC 4.0",
+        "runtime": "MIT OR Apache-2.0",
+        "requiresAcceptance": true
+      },
+      "backends": [
+        "cpu"
+      ],
+      "assets": [
+        {
+          "id": "phonon-40m-nl-weights-q8",
+          "target": "models/phonon-40m-nl/model.q8.gguf",
+          "url": "https://huggingface.co/gradium/phonon-40m-nl/resolve/327dae12de9b8e6669f9a78ef0df08f13dc55b1d/model.q8.gguf",
+          "bytes": 74553568,
+          "sha256": "3174501e34eaf3445b1faa953c65b93deb5b9d00c9939ac01c59c87efca21d3a",
+          "kind": "model-weights"
+        },
+        {
+          "id": "phonon-40m-nl-tokenizer",
+          "target": "models/phonon-40m-nl/tokenizer.json",
+          "url": "https://huggingface.co/gradium/phonon-40m-nl/resolve/327dae12de9b8e6669f9a78ef0df08f13dc55b1d/tokenizer.json",
+          "bytes": 277918,
+          "sha256": "8a2c0be76c0f651bdb25f82ecd2c1c6f3fdc5d529fcd724dab1c87967f628ea6",
+          "kind": "model-support"
+        },
+        {
+          "id": "phonon-40m-nl-voice-default",
+          "target": "models/phonon-40m-nl/default-voice.safetensors",
+          "url": "https://huggingface.co/gradium/phonon-40m-nl/resolve/327dae12de9b8e6669f9a78ef0df08f13dc55b1d/default-voice.safetensors",
+          "bytes": 256136,
+          "sha256": "5ee0a158f794a2046a64d40e32ba8cbc43f28f18a8407583f4905d2564599c30",
+          "kind": "voice"
+        },
+        {
+          "id": "phonon-40m-nl-config",
+          "target": "models/phonon-40m-nl/config.json",
+          "url": "https://huggingface.co/gradium/phonon-40m-nl/resolve/327dae12de9b8e6669f9a78ef0df08f13dc55b1d/config.json",
+          "bytes": 4241,
+          "sha256": "0383c82aa3a78fdef52139dae55ea63150da3f09fc52f0fa52cb3b66de740026",
+          "kind": "model-support"
+        }
+      ],
+      "runtime": {
+        "package": "phonon-tts-40m",
+        "version": "0.8.4",
+        "files": [
+          {
+            "path": "LICENSE-APACHE",
+            "target": "runtimes/phonon-tts/0.8.4/LICENSE-APACHE",
+            "bytes": 11357,
+            "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+          },
+          {
+            "path": "LICENSE-MIT",
+            "target": "runtimes/phonon-tts/0.8.4/LICENSE-MIT",
+            "bytes": 1023,
+            "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+          },
+          {
+            "path": "THIRD_PARTY_LICENSES.md",
+            "target": "runtimes/phonon-tts/0.8.4/THIRD_PARTY_LICENSES.md",
+            "bytes": 223724,
+            "sha256": "9432b6491132af55ab25acfc0b2597f3358932c12dfeeb70604f483de656388b"
+          },
+          {
+            "path": "client.js",
+            "target": "runtimes/phonon-tts/0.8.4/client.js",
+            "bytes": 4946,
+            "sha256": "11effb4d55c3640acb9ee05d9462f36c468a0f834fdce104aa68056448af1460"
+          },
+          {
+            "path": "device.js",
+            "target": "runtimes/phonon-tts/0.8.4/device.js",
+            "bytes": 3251,
+            "sha256": "db390629ec99f1ac53c4fa03a69f687adb11e0c4c53373184387f331e3b4ec38"
+          },
+          {
+            "path": "fetch.js",
+            "target": "runtimes/phonon-tts/0.8.4/fetch.js",
+            "bytes": 4622,
+            "sha256": "fe28ae73b476a1b014098843335141efad3a943c98939a72d2d907ee4596582c"
+          },
+          {
+            "path": "gpu/codec.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/codec.js",
+            "bytes": 8873,
+            "sha256": "9d8a060cf9dc4d7830d064bbfad063a2d30f73cd00023a909b16a1eb492cef6f"
+          },
+          {
+            "path": "gpu/dispatch.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/dispatch.js",
+            "bytes": 4609,
+            "sha256": "40eb25be815281defcd79e57e25379d382f8cf7df971578dd9dae6f86605a2c4"
+          },
+          {
+            "path": "gpu/engine.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/engine.js",
+            "bytes": 18455,
+            "sha256": "1560b9112ff420168dd86e4019b08aab38e6583d4cd26c15f32ceb085d65419c"
+          },
+          {
+            "path": "gpu/gguf.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/gguf.js",
+            "bytes": 4048,
+            "sha256": "bd3f277d0357c0b7ba1e16edae38a5d6fba43980293ef1ae0e2986160046f126"
+          },
+          {
+            "path": "gpu/kernels.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/kernels.js",
+            "bytes": 48371,
+            "sha256": "cd2b5c534fb84021ac4e7567782ee64619de3feb1c0a40b815b7fb01740d0e49"
+          },
+          {
+            "path": "gpu/lm.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/lm.js",
+            "bytes": 8782,
+            "sha256": "7fddcd2b848c963161c8e62c0dd88f912d3377b1c1190947f19811c0b9570145"
+          },
+          {
+            "path": "gpu/support.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/support.js",
+            "bytes": 5751,
+            "sha256": "411844132da76bfb9b3418b1b8513b2bca484e1a803dcb4ca47a1fc6483f2840"
+          },
+          {
+            "path": "gpu/weights.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/weights.js",
+            "bytes": 11577,
+            "sha256": "4d43f102d7650ec5bcffcd0887b714c5461b7f8c547b2e9e77d3e4461fdbf7a6"
+          },
+          {
+            "path": "hub.js",
+            "target": "runtimes/phonon-tts/0.8.4/hub.js",
+            "bytes": 5694,
+            "sha256": "eb500b1096901747d3fd57d2ebd687b4ea22a1432eeb73c4db655964ec8fcdfe"
+          },
+          {
+            "path": "index.js",
+            "target": "runtimes/phonon-tts/0.8.4/index.js",
+            "bytes": 13857,
+            "sha256": "c10070adeff5883037aab6b21baf2cfb274af89c2d74bf0fa182523af8995bee"
+          },
+          {
+            "path": "simd.js",
+            "target": "runtimes/phonon-tts/0.8.4/simd.js",
+            "bytes": 894,
+            "sha256": "002ae86d173038fe83449b623510c2e697f3837e3a9f39c2c7445525efd9fb3b"
+          },
+          {
+            "path": "stt.js",
+            "target": "runtimes/phonon-tts/0.8.4/stt.js",
+            "bytes": 6617,
+            "sha256": "89ecdeb52411b3b630aa70b0952adde77c347692a6ca81868378d266d6b57571"
+          },
+          {
+            "path": "threads.js",
+            "target": "runtimes/phonon-tts/0.8.4/threads.js",
+            "bytes": 1664,
+            "sha256": "19782737d03b71e028b7924d80cd5d14820f23e28ca352e65975c1a0dfccea0f"
+          },
+          {
+            "path": "wasm/phonon_tts.js",
+            "target": "runtimes/phonon-tts/0.8.4/wasm/phonon_tts.js",
+            "bytes": 38107,
+            "sha256": "2fdfd3986937b3ec5bfc5895590b7a9b7da27c74bfaaa3da6bf2327a67051e9e"
+          },
+          {
+            "path": "wasm/phonon_tts_bg.wasm",
+            "target": "runtimes/phonon-tts/0.8.4/wasm/phonon_tts_bg.wasm",
+            "bytes": 5197685,
+            "sha256": "694c149b29e19bd4e2e7815a31a1a980de504a78962a3a04411e77c9899a9345"
+          },
+          {
+            "path": "wasm/phonon_tts_simd_bg.wasm",
+            "target": "runtimes/phonon-tts/0.8.4/wasm/phonon_tts_simd_bg.wasm",
+            "bytes": 5178431,
+            "sha256": "ecea2213974e3be5e69561c453bc7ee7199d8d1692f252bfab58d62d45c9142e"
+          },
+          {
+            "path": "wav.js",
+            "target": "runtimes/phonon-tts/0.8.4/wav.js",
+            "bytes": 1519,
+            "sha256": "ffe180a940387cf3e5259e68b0a052934b9860034d2f9c82527c986e132d9ce1"
+          },
+          {
+            "path": "worker.js",
+            "target": "runtimes/phonon-tts/0.8.4/worker.js",
+            "bytes": 20781,
+            "sha256": "cb075b75c5242a455f46390a77ac82c4429278ba1f2f1b5c6501f42f371d7a05"
+          }
+        ]
+      },
+      "support": {
+        "voiceCount": 1,
+        "bundledVoiceCount": 1,
+        "languageCount": 1,
+        "languages": [
+          "nl"
+        ],
+        "scope": "Built-in voice and spoken language of the pinned monolingual checkpoint.",
+        "sources": [
+          "https://huggingface.co/gradium/phonon-40m-nl/blob/327dae12de9b8e6669f9a78ef0df08f13dc55b1d/README.md"
+        ],
+        "notes": "The default voice is bundled. The separate Gradium voice catalog is outside this count."
+      }
+    },
+    "phonon-40m-fi": {
+      "displayName": "Phonon 40M Finnish q8",
+      "modelRevision": "a824fb0974ccd069372022d154ce69c21835717c",
+      "license": {
+        "model": "CC BY-NC 4.0",
+        "runtime": "MIT OR Apache-2.0",
+        "requiresAcceptance": true
+      },
+      "backends": [
+        "cpu"
+      ],
+      "assets": [
+        {
+          "id": "phonon-40m-fi-weights-q8",
+          "target": "models/phonon-40m-fi/model.q8.gguf",
+          "url": "https://huggingface.co/gradium/phonon-40m-fi/resolve/a824fb0974ccd069372022d154ce69c21835717c/model.q8.gguf",
+          "bytes": 74553568,
+          "sha256": "e1741457d1f6173e252e1791c7bab97031d72801e4805cf499faea1c1a7f898a",
+          "kind": "model-weights"
+        },
+        {
+          "id": "phonon-40m-fi-tokenizer",
+          "target": "models/phonon-40m-fi/tokenizer.json",
+          "url": "https://huggingface.co/gradium/phonon-40m-fi/resolve/a824fb0974ccd069372022d154ce69c21835717c/tokenizer.json",
+          "bytes": 278854,
+          "sha256": "b9febedf1f18a9235022c91c088feceff98aaae37b886f86055ddbe0cfbaeed3",
+          "kind": "model-support"
+        },
+        {
+          "id": "phonon-40m-fi-voice-default",
+          "target": "models/phonon-40m-fi/default-voice.safetensors",
+          "url": "https://huggingface.co/gradium/phonon-40m-fi/resolve/a824fb0974ccd069372022d154ce69c21835717c/default-voice.safetensors",
+          "bytes": 256136,
+          "sha256": "614ce7d89f700ac80e0f218f99d02ddaf4adc88781e5783f5ee038b61d169e6c",
+          "kind": "voice"
+        },
+        {
+          "id": "phonon-40m-fi-config",
+          "target": "models/phonon-40m-fi/config.json",
+          "url": "https://huggingface.co/gradium/phonon-40m-fi/resolve/a824fb0974ccd069372022d154ce69c21835717c/config.json",
+          "bytes": 4241,
+          "sha256": "d9d3aa9b565f624a2afcae8d5f93a282675c88cca6f1af7abfdb82b0d5f7f4d1",
+          "kind": "model-support"
+        }
+      ],
+      "runtime": {
+        "package": "phonon-tts-40m",
+        "version": "0.8.4",
+        "files": [
+          {
+            "path": "LICENSE-APACHE",
+            "target": "runtimes/phonon-tts/0.8.4/LICENSE-APACHE",
+            "bytes": 11357,
+            "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+          },
+          {
+            "path": "LICENSE-MIT",
+            "target": "runtimes/phonon-tts/0.8.4/LICENSE-MIT",
+            "bytes": 1023,
+            "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+          },
+          {
+            "path": "THIRD_PARTY_LICENSES.md",
+            "target": "runtimes/phonon-tts/0.8.4/THIRD_PARTY_LICENSES.md",
+            "bytes": 223724,
+            "sha256": "9432b6491132af55ab25acfc0b2597f3358932c12dfeeb70604f483de656388b"
+          },
+          {
+            "path": "client.js",
+            "target": "runtimes/phonon-tts/0.8.4/client.js",
+            "bytes": 4946,
+            "sha256": "11effb4d55c3640acb9ee05d9462f36c468a0f834fdce104aa68056448af1460"
+          },
+          {
+            "path": "device.js",
+            "target": "runtimes/phonon-tts/0.8.4/device.js",
+            "bytes": 3251,
+            "sha256": "db390629ec99f1ac53c4fa03a69f687adb11e0c4c53373184387f331e3b4ec38"
+          },
+          {
+            "path": "fetch.js",
+            "target": "runtimes/phonon-tts/0.8.4/fetch.js",
+            "bytes": 4622,
+            "sha256": "fe28ae73b476a1b014098843335141efad3a943c98939a72d2d907ee4596582c"
+          },
+          {
+            "path": "gpu/codec.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/codec.js",
+            "bytes": 8873,
+            "sha256": "9d8a060cf9dc4d7830d064bbfad063a2d30f73cd00023a909b16a1eb492cef6f"
+          },
+          {
+            "path": "gpu/dispatch.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/dispatch.js",
+            "bytes": 4609,
+            "sha256": "40eb25be815281defcd79e57e25379d382f8cf7df971578dd9dae6f86605a2c4"
+          },
+          {
+            "path": "gpu/engine.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/engine.js",
+            "bytes": 18455,
+            "sha256": "1560b9112ff420168dd86e4019b08aab38e6583d4cd26c15f32ceb085d65419c"
+          },
+          {
+            "path": "gpu/gguf.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/gguf.js",
+            "bytes": 4048,
+            "sha256": "bd3f277d0357c0b7ba1e16edae38a5d6fba43980293ef1ae0e2986160046f126"
+          },
+          {
+            "path": "gpu/kernels.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/kernels.js",
+            "bytes": 48371,
+            "sha256": "cd2b5c534fb84021ac4e7567782ee64619de3feb1c0a40b815b7fb01740d0e49"
+          },
+          {
+            "path": "gpu/lm.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/lm.js",
+            "bytes": 8782,
+            "sha256": "7fddcd2b848c963161c8e62c0dd88f912d3377b1c1190947f19811c0b9570145"
+          },
+          {
+            "path": "gpu/support.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/support.js",
+            "bytes": 5751,
+            "sha256": "411844132da76bfb9b3418b1b8513b2bca484e1a803dcb4ca47a1fc6483f2840"
+          },
+          {
+            "path": "gpu/weights.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/weights.js",
+            "bytes": 11577,
+            "sha256": "4d43f102d7650ec5bcffcd0887b714c5461b7f8c547b2e9e77d3e4461fdbf7a6"
+          },
+          {
+            "path": "hub.js",
+            "target": "runtimes/phonon-tts/0.8.4/hub.js",
+            "bytes": 5694,
+            "sha256": "eb500b1096901747d3fd57d2ebd687b4ea22a1432eeb73c4db655964ec8fcdfe"
+          },
+          {
+            "path": "index.js",
+            "target": "runtimes/phonon-tts/0.8.4/index.js",
+            "bytes": 13857,
+            "sha256": "c10070adeff5883037aab6b21baf2cfb274af89c2d74bf0fa182523af8995bee"
+          },
+          {
+            "path": "simd.js",
+            "target": "runtimes/phonon-tts/0.8.4/simd.js",
+            "bytes": 894,
+            "sha256": "002ae86d173038fe83449b623510c2e697f3837e3a9f39c2c7445525efd9fb3b"
+          },
+          {
+            "path": "stt.js",
+            "target": "runtimes/phonon-tts/0.8.4/stt.js",
+            "bytes": 6617,
+            "sha256": "89ecdeb52411b3b630aa70b0952adde77c347692a6ca81868378d266d6b57571"
+          },
+          {
+            "path": "threads.js",
+            "target": "runtimes/phonon-tts/0.8.4/threads.js",
+            "bytes": 1664,
+            "sha256": "19782737d03b71e028b7924d80cd5d14820f23e28ca352e65975c1a0dfccea0f"
+          },
+          {
+            "path": "wasm/phonon_tts.js",
+            "target": "runtimes/phonon-tts/0.8.4/wasm/phonon_tts.js",
+            "bytes": 38107,
+            "sha256": "2fdfd3986937b3ec5bfc5895590b7a9b7da27c74bfaaa3da6bf2327a67051e9e"
+          },
+          {
+            "path": "wasm/phonon_tts_bg.wasm",
+            "target": "runtimes/phonon-tts/0.8.4/wasm/phonon_tts_bg.wasm",
+            "bytes": 5197685,
+            "sha256": "694c149b29e19bd4e2e7815a31a1a980de504a78962a3a04411e77c9899a9345"
+          },
+          {
+            "path": "wasm/phonon_tts_simd_bg.wasm",
+            "target": "runtimes/phonon-tts/0.8.4/wasm/phonon_tts_simd_bg.wasm",
+            "bytes": 5178431,
+            "sha256": "ecea2213974e3be5e69561c453bc7ee7199d8d1692f252bfab58d62d45c9142e"
+          },
+          {
+            "path": "wav.js",
+            "target": "runtimes/phonon-tts/0.8.4/wav.js",
+            "bytes": 1519,
+            "sha256": "ffe180a940387cf3e5259e68b0a052934b9860034d2f9c82527c986e132d9ce1"
+          },
+          {
+            "path": "worker.js",
+            "target": "runtimes/phonon-tts/0.8.4/worker.js",
+            "bytes": 20781,
+            "sha256": "cb075b75c5242a455f46390a77ac82c4429278ba1f2f1b5c6501f42f371d7a05"
+          }
+        ]
+      },
+      "support": {
+        "voiceCount": 1,
+        "bundledVoiceCount": 1,
+        "languageCount": 1,
+        "languages": [
+          "fi"
+        ],
+        "scope": "Built-in voice and spoken language of the pinned monolingual checkpoint.",
+        "sources": [
+          "https://huggingface.co/gradium/phonon-40m-fi/blob/a824fb0974ccd069372022d154ce69c21835717c/README.md"
+        ],
+        "notes": "The default voice is bundled. The separate Gradium voice catalog is outside this count."
+      }
+    },
+    "phonon-40m-hi": {
+      "displayName": "Phonon 40M Hindi q8",
+      "modelRevision": "bca09534eb973fcacf087f67cab8e8400eba7451",
+      "license": {
+        "model": "CC BY-NC 4.0",
+        "runtime": "MIT OR Apache-2.0",
+        "requiresAcceptance": true
+      },
+      "backends": [
+        "cpu"
+      ],
+      "assets": [
+        {
+          "id": "phonon-40m-hi-weights-q8",
+          "target": "models/phonon-40m-hi/model.q8.gguf",
+          "url": "https://huggingface.co/gradium/phonon-40m-hi/resolve/bca09534eb973fcacf087f67cab8e8400eba7451/model.q8.gguf",
+          "bytes": 74553568,
+          "sha256": "8c4f4ebd57b30003033bfb8734de8fbdb293594440148d8e5136a20e8ffb2baa",
+          "kind": "model-weights"
+        },
+        {
+          "id": "phonon-40m-hi-tokenizer",
+          "target": "models/phonon-40m-hi/tokenizer.json",
+          "url": "https://huggingface.co/gradium/phonon-40m-hi/resolve/bca09534eb973fcacf087f67cab8e8400eba7451/tokenizer.json",
+          "bytes": 295103,
+          "sha256": "170b9dc2fcf92087bf56ee11d7a0e44bb33e7df6cce9ba3b0c37befe086dff40",
+          "kind": "model-support"
+        },
+        {
+          "id": "phonon-40m-hi-voice-default",
+          "target": "models/phonon-40m-hi/default-voice.safetensors",
+          "url": "https://huggingface.co/gradium/phonon-40m-hi/resolve/bca09534eb973fcacf087f67cab8e8400eba7451/default-voice.safetensors",
+          "bytes": 256136,
+          "sha256": "af8452079ab3e69f60509e8d7467129c7a883abff54fdea822f1811880e07b80",
+          "kind": "voice"
+        },
+        {
+          "id": "phonon-40m-hi-config",
+          "target": "models/phonon-40m-hi/config.json",
+          "url": "https://huggingface.co/gradium/phonon-40m-hi/resolve/bca09534eb973fcacf087f67cab8e8400eba7451/config.json",
+          "bytes": 4241,
+          "sha256": "af04904d98dc68b36d1239f941f4fddad25b6cacd36c67d8eb5cfcc0304940f0",
+          "kind": "model-support"
+        }
+      ],
+      "runtime": {
+        "package": "phonon-tts-40m",
+        "version": "0.8.4",
+        "files": [
+          {
+            "path": "LICENSE-APACHE",
+            "target": "runtimes/phonon-tts/0.8.4/LICENSE-APACHE",
+            "bytes": 11357,
+            "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+          },
+          {
+            "path": "LICENSE-MIT",
+            "target": "runtimes/phonon-tts/0.8.4/LICENSE-MIT",
+            "bytes": 1023,
+            "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+          },
+          {
+            "path": "THIRD_PARTY_LICENSES.md",
+            "target": "runtimes/phonon-tts/0.8.4/THIRD_PARTY_LICENSES.md",
+            "bytes": 223724,
+            "sha256": "9432b6491132af55ab25acfc0b2597f3358932c12dfeeb70604f483de656388b"
+          },
+          {
+            "path": "client.js",
+            "target": "runtimes/phonon-tts/0.8.4/client.js",
+            "bytes": 4946,
+            "sha256": "11effb4d55c3640acb9ee05d9462f36c468a0f834fdce104aa68056448af1460"
+          },
+          {
+            "path": "device.js",
+            "target": "runtimes/phonon-tts/0.8.4/device.js",
+            "bytes": 3251,
+            "sha256": "db390629ec99f1ac53c4fa03a69f687adb11e0c4c53373184387f331e3b4ec38"
+          },
+          {
+            "path": "fetch.js",
+            "target": "runtimes/phonon-tts/0.8.4/fetch.js",
+            "bytes": 4622,
+            "sha256": "fe28ae73b476a1b014098843335141efad3a943c98939a72d2d907ee4596582c"
+          },
+          {
+            "path": "gpu/codec.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/codec.js",
+            "bytes": 8873,
+            "sha256": "9d8a060cf9dc4d7830d064bbfad063a2d30f73cd00023a909b16a1eb492cef6f"
+          },
+          {
+            "path": "gpu/dispatch.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/dispatch.js",
+            "bytes": 4609,
+            "sha256": "40eb25be815281defcd79e57e25379d382f8cf7df971578dd9dae6f86605a2c4"
+          },
+          {
+            "path": "gpu/engine.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/engine.js",
+            "bytes": 18455,
+            "sha256": "1560b9112ff420168dd86e4019b08aab38e6583d4cd26c15f32ceb085d65419c"
+          },
+          {
+            "path": "gpu/gguf.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/gguf.js",
+            "bytes": 4048,
+            "sha256": "bd3f277d0357c0b7ba1e16edae38a5d6fba43980293ef1ae0e2986160046f126"
+          },
+          {
+            "path": "gpu/kernels.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/kernels.js",
+            "bytes": 48371,
+            "sha256": "cd2b5c534fb84021ac4e7567782ee64619de3feb1c0a40b815b7fb01740d0e49"
+          },
+          {
+            "path": "gpu/lm.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/lm.js",
+            "bytes": 8782,
+            "sha256": "7fddcd2b848c963161c8e62c0dd88f912d3377b1c1190947f19811c0b9570145"
+          },
+          {
+            "path": "gpu/support.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/support.js",
+            "bytes": 5751,
+            "sha256": "411844132da76bfb9b3418b1b8513b2bca484e1a803dcb4ca47a1fc6483f2840"
+          },
+          {
+            "path": "gpu/weights.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/weights.js",
+            "bytes": 11577,
+            "sha256": "4d43f102d7650ec5bcffcd0887b714c5461b7f8c547b2e9e77d3e4461fdbf7a6"
+          },
+          {
+            "path": "hub.js",
+            "target": "runtimes/phonon-tts/0.8.4/hub.js",
+            "bytes": 5694,
+            "sha256": "eb500b1096901747d3fd57d2ebd687b4ea22a1432eeb73c4db655964ec8fcdfe"
+          },
+          {
+            "path": "index.js",
+            "target": "runtimes/phonon-tts/0.8.4/index.js",
+            "bytes": 13857,
+            "sha256": "c10070adeff5883037aab6b21baf2cfb274af89c2d74bf0fa182523af8995bee"
+          },
+          {
+            "path": "simd.js",
+            "target": "runtimes/phonon-tts/0.8.4/simd.js",
+            "bytes": 894,
+            "sha256": "002ae86d173038fe83449b623510c2e697f3837e3a9f39c2c7445525efd9fb3b"
+          },
+          {
+            "path": "stt.js",
+            "target": "runtimes/phonon-tts/0.8.4/stt.js",
+            "bytes": 6617,
+            "sha256": "89ecdeb52411b3b630aa70b0952adde77c347692a6ca81868378d266d6b57571"
+          },
+          {
+            "path": "threads.js",
+            "target": "runtimes/phonon-tts/0.8.4/threads.js",
+            "bytes": 1664,
+            "sha256": "19782737d03b71e028b7924d80cd5d14820f23e28ca352e65975c1a0dfccea0f"
+          },
+          {
+            "path": "wasm/phonon_tts.js",
+            "target": "runtimes/phonon-tts/0.8.4/wasm/phonon_tts.js",
+            "bytes": 38107,
+            "sha256": "2fdfd3986937b3ec5bfc5895590b7a9b7da27c74bfaaa3da6bf2327a67051e9e"
+          },
+          {
+            "path": "wasm/phonon_tts_bg.wasm",
+            "target": "runtimes/phonon-tts/0.8.4/wasm/phonon_tts_bg.wasm",
+            "bytes": 5197685,
+            "sha256": "694c149b29e19bd4e2e7815a31a1a980de504a78962a3a04411e77c9899a9345"
+          },
+          {
+            "path": "wasm/phonon_tts_simd_bg.wasm",
+            "target": "runtimes/phonon-tts/0.8.4/wasm/phonon_tts_simd_bg.wasm",
+            "bytes": 5178431,
+            "sha256": "ecea2213974e3be5e69561c453bc7ee7199d8d1692f252bfab58d62d45c9142e"
+          },
+          {
+            "path": "wav.js",
+            "target": "runtimes/phonon-tts/0.8.4/wav.js",
+            "bytes": 1519,
+            "sha256": "ffe180a940387cf3e5259e68b0a052934b9860034d2f9c82527c986e132d9ce1"
+          },
+          {
+            "path": "worker.js",
+            "target": "runtimes/phonon-tts/0.8.4/worker.js",
+            "bytes": 20781,
+            "sha256": "cb075b75c5242a455f46390a77ac82c4429278ba1f2f1b5c6501f42f371d7a05"
+          }
+        ]
+      },
+      "support": {
+        "voiceCount": 1,
+        "bundledVoiceCount": 1,
+        "languageCount": 1,
+        "languages": [
+          "hi"
+        ],
+        "scope": "Built-in voice and spoken language of the pinned monolingual checkpoint.",
+        "sources": [
+          "https://huggingface.co/gradium/phonon-40m-hi/blob/bca09534eb973fcacf087f67cab8e8400eba7451/README.md"
+        ],
+        "notes": "The default voice is bundled. The separate Gradium voice catalog is outside this count."
+      }
+    },
+    "phonon-40m-it": {
+      "displayName": "Phonon 40M Italian q8",
+      "modelRevision": "8dee8696bdeb7e7df54792e656e9ae7c00ad1ea9",
+      "license": {
+        "model": "CC BY-NC 4.0",
+        "runtime": "MIT OR Apache-2.0",
+        "requiresAcceptance": true
+      },
+      "backends": [
+        "cpu"
+      ],
+      "assets": [
+        {
+          "id": "phonon-40m-it-weights-q8",
+          "target": "models/phonon-40m-it/model.q8.gguf",
+          "url": "https://huggingface.co/gradium/phonon-40m-it/resolve/8dee8696bdeb7e7df54792e656e9ae7c00ad1ea9/model.q8.gguf",
+          "bytes": 74553568,
+          "sha256": "1d20a3c3d5443f2aa8f0cd60a1f02d9ed8f52f37ee09d0d0e969139718937dcb",
+          "kind": "model-weights"
+        },
+        {
+          "id": "phonon-40m-it-tokenizer",
+          "target": "models/phonon-40m-it/tokenizer.json",
+          "url": "https://huggingface.co/gradium/phonon-40m-it/resolve/8dee8696bdeb7e7df54792e656e9ae7c00ad1ea9/tokenizer.json",
+          "bytes": 278330,
+          "sha256": "91d9ff6dbd9fcf95edac08103b705daed91c63f7b274e9d92efbf8bbf96fd707",
+          "kind": "model-support"
+        },
+        {
+          "id": "phonon-40m-it-voice-default",
+          "target": "models/phonon-40m-it/default-voice.safetensors",
+          "url": "https://huggingface.co/gradium/phonon-40m-it/resolve/8dee8696bdeb7e7df54792e656e9ae7c00ad1ea9/default-voice.safetensors",
+          "bytes": 256136,
+          "sha256": "008eb371f8ffba5d539f86bc8d802f0edc285f8b61be6d8d7cb0a585346bb107",
+          "kind": "voice"
+        },
+        {
+          "id": "phonon-40m-it-config",
+          "target": "models/phonon-40m-it/config.json",
+          "url": "https://huggingface.co/gradium/phonon-40m-it/resolve/8dee8696bdeb7e7df54792e656e9ae7c00ad1ea9/config.json",
+          "bytes": 4241,
+          "sha256": "5cb3833b32139c902815ae3673afdba2f5c5a5d4b2ce79a9240275664bab3c39",
+          "kind": "model-support"
+        }
+      ],
+      "runtime": {
+        "package": "phonon-tts-40m",
+        "version": "0.8.4",
+        "files": [
+          {
+            "path": "LICENSE-APACHE",
+            "target": "runtimes/phonon-tts/0.8.4/LICENSE-APACHE",
+            "bytes": 11357,
+            "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+          },
+          {
+            "path": "LICENSE-MIT",
+            "target": "runtimes/phonon-tts/0.8.4/LICENSE-MIT",
+            "bytes": 1023,
+            "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+          },
+          {
+            "path": "THIRD_PARTY_LICENSES.md",
+            "target": "runtimes/phonon-tts/0.8.4/THIRD_PARTY_LICENSES.md",
+            "bytes": 223724,
+            "sha256": "9432b6491132af55ab25acfc0b2597f3358932c12dfeeb70604f483de656388b"
+          },
+          {
+            "path": "client.js",
+            "target": "runtimes/phonon-tts/0.8.4/client.js",
+            "bytes": 4946,
+            "sha256": "11effb4d55c3640acb9ee05d9462f36c468a0f834fdce104aa68056448af1460"
+          },
+          {
+            "path": "device.js",
+            "target": "runtimes/phonon-tts/0.8.4/device.js",
+            "bytes": 3251,
+            "sha256": "db390629ec99f1ac53c4fa03a69f687adb11e0c4c53373184387f331e3b4ec38"
+          },
+          {
+            "path": "fetch.js",
+            "target": "runtimes/phonon-tts/0.8.4/fetch.js",
+            "bytes": 4622,
+            "sha256": "fe28ae73b476a1b014098843335141efad3a943c98939a72d2d907ee4596582c"
+          },
+          {
+            "path": "gpu/codec.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/codec.js",
+            "bytes": 8873,
+            "sha256": "9d8a060cf9dc4d7830d064bbfad063a2d30f73cd00023a909b16a1eb492cef6f"
+          },
+          {
+            "path": "gpu/dispatch.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/dispatch.js",
+            "bytes": 4609,
+            "sha256": "40eb25be815281defcd79e57e25379d382f8cf7df971578dd9dae6f86605a2c4"
+          },
+          {
+            "path": "gpu/engine.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/engine.js",
+            "bytes": 18455,
+            "sha256": "1560b9112ff420168dd86e4019b08aab38e6583d4cd26c15f32ceb085d65419c"
+          },
+          {
+            "path": "gpu/gguf.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/gguf.js",
+            "bytes": 4048,
+            "sha256": "bd3f277d0357c0b7ba1e16edae38a5d6fba43980293ef1ae0e2986160046f126"
+          },
+          {
+            "path": "gpu/kernels.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/kernels.js",
+            "bytes": 48371,
+            "sha256": "cd2b5c534fb84021ac4e7567782ee64619de3feb1c0a40b815b7fb01740d0e49"
+          },
+          {
+            "path": "gpu/lm.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/lm.js",
+            "bytes": 8782,
+            "sha256": "7fddcd2b848c963161c8e62c0dd88f912d3377b1c1190947f19811c0b9570145"
+          },
+          {
+            "path": "gpu/support.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/support.js",
+            "bytes": 5751,
+            "sha256": "411844132da76bfb9b3418b1b8513b2bca484e1a803dcb4ca47a1fc6483f2840"
+          },
+          {
+            "path": "gpu/weights.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/weights.js",
+            "bytes": 11577,
+            "sha256": "4d43f102d7650ec5bcffcd0887b714c5461b7f8c547b2e9e77d3e4461fdbf7a6"
+          },
+          {
+            "path": "hub.js",
+            "target": "runtimes/phonon-tts/0.8.4/hub.js",
+            "bytes": 5694,
+            "sha256": "eb500b1096901747d3fd57d2ebd687b4ea22a1432eeb73c4db655964ec8fcdfe"
+          },
+          {
+            "path": "index.js",
+            "target": "runtimes/phonon-tts/0.8.4/index.js",
+            "bytes": 13857,
+            "sha256": "c10070adeff5883037aab6b21baf2cfb274af89c2d74bf0fa182523af8995bee"
+          },
+          {
+            "path": "simd.js",
+            "target": "runtimes/phonon-tts/0.8.4/simd.js",
+            "bytes": 894,
+            "sha256": "002ae86d173038fe83449b623510c2e697f3837e3a9f39c2c7445525efd9fb3b"
+          },
+          {
+            "path": "stt.js",
+            "target": "runtimes/phonon-tts/0.8.4/stt.js",
+            "bytes": 6617,
+            "sha256": "89ecdeb52411b3b630aa70b0952adde77c347692a6ca81868378d266d6b57571"
+          },
+          {
+            "path": "threads.js",
+            "target": "runtimes/phonon-tts/0.8.4/threads.js",
+            "bytes": 1664,
+            "sha256": "19782737d03b71e028b7924d80cd5d14820f23e28ca352e65975c1a0dfccea0f"
+          },
+          {
+            "path": "wasm/phonon_tts.js",
+            "target": "runtimes/phonon-tts/0.8.4/wasm/phonon_tts.js",
+            "bytes": 38107,
+            "sha256": "2fdfd3986937b3ec5bfc5895590b7a9b7da27c74bfaaa3da6bf2327a67051e9e"
+          },
+          {
+            "path": "wasm/phonon_tts_bg.wasm",
+            "target": "runtimes/phonon-tts/0.8.4/wasm/phonon_tts_bg.wasm",
+            "bytes": 5197685,
+            "sha256": "694c149b29e19bd4e2e7815a31a1a980de504a78962a3a04411e77c9899a9345"
+          },
+          {
+            "path": "wasm/phonon_tts_simd_bg.wasm",
+            "target": "runtimes/phonon-tts/0.8.4/wasm/phonon_tts_simd_bg.wasm",
+            "bytes": 5178431,
+            "sha256": "ecea2213974e3be5e69561c453bc7ee7199d8d1692f252bfab58d62d45c9142e"
+          },
+          {
+            "path": "wav.js",
+            "target": "runtimes/phonon-tts/0.8.4/wav.js",
+            "bytes": 1519,
+            "sha256": "ffe180a940387cf3e5259e68b0a052934b9860034d2f9c82527c986e132d9ce1"
+          },
+          {
+            "path": "worker.js",
+            "target": "runtimes/phonon-tts/0.8.4/worker.js",
+            "bytes": 20781,
+            "sha256": "cb075b75c5242a455f46390a77ac82c4429278ba1f2f1b5c6501f42f371d7a05"
+          }
+        ]
+      },
+      "support": {
+        "voiceCount": 1,
+        "bundledVoiceCount": 1,
+        "languageCount": 1,
+        "languages": [
+          "it"
+        ],
+        "scope": "Built-in voice and spoken language of the pinned monolingual checkpoint.",
+        "sources": [
+          "https://huggingface.co/gradium/phonon-40m-it/blob/8dee8696bdeb7e7df54792e656e9ae7c00ad1ea9/README.md"
+        ],
+        "notes": "The default voice is bundled. The separate Gradium voice catalog is outside this count."
+      }
+    },
+    "phonon-40m-ja": {
+      "displayName": "Phonon 40M Japanese q8",
+      "modelRevision": "3836dd92b398740fa098b4f1339adb057fa64a4a",
+      "license": {
+        "model": "CC BY-NC 4.0",
+        "runtime": "MIT OR Apache-2.0",
+        "requiresAcceptance": true
+      },
+      "backends": [
+        "cpu"
+      ],
+      "assets": [
+        {
+          "id": "phonon-40m-ja-weights-q8",
+          "target": "models/phonon-40m-ja/model.q8.gguf",
+          "url": "https://huggingface.co/gradium/phonon-40m-ja/resolve/3836dd92b398740fa098b4f1339adb057fa64a4a/model.q8.gguf",
+          "bytes": 74553568,
+          "sha256": "c791ed85beb759c55c408d9669c0539a2db44ba8238edbbe1c2d5ecc5dee9a6a",
+          "kind": "model-weights"
+        },
+        {
+          "id": "phonon-40m-ja-tokenizer",
+          "target": "models/phonon-40m-ja/tokenizer.json",
+          "url": "https://huggingface.co/gradium/phonon-40m-ja/resolve/3836dd92b398740fa098b4f1339adb057fa64a4a/tokenizer.json",
+          "bytes": 274199,
+          "sha256": "18334bd0b8ab349a903ceb3159e647eb65b4aa25fa5e6d6fb26764d8ffab8d77",
+          "kind": "model-support"
+        },
+        {
+          "id": "phonon-40m-ja-voice-default",
+          "target": "models/phonon-40m-ja/default-voice.safetensors",
+          "url": "https://huggingface.co/gradium/phonon-40m-ja/resolve/3836dd92b398740fa098b4f1339adb057fa64a4a/default-voice.safetensors",
+          "bytes": 256136,
+          "sha256": "d78325a8091467452e3fa10c0e645e4aa555ebbb524c5a0932fb466a9358e977",
+          "kind": "voice"
+        },
+        {
+          "id": "phonon-40m-ja-config",
+          "target": "models/phonon-40m-ja/config.json",
+          "url": "https://huggingface.co/gradium/phonon-40m-ja/resolve/3836dd92b398740fa098b4f1339adb057fa64a4a/config.json",
+          "bytes": 4241,
+          "sha256": "2db046c0a9a3b26d2ae5af9617e320de81c36830b7425a87c41740cf469e1f5b",
+          "kind": "model-support"
+        }
+      ],
+      "runtime": {
+        "package": "phonon-tts-40m",
+        "version": "0.8.4",
+        "files": [
+          {
+            "path": "LICENSE-APACHE",
+            "target": "runtimes/phonon-tts/0.8.4/LICENSE-APACHE",
+            "bytes": 11357,
+            "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+          },
+          {
+            "path": "LICENSE-MIT",
+            "target": "runtimes/phonon-tts/0.8.4/LICENSE-MIT",
+            "bytes": 1023,
+            "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+          },
+          {
+            "path": "THIRD_PARTY_LICENSES.md",
+            "target": "runtimes/phonon-tts/0.8.4/THIRD_PARTY_LICENSES.md",
+            "bytes": 223724,
+            "sha256": "9432b6491132af55ab25acfc0b2597f3358932c12dfeeb70604f483de656388b"
+          },
+          {
+            "path": "client.js",
+            "target": "runtimes/phonon-tts/0.8.4/client.js",
+            "bytes": 4946,
+            "sha256": "11effb4d55c3640acb9ee05d9462f36c468a0f834fdce104aa68056448af1460"
+          },
+          {
+            "path": "device.js",
+            "target": "runtimes/phonon-tts/0.8.4/device.js",
+            "bytes": 3251,
+            "sha256": "db390629ec99f1ac53c4fa03a69f687adb11e0c4c53373184387f331e3b4ec38"
+          },
+          {
+            "path": "fetch.js",
+            "target": "runtimes/phonon-tts/0.8.4/fetch.js",
+            "bytes": 4622,
+            "sha256": "fe28ae73b476a1b014098843335141efad3a943c98939a72d2d907ee4596582c"
+          },
+          {
+            "path": "gpu/codec.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/codec.js",
+            "bytes": 8873,
+            "sha256": "9d8a060cf9dc4d7830d064bbfad063a2d30f73cd00023a909b16a1eb492cef6f"
+          },
+          {
+            "path": "gpu/dispatch.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/dispatch.js",
+            "bytes": 4609,
+            "sha256": "40eb25be815281defcd79e57e25379d382f8cf7df971578dd9dae6f86605a2c4"
+          },
+          {
+            "path": "gpu/engine.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/engine.js",
+            "bytes": 18455,
+            "sha256": "1560b9112ff420168dd86e4019b08aab38e6583d4cd26c15f32ceb085d65419c"
+          },
+          {
+            "path": "gpu/gguf.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/gguf.js",
+            "bytes": 4048,
+            "sha256": "bd3f277d0357c0b7ba1e16edae38a5d6fba43980293ef1ae0e2986160046f126"
+          },
+          {
+            "path": "gpu/kernels.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/kernels.js",
+            "bytes": 48371,
+            "sha256": "cd2b5c534fb84021ac4e7567782ee64619de3feb1c0a40b815b7fb01740d0e49"
+          },
+          {
+            "path": "gpu/lm.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/lm.js",
+            "bytes": 8782,
+            "sha256": "7fddcd2b848c963161c8e62c0dd88f912d3377b1c1190947f19811c0b9570145"
+          },
+          {
+            "path": "gpu/support.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/support.js",
+            "bytes": 5751,
+            "sha256": "411844132da76bfb9b3418b1b8513b2bca484e1a803dcb4ca47a1fc6483f2840"
+          },
+          {
+            "path": "gpu/weights.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/weights.js",
+            "bytes": 11577,
+            "sha256": "4d43f102d7650ec5bcffcd0887b714c5461b7f8c547b2e9e77d3e4461fdbf7a6"
+          },
+          {
+            "path": "hub.js",
+            "target": "runtimes/phonon-tts/0.8.4/hub.js",
+            "bytes": 5694,
+            "sha256": "eb500b1096901747d3fd57d2ebd687b4ea22a1432eeb73c4db655964ec8fcdfe"
+          },
+          {
+            "path": "index.js",
+            "target": "runtimes/phonon-tts/0.8.4/index.js",
+            "bytes": 13857,
+            "sha256": "c10070adeff5883037aab6b21baf2cfb274af89c2d74bf0fa182523af8995bee"
+          },
+          {
+            "path": "simd.js",
+            "target": "runtimes/phonon-tts/0.8.4/simd.js",
+            "bytes": 894,
+            "sha256": "002ae86d173038fe83449b623510c2e697f3837e3a9f39c2c7445525efd9fb3b"
+          },
+          {
+            "path": "stt.js",
+            "target": "runtimes/phonon-tts/0.8.4/stt.js",
+            "bytes": 6617,
+            "sha256": "89ecdeb52411b3b630aa70b0952adde77c347692a6ca81868378d266d6b57571"
+          },
+          {
+            "path": "threads.js",
+            "target": "runtimes/phonon-tts/0.8.4/threads.js",
+            "bytes": 1664,
+            "sha256": "19782737d03b71e028b7924d80cd5d14820f23e28ca352e65975c1a0dfccea0f"
+          },
+          {
+            "path": "wasm/phonon_tts.js",
+            "target": "runtimes/phonon-tts/0.8.4/wasm/phonon_tts.js",
+            "bytes": 38107,
+            "sha256": "2fdfd3986937b3ec5bfc5895590b7a9b7da27c74bfaaa3da6bf2327a67051e9e"
+          },
+          {
+            "path": "wasm/phonon_tts_bg.wasm",
+            "target": "runtimes/phonon-tts/0.8.4/wasm/phonon_tts_bg.wasm",
+            "bytes": 5197685,
+            "sha256": "694c149b29e19bd4e2e7815a31a1a980de504a78962a3a04411e77c9899a9345"
+          },
+          {
+            "path": "wasm/phonon_tts_simd_bg.wasm",
+            "target": "runtimes/phonon-tts/0.8.4/wasm/phonon_tts_simd_bg.wasm",
+            "bytes": 5178431,
+            "sha256": "ecea2213974e3be5e69561c453bc7ee7199d8d1692f252bfab58d62d45c9142e"
+          },
+          {
+            "path": "wav.js",
+            "target": "runtimes/phonon-tts/0.8.4/wav.js",
+            "bytes": 1519,
+            "sha256": "ffe180a940387cf3e5259e68b0a052934b9860034d2f9c82527c986e132d9ce1"
+          },
+          {
+            "path": "worker.js",
+            "target": "runtimes/phonon-tts/0.8.4/worker.js",
+            "bytes": 20781,
+            "sha256": "cb075b75c5242a455f46390a77ac82c4429278ba1f2f1b5c6501f42f371d7a05"
+          }
+        ]
+      },
+      "support": {
+        "voiceCount": 1,
+        "bundledVoiceCount": 1,
+        "languageCount": 1,
+        "languages": [
+          "ja"
+        ],
+        "scope": "Built-in voice and spoken language of the pinned monolingual checkpoint.",
+        "sources": [
+          "https://huggingface.co/gradium/phonon-40m-ja/blob/3836dd92b398740fa098b4f1339adb057fa64a4a/README.md"
+        ],
+        "notes": "The default voice is bundled. The separate Gradium voice catalog is outside this count."
+      }
+    },
+    "phonon-40m-ko": {
+      "displayName": "Phonon 40M Korean q8",
+      "modelRevision": "465cbb073b089036a411a2b4884be569ef59cc3d",
+      "license": {
+        "model": "CC BY-NC 4.0",
+        "runtime": "MIT OR Apache-2.0",
+        "requiresAcceptance": true
+      },
+      "backends": [
+        "cpu"
+      ],
+      "assets": [
+        {
+          "id": "phonon-40m-ko-weights-q8",
+          "target": "models/phonon-40m-ko/model.q8.gguf",
+          "url": "https://huggingface.co/gradium/phonon-40m-ko/resolve/465cbb073b089036a411a2b4884be569ef59cc3d/model.q8.gguf",
+          "bytes": 74553568,
+          "sha256": "d873673cb6e17503d4f64e4ce42454075b8ff661954233c397894f0e976d6151",
+          "kind": "model-weights"
+        },
+        {
+          "id": "phonon-40m-ko-tokenizer",
+          "target": "models/phonon-40m-ko/tokenizer.json",
+          "url": "https://huggingface.co/gradium/phonon-40m-ko/resolve/465cbb073b089036a411a2b4884be569ef59cc3d/tokenizer.json",
+          "bytes": 276637,
+          "sha256": "d3fe07052b5b7c798011e086a3e39a964689782adef4198aad783e30ef383ac8",
+          "kind": "model-support"
+        },
+        {
+          "id": "phonon-40m-ko-voice-default",
+          "target": "models/phonon-40m-ko/default-voice.safetensors",
+          "url": "https://huggingface.co/gradium/phonon-40m-ko/resolve/465cbb073b089036a411a2b4884be569ef59cc3d/default-voice.safetensors",
+          "bytes": 256136,
+          "sha256": "4a76e3455ff366269fa6f9ea7ba0863f1da29bee12cfc2db7b639d3ebeef6736",
+          "kind": "voice"
+        },
+        {
+          "id": "phonon-40m-ko-config",
+          "target": "models/phonon-40m-ko/config.json",
+          "url": "https://huggingface.co/gradium/phonon-40m-ko/resolve/465cbb073b089036a411a2b4884be569ef59cc3d/config.json",
+          "bytes": 4241,
+          "sha256": "1828163e7db99f6f3ad287aa3c56296e6abcfe521a1031cd4bf974505c19163e",
+          "kind": "model-support"
+        }
+      ],
+      "runtime": {
+        "package": "phonon-tts-40m",
+        "version": "0.8.4",
+        "files": [
+          {
+            "path": "LICENSE-APACHE",
+            "target": "runtimes/phonon-tts/0.8.4/LICENSE-APACHE",
+            "bytes": 11357,
+            "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+          },
+          {
+            "path": "LICENSE-MIT",
+            "target": "runtimes/phonon-tts/0.8.4/LICENSE-MIT",
+            "bytes": 1023,
+            "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+          },
+          {
+            "path": "THIRD_PARTY_LICENSES.md",
+            "target": "runtimes/phonon-tts/0.8.4/THIRD_PARTY_LICENSES.md",
+            "bytes": 223724,
+            "sha256": "9432b6491132af55ab25acfc0b2597f3358932c12dfeeb70604f483de656388b"
+          },
+          {
+            "path": "client.js",
+            "target": "runtimes/phonon-tts/0.8.4/client.js",
+            "bytes": 4946,
+            "sha256": "11effb4d55c3640acb9ee05d9462f36c468a0f834fdce104aa68056448af1460"
+          },
+          {
+            "path": "device.js",
+            "target": "runtimes/phonon-tts/0.8.4/device.js",
+            "bytes": 3251,
+            "sha256": "db390629ec99f1ac53c4fa03a69f687adb11e0c4c53373184387f331e3b4ec38"
+          },
+          {
+            "path": "fetch.js",
+            "target": "runtimes/phonon-tts/0.8.4/fetch.js",
+            "bytes": 4622,
+            "sha256": "fe28ae73b476a1b014098843335141efad3a943c98939a72d2d907ee4596582c"
+          },
+          {
+            "path": "gpu/codec.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/codec.js",
+            "bytes": 8873,
+            "sha256": "9d8a060cf9dc4d7830d064bbfad063a2d30f73cd00023a909b16a1eb492cef6f"
+          },
+          {
+            "path": "gpu/dispatch.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/dispatch.js",
+            "bytes": 4609,
+            "sha256": "40eb25be815281defcd79e57e25379d382f8cf7df971578dd9dae6f86605a2c4"
+          },
+          {
+            "path": "gpu/engine.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/engine.js",
+            "bytes": 18455,
+            "sha256": "1560b9112ff420168dd86e4019b08aab38e6583d4cd26c15f32ceb085d65419c"
+          },
+          {
+            "path": "gpu/gguf.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/gguf.js",
+            "bytes": 4048,
+            "sha256": "bd3f277d0357c0b7ba1e16edae38a5d6fba43980293ef1ae0e2986160046f126"
+          },
+          {
+            "path": "gpu/kernels.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/kernels.js",
+            "bytes": 48371,
+            "sha256": "cd2b5c534fb84021ac4e7567782ee64619de3feb1c0a40b815b7fb01740d0e49"
+          },
+          {
+            "path": "gpu/lm.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/lm.js",
+            "bytes": 8782,
+            "sha256": "7fddcd2b848c963161c8e62c0dd88f912d3377b1c1190947f19811c0b9570145"
+          },
+          {
+            "path": "gpu/support.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/support.js",
+            "bytes": 5751,
+            "sha256": "411844132da76bfb9b3418b1b8513b2bca484e1a803dcb4ca47a1fc6483f2840"
+          },
+          {
+            "path": "gpu/weights.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/weights.js",
+            "bytes": 11577,
+            "sha256": "4d43f102d7650ec5bcffcd0887b714c5461b7f8c547b2e9e77d3e4461fdbf7a6"
+          },
+          {
+            "path": "hub.js",
+            "target": "runtimes/phonon-tts/0.8.4/hub.js",
+            "bytes": 5694,
+            "sha256": "eb500b1096901747d3fd57d2ebd687b4ea22a1432eeb73c4db655964ec8fcdfe"
+          },
+          {
+            "path": "index.js",
+            "target": "runtimes/phonon-tts/0.8.4/index.js",
+            "bytes": 13857,
+            "sha256": "c10070adeff5883037aab6b21baf2cfb274af89c2d74bf0fa182523af8995bee"
+          },
+          {
+            "path": "simd.js",
+            "target": "runtimes/phonon-tts/0.8.4/simd.js",
+            "bytes": 894,
+            "sha256": "002ae86d173038fe83449b623510c2e697f3837e3a9f39c2c7445525efd9fb3b"
+          },
+          {
+            "path": "stt.js",
+            "target": "runtimes/phonon-tts/0.8.4/stt.js",
+            "bytes": 6617,
+            "sha256": "89ecdeb52411b3b630aa70b0952adde77c347692a6ca81868378d266d6b57571"
+          },
+          {
+            "path": "threads.js",
+            "target": "runtimes/phonon-tts/0.8.4/threads.js",
+            "bytes": 1664,
+            "sha256": "19782737d03b71e028b7924d80cd5d14820f23e28ca352e65975c1a0dfccea0f"
+          },
+          {
+            "path": "wasm/phonon_tts.js",
+            "target": "runtimes/phonon-tts/0.8.4/wasm/phonon_tts.js",
+            "bytes": 38107,
+            "sha256": "2fdfd3986937b3ec5bfc5895590b7a9b7da27c74bfaaa3da6bf2327a67051e9e"
+          },
+          {
+            "path": "wasm/phonon_tts_bg.wasm",
+            "target": "runtimes/phonon-tts/0.8.4/wasm/phonon_tts_bg.wasm",
+            "bytes": 5197685,
+            "sha256": "694c149b29e19bd4e2e7815a31a1a980de504a78962a3a04411e77c9899a9345"
+          },
+          {
+            "path": "wasm/phonon_tts_simd_bg.wasm",
+            "target": "runtimes/phonon-tts/0.8.4/wasm/phonon_tts_simd_bg.wasm",
+            "bytes": 5178431,
+            "sha256": "ecea2213974e3be5e69561c453bc7ee7199d8d1692f252bfab58d62d45c9142e"
+          },
+          {
+            "path": "wav.js",
+            "target": "runtimes/phonon-tts/0.8.4/wav.js",
+            "bytes": 1519,
+            "sha256": "ffe180a940387cf3e5259e68b0a052934b9860034d2f9c82527c986e132d9ce1"
+          },
+          {
+            "path": "worker.js",
+            "target": "runtimes/phonon-tts/0.8.4/worker.js",
+            "bytes": 20781,
+            "sha256": "cb075b75c5242a455f46390a77ac82c4429278ba1f2f1b5c6501f42f371d7a05"
+          }
+        ]
+      },
+      "support": {
+        "voiceCount": 1,
+        "bundledVoiceCount": 1,
+        "languageCount": 1,
+        "languages": [
+          "ko"
+        ],
+        "scope": "Built-in voice and spoken language of the pinned monolingual checkpoint.",
+        "sources": [
+          "https://huggingface.co/gradium/phonon-40m-ko/blob/465cbb073b089036a411a2b4884be569ef59cc3d/README.md"
+        ],
+        "notes": "The default voice is bundled. The separate Gradium voice catalog is outside this count."
+      }
+    },
+    "phonon-40m-no": {
+      "displayName": "Phonon 40M Norwegian q8",
+      "modelRevision": "af20d77ddb926d808a064c09ad560b8dd493f4e5",
+      "license": {
+        "model": "CC BY-NC 4.0",
+        "runtime": "MIT OR Apache-2.0",
+        "requiresAcceptance": true
+      },
+      "backends": [
+        "cpu"
+      ],
+      "assets": [
+        {
+          "id": "phonon-40m-no-weights-q8",
+          "target": "models/phonon-40m-no/model.q8.gguf",
+          "url": "https://huggingface.co/gradium/phonon-40m-no/resolve/af20d77ddb926d808a064c09ad560b8dd493f4e5/model.q8.gguf",
+          "bytes": 74553568,
+          "sha256": "ad52a1c6327d5d4e35e26f0c583360877a973b9521ccdea5eb10871fb23e2282",
+          "kind": "model-weights"
+        },
+        {
+          "id": "phonon-40m-no-tokenizer",
+          "target": "models/phonon-40m-no/tokenizer.json",
+          "url": "https://huggingface.co/gradium/phonon-40m-no/resolve/af20d77ddb926d808a064c09ad560b8dd493f4e5/tokenizer.json",
+          "bytes": 278225,
+          "sha256": "ec3fbaba82f9267043547e8a4cb7cd93492897f01e571f7e2f5ffe1fef577ca7",
+          "kind": "model-support"
+        },
+        {
+          "id": "phonon-40m-no-voice-default",
+          "target": "models/phonon-40m-no/default-voice.safetensors",
+          "url": "https://huggingface.co/gradium/phonon-40m-no/resolve/af20d77ddb926d808a064c09ad560b8dd493f4e5/default-voice.safetensors",
+          "bytes": 256136,
+          "sha256": "6251b70a74add25e6259b39d6976696df5665f29428f01c2363f120e01be6fcd",
+          "kind": "voice"
+        },
+        {
+          "id": "phonon-40m-no-config",
+          "target": "models/phonon-40m-no/config.json",
+          "url": "https://huggingface.co/gradium/phonon-40m-no/resolve/af20d77ddb926d808a064c09ad560b8dd493f4e5/config.json",
+          "bytes": 4240,
+          "sha256": "73b6f4a51d46255f1a1fe19e6ddc06c958a7e72259b0866d34c95ca74a85ff78",
+          "kind": "model-support"
+        }
+      ],
+      "runtime": {
+        "package": "phonon-tts-40m",
+        "version": "0.8.4",
+        "files": [
+          {
+            "path": "LICENSE-APACHE",
+            "target": "runtimes/phonon-tts/0.8.4/LICENSE-APACHE",
+            "bytes": 11357,
+            "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+          },
+          {
+            "path": "LICENSE-MIT",
+            "target": "runtimes/phonon-tts/0.8.4/LICENSE-MIT",
+            "bytes": 1023,
+            "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+          },
+          {
+            "path": "THIRD_PARTY_LICENSES.md",
+            "target": "runtimes/phonon-tts/0.8.4/THIRD_PARTY_LICENSES.md",
+            "bytes": 223724,
+            "sha256": "9432b6491132af55ab25acfc0b2597f3358932c12dfeeb70604f483de656388b"
+          },
+          {
+            "path": "client.js",
+            "target": "runtimes/phonon-tts/0.8.4/client.js",
+            "bytes": 4946,
+            "sha256": "11effb4d55c3640acb9ee05d9462f36c468a0f834fdce104aa68056448af1460"
+          },
+          {
+            "path": "device.js",
+            "target": "runtimes/phonon-tts/0.8.4/device.js",
+            "bytes": 3251,
+            "sha256": "db390629ec99f1ac53c4fa03a69f687adb11e0c4c53373184387f331e3b4ec38"
+          },
+          {
+            "path": "fetch.js",
+            "target": "runtimes/phonon-tts/0.8.4/fetch.js",
+            "bytes": 4622,
+            "sha256": "fe28ae73b476a1b014098843335141efad3a943c98939a72d2d907ee4596582c"
+          },
+          {
+            "path": "gpu/codec.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/codec.js",
+            "bytes": 8873,
+            "sha256": "9d8a060cf9dc4d7830d064bbfad063a2d30f73cd00023a909b16a1eb492cef6f"
+          },
+          {
+            "path": "gpu/dispatch.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/dispatch.js",
+            "bytes": 4609,
+            "sha256": "40eb25be815281defcd79e57e25379d382f8cf7df971578dd9dae6f86605a2c4"
+          },
+          {
+            "path": "gpu/engine.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/engine.js",
+            "bytes": 18455,
+            "sha256": "1560b9112ff420168dd86e4019b08aab38e6583d4cd26c15f32ceb085d65419c"
+          },
+          {
+            "path": "gpu/gguf.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/gguf.js",
+            "bytes": 4048,
+            "sha256": "bd3f277d0357c0b7ba1e16edae38a5d6fba43980293ef1ae0e2986160046f126"
+          },
+          {
+            "path": "gpu/kernels.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/kernels.js",
+            "bytes": 48371,
+            "sha256": "cd2b5c534fb84021ac4e7567782ee64619de3feb1c0a40b815b7fb01740d0e49"
+          },
+          {
+            "path": "gpu/lm.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/lm.js",
+            "bytes": 8782,
+            "sha256": "7fddcd2b848c963161c8e62c0dd88f912d3377b1c1190947f19811c0b9570145"
+          },
+          {
+            "path": "gpu/support.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/support.js",
+            "bytes": 5751,
+            "sha256": "411844132da76bfb9b3418b1b8513b2bca484e1a803dcb4ca47a1fc6483f2840"
+          },
+          {
+            "path": "gpu/weights.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/weights.js",
+            "bytes": 11577,
+            "sha256": "4d43f102d7650ec5bcffcd0887b714c5461b7f8c547b2e9e77d3e4461fdbf7a6"
+          },
+          {
+            "path": "hub.js",
+            "target": "runtimes/phonon-tts/0.8.4/hub.js",
+            "bytes": 5694,
+            "sha256": "eb500b1096901747d3fd57d2ebd687b4ea22a1432eeb73c4db655964ec8fcdfe"
+          },
+          {
+            "path": "index.js",
+            "target": "runtimes/phonon-tts/0.8.4/index.js",
+            "bytes": 13857,
+            "sha256": "c10070adeff5883037aab6b21baf2cfb274af89c2d74bf0fa182523af8995bee"
+          },
+          {
+            "path": "simd.js",
+            "target": "runtimes/phonon-tts/0.8.4/simd.js",
+            "bytes": 894,
+            "sha256": "002ae86d173038fe83449b623510c2e697f3837e3a9f39c2c7445525efd9fb3b"
+          },
+          {
+            "path": "stt.js",
+            "target": "runtimes/phonon-tts/0.8.4/stt.js",
+            "bytes": 6617,
+            "sha256": "89ecdeb52411b3b630aa70b0952adde77c347692a6ca81868378d266d6b57571"
+          },
+          {
+            "path": "threads.js",
+            "target": "runtimes/phonon-tts/0.8.4/threads.js",
+            "bytes": 1664,
+            "sha256": "19782737d03b71e028b7924d80cd5d14820f23e28ca352e65975c1a0dfccea0f"
+          },
+          {
+            "path": "wasm/phonon_tts.js",
+            "target": "runtimes/phonon-tts/0.8.4/wasm/phonon_tts.js",
+            "bytes": 38107,
+            "sha256": "2fdfd3986937b3ec5bfc5895590b7a9b7da27c74bfaaa3da6bf2327a67051e9e"
+          },
+          {
+            "path": "wasm/phonon_tts_bg.wasm",
+            "target": "runtimes/phonon-tts/0.8.4/wasm/phonon_tts_bg.wasm",
+            "bytes": 5197685,
+            "sha256": "694c149b29e19bd4e2e7815a31a1a980de504a78962a3a04411e77c9899a9345"
+          },
+          {
+            "path": "wasm/phonon_tts_simd_bg.wasm",
+            "target": "runtimes/phonon-tts/0.8.4/wasm/phonon_tts_simd_bg.wasm",
+            "bytes": 5178431,
+            "sha256": "ecea2213974e3be5e69561c453bc7ee7199d8d1692f252bfab58d62d45c9142e"
+          },
+          {
+            "path": "wav.js",
+            "target": "runtimes/phonon-tts/0.8.4/wav.js",
+            "bytes": 1519,
+            "sha256": "ffe180a940387cf3e5259e68b0a052934b9860034d2f9c82527c986e132d9ce1"
+          },
+          {
+            "path": "worker.js",
+            "target": "runtimes/phonon-tts/0.8.4/worker.js",
+            "bytes": 20781,
+            "sha256": "cb075b75c5242a455f46390a77ac82c4429278ba1f2f1b5c6501f42f371d7a05"
+          }
+        ]
+      },
+      "support": {
+        "voiceCount": 1,
+        "bundledVoiceCount": 1,
+        "languageCount": 1,
+        "languages": [
+          "no"
+        ],
+        "scope": "Built-in voice and spoken language of the pinned monolingual checkpoint.",
+        "sources": [
+          "https://huggingface.co/gradium/phonon-40m-no/blob/af20d77ddb926d808a064c09ad560b8dd493f4e5/README.md"
+        ],
+        "notes": "The default voice is bundled. The separate Gradium voice catalog is outside this count."
+      }
+    },
+    "phonon-40m-pl": {
+      "displayName": "Phonon 40M Polish q8",
+      "modelRevision": "e8c97ceb00e15e1273849ed1e2114c0950409baf",
+      "license": {
+        "model": "CC BY-NC 4.0",
+        "runtime": "MIT OR Apache-2.0",
+        "requiresAcceptance": true
+      },
+      "backends": [
+        "cpu"
+      ],
+      "assets": [
+        {
+          "id": "phonon-40m-pl-weights-q8",
+          "target": "models/phonon-40m-pl/model.q8.gguf",
+          "url": "https://huggingface.co/gradium/phonon-40m-pl/resolve/e8c97ceb00e15e1273849ed1e2114c0950409baf/model.q8.gguf",
+          "bytes": 74553568,
+          "sha256": "6a074e442fd108a0c2bcb02d3b4aab6c7f7dd18bba2efa7f537a6c3d21de6e1d",
+          "kind": "model-weights"
+        },
+        {
+          "id": "phonon-40m-pl-tokenizer",
+          "target": "models/phonon-40m-pl/tokenizer.json",
+          "url": "https://huggingface.co/gradium/phonon-40m-pl/resolve/e8c97ceb00e15e1273849ed1e2114c0950409baf/tokenizer.json",
+          "bytes": 278753,
+          "sha256": "0def7218c0ff5cfeacacb756007e321221147fc07a984cb3b83e5607d6f8bff8",
+          "kind": "model-support"
+        },
+        {
+          "id": "phonon-40m-pl-voice-default",
+          "target": "models/phonon-40m-pl/default-voice.safetensors",
+          "url": "https://huggingface.co/gradium/phonon-40m-pl/resolve/e8c97ceb00e15e1273849ed1e2114c0950409baf/default-voice.safetensors",
+          "bytes": 256136,
+          "sha256": "a9e4d879b4b0c603526e1ab1cf7505203bf686622e63f84db2584c8ad5bab1d2",
+          "kind": "voice"
+        },
+        {
+          "id": "phonon-40m-pl-config",
+          "target": "models/phonon-40m-pl/config.json",
+          "url": "https://huggingface.co/gradium/phonon-40m-pl/resolve/e8c97ceb00e15e1273849ed1e2114c0950409baf/config.json",
+          "bytes": 4241,
+          "sha256": "d8c948528579632a10f8906bd44d5c9db3394d52a574ef2e32f7cbdc920659e6",
+          "kind": "model-support"
+        }
+      ],
+      "runtime": {
+        "package": "phonon-tts-40m",
+        "version": "0.8.4",
+        "files": [
+          {
+            "path": "LICENSE-APACHE",
+            "target": "runtimes/phonon-tts/0.8.4/LICENSE-APACHE",
+            "bytes": 11357,
+            "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+          },
+          {
+            "path": "LICENSE-MIT",
+            "target": "runtimes/phonon-tts/0.8.4/LICENSE-MIT",
+            "bytes": 1023,
+            "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+          },
+          {
+            "path": "THIRD_PARTY_LICENSES.md",
+            "target": "runtimes/phonon-tts/0.8.4/THIRD_PARTY_LICENSES.md",
+            "bytes": 223724,
+            "sha256": "9432b6491132af55ab25acfc0b2597f3358932c12dfeeb70604f483de656388b"
+          },
+          {
+            "path": "client.js",
+            "target": "runtimes/phonon-tts/0.8.4/client.js",
+            "bytes": 4946,
+            "sha256": "11effb4d55c3640acb9ee05d9462f36c468a0f834fdce104aa68056448af1460"
+          },
+          {
+            "path": "device.js",
+            "target": "runtimes/phonon-tts/0.8.4/device.js",
+            "bytes": 3251,
+            "sha256": "db390629ec99f1ac53c4fa03a69f687adb11e0c4c53373184387f331e3b4ec38"
+          },
+          {
+            "path": "fetch.js",
+            "target": "runtimes/phonon-tts/0.8.4/fetch.js",
+            "bytes": 4622,
+            "sha256": "fe28ae73b476a1b014098843335141efad3a943c98939a72d2d907ee4596582c"
+          },
+          {
+            "path": "gpu/codec.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/codec.js",
+            "bytes": 8873,
+            "sha256": "9d8a060cf9dc4d7830d064bbfad063a2d30f73cd00023a909b16a1eb492cef6f"
+          },
+          {
+            "path": "gpu/dispatch.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/dispatch.js",
+            "bytes": 4609,
+            "sha256": "40eb25be815281defcd79e57e25379d382f8cf7df971578dd9dae6f86605a2c4"
+          },
+          {
+            "path": "gpu/engine.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/engine.js",
+            "bytes": 18455,
+            "sha256": "1560b9112ff420168dd86e4019b08aab38e6583d4cd26c15f32ceb085d65419c"
+          },
+          {
+            "path": "gpu/gguf.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/gguf.js",
+            "bytes": 4048,
+            "sha256": "bd3f277d0357c0b7ba1e16edae38a5d6fba43980293ef1ae0e2986160046f126"
+          },
+          {
+            "path": "gpu/kernels.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/kernels.js",
+            "bytes": 48371,
+            "sha256": "cd2b5c534fb84021ac4e7567782ee64619de3feb1c0a40b815b7fb01740d0e49"
+          },
+          {
+            "path": "gpu/lm.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/lm.js",
+            "bytes": 8782,
+            "sha256": "7fddcd2b848c963161c8e62c0dd88f912d3377b1c1190947f19811c0b9570145"
+          },
+          {
+            "path": "gpu/support.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/support.js",
+            "bytes": 5751,
+            "sha256": "411844132da76bfb9b3418b1b8513b2bca484e1a803dcb4ca47a1fc6483f2840"
+          },
+          {
+            "path": "gpu/weights.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/weights.js",
+            "bytes": 11577,
+            "sha256": "4d43f102d7650ec5bcffcd0887b714c5461b7f8c547b2e9e77d3e4461fdbf7a6"
+          },
+          {
+            "path": "hub.js",
+            "target": "runtimes/phonon-tts/0.8.4/hub.js",
+            "bytes": 5694,
+            "sha256": "eb500b1096901747d3fd57d2ebd687b4ea22a1432eeb73c4db655964ec8fcdfe"
+          },
+          {
+            "path": "index.js",
+            "target": "runtimes/phonon-tts/0.8.4/index.js",
+            "bytes": 13857,
+            "sha256": "c10070adeff5883037aab6b21baf2cfb274af89c2d74bf0fa182523af8995bee"
+          },
+          {
+            "path": "simd.js",
+            "target": "runtimes/phonon-tts/0.8.4/simd.js",
+            "bytes": 894,
+            "sha256": "002ae86d173038fe83449b623510c2e697f3837e3a9f39c2c7445525efd9fb3b"
+          },
+          {
+            "path": "stt.js",
+            "target": "runtimes/phonon-tts/0.8.4/stt.js",
+            "bytes": 6617,
+            "sha256": "89ecdeb52411b3b630aa70b0952adde77c347692a6ca81868378d266d6b57571"
+          },
+          {
+            "path": "threads.js",
+            "target": "runtimes/phonon-tts/0.8.4/threads.js",
+            "bytes": 1664,
+            "sha256": "19782737d03b71e028b7924d80cd5d14820f23e28ca352e65975c1a0dfccea0f"
+          },
+          {
+            "path": "wasm/phonon_tts.js",
+            "target": "runtimes/phonon-tts/0.8.4/wasm/phonon_tts.js",
+            "bytes": 38107,
+            "sha256": "2fdfd3986937b3ec5bfc5895590b7a9b7da27c74bfaaa3da6bf2327a67051e9e"
+          },
+          {
+            "path": "wasm/phonon_tts_bg.wasm",
+            "target": "runtimes/phonon-tts/0.8.4/wasm/phonon_tts_bg.wasm",
+            "bytes": 5197685,
+            "sha256": "694c149b29e19bd4e2e7815a31a1a980de504a78962a3a04411e77c9899a9345"
+          },
+          {
+            "path": "wasm/phonon_tts_simd_bg.wasm",
+            "target": "runtimes/phonon-tts/0.8.4/wasm/phonon_tts_simd_bg.wasm",
+            "bytes": 5178431,
+            "sha256": "ecea2213974e3be5e69561c453bc7ee7199d8d1692f252bfab58d62d45c9142e"
+          },
+          {
+            "path": "wav.js",
+            "target": "runtimes/phonon-tts/0.8.4/wav.js",
+            "bytes": 1519,
+            "sha256": "ffe180a940387cf3e5259e68b0a052934b9860034d2f9c82527c986e132d9ce1"
+          },
+          {
+            "path": "worker.js",
+            "target": "runtimes/phonon-tts/0.8.4/worker.js",
+            "bytes": 20781,
+            "sha256": "cb075b75c5242a455f46390a77ac82c4429278ba1f2f1b5c6501f42f371d7a05"
+          }
+        ]
+      },
+      "support": {
+        "voiceCount": 1,
+        "bundledVoiceCount": 1,
+        "languageCount": 1,
+        "languages": [
+          "pl"
+        ],
+        "scope": "Built-in voice and spoken language of the pinned monolingual checkpoint.",
+        "sources": [
+          "https://huggingface.co/gradium/phonon-40m-pl/blob/e8c97ceb00e15e1273849ed1e2114c0950409baf/README.md"
+        ],
+        "notes": "The default voice is bundled. The separate Gradium voice catalog is outside this count."
+      }
+    },
+    "phonon-40m-sv": {
+      "displayName": "Phonon 40M Swedish q8",
+      "modelRevision": "0aa0272c5c36c98f82abe4c7019a76b5cd9296bd",
+      "license": {
+        "model": "CC BY-NC 4.0",
+        "runtime": "MIT OR Apache-2.0",
+        "requiresAcceptance": true
+      },
+      "backends": [
+        "cpu"
+      ],
+      "assets": [
+        {
+          "id": "phonon-40m-sv-weights-q8",
+          "target": "models/phonon-40m-sv/model.q8.gguf",
+          "url": "https://huggingface.co/gradium/phonon-40m-sv/resolve/0aa0272c5c36c98f82abe4c7019a76b5cd9296bd/model.q8.gguf",
+          "bytes": 74553568,
+          "sha256": "f984704038ee06eed82f028cc831d92ce17b2fa5e87ae5efa48e3414e5839ab3",
+          "kind": "model-weights"
+        },
+        {
+          "id": "phonon-40m-sv-tokenizer",
+          "target": "models/phonon-40m-sv/tokenizer.json",
+          "url": "https://huggingface.co/gradium/phonon-40m-sv/resolve/0aa0272c5c36c98f82abe4c7019a76b5cd9296bd/tokenizer.json",
+          "bytes": 278374,
+          "sha256": "745289630cf815bf934e4fc714223521fc1e3ac24fa5a65eb0f27fc1c6679785",
+          "kind": "model-support"
+        },
+        {
+          "id": "phonon-40m-sv-voice-default",
+          "target": "models/phonon-40m-sv/default-voice.safetensors",
+          "url": "https://huggingface.co/gradium/phonon-40m-sv/resolve/0aa0272c5c36c98f82abe4c7019a76b5cd9296bd/default-voice.safetensors",
+          "bytes": 256136,
+          "sha256": "6953a55b8c8572aa157cd15e53b08c0617c2ba41e1c07001f271f7f13e42e846",
+          "kind": "voice"
+        },
+        {
+          "id": "phonon-40m-sv-config",
+          "target": "models/phonon-40m-sv/config.json",
+          "url": "https://huggingface.co/gradium/phonon-40m-sv/resolve/0aa0272c5c36c98f82abe4c7019a76b5cd9296bd/config.json",
+          "bytes": 4241,
+          "sha256": "d339433a2bc290fa04b5fe9aab234a212bb4d1f73716e633f501315262d170de",
+          "kind": "model-support"
+        }
+      ],
+      "runtime": {
+        "package": "phonon-tts-40m",
+        "version": "0.8.4",
+        "files": [
+          {
+            "path": "LICENSE-APACHE",
+            "target": "runtimes/phonon-tts/0.8.4/LICENSE-APACHE",
+            "bytes": 11357,
+            "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+          },
+          {
+            "path": "LICENSE-MIT",
+            "target": "runtimes/phonon-tts/0.8.4/LICENSE-MIT",
+            "bytes": 1023,
+            "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+          },
+          {
+            "path": "THIRD_PARTY_LICENSES.md",
+            "target": "runtimes/phonon-tts/0.8.4/THIRD_PARTY_LICENSES.md",
+            "bytes": 223724,
+            "sha256": "9432b6491132af55ab25acfc0b2597f3358932c12dfeeb70604f483de656388b"
+          },
+          {
+            "path": "client.js",
+            "target": "runtimes/phonon-tts/0.8.4/client.js",
+            "bytes": 4946,
+            "sha256": "11effb4d55c3640acb9ee05d9462f36c468a0f834fdce104aa68056448af1460"
+          },
+          {
+            "path": "device.js",
+            "target": "runtimes/phonon-tts/0.8.4/device.js",
+            "bytes": 3251,
+            "sha256": "db390629ec99f1ac53c4fa03a69f687adb11e0c4c53373184387f331e3b4ec38"
+          },
+          {
+            "path": "fetch.js",
+            "target": "runtimes/phonon-tts/0.8.4/fetch.js",
+            "bytes": 4622,
+            "sha256": "fe28ae73b476a1b014098843335141efad3a943c98939a72d2d907ee4596582c"
+          },
+          {
+            "path": "gpu/codec.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/codec.js",
+            "bytes": 8873,
+            "sha256": "9d8a060cf9dc4d7830d064bbfad063a2d30f73cd00023a909b16a1eb492cef6f"
+          },
+          {
+            "path": "gpu/dispatch.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/dispatch.js",
+            "bytes": 4609,
+            "sha256": "40eb25be815281defcd79e57e25379d382f8cf7df971578dd9dae6f86605a2c4"
+          },
+          {
+            "path": "gpu/engine.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/engine.js",
+            "bytes": 18455,
+            "sha256": "1560b9112ff420168dd86e4019b08aab38e6583d4cd26c15f32ceb085d65419c"
+          },
+          {
+            "path": "gpu/gguf.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/gguf.js",
+            "bytes": 4048,
+            "sha256": "bd3f277d0357c0b7ba1e16edae38a5d6fba43980293ef1ae0e2986160046f126"
+          },
+          {
+            "path": "gpu/kernels.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/kernels.js",
+            "bytes": 48371,
+            "sha256": "cd2b5c534fb84021ac4e7567782ee64619de3feb1c0a40b815b7fb01740d0e49"
+          },
+          {
+            "path": "gpu/lm.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/lm.js",
+            "bytes": 8782,
+            "sha256": "7fddcd2b848c963161c8e62c0dd88f912d3377b1c1190947f19811c0b9570145"
+          },
+          {
+            "path": "gpu/support.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/support.js",
+            "bytes": 5751,
+            "sha256": "411844132da76bfb9b3418b1b8513b2bca484e1a803dcb4ca47a1fc6483f2840"
+          },
+          {
+            "path": "gpu/weights.js",
+            "target": "runtimes/phonon-tts/0.8.4/gpu/weights.js",
+            "bytes": 11577,
+            "sha256": "4d43f102d7650ec5bcffcd0887b714c5461b7f8c547b2e9e77d3e4461fdbf7a6"
+          },
+          {
+            "path": "hub.js",
+            "target": "runtimes/phonon-tts/0.8.4/hub.js",
+            "bytes": 5694,
+            "sha256": "eb500b1096901747d3fd57d2ebd687b4ea22a1432eeb73c4db655964ec8fcdfe"
+          },
+          {
+            "path": "index.js",
+            "target": "runtimes/phonon-tts/0.8.4/index.js",
+            "bytes": 13857,
+            "sha256": "c10070adeff5883037aab6b21baf2cfb274af89c2d74bf0fa182523af8995bee"
+          },
+          {
+            "path": "simd.js",
+            "target": "runtimes/phonon-tts/0.8.4/simd.js",
+            "bytes": 894,
+            "sha256": "002ae86d173038fe83449b623510c2e697f3837e3a9f39c2c7445525efd9fb3b"
+          },
+          {
+            "path": "stt.js",
+            "target": "runtimes/phonon-tts/0.8.4/stt.js",
+            "bytes": 6617,
+            "sha256": "89ecdeb52411b3b630aa70b0952adde77c347692a6ca81868378d266d6b57571"
+          },
+          {
+            "path": "threads.js",
+            "target": "runtimes/phonon-tts/0.8.4/threads.js",
+            "bytes": 1664,
+            "sha256": "19782737d03b71e028b7924d80cd5d14820f23e28ca352e65975c1a0dfccea0f"
+          },
+          {
+            "path": "wasm/phonon_tts.js",
+            "target": "runtimes/phonon-tts/0.8.4/wasm/phonon_tts.js",
+            "bytes": 38107,
+            "sha256": "2fdfd3986937b3ec5bfc5895590b7a9b7da27c74bfaaa3da6bf2327a67051e9e"
+          },
+          {
+            "path": "wasm/phonon_tts_bg.wasm",
+            "target": "runtimes/phonon-tts/0.8.4/wasm/phonon_tts_bg.wasm",
+            "bytes": 5197685,
+            "sha256": "694c149b29e19bd4e2e7815a31a1a980de504a78962a3a04411e77c9899a9345"
+          },
+          {
+            "path": "wasm/phonon_tts_simd_bg.wasm",
+            "target": "runtimes/phonon-tts/0.8.4/wasm/phonon_tts_simd_bg.wasm",
+            "bytes": 5178431,
+            "sha256": "ecea2213974e3be5e69561c453bc7ee7199d8d1692f252bfab58d62d45c9142e"
+          },
+          {
+            "path": "wav.js",
+            "target": "runtimes/phonon-tts/0.8.4/wav.js",
+            "bytes": 1519,
+            "sha256": "ffe180a940387cf3e5259e68b0a052934b9860034d2f9c82527c986e132d9ce1"
+          },
+          {
+            "path": "worker.js",
+            "target": "runtimes/phonon-tts/0.8.4/worker.js",
+            "bytes": 20781,
+            "sha256": "cb075b75c5242a455f46390a77ac82c4429278ba1f2f1b5c6501f42f371d7a05"
+          }
+        ]
+      },
+      "support": {
+        "voiceCount": 1,
+        "bundledVoiceCount": 1,
+        "languageCount": 1,
+        "languages": [
+          "sv"
+        ],
+        "scope": "Built-in voice and spoken language of the pinned monolingual checkpoint.",
+        "sources": [
+          "https://huggingface.co/gradium/phonon-40m-sv/blob/0aa0272c5c36c98f82abe4c7019a76b5cd9296bd/README.md"
+        ],
+        "notes": "The default voice is bundled. The separate Gradium voice catalog is outside this count."
+      }
     }
   }
 }
