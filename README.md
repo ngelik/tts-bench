@@ -2543,6 +2543,16 @@ Counts describe the pinned model/catalog, not the number of voices or languages 
 | Tiny Voca Mandarin (Xiaoliukuailiu ZH_F1) | 2 | 2 | 1 (zh-Hans) | [Details](docs/MODEL_SUPPORT.md#tiny-voca-zh-xiaoliukuailiu) |
 | Tiny Vanya v0.4.14 (M1) | 2 | 1 | 2 (ru, en) | [Details](docs/MODEL_SUPPORT.md#tiny-vanya) |
 | Pitput (Hebrew, default style) | 1 | 1 | 1 (he) | [Details](docs/MODEL_SUPPORT.md#pitput) |
+| Phonon 40M Arabic q8 | 1 | 1 | 1 (ar) | [Details](docs/MODEL_SUPPORT.md#phonon-40m-ar) |
+| Phonon 40M Dutch q8 | 1 | 1 | 1 (nl) | [Details](docs/MODEL_SUPPORT.md#phonon-40m-nl) |
+| Phonon 40M Finnish q8 | 1 | 1 | 1 (fi) | [Details](docs/MODEL_SUPPORT.md#phonon-40m-fi) |
+| Phonon 40M Hindi q8 | 1 | 1 | 1 (hi) | [Details](docs/MODEL_SUPPORT.md#phonon-40m-hi) |
+| Phonon 40M Italian q8 | 1 | 1 | 1 (it) | [Details](docs/MODEL_SUPPORT.md#phonon-40m-it) |
+| Phonon 40M Japanese q8 | 1 | 1 | 1 (ja) | [Details](docs/MODEL_SUPPORT.md#phonon-40m-ja) |
+| Phonon 40M Korean q8 | 1 | 1 | 1 (ko) | [Details](docs/MODEL_SUPPORT.md#phonon-40m-ko) |
+| Phonon 40M Norwegian q8 | 1 | 1 | 1 (no) | [Details](docs/MODEL_SUPPORT.md#phonon-40m-no) |
+| Phonon 40M Polish q8 | 1 | 1 | 1 (pl) | [Details](docs/MODEL_SUPPORT.md#phonon-40m-pl) |
+| Phonon 40M Swedish q8 | 1 | 1 | 1 (sv) | [Details](docs/MODEL_SUPPORT.md#phonon-40m-sv) |
 
 ### Controlled native comparisons
 
