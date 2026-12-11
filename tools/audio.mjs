@@ -14,6 +14,9 @@ const promptedLiquidProfiles = new Set([
   'lfm3-omni-2b-gguf', 'lfm3-omni-2b-fusor-q7-cpu',
 ]);
 function audioAttribution(modelId, language, displayName) {
+  if (modelId.startsWith('phonon-40m-')) {
+    return `Synthetic benchmark narration with the bundled default voice of ${displayName} by Gradium. Model licensed under CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/).`;
+  }
   if (language !== 'en' && modelId === "fun-cosyvoice3-0.5b-2512") {
     return "Fun-CosyVoice3-0.5B-2512 by FunAudioLLM, ONNX export by Danyal Malik. Speech in the article language uses LibriTTS-R speaker 4446 as its conditioning preset. LibriTTS-R by Koizumi et al., CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).";
   }
