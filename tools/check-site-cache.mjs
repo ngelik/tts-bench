@@ -272,6 +272,14 @@ async function verifyLanguageRows(page,label) {
   return rows;
 }
 async function verifyOverview(page,label) {
+  await page.locator('#workspace .summary').first().waitFor();
+  assert.equal(await page.locator('[data-view=summary]').getAttribute('aria-pressed'),'true');
+  const counts=await page.locator('#workspace .summary').evaluateAll(boards=>
+    Object.fromEntries(boards.map(board=>[board.dataset.edition,Number(board.querySelector('h2 small').textContent)])));
+  for (const {id,group} of languageGroups) {
+    assert.equal(counts[id],eligibleIds(group).length,`${label} summary counts eligible ${id} results`);
+  }
+  await page.locator('[data-view=charts]').click();
   const boards=page.locator('#charts .edition-section');
   await boards.first().waitFor();
   assert.equal(await page.locator('#current-language').innerText(),'All languages');
@@ -303,7 +311,7 @@ async function verifyDashboard(page,label) {
   assert.deepEqual(actualIds,expectedIds,`${label} visitor loaded the eligible published model IDs`);
   const rowCount=actualIds.length;
   assert.equal(await page.locator('#load-error').isVisible(),false,`${label} visitor has no dashboard load error`);
-  const resources=await assertResources(page,['/assets/app.mjs','/assets/style.css','/assets/data.json','/audio/waveform-integrity.mjs']);
+  const resources=await assertResources(page,['/assets/app.mjs','/assets/style.css','/assets/explorer.mjs','/assets/explorer.css','/assets/peaks.json','/assets/data.json','/audio/waveform-integrity.mjs']);
   const languageRows=await verifyLanguageRows(page,label);
   const playback=await verifyPlayback(page);
   return {rows:rowCount,resources,playback,languages:languageRows};
@@ -412,7 +420,7 @@ try {
     const publicPage=await publicContext.newPage();
     const publicErrors=[];
     const publicAssetResponses=[];
-    const publicAssetPaths=['/assets/app.mjs','/assets/style.css','/assets/data.json','/audio/waveform-integrity.mjs'];
+    const publicAssetPaths=['/assets/app.mjs','/assets/style.css','/assets/explorer.mjs','/assets/explorer.css','/assets/peaks.json','/assets/data.json','/audio/waveform-integrity.mjs'];
     publicPage.on('pageerror',error=>publicErrors.push(String(error)));
     publicPage.on('console',message=>{if(message.type()==='error')publicErrors.push(message.text());});
     publicPage.on('response',response=>{

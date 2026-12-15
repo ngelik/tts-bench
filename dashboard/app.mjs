@@ -1,3 +1,4 @@
+import {createExplorer} from './explorer.mjs?v=__TTS_BENCH_SITE_VERSION__';
 import {matchesAuditedWav} from '../audio/waveform-integrity.mjs?v=__TTS_BENCH_SITE_VERSION__';
 
 const siteVersion = '__TTS_BENCH_SITE_VERSION__';
@@ -23,7 +24,8 @@ const shortLicense = value => {
   return value.length <= 36 ? value : 'See terms';
 };
 const chromeVersion = metric => (metric?.environment?.chromeVersion ?? 'unknown').replace(/^Google Chrome\s+/, '');
-const state = {data: null, view: 'charts', metric: 'generation', sort: 'cpu', direction: 1, playing: null, cohorts: new Map(), modelIds: null, language: 'all', editions: [], allModels: []};
+const ui = {tab:'explorer', device:'cpu', measurement:'generation', edition:'en', pins:[], focus:''};
+const state = {ui, data: null, view: 'charts', metric: 'generation', sort: 'cpu', direction: 1, playing: null, cohorts: new Map(), modelIds: null, language: 'all', editions: [], allModels: []};
 const languageName = () => languageLabel(state.language);
 const capabilityFilters = ['weight-filter', 'supported-language', 'language-count', 'voice-count'];
 const filterParams = {'weight-filter':'weight', 'supported-language':'supports', 'language-count':'languages', 'voice-count':'voices'};
@@ -106,7 +108,10 @@ function normalizeLanguage(id) {
 function stateUrl(language = state.language, {removeModel = false} = {}) {
   const url = new URL(location.href);
   const values = {lang:language === 'all' ? '' : language, q:$('#search').value,
-    view:state.view === 'charts' ? '' : state.view, metric:state.metric === 'generation' ? '' : state.metric,
+    view:state.view, tab:ui.tab === 'explorer' ? '' : ui.tab,
+    device:ui.device==='cpu'?'':ui.device, measurement:ui.measurement==='generation'?'':ui.measurement,
+    board:language===state.language && language==='all' && ui.edition!=='en'?ui.edition:'',
+    pair:language===state.language?ui.pins.join(','):'', point:language===state.language?ui.focus:'', metric:state.metric === 'generation' ? '' : state.metric,
     sort:state.sort === 'cpu' ? '' : state.sort, direction:state.direction === 1 ? '' : 'desc',
     license:$('#license').value === 'all' ? '' : $('#license').value};
   url.searchParams.delete('cohort');
@@ -192,10 +197,10 @@ function renderLanguageChoice() {
     link.href = languageHref(link.dataset.language);
   }
 }
-function fixtureLink() {
-  const fixture = languageGroup()?.fixture, file = fixture?.articleFile;
+function fixtureLink(language = state.language) {
+  const fixture = languageGroup(language)?.fixture, file = fixture?.articleFile;
   // The server supplies a registry basename, never an arbitrary URL or path.
-  if (fixture?.language !== state.language || typeof file !== 'string' || file.length > 255 || !/^[a-z0-9][a-z0-9._-]*\.txt$/i.test(file)) return null;
+  if (fixture?.language !== language || typeof file !== 'string' || file.length > 255 || !/^[a-z0-9][a-z0-9._-]*\.txt$/i.test(file)) return null;
   return `${repo}/blob/main/fixtures/${encodeURIComponent(file)}`;
 }
 const supportCount = (value, noun) => countValue(value) === null ? `${noun[0].toUpperCase()+noun.slice(1)}s not specified` : `${value.toLocaleString('en-US')} ${noun}${value === 1 ? '' : 's'}`;
@@ -279,6 +284,8 @@ function setLanguage(language, { push = true } = {}) {
   const filters = { license: $('#license').value, supportedLanguage: $('#supported-language').value };
   if (push) syncUrl();
   stopPlayback(); dialog.close(); state.language = language;
+  ui.edition=language==='all'?'en':language;
+  ui.pins=[]; ui.focus=''; workspace.resetPages();
   rebuildLanguageFilters(filters); render();
   if (push) syncUrl({ push: true, removeModel: true });
   const selected = state.editions.find(entry => entry.id === state.language);
@@ -297,10 +304,21 @@ function restoreLocation() {
   dialog.close();
   state.modelIds = params.has('models') ? [...new Set(params.getAll('models').flatMap(value => value.split(',').map(id => id.trim()).filter(Boolean)))] : null;
   $('#search').value = params.get('q') ?? '';
-  state.view = params.get('view') === 'table' ? 'table' : 'charts';
+  // Keep historical query links (including links with just q or metric) on charts.
+  state.view = ['summary','table','charts'].includes(params.get('view')) ? params.get('view') : params.size && !params.has('tab') ? 'charts' : 'summary';
+  ui.tab = ['compare','map'].includes(params.get('tab')) ? params.get('tab') : 'explorer';
+  ui.device = params.get('device') === 'webgpu' ? 'webgpu' : 'cpu';
+  ui.measurement = params.get('measurement') === 'memory' ? 'memory' : 'generation';
+  const board = normalizeLanguage(params.get('board'));
+  ui.edition = language !== 'all' ? language : board === 'all' ? 'en' : board;
+  const pool = activeModels(ui.edition).filter(m=>hasEligibleResult(m) && (!state.modelIds || state.modelIds.includes(m.id)));
+  ui.pins = [...new Set((params.get('pair')??'').split(','))].filter(id=>pool.some(m=>m.id===id)).slice(0,2);
+  ui.focus = pool.find(m=>m.id===params.get('point'))?.id ?? '';
+  workspace.resetPages();
   state.metric = ['generation', 'memory', 'size', 'coverage'].includes(params.get('metric')) ? params.get('metric') : 'generation';
   state.sort = ['name', 'modelMB', 'cpu', 'webgpu', 'cpuMemory', 'gpuMemory'].includes(params.get('sort')) ? params.get('sort') : 'cpu';
   state.direction = params.get('direction') === 'desc' ? -1 : 1; $('#sort-select').value = state.sort;
+  syncFilterDetails();
   rebuildLanguageFilters({license: params.get('license') ?? 'all', supportedLanguage:params.get('supports') ?? 'all'});
   for (const id of capabilityFilters.filter(id=>id!=='supported-language')) {
     const select = $(`#${id}`), value = params.get(filterParams[id]) ?? 'all';
@@ -329,7 +347,7 @@ const dialog = $('#details');
 const languageDialog = $('#language-picker');
 const filterDetails = $('#filter-details');
 const mobileFilterViewport = matchMedia('(max-width:700px)');
-const syncFilterDetails = () => { filterDetails.open = !mobileFilterViewport.matches; };
+const syncFilterDetails = () => { filterDetails.open = !mobileFilterViewport.matches && state.view !== 'summary'; };
 syncFilterDetails();
 mobileFilterViewport.addEventListener('change', () => { syncFilterDetails(); render(); });
 let playRequest = 0;
@@ -562,14 +580,16 @@ function render() {
   if (!state.data) return;
   const models = visibleModels();
   renderLanguageChoice();
-  $('#fixture-language').textContent = fixtureDescription();
-  $('#method-fixture').textContent = state.language === 'all' ? 'each language’s benchmark article' : fixtureDescription();
-  const fixtureUrl = fixtureLink(), fixtureAnchor = $('#fixture-link');
+  const explorer = ui.tab === 'explorer';
+  const edition = explorer ? state.language : ui.edition;
+  $('#fixture-language').textContent = fixtureDescription(edition);
+  $('#method-fixture').textContent = edition === 'all' ? 'each language’s benchmark article' : fixtureDescription(edition);
+  const fixtureUrl = fixtureLink(edition), fixtureAnchor = $('#fixture-link');
   fixtureAnchor.hidden = !fixtureUrl;
   if (fixtureUrl) fixtureAnchor.href = fixtureUrl; else fixtureAnchor.removeAttribute('href');
   const overview = state.language === 'all';
-  const modelCount = overview ? new Set(state.allModels.map(model => model.id)).size : activeModels().filter(hasEligibleResult).length;
-  const scoreCount = activeModels().reduce((sum, model) => sum + ['cpu', 'webgpu'].filter(backend => isEligibleWarm(model.warm[backend])).length, 0);
+  const modelCount = edition === 'all' ? new Set(state.allModels.map(model => model.id)).size : activeModels(edition).filter(hasEligibleResult).length;
+  const scoreCount = activeModels(edition).reduce((sum, model) => sum + ['cpu', 'webgpu'].filter(backend => isEligibleWarm(model.warm[backend])).length, 0);
   $('#model-count').textContent = modelCount;
   $('#model-count-label').textContent = modelCount === 1 ? 'configuration' : 'configurations';
   $('#score-count').textContent = scoreCount;
@@ -580,11 +600,14 @@ function render() {
   const scope = selectedModelScope();
   const filtersApplied = Boolean($('#search').value.trim() || $('#license').value !== 'all' || state.modelIds !== null || capabilityFilters.some(id=>$(`#${id}`).value!=='all'));
   $('#visible-count').hidden = !filtersApplied;
-  const visibleResults = models.filter(hasEligibleResult).length;
+  const visibleResults = ui.tab === 'map'
+    ? models.filter(m => (m.edition ?? state.language) === edition && weightValue(m) > 0 &&
+        isEligibleWarm(m.warm[ui.device]) && m.warm[ui.device].medianSeconds > 0).length
+    : models.filter(hasEligibleResult).length;
   $('#visible-count').textContent = `${visibleResults} result${visibleResults === 1 ? '' : 's'}`;
-  $('#table-view').hidden = state.view !== 'table' || models.length === 0;
-  $('#charts-view').hidden = state.view !== 'charts' || models.length === 0;
-  $('.sort-field').hidden = state.view !== 'table';
+  $('#table-view').hidden = !explorer || state.view !== 'table' || models.length === 0;
+  $('#charts-view').hidden = !explorer || state.view !== 'charts' || models.length === 0;
+  $('.sort-field').hidden = !explorer || state.view === 'charts';
   $('#no-results').hidden = models.length > 0;
   const unresolvedSelection = scope !== null && scope.models.length === 0;
   $('#no-results h3').textContent = emptyLanguage ? `No published ${languageName()} results yet.` : unresolvedSelection ? 'No recognized configurations in this subset.' : 'No models match these filters.';
@@ -600,19 +623,22 @@ function render() {
     coverage: 'Counts reflect the reported model support.',
   };
   const metricNote = state.view === 'charts' ? `${chartScopeNotes[state.metric]} ` : '';
-  const scopeNote = overview ? '' : `${metricNote}Open a model for settings, source receipts and full support details.`;
+  const scopeNote = overview || !explorer || state.view==='summary' ? '' : `${metricNote}Open a model for settings, source receipts and full support details.`;
   const selection = scope === null ? '' : ` <span class="evidence-tag">Subset · ${scope.models.length}</span> ${scope.models.map(model => escape(model.name)).join(', ') || 'No eligible configurations'}${scope.excluded.length ? ` · No eligible result: ${scope.excluded.map(model => escape(model.name)).join(', ')}` : ''}${scope.unknown.length ? ` · Unknown: ${scope.unknown.map(escape).join(', ')}` : ''} <button type="button" class="text-button" data-clear-model-scope>Clear subset</button>`;
   $('#scope-note').innerHTML = `${escape(scopeNote)}${selection}`;
   $('.comparison-note').hidden = !scopeNote && !selection;
   const boards = overview ? state.editions.map(edition => ({edition, rows:models.filter(model => model.edition === edition.id)}))
     .filter(board => board.rows.length || !filtersApplied) : null;
   for (const body of $$('.edition-rows')) body.remove();
-  if (!overview || state.view === 'table') renderTable(models, boards);
+  const legacy = explorer && state.view !== 'summary';
+  if (legacy && (!overview || state.view === 'table')) renderTable(models, boards);
   else $('#model-rows').replaceChildren();
-  if (!overview || state.view === 'charts') renderCharts(models, boards);
+  if (legacy && (!overview || state.view === 'charts')) renderCharts(models, boards);
   else $('#charts').replaceChildren();
+  workspace.update(models,boards);
+  updatePlaybackButtons();
 }
-function reset() { $('#search').value = ''; $('#license').value = 'all'; for (const id of capabilityFilters) $(`#${id}`).value = 'all'; state.sort = 'cpu'; state.direction = 1; $('#sort-select').value = 'cpu'; render(); syncUrl(); }
+function reset() { workspace.resetPages(); $('#search').value = ''; $('#license').value = 'all'; for (const id of capabilityFilters) $(`#${id}`).value = 'all'; state.sort = 'cpu'; state.direction = 1; $('#sort-select').value = 'cpu'; render(); syncUrl(); }
 function provenance(metric) {
   if (!metric?.resultId) return '<p class="provenance">No published result for this path.</p>';
   const env = metric.environment;
@@ -751,14 +777,14 @@ document.addEventListener('click', event => {
   const detail = event.target.closest('[data-detail]'); if (detail) openDetails(detail.dataset.detail, detail.closest('[data-edition]')?.dataset.edition);
   const playButton = event.target.closest('[data-play]'); if (playButton) play(playButton.dataset.play, playButton.dataset.backend, playButton.dataset.edition || playButton.closest('[data-edition]')?.dataset.edition, { chart: playButton.hasAttribute('data-chart-play') });
   const diagnosticButton = event.target.closest('[data-diagnostic-play]'); if (diagnosticButton) play(diagnosticButton.dataset.diagnosticPlay, 'cpu', diagnosticButton.closest('[data-edition]')?.dataset.edition, { diagnosticId: diagnosticButton.dataset.diagnosticId });
-  const view = event.target.closest('[data-view]'); if (view) { state.view = view.dataset.view; render(); syncUrl(); }
+  const view = event.target.closest('[data-view]'); if (view) { state.view = view.dataset.view; syncFilterDetails(); render(); syncUrl(); }
   const metric = event.target.closest('[data-metric]'); if (metric) { state.metric = metric.dataset.metric; render(); syncUrl(); }
   const sort = event.target.closest('[data-sort]'); if (sort) { state.direction = state.sort === sort.dataset.sort ? -state.direction : 1; state.sort = sort.dataset.sort; $('#sort-select').value = state.sort; render(); syncUrl(); }
 });
-$('#search').addEventListener('input', () => { render(); syncUrl(); });
+$('#search').addEventListener('input', () => { workspace.resetPages(); render(); syncUrl(); });
 $('#license').addEventListener('change', () => { render(); syncUrl(); });
 for (const id of capabilityFilters) $(`#${id}`).addEventListener('change',()=>{ render(); syncUrl(); });
-$('#sort-select').addEventListener('change', () => {state.sort = $('#sort-select').value; state.direction = 1; render(); syncUrl();});
+$('#sort-select').addEventListener('change', () => {workspace.resetPages(); state.sort = $('#sort-select').value; state.direction = 1; render(); syncUrl();});
 $('#reset').addEventListener('click', reset);
 $('#clear-filters').addEventListener('click', clearNoResults);
 $('#language-picker-trigger').addEventListener('click', () => {
@@ -779,10 +805,24 @@ languageDialog.addEventListener('click', event => {
     if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) languageDialog.close();
   }
 });
+const workspace = createExplorer({state,escape,fmt,isEligibleWarm,isEligibleMemory,hasEligibleResult,weightValue,
+  activeModels,outputWarningTag,warmCountLabel,warmChartRecording,boardHeading,
+  statusLabel,statusDetails,sameRecording,render,syncUrl,stateUrl});
+const projectMenu = $('.project');
+document.addEventListener('click', event=>{
+  if (event.target.closest('.project a[href="#methodology"]')) $('#methodology').open = true;
+  if (!projectMenu.contains(event.target) || event.target.closest('a')) projectMenu.open=false;
+});
+document.addEventListener('keydown', event=>{
+  if(event.key==='Escape' && projectMenu.open){projectMenu.open=false;projectMenu.querySelector('summary').focus();}
+});
 window.addEventListener('popstate', () => { if (state.data) restoreLocation(); });
 try {
   const response = await fetch(`./assets/data.json?v=${siteVersion}`); if (!response.ok) throw new Error(`Data HTTP ${response.status}`);
   state.data = await response.json();
+  // Peaks are optional presentation data. Never download audio before play.
+  const peaks = await fetch(`./assets/peaks.json?v=${siteVersion}`).catch(()=>null);
+  if (peaks?.ok) state.peaks = await peaks.json().catch(()=>null);
   if (state.data.schemaVersion !== 1 || !Array.isArray(state.data.models)) throw new Error('Unsupported dashboard data');
   state.editions = registeredLanguages();
   state.allModels = state.editions.flatMap(edition => activeModels(edition.id)

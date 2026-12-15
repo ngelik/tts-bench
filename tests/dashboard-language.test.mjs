@@ -92,12 +92,15 @@ test('language picker isolates metrics, audio, URL state and empty datasets in h
   previewByLanguage.fr = {fixture:{id:'fr-article-v1',characters:4321,language:'fr',articleFile:'fr-article-v1.txt'},models:[frenchWithoutAudio]};
   let data = {...original, models: en, languages: previewLanguages, byLanguage: previewByLanguage};
   const files = new Map([
+    ['/assets/explorer.mjs',['dashboard/explorer.mjs','text/javascript']],
+    ['/assets/explorer.css',['dashboard/explorer.css','text/css']],
     ['/', ['dashboard/index.html','text/html']], ['/assets/app.mjs',['dashboard/app.mjs','text/javascript']],
     ['/assets/style.css',['dashboard/style.css','text/css']], ['/audio/waveform-integrity.mjs',['audio/waveform-integrity.mjs','text/javascript']],
   ]);
   const server = http.createServer(async (req, res) => {
     const path = new URL(req.url, 'http://localhost').pathname;
     try {
+      if (path === '/assets/peaks.json') { res.setHeader('Content-Type','application/json'); res.end('{}'); return; }
       if (path === '/assets/data.json') { res.setHeader('Content-Type','application/json'); res.end(JSON.stringify(data)); return; }
       if (['/audio/qa-en.wav','/audio/qa-uk.wav','/audio/qa-table.wav'].includes(path)) { res.setHeader('Content-Type','audio/wav'); res.end(tone()); return; }
       const file = files.get(path);
@@ -128,6 +131,19 @@ test('language picker isolates metrics, audio, URL state and empty datasets in h
     releaseData();
   }
   await navigation;
+  await page.locator('#workspace .summary').first().waitFor();
+  assert.equal(await page.locator('.summary [data-chart-play]').count(), 2, 'Only matching, healthy recordings appear in Summary');
+  for (const edition of ['en', 'uk']) {
+    assert.equal(await page.locator(`.summary[data-edition="${edition}"] [data-play]`).getAttribute('data-play'), en[0].id);
+  }
+  await page.locator('.summary[data-edition=uk] [data-pin]').click();
+  await page.locator('[data-tab-link=compare]').click();
+  assert.equal(await page.locator('#board-choice').inputValue(), 'uk');
+  assert.equal(await page.locator('[data-slot]').count(), 0, 'A single result never gets paired with an English result');
+  await page.locator('#board-choice').selectOption('en');
+  assert.equal(await page.locator('.pair [data-play]').count(), 1, 'Compare hides flagged or unrelated samples');
+  await page.locator('[data-tab-link=explorer]').click();
+  await page.locator('[data-view=charts]').click();
   await page.locator('#charts .edition-section').first().waitFor();
   assert.equal(await picker.isEnabled(), true);
   await expectLanguage(page,'all');
@@ -557,9 +573,12 @@ test('language picker isolates metrics, audio, URL state and empty datasets in h
   const touchContext = await browser.newContext({viewport:{width:320,height:720},isMobile:true,hasTouch:true});
   const touchPage = await touchContext.newPage();
   await touchPage.goto(base);
+  await touchPage.locator('#workspace .summary').first().waitFor();
+  assert.ok(await touchPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Summary fits the 320px viewport');
+  await touchPage.locator('[data-view=charts]').tap();
   await touchPage.locator('.edition-section').first().waitFor();
   assert.equal(await touchPage.locator('#current-language').textContent(),'All languages');
-  assert.ok(await touchPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Default charts fit the 320px viewport');
+  assert.ok(await touchPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Charts fit the 320px viewport');
   assert.equal(await touchPage.locator('#language-picker').isVisible(),false,'Touch preview starts with a hidden dialog');
   assert.equal(await touchPage.locator('#language-picker').getAttribute('tabindex'),null,'The dialog does not set the disallowed tabindex attribute');
   await touchPage.locator('#language-picker-trigger').tap();

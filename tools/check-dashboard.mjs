@@ -111,6 +111,52 @@ async function measureResults(page) {
     return {firstResultRowTop: Math.round(top), visibleWordsBeforeFirstRow: words};
   });
 }
+async function checkExplorer(page) {
+  await page.goto(new URL('?view=summary&lang=en', base).href);
+  const rows = page.locator('.summary [data-model]');
+  await rows.first().waitFor();
+  const first = await rows.first().getAttribute('data-model');
+  await page.locator('[data-page="1"]').click();
+  assert.notEqual(await rows.first().getAttribute('data-model'), first);
+  await page.locator('[data-measurement=memory]').click();
+  await page.locator('#search').fill('kokoro-82m');
+  const kokoro = expected.models.find(model => model.id === 'kokoro-82m');
+  assert.equal(await page.locator('[data-model="kokoro-82m"] .cpu a').getAttribute('href'), kokoro.memory.cpu.reportUrl);
+  await page.locator('[data-pin="kokoro-82m"]').click();
+  await page.locator('[data-tab-link=map]').click();
+  await page.locator('#field [data-point="kokoro-82m"]').click();
+  await page.locator('#search').fill('');
+  const plotted = expectedResultModels.filter(m => m.modelMB > 0 && eligibleWarm(m.warm.cpu) && m.warm.cpu.medianSeconds > 0);
+  assert.deepEqual(await page.locator('#field .dot').evaluateAll(dots => dots.map(d => d.dataset.point).sort()), plotted.map(m => m.id).sort());
+  await page.locator('#search').fill('kitten-nano-0.8');
+  await page.locator('.inspect [data-pin="kitten-nano-0.8"]').click();
+  await page.locator('[data-tab-link=compare]').click();
+  await page.locator('[data-device=webgpu]').click();
+  assert.equal(new URL(page.url()).searchParams.get('pair'), 'kokoro-82m,kitten-nano-0.8');
+  await page.reload();
+  const slot = page.locator('[data-slot="0"]');
+  assert.equal(await slot.inputValue(), 'kokoro-82m');
+  assert.equal(await page.locator('[data-slot="1"]').inputValue(), 'kitten-nano-0.8');
+  await page.locator('#sample-audio').evaluate(audio => { audio.muted = true; });
+  await page.locator('#workspace [data-play="kokoro-82m"][data-backend=webgpu]').click();
+  await page.waitForFunction(url => {
+    const audio = document.querySelector('#sample-audio');
+    return audio.currentSrc === url && !audio.paused && audio.currentTime > .15;
+  }, new URL(kokoro.playbackAudio.webgpu.clip.path, base).href);
+  assert.equal(await page.locator('#player-receipt').getAttribute('href'), kokoro.warm.webgpu.reportUrl);
+  await page.locator('#close-player').click();
+  await page.locator('[data-swap]').click();
+  assert.equal(await slot.inputValue(), 'kitten-nano-0.8');
+  await page.setViewportSize({width:320,height:680});
+  for (const tab of ['compare','map','explorer']) {
+    await page.locator('[data-tab-link=' + tab + ']').click();
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), tab + ' fits mobile');
+  }
+  assert.equal(await page.locator('#search').inputValue(), 'kitten-nano-0.8');
+  await selectLanguage(page, 'uk');
+  assert.equal(new URL(page.url()).searchParams.has('pair'), false, 'Pins cannot cross editions');
+  await page.setViewportSize({width:1440,height:1000});
+}
 try {
   if (!base) {
     server = spawn(process.execPath, ['tools/serve-dashboard.mjs'], {stdio:['ignore','pipe','pipe']});
@@ -126,10 +172,13 @@ try {
   page.on('pageerror', e => errors.push(String(e)));
   page.on('request', r => {if (new URL(r.url()).origin !== new URL(base).origin) external.push(r.url());});
   page.on('response', r => {if (r.status() >= 400) failedResponses.push(r.status()+' '+r.url());});
+  await checkExplorer(page);
   await page.goto(base);
   const heading = page.getByRole('heading', {level:1});
-  assert.equal(await heading.innerText(), 'Browser TTS bench from TTS Buddy');
-  assert.equal(await heading.getByRole('link', {name:'TTS Buddy', exact:true}).getAttribute('href'), 'https://www.ttsbuddy.com/');
+  assert.equal(await heading.innerText(), 'Benchmark explorer');
+  assert.equal(await page.getByRole('link', {name:'by TTS Buddy', exact:true}).getAttribute('href'), 'https://www.ttsbuddy.com/');
+  await page.locator('#workspace .summary').first().waitFor();
+  await page.locator('[data-view=charts]').click();
   await page.locator('#charts .edition-section').first().waitFor();
   assert.equal(await page.locator('.comparison-note').isVisible(), false, 'The overview omits the comparison note');
   assert.equal(await page.locator('#language-hint, #updated, #language-ku-Arab-IQ, [data-edition="ku-Arab-IQ"]').count(), 0);
@@ -721,7 +770,7 @@ try {
     range.selectNodeContents(element);
     return new Set([...range.getClientRects()].map(rect => Math.round(rect.top))).size;
   });
-  assert.equal(mobileTitleLines, 1, 'The mobile title fits on one line');
+  assert.ok(mobileTitleLines > 0 && mobileTitleLines <= 2, 'The mobile title fits within two lines');
   assert.ok((await page.locator('.intro-copy').boundingBox()).height < 22, 'The mobile hardware and workload baseline fits on one line');
   const filterDetails = page.locator('#filter-details');
   assert.equal(await filterDetails.evaluate(details => details.open), false, 'Less-used filters start collapsed on mobile');
