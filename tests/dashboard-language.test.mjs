@@ -133,6 +133,9 @@ test('language picker isolates metrics, audio, URL state and empty datasets in h
   await navigation;
   await page.locator('#workspace .summary').first().waitFor();
   assert.equal(await page.locator('.summary [data-chart-play]').count(), 2, 'Only matching, healthy recordings appear in Summary');
+  const summaryIcon = page.locator('.summary .clip-symbol').first();
+  assert.equal(await summaryIcon.locator('svg[aria-hidden=true] .play-shape').isVisible(), true);
+  assert.equal(await summaryIcon.evaluate(node => getComputedStyle(node,'::before').content), 'none', 'No platform emoji beneath the vector icon');
   for (const edition of ['en', 'uk']) {
     assert.equal(await page.locator(`.summary[data-edition="${edition}"] [data-play]`).getAttribute('data-play'), en[0].id);
   }
@@ -169,11 +172,14 @@ test('language picker isolates metrics, audio, URL state and empty datasets in h
   assert.match(await page.locator('#player-title').textContent(),/Ukrainian/);
   assert.equal(await ukrainianChartPlay.getAttribute('aria-pressed'),'true');
   assert.equal(await ukrainianChartPlay.getAttribute('aria-label'),ukrainianChartLabel,'The toggle keeps a stable accessible name while active');
-  assert.match(await ukrainianChartPlay.locator('.chart-play-icon').evaluate(node=>getComputedStyle(node,'::before').content),/Ⅱ/,'The active toggle swaps only its decorative glyph');
+  const icon = ukrainianChartPlay.locator('svg.playback-icon[aria-hidden=true]');
+  assert.equal(await icon.locator('.pause-shape').isVisible(), true);
+  assert.equal(await icon.locator('.play-shape').isVisible(), false);
   await page.keyboard.press('Enter');
   await page.waitForFunction(() => document.querySelector('#charts [data-edition=uk] [data-chart-play]')?.getAttribute('aria-pressed') === 'false');
   assert.equal(await ukrainianChartPlay.getAttribute('aria-label'),ukrainianChartLabel,'Pausing keeps the same accessible name and exposes state through aria-pressed');
-  assert.match(await ukrainianChartPlay.locator('.chart-play-icon').evaluate(node=>getComputedStyle(node,'::before').content),/▶/);
+  assert.equal(await icon.locator('.play-shape').isVisible(), true);
+  assert.equal(await icon.locator('.pause-shape').isVisible(), false);
   await page.keyboard.press('Enter');
   await page.waitForFunction(() => document.querySelector('#sample-audio').readyState >= 2 && !document.querySelector('#sample-audio').paused);
   await page.locator('[data-view=table]').click();

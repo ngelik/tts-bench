@@ -1,4 +1,10 @@
 // Summary, comparison and scatter plot share the dashboard's receipt selection and player.
+// Text play symbols can render as a boxed emoji on phones. Keep both states font-independent.
+export const playbackIcon = `<svg class="playback-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false">
+  <path class="play-shape" d="M6 5.8C6 4.35 7.56 3.44 8.82 4.16L19.52 10.36C20.78 11.09 20.78 12.91 19.52 13.64L8.82 19.84C7.56 20.56 6 19.65 6 18.2Z"/>
+  <g class="pause-shape"><rect x="5" y="4" width="5" height="16" rx="1.7"/><rect x="14" y="4" width="5" height="16" rx="1.7"/></g>
+</svg>`;
+
 const icons = {
   chart: 'M4 4v16h16M9 6h8M9 11h12M9 16h5',
   split: 'M3 4h7v16H3zM14 4h7v16h-7z',
@@ -138,7 +144,7 @@ export function createExplorer({
       `Play or pause ${m.name} · ${backendName(b)} · ${editionOf(m)} · matching warm recording`
     );
     return `<button class="clip" data-play="${escape(m.id)}" data-chart-play data-backend="${b}" aria-label="${label}" title="${label}" aria-pressed="${playing}">
-      <span class="clip-symbol" aria-hidden="true"></span>
+      <span class="clip-symbol">${playbackIcon}</span>
       <span class="wavelet" aria-hidden="true">${heights.map((h) => `<i style="height:${Math.max(5, h)}%"></i>`).join('')}</span>
       ${compact ? '' : `<small>${fmt(entry.clip.seconds, 0)}s</small>`}
     </button>`;
