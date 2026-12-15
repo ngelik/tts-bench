@@ -1,4 +1,4 @@
-import {createExplorer} from './explorer.mjs?v=__TTS_BENCH_SITE_VERSION__';
+import {createExplorer, playbackIcon} from './explorer.mjs?v=__TTS_BENCH_SITE_VERSION__';
 import {matchesAuditedWav} from '../audio/waveform-integrity.mjs?v=__TTS_BENCH_SITE_VERSION__';
 
 const siteVersion = '__TTS_BENCH_SITE_VERSION__';
@@ -452,11 +452,11 @@ function audioButtons(model) {
     }
     const match = sample?.matchesSelectedWarm ? 'matches the selected warm score' : sample?.matchesSelectedMemory ? 'matches the cached memory run' : 'separate recording';
     const description = `${labels[backend]} ${sample?.scenario ?? 'published'} audio example, ${match}`;
-    return sample ? `<button class="listen-button" data-play="${escape(model.id)}" data-backend="${backend}" aria-label="Play ${escape(model.name)} ${escape(description)}" title="${escape(description)}" aria-pressed="${state.playing?.clip.path === sample.clip.path && !audio.paused}"><span class="play-symbol" aria-hidden="true">▶</span> ${labels[backend]}</button>` : `<span class="metric-unavailable" title="No published ${labels[backend]} recording">${labels[backend]} —</span>`;
+    return sample ? `<button class="listen-button" data-play="${escape(model.id)}" data-backend="${backend}" aria-label="Play ${escape(model.name)} ${escape(description)}" title="${escape(description)}" aria-pressed="${state.playing?.clip.path === sample.clip.path && !audio.paused}">${playbackIcon} ${labels[backend]}</button>` : `<span class="metric-unavailable" title="No published ${labels[backend]} recording">${labels[backend]} —</span>`;
   }).join('');
   const diagnostic = model.diagnosticAudio?.[0];
   const diagnosticButton = diagnostic
-    ? `<button class="listen-button diagnostic-listen-button" data-diagnostic-play="${escape(model.id)}" data-diagnostic-id="${escape(diagnostic.id)}" aria-label="Play ${escape(model.name)} diagnostic audio, excluded from scores" title="Diagnostic audio · excluded from scores and rankings"><span class="play-symbol" aria-hidden="true">▶</span> Diagnostic</button>`
+    ? `<button class="listen-button diagnostic-listen-button" data-diagnostic-play="${escape(model.id)}" data-diagnostic-id="${escape(diagnostic.id)}" aria-label="Play ${escape(model.name)} diagnostic audio, excluded from scores" title="Diagnostic audio · excluded from scores and rankings">${playbackIcon} Diagnostic</button>`
     : '';
   return `<div class="audio-buttons">${scored}${diagnosticButton}</div>`;
 }
@@ -548,7 +548,7 @@ function chartPanels(models) {
       const chartPlayPressed = sameRecording(sample, state.playing) && !audio.paused;
       const separateSampleLabel = `Listen to a separate ${model.name} ${labels[backend]} recording for the ${editionName} edition`;
       const playControl = sample
-        ? `<button type="button" class="chart-play-button" data-chart-play data-play="${escape(model.id)}" data-backend="${backend}" data-edition="${escape(edition)}" aria-label="${escape(chartPlayLabel)}" title="${escape(chartPlayLabel)}" aria-pressed="${chartPlayPressed}"><span class="chart-play-icon" aria-hidden="true"></span></button>`
+        ? `<button type="button" class="chart-play-button" data-chart-play data-play="${escape(model.id)}" data-backend="${backend}" data-edition="${escape(edition)}" aria-label="${escape(chartPlayLabel)}" title="${escape(chartPlayLabel)}" aria-pressed="${chartPlayPressed}">${playbackIcon}</button>`
         : separateSample && !matchesAuditedWav(separateSample.full?.sha256)
           ? `<a class="chart-play-button" data-chart-separate-sample href="./audio/?sample=${encodeURIComponent(separateSample.clip.path.split('/').at(-1))}" aria-label="${escape(separateSampleLabel)}" title="${escape(separateSampleLabel)}">Separate sample</a>`
           : '';
@@ -676,7 +676,7 @@ function openDetails(id, language = state.language) {
     const diagnostic = matchesAuditedWav(sample.full.sha256);
     const playAction = diagnostic
       ? `<a href="./audio/?sample=${encodeURIComponent(sample.clip.path.split('/').at(-1))}">Open diagnostic recording ↗</a>`
-      : `<button class="listen-button" data-play="${escape(model.id)}" data-backend="${sample.backend}">▶ ${labels[sample.backend]} · ${fmt(sample.clip.seconds, 0)} seconds</button>`;
+      : `<button class="listen-button" data-play="${escape(model.id)}" data-backend="${sample.backend}" aria-pressed="${sameRecording(sample,state.playing) && !audio.paused}">${playbackIcon} ${labels[sample.backend]} · ${fmt(sample.clip.seconds, 0)} seconds</button>`;
     const relation = sample.matchesSelectedWarm ? ' · matches the selected warm receipt' : sample.matchesSelectedMemory ? ' · matches the selected memory receipt' : ' · example from a separate receipt';
     return `<li>${playAction}<p>${escape(sample.voice)} · ${escape(sample.language)} · ${escape(sample.scenario)} recording${relation}${diagnostic ? ' · waveform flagged; diagnostic playback only' : ''}</p><p>${escape(sample.attribution ?? '')}</p><p>Model terms: ${escape(sample.modelTerms ?? model.license.model)}</p>${sample.full?.url ? `<a href="${escape(sample.full.url)}">Full WAV ↗</a>` : ''}<a href="${escape(sample.reportUrl)}">Recording receipt ↗</a></li>`;
   }).join('') || '<li>No published recording.</li>';

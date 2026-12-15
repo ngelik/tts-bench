@@ -107,15 +107,30 @@ main {overflow:clip;margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50
 .meter b {display:block;height:100%;border-radius:inherit;background:var(--fill)}
 .missing,.no-clip,.pagination,.caption {font-size:12px;color:var(--muted)}
 .missing {margin-right:auto}
-.clip {width:100%;min-width:0;--fill:var(--cpu)}
-.clip-symbol,#workspace .pin,.swap {width:35px;height:35px;border:1px solid var(--line);border-radius:9px;justify-self:center;justify-content:center}
-.clip-symbol {display:grid;place-items:center;flex:none;background:var(--soft);color:var(--cpu);border-radius:50%;border:none}
-.clip-symbol::before {content:'▶';font-size:13px}
-.clip[aria-pressed=true] .clip-symbol::before {content:'Ⅱ'}
+.clip {width:100%;min-width:44px;min-height:44px;--fill:var(--cpu);--disc:#2455f5}
+.clip-symbol {
+  display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;
+  color:white;background:var(--disc);
+  background-image:linear-gradient(150deg,#ffffff35,transparent 60%,#041e701f);
+  box-shadow:inset 0 1px 0 #ffffff45,0 3px 8px color-mix(in srgb,var(--disc) 22%,transparent);
+}
+.slot+.slot .clip {--disc:#008579}
+.clip[aria-pressed=true] .clip-symbol {
+  box-shadow:0 0 0 2px var(--paper),0 0 0 4px color-mix(in srgb,var(--fill) 55%,transparent);
+}
+.clip[aria-pressed=true] .wavelet i {opacity:1}
+@media(hover:hover) {
+  .clip:hover .clip-symbol {filter:brightness(1.1)}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .clip-symbol {transition:transform .15s ease,box-shadow .15s ease,filter .15s ease}
+  .clip:active .clip-symbol {transform:scale(.92)}
+}
+#workspace .pin,.swap {width:35px;height:35px;border:1px solid var(--line);border-radius:9px;justify-self:center;justify-content:center}
 .wavelet {flex:1;display:flex;align-items:center;justify-content:space-between;height:25px;color:var(--fill)}
 .wavelet i {width:3%;background:currentColor;opacity:.65;border-radius:4px}
 #workspace .pin {color:var(--muted);width:32px;height:32px}
-#workspace .pin:hover,#workspace .pin[aria-pressed=true],#workspace .clip:hover .clip-symbol {color:var(--cpu);background:var(--soft);border-color:var(--cpu)}
+#workspace .pin:hover,#workspace .pin[aria-pressed=true] {color:var(--cpu);background:var(--soft);border-color:var(--cpu)}
 .pagination {border-top:1px solid var(--line);justify-content:space-between;padding:16px 26px;gap:20px}
 .pagination span {margin-right:auto}
 #workspace .pagination button {color:var(--cpu)}
@@ -146,7 +161,8 @@ main {overflow:clip;margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50
 .slot .clip,.slot .no-clip,.inspect .clip,.inspect .no-clip {margin:22px 0 18px;min-height:44px}
 .slot .no-clip,.inspect .no-clip {display:flex;align-items:center}
 .slot .clip {--fill:inherit}
-.slot .clip-symbol {width:44px;height:44px;background:var(--fill);color:var(--paper)}
+.slot .clip-symbol {width:44px;height:44px}
+.slot .playback-icon {width:22px;height:22px}
 .slot .wavelet,.inspect .wavelet {height:40px}
 .slot .wavelet i,.inspect .wavelet i {width:.95%;opacity:.95}
 #workspace .slot-meta {font-size:13px;justify-content:flex-end;flex-wrap:wrap;color:var(--fill)}
@@ -208,6 +224,7 @@ main {overflow:clip;margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50
 @media(max-width:1100px){
   .wrap {width:94%}
   .identity>a+a,.scan .wavelet {display:none}
+  .scan .clip {justify-content:center}
   .tabs {gap:16px}
   .tabs a {font-size:15px}
   .scan {grid-template-columns:1.25fr 1fr 1fr 83px 44px 57px;gap:12px;padding-inline:16px}

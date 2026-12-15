@@ -574,9 +574,10 @@ td:last-child {
   color:var(--paper);
   border-color:var(--ink)
 }
-.play-symbol {
-  font-size:8px
-}
+.playback-icon { display:block; flex:none; pointer-events:none }
+.listen-button .playback-icon { width:14px; height:14px }
+.playback-icon .pause-shape, button[aria-pressed=true] .playback-icon .play-shape { display:none }
+button[aria-pressed=true] .playback-icon .pause-shape { display:inline }
 .table-foot {
   display:flex;
   justify-content:space-between;
@@ -705,8 +706,8 @@ td:last-child {
 .bar-label .chart-play-button:hover { border-color:var(--cpu); color:var(--ink); background:#e9eddf; text-decoration:none }
 .chart-play-button[aria-pressed=true] { border-color:var(--ink); background:var(--ink); color:var(--paper) }
 .chart-play-button:focus-visible { outline:3px solid var(--focus, #236b59); outline-offset:2px }
-.chart-play-icon::before { content:'▶'; font-size:10px }
-.chart-play-button[aria-pressed=true] .chart-play-icon::before { content:'Ⅱ' }
+.bar-title button.chart-play-button { border-radius:50%; width:34px; height:34px; padding:0; color:var(--cpu); background:var(--soft) }
+.bar-title button.chart-play-button:is(:hover,[aria-pressed=true]) { background:var(--cpu); color:var(--accent-ink); border-color:var(--cpu) }
 .metric-count {
   display:block;
   color:var(--muted);
