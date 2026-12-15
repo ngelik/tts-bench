@@ -715,6 +715,8 @@ try {
   scopedLegacyCohortUrl.searchParams.set('cohort','paired');
   scopedLegacyCohortUrl.searchParams.set('weight','unknown');
   await page.goto(scopedLegacyCohortUrl.href);
+  // An empty filtered result has the same row count as the initial loading shell.
+  await page.locator('#results-loading').waitFor({state:'hidden'});
   await page.waitForFunction(n => document.querySelectorAll('#model-rows tr').length === n,
     expectedForCapabilities({...capabilityValues,weight:'unknown'}).length);
   await assertRows(expectedForCapabilities({...capabilityValues,weight:'unknown'}));
