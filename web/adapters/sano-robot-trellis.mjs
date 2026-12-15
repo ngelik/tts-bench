@@ -45,7 +45,7 @@ export function createSanoRobotTrellisAdapter(modelId = 'sano-robot-mcu') {
           status: 'unsupported', reason, backendEffective: 'none',
           voice: trellis ? 'SanoTTS Trellis (English, US)' : 'SanoTTS Robot MCU (English, US)',
           precision: trellis ? 'FP32 Trellis weights' : 'INT8 Robot front and decoder weights',
-          settings: { runtime: trellis ? 'snt_trellis WebAssembly' : 'snt_tts WebAssembly', voiceKey: trellis ? 'trellis' : 'mcu', language: 'en-us', executionProviders: [] },
+          settings: { runtime: trellis ? 'snt_trellis WebAssembly' : 'snt_tts WebAssembly', voiceKey: trellis ? 'trellis' : 'mcu', language: 'en', espeakVoice: 'en-us', executionProviders: [] },
           capability: { gpuDispatchVerified: false, description: reason },
         };
       }

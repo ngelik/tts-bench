@@ -14,6 +14,8 @@ for (const name of readdirSync('runs')) {
   assert.equal(cell.status, 'measured', cell.reason);
   assert.equal(cell.backendRequested, 'cpu');
   assert.equal(cell.backendEffective, 'cpu/wasm');
+  assert.equal(cell.settings.language, 'en');
+  assert.equal(cell.settings.espeakVoice, 'en-us');
   assert.equal(cell.settings.runtimeSourceRevision, 'c0584a51213721faba98135821faab71bae888f0');
   assert.equal(cell.trials.length, 1);
   const trial = cell.trials[0];

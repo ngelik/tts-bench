@@ -14,6 +14,10 @@ const promptedLiquidProfiles = new Set([
   'lfm3-omni-2b-gguf', 'lfm3-omni-2b-fusor-q7-cpu',
 ]);
 function audioAttribution(modelId, language, displayName) {
+  if (modelId.startsWith('sano-web-')) {
+    const teacher = modelId === 'sano-web-heartnano-dsp' ? ' Source voice from Kokoro-82M by hexgrad (af_heart).' : '';
+    return `Synthetic benchmark narration by ${displayName} from Ampixa Labs. GPL-3.0-or-later browser distribution.${teacher} Evaluation sample only. No separate voice reuse rights are implied.`;
+  }
   if (modelId.startsWith('phonon-40m-')) {
     return `Synthetic benchmark narration with the bundled default voice of ${displayName} by Gradium. Model licensed under CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/).`;
   }

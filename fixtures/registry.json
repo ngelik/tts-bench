@@ -1058,6 +1058,26 @@
         "sourceSha256": "4cd173ad03d14ba96df6eb1e58b193c0c796032c114cfb954838b5150651eb0b",
         "sourceLanguage": "en"
       }
+    },
+    {
+      "id": "ne-article-v1",
+      "smokeId": "ne-article-smoke-v1",
+      "language": "ne",
+      "articleFile": "ne-article-v1.txt",
+      "chunksFile": "ne-article-v1.chunks.json",
+      "metadataFile": "ne-article-v1.meta.json",
+      "sha256": "a3bc198d82369fbe2b7ae7b465f27a39e2e546d0a1ec1c2b38ded36de584fd8b",
+      "characters": 18492,
+      "unicodeCodePoints": 18492,
+      "utf8Bytes": 49490,
+      "chunks": 84,
+      "source": {
+        "type": "translation",
+        "description": "AI-assisted Nepali translation of all 27 English paragraphs in order. Paragraph boundaries, names and numeric details spot-checked against the source. No independent human translation review.",
+        "sourceFixtureId": "english-20k-v1",
+        "sourceSha256": "4cd173ad03d14ba96df6eb1e58b193c0c796032c114cfb954838b5150651eb0b",
+        "sourceLanguage": "en"
+      }
     }
   ],
   "modelDefaults": {
@@ -1123,7 +1143,45 @@
     "phonon-40m-ko": "ko-article-v1",
     "phonon-40m-no": "nb-article-v1",
     "phonon-40m-pl": "pl-article-v1",
-    "phonon-40m-sv": "sv-article-v1"
+    "phonon-40m-sv": "sv-article-v1",
+    "sano-web-amy-nano": "english-20k-v1",
+    "sano-web-hfc-nano": "english-20k-v1",
+    "sano-web-kristin-nano": "english-20k-v1",
+    "sano-web-german-nano": "de-article-v1",
+    "sano-web-french-nano": "fr-article-v1",
+    "sano-web-spanish-nano": "es-es-article-v1",
+    "sano-web-italian-nano": "it-article-v1",
+    "sano-web-vietnamese-nano": "vi-article-v1",
+    "sano-web-russian-nano": "ru-article-v1",
+    "sano-web-hindi-nano": "hi-article-v1",
+    "sano-web-indonesian-nano": "id-article-v1",
+    "sano-web-nepali-nano": "ne-article-v1",
+    "sano-web-vietnamese": "vi-article-v1",
+    "sano-web-indonesian": "id-article-v1",
+    "sano-web-nepali": "ne-article-v1",
+    "sano-web-hindi": "hi-article-v1",
+    "sano-web-chinese-xiaoya": "zh-hans-article-v1",
+    "sano-web-german": "de-article-v1",
+    "sano-web-german-tiny": "de-article-v1",
+    "sano-web-french": "fr-article-v1",
+    "sano-web-spanish": "es-es-article-v1",
+    "sano-web-spanish-tiny": "es-es-article-v1",
+    "sano-web-italian": "it-article-v1",
+    "sano-web-italian-tiny": "it-article-v1",
+    "sano-web-portuguese": "pt-br-article-v1",
+    "sano-web-portuguese-tiny": "pt-br-article-v1",
+    "sano-web-russian": "ru-article-v1",
+    "sano-web-russian-tiny": "ru-article-v1",
+    "sano-web-czech": "cs-article-v1",
+    "sano-web-czech-tiny": "cs-article-v1",
+    "sano-web-romanian": "ro-article-v1",
+    "sano-web-romanian-tiny": "ro-article-v1",
+    "sano-web-turkish": "tr-article-v1",
+    "sano-web-turkish-tiny": "tr-article-v1",
+    "sano-web-arabic": "ar-article-v1",
+    "sano-web-polish": "pl-article-v1",
+    "sano-web-en-hfc-26k": "english-20k-v1",
+    "sano-web-heartnano-dsp": "english-20k-v1"
   },
   "modelRequiredFixtures": {
     "pitput": "he-article-v1",
@@ -1169,7 +1227,31 @@
     "tiny-voca-uz-navoiy": "uz-article-v1",
     "tiny-voca-zh-blue-buff": "zh-hans-article-v1",
     "tiny-voca-fa": "fa-article-v1",
-    "tiny-voca-nl": "nl-article-v1"
+    "tiny-voca-nl": "nl-article-v1",
+    "sano-web-vietnamese": "vi-article-v1",
+    "sano-web-indonesian": "id-article-v1",
+    "sano-web-nepali": "ne-article-v1",
+    "sano-web-hindi": "hi-article-v1",
+    "sano-web-chinese-xiaoya": "zh-hans-article-v1",
+    "sano-web-german": "de-article-v1",
+    "sano-web-german-tiny": "de-article-v1",
+    "sano-web-french": "fr-article-v1",
+    "sano-web-spanish": "es-es-article-v1",
+    "sano-web-spanish-tiny": "es-es-article-v1",
+    "sano-web-italian": "it-article-v1",
+    "sano-web-italian-tiny": "it-article-v1",
+    "sano-web-portuguese": "pt-br-article-v1",
+    "sano-web-portuguese-tiny": "pt-br-article-v1",
+    "sano-web-russian": "ru-article-v1",
+    "sano-web-russian-tiny": "ru-article-v1",
+    "sano-web-czech": "cs-article-v1",
+    "sano-web-czech-tiny": "cs-article-v1",
+    "sano-web-romanian": "ro-article-v1",
+    "sano-web-romanian-tiny": "ro-article-v1",
+    "sano-web-turkish": "tr-article-v1",
+    "sano-web-turkish-tiny": "tr-article-v1",
+    "sano-web-arabic": "ar-article-v1",
+    "sano-web-polish": "pl-article-v1"
   },
   "modelFrontendLanguages": {
     "pitput": [
@@ -1597,6 +1679,120 @@
     ],
     "phonon-40m-sv": [
       "sv"
+    ],
+    "sano-web-amy-nano": [
+      "en"
+    ],
+    "sano-web-hfc-nano": [
+      "en"
+    ],
+    "sano-web-kristin-nano": [
+      "en"
+    ],
+    "sano-web-german-nano": [
+      "de"
+    ],
+    "sano-web-french-nano": [
+      "fr"
+    ],
+    "sano-web-spanish-nano": [
+      "es-ES"
+    ],
+    "sano-web-italian-nano": [
+      "it"
+    ],
+    "sano-web-vietnamese-nano": [
+      "vi"
+    ],
+    "sano-web-russian-nano": [
+      "ru"
+    ],
+    "sano-web-hindi-nano": [
+      "hi"
+    ],
+    "sano-web-indonesian-nano": [
+      "id"
+    ],
+    "sano-web-nepali-nano": [
+      "ne"
+    ],
+    "sano-web-vietnamese": [
+      "vi"
+    ],
+    "sano-web-indonesian": [
+      "id"
+    ],
+    "sano-web-nepali": [
+      "ne"
+    ],
+    "sano-web-hindi": [
+      "hi"
+    ],
+    "sano-web-chinese-xiaoya": [
+      "zh-Hans"
+    ],
+    "sano-web-german": [
+      "de"
+    ],
+    "sano-web-german-tiny": [
+      "de"
+    ],
+    "sano-web-french": [
+      "fr"
+    ],
+    "sano-web-spanish": [
+      "es-ES"
+    ],
+    "sano-web-spanish-tiny": [
+      "es-ES"
+    ],
+    "sano-web-italian": [
+      "it"
+    ],
+    "sano-web-italian-tiny": [
+      "it"
+    ],
+    "sano-web-portuguese": [
+      "pt-BR"
+    ],
+    "sano-web-portuguese-tiny": [
+      "pt-BR"
+    ],
+    "sano-web-russian": [
+      "ru"
+    ],
+    "sano-web-russian-tiny": [
+      "ru"
+    ],
+    "sano-web-czech": [
+      "cs"
+    ],
+    "sano-web-czech-tiny": [
+      "cs"
+    ],
+    "sano-web-romanian": [
+      "ro"
+    ],
+    "sano-web-romanian-tiny": [
+      "ro"
+    ],
+    "sano-web-turkish": [
+      "tr"
+    ],
+    "sano-web-turkish-tiny": [
+      "tr"
+    ],
+    "sano-web-arabic": [
+      "ar"
+    ],
+    "sano-web-polish": [
+      "pl"
+    ],
+    "sano-web-en-hfc-26k": [
+      "en"
+    ],
+    "sano-web-heartnano-dsp": [
+      "en"
     ]
   }
 }

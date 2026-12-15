@@ -56,7 +56,7 @@ function info() {
     voice: `${config.name} (English, US)`, precision: config.precision,
     settings: {
       runtime: `Official Ampixa ${config.factory} WebAssembly`, runtimeSourceRevision: REVISION,
-      modelRevision: REVISION, voiceKey: config.voice, language: 'en-us', sampleRate: config.rate,
+      modelRevision: REVISION, voiceKey: config.voice, language: 'en', espeakVoice: 'en-us', sampleRate: config.rate,
       parameterCount: config.parameters, executionProviders: ['wasm'], threads: 1,
       splitPolicy: 'Official demo sentence/clause splitting, max 120 characters; all 93 canonical span IDs preserved.',
       firstPcm: 'First whole synthesized piece transferred immediately, before subsequent pieces; not an internal neural streaming callback.',

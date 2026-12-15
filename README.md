@@ -2632,6 +2632,44 @@ Counts describe the pinned model/catalog, not the number of voices or languages 
 | Phonon 40M Norwegian q8 | 1 | 1 | 1 (no) | [Details](docs/MODEL_SUPPORT.md#phonon-40m-no) |
 | Phonon 40M Polish q8 | 1 | 1 | 1 (pl) | [Details](docs/MODEL_SUPPORT.md#phonon-40m-pl) |
 | Phonon 40M Swedish q8 | 1 | 1 | 1 (sv) | [Details](docs/MODEL_SUPPORT.md#phonon-40m-sv) |
+| SanoTTS amy-nano (110,143 parameters) | 1 | 1 | 1 (en) | [Details](docs/MODEL_SUPPORT.md#sano-web-amy-nano) |
+| SanoTTS hfc-nano (110,143 parameters) | 1 | 1 | 1 (en) | [Details](docs/MODEL_SUPPORT.md#sano-web-hfc-nano) |
+| SanoTTS kristin-nano (109,630 parameters) | 1 | 1 | 1 (en) | [Details](docs/MODEL_SUPPORT.md#sano-web-kristin-nano) |
+| SanoTTS german-nano (110,143 parameters) | 1 | 1 | 1 (de) | [Details](docs/MODEL_SUPPORT.md#sano-web-german-nano) |
+| SanoTTS french-nano (110,143 parameters) | 1 | 1 | 1 (fr) | [Details](docs/MODEL_SUPPORT.md#sano-web-french-nano) |
+| SanoTTS spanish-nano (110,143 parameters) | 1 | 1 | 1 (es-ES) | [Details](docs/MODEL_SUPPORT.md#sano-web-spanish-nano) |
+| SanoTTS italian-nano (110,143 parameters) | 1 | 1 | 1 (it) | [Details](docs/MODEL_SUPPORT.md#sano-web-italian-nano) |
+| SanoTTS vietnamese-nano (110,143 parameters) | 1 | 1 | 1 (vi) | [Details](docs/MODEL_SUPPORT.md#sano-web-vietnamese-nano) |
+| SanoTTS russian-nano (109,288 parameters) | 1 | 1 | 1 (ru) | [Details](docs/MODEL_SUPPORT.md#sano-web-russian-nano) |
+| SanoTTS hindi-nano (109,630 parameters) | 1 | 1 | 1 (hi) | [Details](docs/MODEL_SUPPORT.md#sano-web-hindi-nano) |
+| SanoTTS indonesian-nano (109,858 parameters) | 1 | 1 | 1 (id) | [Details](docs/MODEL_SUPPORT.md#sano-web-indonesian-nano) |
+| SanoTTS nepali-nano (110,143 parameters) | 1 | 1 | 1 (ne) | [Details](docs/MODEL_SUPPORT.md#sano-web-nepali-nano) |
+| SanoTTS vietnamese (1,565,484 parameters) | 1 | 1 | 1 (vi) | [Details](docs/MODEL_SUPPORT.md#sano-web-vietnamese) |
+| SanoTTS indonesian (1,562,124 parameters) | 1 | 1 | 1 (id) | [Details](docs/MODEL_SUPPORT.md#sano-web-indonesian) |
+| SanoTTS nepali (1,474,771 parameters) | 1 | 1 | 1 (ne) | [Details](docs/MODEL_SUPPORT.md#sano-web-nepali) |
+| SanoTTS hindi (1,499,407 parameters) | 1 | 1 | 1 (hi) | [Details](docs/MODEL_SUPPORT.md#sano-web-hindi) |
+| SanoTTS chinese-xiaoya (1,554,284 parameters) | 1 | 1 | 1 (zh-Hans) | [Details](docs/MODEL_SUPPORT.md#sano-web-chinese-xiaoya) |
+| SanoTTS german (1,565,324 parameters) | 1 | 1 | 1 (de) | [Details](docs/MODEL_SUPPORT.md#sano-web-german) |
+| SanoTTS german-tiny (511,611 parameters) | 1 | 1 | 1 (de) | [Details](docs/MODEL_SUPPORT.md#sano-web-german-tiny) |
+| SanoTTS french (1,565,324 parameters) | 1 | 1 | 1 (fr) | [Details](docs/MODEL_SUPPORT.md#sano-web-french) |
+| SanoTTS spanish (1,562,924 parameters) | 1 | 1 | 1 (es-ES) | [Details](docs/MODEL_SUPPORT.md#sano-web-spanish) |
+| SanoTTS spanish-tiny (510,411 parameters) | 1 | 1 | 1 (es-ES) | [Details](docs/MODEL_SUPPORT.md#sano-web-spanish-tiny) |
+| SanoTTS italian (1,565,484 parameters) | 1 | 1 | 1 (it) | [Details](docs/MODEL_SUPPORT.md#sano-web-italian) |
+| SanoTTS italian-tiny (511,691 parameters) | 1 | 1 | 1 (it) | [Details](docs/MODEL_SUPPORT.md#sano-web-italian-tiny) |
+| SanoTTS portuguese (1,565,324 parameters) | 1 | 1 | 1 (pt-BR) | [Details](docs/MODEL_SUPPORT.md#sano-web-portuguese) |
+| SanoTTS portuguese-tiny (511,611 parameters) | 1 | 1 | 1 (pt-BR) | [Details](docs/MODEL_SUPPORT.md#sano-web-portuguese-tiny) |
+| SanoTTS russian (1,566,764 parameters) | 1 | 1 | 1 (ru) | [Details](docs/MODEL_SUPPORT.md#sano-web-russian) |
+| SanoTTS russian-tiny (512,331 parameters) | 1 | 1 | 1 (ru) | [Details](docs/MODEL_SUPPORT.md#sano-web-russian-tiny) |
+| SanoTTS czech (1,568,044 parameters) | 1 | 1 | 1 (cs) | [Details](docs/MODEL_SUPPORT.md#sano-web-czech) |
+| SanoTTS czech-tiny (512,971 parameters) | 1 | 1 | 1 (cs) | [Details](docs/MODEL_SUPPORT.md#sano-web-czech-tiny) |
+| SanoTTS romanian (1,565,164 parameters) | 1 | 1 | 1 (ro) | [Details](docs/MODEL_SUPPORT.md#sano-web-romanian) |
+| SanoTTS romanian-tiny (511,531 parameters) | 1 | 1 | 1 (ro) | [Details](docs/MODEL_SUPPORT.md#sano-web-romanian-tiny) |
+| SanoTTS turkish (1,562,284 parameters) | 1 | 1 | 1 (tr) | [Details](docs/MODEL_SUPPORT.md#sano-web-turkish) |
+| SanoTTS turkish-tiny (510,091 parameters) | 1 | 1 | 1 (tr) | [Details](docs/MODEL_SUPPORT.md#sano-web-turkish-tiny) |
+| SanoTTS arabic (1,566,124 parameters) | 1 | 1 | 1 (ar) | [Details](docs/MODEL_SUPPORT.md#sano-web-arabic) |
+| SanoTTS polish (1,565,324 parameters) | 1 | 1 | 1 (pl) | [Details](docs/MODEL_SUPPORT.md#sano-web-polish) |
+| SanoTTS en-hfc-26k (26,435 parameters) | 1 | 1 | 1 (en) | [Details](docs/MODEL_SUPPORT.md#sano-web-en-hfc-26k) |
+| SanoTTS heartnano-dsp (104,215 parameters) | 1 | 1 | 1 (en) | [Details](docs/MODEL_SUPPORT.md#sano-web-heartnano-dsp) |
 
 ### Controlled native comparisons
 

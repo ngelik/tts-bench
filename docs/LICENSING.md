@@ -523,3 +523,18 @@ Pitput’s pinned card restricts its speech weights and audio samples to researc
 use without redistribution or commercial use. The benchmark stages the local
 research runtime with `--accept-license`. The pronunciation model and code are
 Apache-2.0. See [Pitput’s pinned terms](https://huggingface.co/useless-ai/pitput/blob/f709514a0c325518306c4cb6adab1061cf08ae7a/README.md#license).
+
+## Ampixa sanoTTS browser profiles
+
+The [38 single-voice profiles](models/sano-web.md) use the
+[pinned Ampixa distribution](https://github.com/Ampixa/sanoTTS/tree/f6530fa957464dcf6960479fa1ab383f5c041f5d/web)
+under GPL-3.0-or-later. The [MIT exceptions](https://github.com/Ampixa/sanoTTS/blob/f6530fa957464dcf6960479fa1ab383f5c041f5d/LICENSE.MIT)
+are limited to enumerated files. The browser pipeline includes GPL eSpeak NG
+where applicable. The publisher credits Piper source voices and the
+[104k Heart Nano bundle](https://github.com/Ampixa/sanoTTS/blob/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/heartnano-dsp/README.md)
+credits hexgrad's Kokoro-82M af_heart (Apache-2.0). Voice packages, runtime,
+dictionaries and generated archives stay in the ignored cache. Review the
+individual [voice sources](MODEL_SUPPORT.md#ampixa-browser-demo-december-2026)
+and contact Ampixa for commercial licensing inquiries. Evaluation recordings
+use original benchmark texts. No separate grant for voice reuse or independent
+audit of speaker consent is implied.
