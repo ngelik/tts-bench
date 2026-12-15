@@ -1217,3 +1217,56 @@ Copy `model.onnx` and `model.json` to the generated targets listed in
 `assets.lock.json`, under `.cache/public/`. `npm run assets -- fetch --model
 tiny-voca-zh-xiaoliukuailiu` verifies those two files and stages the remaining
 pinned assets.
+
+## Ampixa browser demo, December 2026
+
+The [pinned picker](https://github.com/Ampixa/sanoTTS/blob/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/index.html#L675-L795)
+offers 44 voice and size combinations in 17 languages. The table lists the 38
+new CPU profiles. Each supports one voice in one language and bundles that
+single voice when staged. Each model ID begins with `sano-web-` followed by its
+key below. Each link points to the publisher's configuration. Weight bytes
+exclude the runtime, dictionaries and frontend support files. See the
+[coverage audit and reproduction steps](models/sano-web.md) for the six
+previously measured English combinations and implementation differences.
+Actual timing coverage is in [Reference results](../README.md#reference-results).
+
+| Article | Browser key | Speech parameters | Weight bytes |
+|---|---|---:|---:|
+| ar | [arabic](https://github.com/Ampixa/sanoTTS/tree/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/arabic) | 1,566,124 | 3,133,232 |
+| cs | [czech-tiny](https://github.com/Ampixa/sanoTTS/tree/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/czech-tiny) | 512,971 | 1,026,886 |
+| cs | [czech](https://github.com/Ampixa/sanoTTS/tree/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/czech) | 1,568,044 | 3,137,072 |
+| de | [german-nano](https://github.com/Ampixa/sanoTTS/tree/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/german-nano) | 110,143 | 203,380 |
+| de | [german-tiny](https://github.com/Ampixa/sanoTTS/tree/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/german-tiny) | 511,611 | 1,024,166 |
+| de | [german](https://github.com/Ampixa/sanoTTS/tree/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/german) | 1,565,324 | 3,131,632 |
+| en | [en-hfc-26k](https://github.com/Ampixa/sanoTTS/tree/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/en-hfc-26k) | 26,435 | 53,254 |
+| en | [heartnano-dsp](https://github.com/Ampixa/sanoTTS/tree/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/heartnano-dsp) | 104,215 | 264,440 |
+| en | [kristin-nano](https://github.com/Ampixa/sanoTTS/tree/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/kristin-nano) | 109,630 | 201,332 |
+| en | [amy-nano](https://github.com/Ampixa/sanoTTS/tree/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/amy-nano) | 110,143 | 203,380 |
+| en | [hfc-nano](https://github.com/Ampixa/sanoTTS/tree/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/hfc-nano) | 110,143 | 203,380 |
+| es-ES | [spanish-nano](https://github.com/Ampixa/sanoTTS/tree/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/spanish-nano) | 110,143 | 203,380 |
+| es-ES | [spanish-tiny](https://github.com/Ampixa/sanoTTS/tree/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/spanish-tiny) | 510,411 | 1,021,766 |
+| es-ES | [spanish](https://github.com/Ampixa/sanoTTS/tree/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/spanish) | 1,562,924 | 3,126,832 |
+| fr | [french-nano](https://github.com/Ampixa/sanoTTS/tree/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/french-nano) | 110,143 | 203,380 |
+| fr | [french](https://github.com/Ampixa/sanoTTS/tree/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/french) | 1,565,324 | 3,131,632 |
+| hi | [hindi-nano](https://github.com/Ampixa/sanoTTS/tree/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/hindi-nano) | 109,630 | 201,332 |
+| hi | [hindi](https://github.com/Ampixa/sanoTTS/tree/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/hindi) | 1,499,407 | 5,998,668 |
+| id | [indonesian-nano](https://github.com/Ampixa/sanoTTS/tree/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/indonesian-nano) | 109,858 | 202,244 |
+| id | [indonesian](https://github.com/Ampixa/sanoTTS/tree/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/indonesian) | 1,562,124 | 6,249,480 |
+| it | [italian-nano](https://github.com/Ampixa/sanoTTS/tree/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/italian-nano) | 110,143 | 203,380 |
+| it | [italian-tiny](https://github.com/Ampixa/sanoTTS/tree/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/italian-tiny) | 511,691 | 1,024,326 |
+| it | [italian](https://github.com/Ampixa/sanoTTS/tree/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/italian) | 1,565,484 | 3,131,952 |
+| ne | [nepali-nano](https://github.com/Ampixa/sanoTTS/tree/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/nepali-nano) | 110,143 | 203,380 |
+| ne | [nepali](https://github.com/Ampixa/sanoTTS/tree/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/nepali) | 1,474,771 | 5,900,068 |
+| pl | [polish](https://github.com/Ampixa/sanoTTS/tree/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/polish) | 1,565,324 | 3,131,632 |
+| pt-BR | [portuguese-tiny](https://github.com/Ampixa/sanoTTS/tree/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/portuguese-tiny) | 511,611 | 1,024,166 |
+| pt-BR | [portuguese](https://github.com/Ampixa/sanoTTS/tree/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/portuguese) | 1,565,324 | 3,131,632 |
+| ro | [romanian-tiny](https://github.com/Ampixa/sanoTTS/tree/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/romanian-tiny) | 511,531 | 1,024,006 |
+| ro | [romanian](https://github.com/Ampixa/sanoTTS/tree/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/romanian) | 1,565,164 | 3,131,312 |
+| ru | [russian-nano](https://github.com/Ampixa/sanoTTS/tree/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/russian-nano) | 109,288 | 199,972 |
+| ru | [russian-tiny](https://github.com/Ampixa/sanoTTS/tree/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/russian-tiny) | 512,331 | 1,025,606 |
+| ru | [russian](https://github.com/Ampixa/sanoTTS/tree/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/russian) | 1,566,764 | 3,134,512 |
+| tr | [turkish-tiny](https://github.com/Ampixa/sanoTTS/tree/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/turkish-tiny) | 510,091 | 1,021,126 |
+| tr | [turkish](https://github.com/Ampixa/sanoTTS/tree/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/turkish) | 1,562,284 | 3,125,552 |
+| vi | [vietnamese-nano](https://github.com/Ampixa/sanoTTS/tree/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/vietnamese-nano) | 110,143 | 203,380 |
+| vi | [vietnamese](https://github.com/Ampixa/sanoTTS/tree/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/vietnamese) | 1,565,484 | 6,262,920 |
+| zh-Hans | [chinese-xiaoya](https://github.com/Ampixa/sanoTTS/tree/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/chinese-xiaoya) | 1,554,284 | 3,109,552 |

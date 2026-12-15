@@ -65,6 +65,9 @@ import { createKaleAdapter } from './adapters/kale.mjs';
 
 import { createSanoRobotTrellisAdapter } from './adapters/sano-robot-trellis.mjs';
 import { createSanoAdapter } from './adapters/sano.mjs';
+import { createSanoClassicAdapter } from './adapters/sano-classic.mjs';
+import { SANO_CLASSIC_PROFILES } from './adapters/sano-classic-profiles.mjs';
+import { createSanoWebNanoAdapter, SANO_WEB_NANO_VOICES } from './adapters/sano-web-nano.mjs';
 import { createSupraTTSAdapter } from './adapters/supratts.mjs';
 
 import { createInflectAdapter } from './adapters/inflect.mjs';
@@ -177,6 +180,8 @@ const FACTORIES = {
   'kale-tts-1-nano-int8': () => createKaleAdapter('int8'),
   'kale-tts-1-nano-fp32': () => createKaleAdapter('fp32'),
   'sano-amy': createSanoAdapter,
+  ...Object.fromEntries(Object.keys(SANO_CLASSIC_PROFILES).map(id => [id, () => createSanoClassicAdapter(id)])),
+  ...Object.fromEntries(Object.keys(SANO_WEB_NANO_VOICES).map(key => ['sano-web-' + key, () => createSanoWebNanoAdapter(key)])),
   'sano-robot-mcu': () => createSanoRobotTrellisAdapter('sano-robot-mcu'),
   'sano-trellis': () => createSanoRobotTrellisAdapter('sano-trellis'),
   'supratts-1.0-preview': createSupraTTSAdapter,
