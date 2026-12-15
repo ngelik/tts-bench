@@ -41,10 +41,24 @@ await cp('dashboard/index.html',resolve(out,'index.html'));
 await mkdir(resolve(out,'diagnostics/2026-11-multilingual'),{recursive:true});
 await cp('dashboard/diagnostics.html',resolve(out,'diagnostics/index.html'));
 await cp('diagnostics/2026-11-multilingual/observations.json',resolve(out,'diagnostics/2026-11-multilingual/observations.json'));
-for(const file of ['style.css','app.mjs','coverage.mjs','diagnostics.mjs','diagnostics.css'])await cp('dashboard/'+file,resolve(out,'assets',file));
+for(const file of ['style.css','app.mjs','explorer.css','explorer.mjs','coverage.mjs','diagnostics.mjs','diagnostics.css'])await cp('dashboard/'+file,resolve(out,'assets',file));
 await import('../diagnostics/2026-11-multilingual/stage-audio.mjs');
 await import('./stage-erogol-listening.mjs');
 await writeFile(resolve(out,'assets/data.json'),JSON.stringify(data)+'\n');
+// The audio check in buildDashboardData verifies canonical mono PCM16 WAVs.
+// Keep the visual preview separate from the receipt-backed data and the audio.
+const peaks={};
+for(const {clip} of recordings) {
+  const wav=await readFile(resolve(out,clip.path));
+  const bins=Array(72).fill(0);
+  for(let n=0;n<clip.samples;n++){
+    const bin=Math.floor(n*bins.length/clip.samples);
+    bins[bin]=Math.max(bins[bin],Math.abs(wav.readInt16LE(44+n*2)));
+  }
+  const max=Math.max(1,...bins);
+  peaks[clip.sha256]=bins.map(value=>Math.round(value*100/max));
+}
+await writeFile(resolve(out,'assets/peaks.json'),JSON.stringify(peaks));
 const outputFiles=await filesBelow(out);
 const identityFiles=[];
 for (const file of outputFiles) {

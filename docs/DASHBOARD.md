@@ -19,10 +19,31 @@ Open the loopback address printed by the preview server. The generated site live
 in `.cache/listening-site`, which is ignored. The site build itself uses only Node
 built-ins and needs no model assets. Never publish private runs or model caches.
 
-`dashboard/index.html`, `style.css` and `app.mjs` are a framework-free static UI.
-System fonts keep every page request on the same origin. The only fetched data is
-the generated JSON; audio files load after a deliberate play action. Full WAVs
+The framework-free UI in `dashboard/` uses system fonts. `app.mjs` owns the
+filters, evidence selection, details and player. `explorer.mjs` renders three
+responsive views using that same data. The build derives `assets/peaks.json`
+from verified clips for waveform previews. Audio loads only on play. Full WAVs
 remain links to the existing GitHub release assets.
+
+## Navigation
+
+- Explorer opens with a summary of CPU and WebGPU timings grouped by benchmark
+  language. Switch to Chrome RAM or page through eight configurations at a time.
+  Summary bars share a scale within each page. Charts and Table retain their
+  full metric, evidence and recording controls. Older query links without a
+  view still open Charts.
+- Use the plus buttons in Explorer or Map to pin two models from the same
+  edition. Compare keeps those choices across searches, respects exact model
+  subsets and offers separate CPU and WebGPU views. Changing edition clears
+  the pair. Without a complete pair, the page suggests eligible models.
+- Map plots positive warm generation times against known positive model weights
+  on logarithmic axes. Select a dot or use the equivalent model list.
+  In All languages, Map and Compare show one edition at a time.
+
+Share the current URL to retain the tab (`tab=compare` or `tab=map`),
+Explorer view (`view=summary`, `charts` or `table`), summary metric
+(`measurement=memory`), edition (`board` in All languages), backend
+(`device=webgpu`), pinned model IDs (`pair`) and map selection (`point`).
 
 ## Evidence selection
 
@@ -33,8 +54,8 @@ or invent measurements. The date comes from retained receipts, not build time.
 - Latest warm attempt per model/backend, preferring native evidence to historical
   imports. Failures remain visible instead of being replaced by older success.
 - Only warm trials supply generation medians, ranges and first PCM timings.
-- Average RAM comes from separate native cached resource diagnostics. Mean and
-  sampled peak use only the recorded generation window. Each metric keeps its
+- Average RAM comes from a cached resource diagnostic or the excluded warm-up
+  of a Warm v3 run. Mean and sampled peak use the recorded window. Each metric keeps its
   own source, protocol, environment, date and result link.
 - Verified core model weights determine model MB. Runtime, voice and configuration
   assets are excluded. MB means 1,000,000 bytes.
