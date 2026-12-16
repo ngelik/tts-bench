@@ -280,6 +280,20 @@ async function verifyOverview(page,label) {
     assert.equal(counts[id],eligibleIds(group).length,`${label} summary counts eligible ${id} results`);
   }
   await page.locator('[data-view=charts]').click();
+  await page.locator('#charts > .chart-panel.cpu').waitFor();
+  assert.equal(await page.locator('[data-group=speed]').getAttribute('aria-pressed'),'true');
+  for (const backend of ['cpu','webgpu']) {
+    const expectedRows=languageGroups.flatMap(({id,group})=>group.models
+      .filter(m=>m.warm[backend]?.status==='measured' && Number.isFinite(m.warm[backend].medianSeconds) && !m.warm[backend].waveform)
+      .map(m=>({edition:id,model:m.id,seconds:m.warm[backend].medianSeconds})));
+    const durations=new Map(expectedRows.map(row=>[row.edition+'/'+row.model,row.seconds]));
+    const actual=await page.locator('#charts > .chart-panel.'+(backend==='cpu'?'cpu':'gpu')+' .bar-row')
+      .evaluateAll(rows=>rows.map(row=>row.dataset.edition+'/'+row.dataset.model));
+    assert.deepEqual([...actual].sort(),[...durations.keys()].sort(),`${label} every eligible ${backend} model and edition appears once`);
+    assert.deepEqual(actual.map(key=>durations.get(key)),expectedRows.map(row=>row.seconds).sort((a,b)=>a-b),
+      `${label} ranks all ${backend} timings fastest first`);
+  }
+  await page.locator('[data-group=language]').click();
   const boards=page.locator('#charts .edition-section');
   await boards.first().waitFor();
   assert.equal(await page.locator('#current-language').innerText(),'All languages');

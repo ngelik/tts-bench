@@ -389,3 +389,26 @@ main {overflow:clip;margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50
   .table-wrap td:last-child {padding-block:8px}
   .comparison-note {margin-bottom:8px}
 }
+
+/* Generation order and the source article for each all-language result. */
+#chart-group {display:flex;align-items:stretch;gap:2px}
+#chart-group button {font:550 13px var(--sans);white-space:nowrap}
+#chart-fixtures {font-size:13px;line-height:1.5;color:var(--muted);margin:-13px 0 16px}
+.bar-rank {min-width:2.2em;text-align:center;border-radius:6px;background:var(--soft);color:var(--cpu);font-size:12px;font-weight:600;padding:3px}
+.gpu .bar-rank {color:var(--ink);background:color-mix(in srgb,var(--gpu) 13%,var(--paper))}
+.bar-fixture {display:inline-block;color:var(--muted);font-size:12px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line);padding:2px 0 8px}
+.bar-fixture:hover {color:var(--cpu);text-decoration-color:currentColor}
+.bar-row:has(.bar-fixture) .bar-label {margin-bottom:0;align-items:center}
+.chart-panel {min-width:0}
+.chart-jump {display:none}
+@media(max-width:700px){
+  #chart-group {width:100%}
+  #chart-group button {flex:1}
+  .chart-toolbar {flex-wrap:wrap;gap:8px}
+  #chart-fixtures {font-size:12px}
+}
+@media(max-width:540px){
+  .chart-jump {display:block;float:right;color:var(--cpu);height:44px;padding:0 8px;font-size:13px}
+  .bar-row:has(.bar-fixture) .bar-value {max-width:31%;overflow-wrap:anywhere}
+  .bar-fixture {padding:4px 0 9px}
+}

@@ -24,7 +24,7 @@ const shortLicense = value => {
   return value.length <= 36 ? value : 'See terms';
 };
 const chromeVersion = metric => (metric?.environment?.chromeVersion ?? 'unknown').replace(/^Google Chrome\s+/, '');
-const ui = {tab:'explorer', device:'cpu', measurement:'generation', edition:'en', pins:[], focus:''};
+const ui = {tab:'explorer', device:'cpu', measurement:'generation', edition:'en', pins:[], focus:'', groupByLanguage:false};
 const state = {ui, data: null, view: 'charts', metric: 'generation', sort: 'cpu', direction: 1, playing: null, cohorts: new Map(), modelIds: null, language: 'all', editions: [], allModels: []};
 const languageName = () => languageLabel(state.language);
 const capabilityFilters = ['weight-filter', 'supported-language', 'language-count', 'voice-count'];
@@ -109,6 +109,7 @@ function stateUrl(language = state.language, {removeModel = false} = {}) {
   const url = new URL(location.href);
   const values = {lang:language === 'all' ? '' : language, q:$('#search').value,
     view:state.view, tab:ui.tab === 'explorer' ? '' : ui.tab,
+    group:ui.groupByLanguage ? 'language' : '',
     device:ui.device==='cpu'?'':ui.device, measurement:ui.measurement==='generation'?'':ui.measurement,
     board:language===state.language && language==='all' && ui.edition!=='en'?ui.edition:'',
     pair:language===state.language?ui.pins.join(','):'', point:language===state.language?ui.focus:'', metric:state.metric === 'generation' ? '' : state.metric,
@@ -307,6 +308,7 @@ function restoreLocation() {
   // Keep historical query links (including links with just q or metric) on charts.
   state.view = ['summary','table','charts'].includes(params.get('view')) ? params.get('view') : params.size && !params.has('tab') ? 'charts' : 'summary';
   ui.tab = ['compare','map'].includes(params.get('tab')) ? params.get('tab') : 'explorer';
+  ui.groupByLanguage = params.get('group') === 'language';
   ui.device = params.get('device') === 'webgpu' ? 'webgpu' : 'cpu';
   ui.measurement = params.get('measurement') === 'memory' ? 'memory' : 'generation';
   const board = normalizeLanguage(params.get('board'));
@@ -519,17 +521,17 @@ function renderTable(models, boards) {
     th.querySelector('button > span').textContent = active ? state.direction === 1 ? '↑' : '↓' : '↕';
   });
 }
-function chartPanels(models) {
+function chartPanels(models, {combined = false} = {}) {
   const kind = state.metric, key = kind === 'generation' ? 'medianSeconds' : 'meanMB';
   const backends = kind === 'size' ? ['size'] : kind === 'coverage' ? ['languages','voices'] : ['cpu', 'webgpu'];
   const get = (model, backend) => backend === 'size' ? weightValue(model) : kind === 'coverage' ? countValue(model.support?.[backend === 'languages' ? 'languageCount' : 'voiceCount']) : model[kind === 'generation' ? 'warm' : 'memory'][backend]?.[key];
   const eligible = (model, backend) => kind === 'size' || kind === 'coverage' ? get(model,backend) !== null : kind === 'generation' ? isEligibleWarm(model.warm[backend]) : isEligibleMemory(model.memory[backend]);
   const max = Math.max(1, ...models.flatMap(m => backends.map(b => eligible(m, b) ? get(m, b) : 0)));
-  const heading = state.language === 'all' ? 'h4' : 'h3';
+  const heading = state.language === 'all' && !combined ? 'h4' : 'h3';
   const units = kind === 'generation' ? 'seconds' : kind === 'coverage' ? 'supported' : 'MB';
   return backends.map(backend => {
     const panelModels = models.filter(model => eligible(model, backend)).sort((a, b) => compareValues(a, b, get(a, backend), get(b, backend), kind === 'coverage' ? -1 : 1));
-    const chartRows = panelModels.map(model => {
+    const chartRows = panelModels.map((model, index) => {
       const value = get(model, backend);
       const metric = kind === 'size' || kind === 'coverage' ? null : model[kind === 'generation' ? 'warm' : 'memory'][backend];
       const countLabel = kind === 'generation' && showWarmCounts(model) ? warmCountLabel(metric) : '';
@@ -552,15 +554,22 @@ function chartPanels(models) {
         : separateSample && !matchesAuditedWav(separateSample.full?.sha256)
           ? `<a class="chart-play-button" data-chart-separate-sample href="./audio/?sample=${encodeURIComponent(separateSample.clip.path.split('/').at(-1))}" aria-label="${escape(separateSampleLabel)}" title="${escape(separateSampleLabel)}">Separate sample</a>`
           : '';
-      return `<div class="bar-row" data-model="${escape(model.id)}"><div class="bar-label"><span class="bar-title"><button type="button" data-detail="${escape(model.id)}">${escape(model.name)}</button>${playControl}</span><span class="bar-value">${score}${countLabel}</span></div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:${value / max * 100}%"></div></div></div>`;
+      const rank = kind === 'generation' ? `<span class="bar-rank">${index + 1}</span>` : '';
+      const fixture = combined
+        ? `<a class="bar-fixture" data-language="${escape(edition)}" href="${escape(languageHref(edition))}">${escape(fixtureDescription(edition))}</a>`
+        : '';
+      return `<div class="bar-row" data-model="${escape(model.id)}" data-edition="${escape(edition)}">
+        <div class="bar-label">${rank}<span class="bar-title"><button type="button" data-detail="${escape(model.id)}">${escape(model.name)}</button>${playControl}</span><span class="bar-value">${score}${countLabel}</span></div>
+        ${fixture}<div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:${value / max * 100}%"></div></div></div>`;
     }).join('');
     const hasWarmupMemory = kind === 'memory' && panelModels.some(model => model.memory[backend]?.measurementPhase === 'excluded-warmup');
     const hasCachedMemory = kind === 'memory' && panelModels.some(model => model.memory[backend]?.scenario === 'cached');
     const memoryContext = hasWarmupMemory
       ? hasCachedMemory ? 'Chrome process RSS · cached runs and excluded warm-ups' : 'Chrome process RSS · excluded warm-ups'
       : 'Chrome process RSS · cached runs · faulted audio excluded';
-    const context = kind === 'generation' ? 'Warm generation · seconds · lower is faster' : kind === 'memory' ? memoryContext : kind === 'coverage' ? 'Reported model support · unspecified counts excluded' : 'Verified core weights · MB';
-    return `<section class="chart-panel ${kind === 'coverage' ? 'coverage' : backend === 'webgpu' ? 'gpu' : backend}" aria-label="${backend === 'size' ? 'Model size' : labels[backend]} chart"><${heading}>${backend === 'size' ? 'Model weights' : kind === 'coverage' ? labels[backend] : `<i class="key ${backend === 'cpu' ? 'cpu' : 'gpu'}"></i>${labels[backend]}`}</${heading}><p class="chart-context">${context}</p>${chartRows || '<p class="chart-empty">No eligible measurements.</p>'}</section>`;
+    const context = kind === 'generation' ? 'Warm generation · seconds · fastest first' : kind === 'memory' ? memoryContext : kind === 'coverage' ? 'Reported model support · unspecified counts excluded' : 'Verified core weights · MB';
+    const jump = combined ? `<button type="button" class="chart-jump" data-jump="${backend === 'cpu' ? 'gpu' : 'cpu'}">${backend === 'cpu' ? 'GPU ↓' : 'CPU ↑'}</button>` : '';
+    return `<section class="chart-panel ${kind === 'coverage' ? 'coverage' : backend === 'webgpu' ? 'gpu' : backend}" aria-label="${backend === 'size' ? 'Model size' : labels[backend]} chart">${jump}<${heading}>${backend === 'size' ? 'Model weights' : kind === 'coverage' ? labels[backend] : `<i class="key ${backend === 'cpu' ? 'cpu' : 'gpu'}"></i>${labels[backend]}`}</${heading}><p class="chart-context">${context}</p>${chartRows || '<p class="chart-empty">No eligible measurements.</p>'}</section>`;
   }).join('');
 }
 function boardHeading(edition) {
@@ -568,13 +577,22 @@ function boardHeading(edition) {
 }
 function renderCharts(models, boards) {
   const kind = state.metric;
-  $('#chart-order').textContent = kind === 'coverage' ? 'Reported support · broadest first' : 'Eligible results · lowest first';
+  // Sort the full set of eligible timings per backend before any language split.
+  const canGroup = Boolean(boards) && kind === 'generation';
+  const combined = canGroup && !ui.groupByLanguage;
+  $('#chart-group').hidden = !canGroup;
+  for (const button of $$('[data-group]')) {
+    button.setAttribute('aria-pressed', String((button.dataset.group === 'language') === ui.groupByLanguage));
+  }
+  $('#chart-order').hidden = canGroup;
+  $('#chart-order').textContent = kind === 'generation' ? 'Fastest first' : kind === 'coverage' ? 'Reported support · broadest first' : 'Eligible results · lowest first';
+  $('#chart-fixtures').hidden = !combined;
   $('#charts').classList.toggle('single', kind === 'size');
-  $('#charts').classList.toggle('by-edition', Boolean(boards));
-  $('#charts').innerHTML = boards ? boards.map(({edition, rows}) => {
+  $('#charts').classList.toggle('by-edition', Boolean(boards) && !combined);
+  $('#charts').innerHTML = boards && !combined ? boards.map(({edition, rows}) => {
     const panels = rows.length ? `<div class="charts ${kind === 'size' ? 'single' : ''}">${chartPanels(rows)}</div>` : '<p class="chart-empty">Awaiting results</p>';
     return `<section class="edition-section" data-edition="${escape(edition.id)}"><h3>${boardHeading(edition)}</h3>${panels}</section>`;
-  }).join('') : chartPanels(models);
+  }).join('') : chartPanels(models, {combined});
 }
 function render() {
   if (!state.data) return;
@@ -638,7 +656,7 @@ function render() {
   workspace.update(models,boards);
   updatePlaybackButtons();
 }
-function reset() { workspace.resetPages(); $('#search').value = ''; $('#license').value = 'all'; for (const id of capabilityFilters) $(`#${id}`).value = 'all'; state.sort = 'cpu'; state.direction = 1; $('#sort-select').value = 'cpu'; render(); syncUrl(); }
+function reset() { workspace.resetPages(); ui.groupByLanguage = false; $('#search').value = ''; $('#license').value = 'all'; for (const id of capabilityFilters) $(`#${id}`).value = 'all'; state.sort = 'cpu'; state.direction = 1; $('#sort-select').value = 'cpu'; render(); syncUrl(); }
 function provenance(metric) {
   if (!metric?.resultId) return '<p class="provenance">No published result for this path.</p>';
   const env = metric.environment;
@@ -779,6 +797,14 @@ document.addEventListener('click', event => {
   const diagnosticButton = event.target.closest('[data-diagnostic-play]'); if (diagnosticButton) play(diagnosticButton.dataset.diagnosticPlay, 'cpu', diagnosticButton.closest('[data-edition]')?.dataset.edition, { diagnosticId: diagnosticButton.dataset.diagnosticId });
   const view = event.target.closest('[data-view]'); if (view) { state.view = view.dataset.view; syncFilterDetails(); render(); syncUrl(); }
   const metric = event.target.closest('[data-metric]'); if (metric) { state.metric = metric.dataset.metric; render(); syncUrl(); }
+  const group = event.target.closest('[data-group]');
+  if (group) { ui.groupByLanguage = group.dataset.group === 'language'; render(); syncUrl(); }
+  const jump = event.target.closest('.chart-jump');
+  if (jump) {
+    const panel = $('#charts .chart-panel.' + jump.dataset.jump);
+    panel.scrollIntoView({block:'start'});
+    panel.querySelector('.chart-jump').focus({preventScroll:true});
+  }
   const sort = event.target.closest('[data-sort]'); if (sort) { state.direction = state.sort === sort.dataset.sort ? -state.direction : 1; state.sort = sort.dataset.sort; $('#sort-select').value = state.sort; render(); syncUrl(); }
 });
 $('#search').addEventListener('input', () => { workspace.resetPages(); render(); syncUrl(); });
