@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-15t22-00-11-280z-sano-web-en-hfc-26k-cpu-warm-fb93ca6c",
+  "createdAt": "2026-12-15T22:00:37.193Z",
+  "origin": "native",
+  "protocol": {
+    "id": "browser-tts-warm-v3",
+    "scenario": "warm",
+    "timingBoundary": "First source-chunk request through final CPU-readable PCM; excludes initialization, validation, hashing, WAV encoding and save. Optional articleCallPeakRssBytes spans the entire browser call including post-timer validation/export.",
+    "warmupRuns": 1,
+    "repetitions": 1,
+    "smoke": false,
+    "networkMbps": null
+  },
+  "environment": {
+    "machineLabel": "MacBook Pro (Apple M1 Pro, 16 GB)",
+    "os": "Darwin 25.6.0",
+    "arch": "arm64",
+    "cpu": "Apple M1 Pro",
+    "logicalCores": 8,
+    "ramBytes": 17179869184,
+    "chromeVersion": "Google Chrome 159.0.8154.59",
+    "gpu": null,
+    "headless": false
+  },
+  "fixture": {
+    "id": "english-20k-v1",
+    "sha256": "4cd173ad03d14ba96df6eb1e58b193c0c796032c114cfb954838b5150651eb0b",
+    "characters": 20000,
+    "chunks": 93
+  },
+  "source": {
+    "gitCommit": "14499b047321d43ff072bb257ba81934bdf63f25",
+    "dirty": false,
+    "manifestSha256": "e833f1d12bf46029302f4c86cafd35a9665f13429a696be68a8aa6642bff2b98"
+  },
+  "assets": [
+    {
+      "id": "sano-web-en-hfc-26k-runtime-nano-piper-voice-js",
+      "sha256": "592a6df90cc1694fed2b2356a4ab90a6807be56cb25e476dc53f02d4aadfef28",
+      "bytes": 6673
+    },
+    {
+      "id": "sano-web-en-hfc-26k-runtime-nano-dsp-js",
+      "sha256": "2e1226807101fda8c9bebadf28e1ace344ee56ddb541d33036246e17b4d6e418",
+      "bytes": 50939
+    },
+    {
+      "id": "sano-web-en-hfc-26k-runtime-nano-front-js",
+      "sha256": "a671e2fc77aa3a2340725605decfae0999a5ce2484643a8dc694f49020a0409e",
+      "bytes": 13602
+    },
+    {
+      "id": "sano-web-en-hfc-26k-runtime-piper-front-js",
+      "sha256": "2d8ab15071819e2cc245eb0eacf7b8e2ca9f2a364f60df368c361d86bab1bc3e",
+      "bytes": 2486
+    },
+    {
+      "id": "sano-web-en-hfc-26k-runtime-snt-g2p-piper18-js",
+      "sha256": "7e24c8b9906e68c0745fafc035fcd98981e344f01d17f34cf69bd86e60dbfef8",
+      "bytes": 93474
+    },
+    {
+      "id": "sano-web-en-hfc-26k-runtime-snt-g2p-piper18-wasm",
+      "sha256": "87b9d88746b3f0034f3891fd901d609d119b7561cf5ae6f21ca7600eb1de7c98",
+      "bytes": 332072
+    },
+    {
+      "id": "sano-web-en-hfc-26k-runtime-snt-g2p-piper18-data",
+      "sha256": "53cbce56f0aa06caae50104865c22e442568a110b37c579db81d278435946158",
+      "bytes": 11552661
+    },
+    {
+      "id": "sano-web-en-hfc-26k-license",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "bytes": 35147
+    },
+    {
+      "id": "sano-web-en-hfc-26k-tiny-voice-js",
+      "sha256": "e070d11e9c3e89818325b1a5ef3aca99117a774f757e88b3a0c1666a64b02345",
+      "bytes": 27326
+    },
+    {
+      "id": "sano-web-en-hfc-26k-meta-json",
+      "sha256": "a1e6b52b23794cf9ae6f4abcc2de5a0e1cb82fc7acb14307af10685ae498d970",
+      "bytes": 706
+    },
+    {
+      "id": "sano-web-en-hfc-26k-tiny-f16-bin",
+      "sha256": "66976709c89539ae4420beb34b613943cee1fdfbfddc1deb7b7376daa3977b4e",
+      "bytes": 53254
+    },
+    {
+      "id": "sano-web-en-hfc-26k-piper-phoneme-config-json",
+      "sha256": "8c7ed7408e7a37602ad6aff4785f44ecb69616b0153ec6a23e920713eba51fac",
+      "bytes": 6385
+    },
+    {
+      "id": "sano-web-en-hfc-26k-README-md",
+      "sha256": "e664def210f3fb2015c5118e339c14e89b24746d7750e8543349ccafd64b049e",
+      "bytes": 1573
+    }
+  ],
+  "cells": [
+    {
+      "model": "sano-web-en-hfc-26k",
+      "support": {
+        "voiceCount": 1,
+        "bundledVoiceCount": 1,
+        "languageCount": 1,
+        "languages": [
+          "en"
+        ],
+        "scope": "Pinned en-hfc-26k browser voice",
+        "notes": "Official JavaScript FP16 tiny network and harmonic-plus-noise synthesis with Piper 1.8 eSpeak WebAssembly frontend; CPU only.",
+        "sources": [
+          "https://github.com/Ampixa/sanoTTS/blob/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/en-hfc-26k/meta.json",
+          "https://github.com/Ampixa/sanoTTS/blob/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/en-hfc-26k/README.md"
+        ]
+      },
+      "backendRequested": "cpu",
+      "backendEffective": "cpu",
+      "status": "measured",
+      "reason": null,
+      "voice": "en-hfc-26k",
+      "precision": "float16",
+      "settings": {
+        "runtime": "official sanoTTS browser JS and Piper 1.8 eSpeak WASM",
+        "modelRevision": "f6530fa957464dcf6960479fa1ab383f5c041f5d",
+        "voiceKey": "en-hfc-26k",
+        "language": "en",
+        "espeakVoice": "en-us",
+        "sampleRate": 24000,
+        "seed": "2236265385529901705",
+        "executionProviders": [
+          "javascript",
+          "wasm"
+        ],
+        "callPattern": "Official stream per canonical source chunk; Piper sentence splitting retained."
+      },
+      "capability": {
+        "gpuDispatchVerified": false,
+        "description": "Official JavaScript neural synthesis and WebAssembly phonemization on CPU."
+      },
+      "warmup": [
+        {
+          "index": 1,
+          "generationMs": 10287.96499991417,
+          "samples": 27803136,
+          "sampleRate": 24000,
+          "pcmSha256": "8ad0be7e99ff06c4a597ee9948225fddfb6abe0d394ba192c1547319905898c2",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 93,
+            "nonemptyChunks": true
+          },
+          "metrics": {
+            "firstPcmMs": 45.59499990940094,
+            "firstSourceChunkCompletedMs": 180.3049999475479,
+            "audioSeconds": 1158.464,
+            "realTimeFactor": 0.008880694609339754,
+            "minSamplesPerChunk": 240384,
+            "maxSamplesPerChunk": 377856,
+            "articleCallPeakRssBytes": 1156022272,
+            "generationMeanRssBytes": 994747187,
+            "generationRssSampleCount": 20
+          },
+          "memory": {
+            "scope": "owned-chrome-process-tree-rss-including-browser-baseline",
+            "generationStartedAtEpochMs": 1797372013824.745,
+            "finalPcmAtEpochMs": 1797372024112.7102,
+            "samplingIntervalMs": 500,
+            "samples": [
+              [
+                1797372014318,
+                864534528
+              ],
+              [
+                1797372014818,
+                888946688
+              ],
+              [
+                1797372015319,
+                942555136
+              ],
+              [
+                1797372015819,
+                939360256
+              ],
+              [
+                1797372016318,
+                977518592
+              ],
+              [
+                1797372016819,
+                1012269056
+              ],
+              [
+                1797372017318,
+                956399616
+              ],
+              [
+                1797372017818,
+                984547328
+              ],
+              [
+                1797372018318,
+                1004158976
+              ],
+              [
+                1797372018819,
+                1021493248
+              ],
+              [
+                1797372019319,
+                1043300352
+              ],
+              [
+                1797372019818,
+                1063911424
+              ],
+              [
+                1797372020318,
+                1009090560
+              ],
+              [
+                1797372020819,
+                999833600
+              ],
+              [
+                1797372021319,
+                1020526592
+              ],
+              [
+                1797372021818,
+                1021640704
+              ],
+              [
+                1797372022318,
+                1032093696
+              ],
+              [
+                1797372022818,
+                1023328256
+              ],
+              [
+                1797372023319,
+                1037926400
+              ],
+              [
+                1797372023819,
+                1051508736
+              ]
+            ],
+            "availability": "measured"
+          }
+        }
+      ],
+      "trials": [
+        {
+          "index": 1,
+          "generationMs": 10149.074999928474,
+          "samples": 27803136,
+          "sampleRate": 24000,
+          "pcmSha256": "8ad0be7e99ff06c4a597ee9948225fddfb6abe0d394ba192c1547319905898c2",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 93,
+            "nonemptyChunks": true
+          },
+          "metrics": {
+            "firstPcmMs": 8.819999933242798,
+            "firstSourceChunkCompletedMs": 120.84499990940094,
+            "audioSeconds": 1158.464,
+            "realTimeFactor": 0.008760803097833402,
+            "minSamplesPerChunk": 240384,
+            "maxSamplesPerChunk": 377856
+          },
+          "audio": {
+            "sha256": "04860e42bb921ee9106c7b736912fc5c78037b386e6b12aa77ff7feb4a8eee37",
+            "bytes": 55606316
+          }
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Capability checks run separately before timing. GPU dispatch does not imply GPU-exclusive execution.",
+    "Raw WAV is saved locally; opt-in audio publication is separate from timing and automatic result submission.",
+    "Sequential CPU campaign on AC at start. Order 11/38 by size group then SHA256 of sanoTTS-f6530fa-20261215|model ID. Other applications open, background CPU load variable. One observation.",
+    "RSS collector is Darwin libproc with executable SHA-256 bc1fd548207f811030746fc27da924bbf0099822c4fbe9e7a9e66bb1cc702d33.",
+    "Warm v3 samples 500 ms Chrome process-tree RSS only during the excluded full-article warm-up; the single scored article runs with RSS sampling disabled."
+  ]
+}

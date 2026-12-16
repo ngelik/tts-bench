@@ -28,6 +28,7 @@ export const SANO_HEART_NANO_F32 = Object.freeze({
     voice: 'heartnano (US English; upstream Misaki-normalized eSpeak IPA frontend)',
     precision: 'F32 GGUF expanded from the exact upstream heartnano Q8 front/model blobs; distinct from the official int8 browser profile.',
     settings: {
+      language: 'en',
       selectedVoice: 'heartnano',
       sampleRate: 24_000,
       speed: 1,

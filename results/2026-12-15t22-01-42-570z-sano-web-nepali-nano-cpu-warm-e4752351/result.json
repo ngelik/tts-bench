@@ -1,0 +1,473 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-15t22-01-42-570z-sano-web-nepali-nano-cpu-warm-e4752351",
+  "createdAt": "2026-12-15T22:02:49.682Z",
+  "origin": "native",
+  "protocol": {
+    "id": "browser-tts-warm-v3",
+    "scenario": "warm",
+    "timingBoundary": "First source-chunk request through final CPU-readable PCM; excludes initialization, validation, hashing, WAV encoding and save. Optional articleCallPeakRssBytes spans the entire browser call including post-timer validation/export.",
+    "warmupRuns": 1,
+    "repetitions": 1,
+    "smoke": false,
+    "networkMbps": null
+  },
+  "environment": {
+    "machineLabel": "MacBook Pro (Apple M1 Pro, 16 GB)",
+    "os": "Darwin 25.6.0",
+    "arch": "arm64",
+    "cpu": "Apple M1 Pro",
+    "logicalCores": 8,
+    "ramBytes": 17179869184,
+    "chromeVersion": "Google Chrome 159.0.8154.59",
+    "gpu": null,
+    "headless": false
+  },
+  "fixture": {
+    "id": "ne-article-v1",
+    "language": "ne",
+    "sha256": "a3bc198d82369fbe2b7ae7b465f27a39e2e546d0a1ec1c2b38ded36de584fd8b",
+    "characters": 18492,
+    "unicodeCodePoints": 18492,
+    "utf8Bytes": 49490,
+    "chunks": 84,
+    "source": {
+      "type": "translation",
+      "description": "AI-assisted Nepali translation of all 27 English paragraphs in order. Paragraph boundaries, names and numeric details spot-checked against the source. No independent human translation review.",
+      "sourceFixtureId": "english-20k-v1",
+      "sourceSha256": "4cd173ad03d14ba96df6eb1e58b193c0c796032c114cfb954838b5150651eb0b",
+      "sourceLanguage": "en"
+    }
+  },
+  "source": {
+    "gitCommit": "14499b047321d43ff072bb257ba81934bdf63f25",
+    "dirty": false,
+    "manifestSha256": "e833f1d12bf46029302f4c86cafd35a9665f13429a696be68a8aa6642bff2b98"
+  },
+  "assets": [
+    {
+      "id": "sano-web-nepali-nano-runtime-nano-piper-voice-js",
+      "sha256": "592a6df90cc1694fed2b2356a4ab90a6807be56cb25e476dc53f02d4aadfef28",
+      "bytes": 6673
+    },
+    {
+      "id": "sano-web-nepali-nano-runtime-nano-dsp-js",
+      "sha256": "2e1226807101fda8c9bebadf28e1ace344ee56ddb541d33036246e17b4d6e418",
+      "bytes": 50939
+    },
+    {
+      "id": "sano-web-nepali-nano-runtime-nano-front-js",
+      "sha256": "a671e2fc77aa3a2340725605decfae0999a5ce2484643a8dc694f49020a0409e",
+      "bytes": 13602
+    },
+    {
+      "id": "sano-web-nepali-nano-runtime-piper-front-js",
+      "sha256": "2d8ab15071819e2cc245eb0eacf7b8e2ca9f2a364f60df368c361d86bab1bc3e",
+      "bytes": 2486
+    },
+    {
+      "id": "sano-web-nepali-nano-runtime-snt-g2p-piper18-js",
+      "sha256": "7e24c8b9906e68c0745fafc035fcd98981e344f01d17f34cf69bd86e60dbfef8",
+      "bytes": 93474
+    },
+    {
+      "id": "sano-web-nepali-nano-runtime-snt-g2p-piper18-wasm",
+      "sha256": "87b9d88746b3f0034f3891fd901d609d119b7561cf5ae6f21ca7600eb1de7c98",
+      "bytes": 332072
+    },
+    {
+      "id": "sano-web-nepali-nano-runtime-snt-g2p-piper18-data",
+      "sha256": "53cbce56f0aa06caae50104865c22e442568a110b37c579db81d278435946158",
+      "bytes": 11552661
+    },
+    {
+      "id": "sano-web-nepali-nano-meta-json",
+      "sha256": "5732ae81c294d79a9ef708323cd273d713769f93266dbdadfb64ebb768073dcc",
+      "bytes": 791
+    },
+    {
+      "id": "sano-web-nepali-nano-front-q8-bin",
+      "sha256": "70fb024c984e64e4a14ffa7b73323d60ea7e675b058545c1cebbb96dcb4085e7",
+      "bytes": 99216
+    },
+    {
+      "id": "sano-web-nepali-nano-dsp-decoder-npz",
+      "sha256": "6c06dfd26aba4e4758891d24023003bbb49b11c80e20157b860ac26ad94516d6",
+      "bytes": 104164
+    },
+    {
+      "id": "sano-web-nepali-nano-nano-q8-meta-h",
+      "sha256": "f52c6b13f01535caf55f49edcd9bd09dc028ff3c4e46d3dcb04fb60c3f8dcc4a",
+      "bytes": 6374
+    },
+    {
+      "id": "sano-web-nepali-nano-piper-phoneme-config-json",
+      "sha256": "11f86ee8ae0305bd7f0bf5819b6ad61c4581e48ab535a0024f2f766e766cfa9c",
+      "bytes": 3907
+    },
+    {
+      "id": "sano-web-nepali-nano-README-md",
+      "sha256": "ff6bfb6d6d0f36be7edded958af5af4b6c3d06756b3bec77e505d327919c5180",
+      "bytes": 1233
+    },
+    {
+      "id": "sano-web-nepali-nano-license",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "bytes": 35147
+    }
+  ],
+  "cells": [
+    {
+      "model": "sano-web-nepali-nano",
+      "support": {
+        "voiceCount": 1,
+        "bundledVoiceCount": 1,
+        "languageCount": 1,
+        "languages": [
+          "ne"
+        ],
+        "scope": "Pinned nepali-nano browser voice",
+        "notes": "Official JavaScript neural inference with Piper 1.8 eSpeak WebAssembly frontend. INT8 front and FP16 decoder; CPU only.",
+        "sources": [
+          "https://github.com/Ampixa/sanoTTS/blob/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/nepali-nano/meta.json",
+          "https://github.com/Ampixa/sanoTTS/blob/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/nepali-nano/README.md"
+        ]
+      },
+      "backendRequested": "cpu",
+      "backendEffective": "cpu",
+      "status": "measured",
+      "reason": null,
+      "voice": "nepali-nano",
+      "precision": "int8 front, float16 DSP decoder weights",
+      "settings": {
+        "runtime": "official sanoTTS browser JS and Piper 1.8 eSpeak WASM",
+        "modelRevision": "f6530fa957464dcf6960479fa1ab383f5c041f5d",
+        "voiceKey": "nepali-nano",
+        "language": "ne",
+        "espeakVoice": "ne",
+        "sampleRate": 24000,
+        "seed": "2236265385529901705",
+        "executionProviders": [
+          "javascript",
+          "wasm"
+        ],
+        "callPattern": "Official stream per canonical source chunk; Piper sentence splitting retained."
+      },
+      "capability": {
+        "gpuDispatchVerified": false,
+        "description": "Official JavaScript neural synthesis and WebAssembly phonemization on CPU."
+      },
+      "warmup": [
+        {
+          "index": 1,
+          "generationMs": 30957.824999928474,
+          "samples": 26227712,
+          "sampleRate": 24000,
+          "pcmSha256": "738ec9ff00f97a308bd99546111a4f6a9a106a4e8959203698a05dfad489cd8f",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 84,
+            "nonemptyChunks": true
+          },
+          "metrics": {
+            "firstPcmMs": 50.544999957084656,
+            "firstSourceChunkCompletedMs": 435.93499994277954,
+            "audioSeconds": 1092.8213333333333,
+            "realTimeFactor": 0.028328349800328882,
+            "minSamplesPerChunk": 278528,
+            "maxSamplesPerChunk": 363520,
+            "articleCallPeakRssBytes": 1116782592,
+            "generationMeanRssBytes": 940090015,
+            "generationRssSampleCount": 61
+          },
+          "memory": {
+            "scope": "owned-chrome-process-tree-rss-including-browser-baseline",
+            "generationStartedAtEpochMs": 1797372105113.78,
+            "finalPcmAtEpochMs": 1797372136071.605,
+            "samplingIntervalMs": 500,
+            "samples": [
+              [
+                1797372105607,
+                838336512
+              ],
+              [
+                1797372106108,
+                873578496
+              ],
+              [
+                1797372106608,
+                875937792
+              ],
+              [
+                1797372107108,
+                892780544
+              ],
+              [
+                1797372107607,
+                883261440
+              ],
+              [
+                1797372108107,
+                894992384
+              ],
+              [
+                1797372108608,
+                885276672
+              ],
+              [
+                1797372109108,
+                904904704
+              ],
+              [
+                1797372109608,
+                890683392
+              ],
+              [
+                1797372110107,
+                904609792
+              ],
+              [
+                1797372110607,
+                894910464
+              ],
+              [
+                1797372111108,
+                907722752
+              ],
+              [
+                1797372111608,
+                899973120
+              ],
+              [
+                1797372112108,
+                910409728
+              ],
+              [
+                1797372112607,
+                903282688
+              ],
+              [
+                1797372113107,
+                917241856
+              ],
+              [
+                1797372113608,
+                911310848
+              ],
+              [
+                1797372114108,
+                917405696
+              ],
+              [
+                1797372114608,
+                932085760
+              ],
+              [
+                1797372115107,
+                940425216
+              ],
+              [
+                1797372115607,
+                918487040
+              ],
+              [
+                1797372116108,
+                925843456
+              ],
+              [
+                1797372116608,
+                934428672
+              ],
+              [
+                1797372117108,
+                924631040
+              ],
+              [
+                1797372117607,
+                931741696
+              ],
+              [
+                1797372118107,
+                925073408
+              ],
+              [
+                1797372118608,
+                932265984
+              ],
+              [
+                1797372119108,
+                938622976
+              ],
+              [
+                1797372119608,
+                931299328
+              ],
+              [
+                1797372120107,
+                938639360
+              ],
+              [
+                1797372120607,
+                934543360
+              ],
+              [
+                1797372121108,
+                941817856
+              ],
+              [
+                1797372121608,
+                949305344
+              ],
+              [
+                1797372122107,
+                957251584
+              ],
+              [
+                1797372122607,
+                945143808
+              ],
+              [
+                1797372123108,
+                955858944
+              ],
+              [
+                1797372123608,
+                951107584
+              ],
+              [
+                1797372124108,
+                961511424
+              ],
+              [
+                1797372124607,
+                952074240
+              ],
+              [
+                1797372125107,
+                959053824
+              ],
+              [
+                1797372125608,
+                953942016
+              ],
+              [
+                1797372126108,
+                961871872
+              ],
+              [
+                1797372126607,
+                968720384
+              ],
+              [
+                1797372127107,
+                962494464
+              ],
+              [
+                1797372127608,
+                973717504
+              ],
+              [
+                1797372128108,
+                965115904
+              ],
+              [
+                1797372128608,
+                974716928
+              ],
+              [
+                1797372129107,
+                982597632
+              ],
+              [
+                1797372129607,
+                968900608
+              ],
+              [
+                1797372130108,
+                977715200
+              ],
+              [
+                1797372130608,
+                970686464
+              ],
+              [
+                1797372131108,
+                981319680
+              ],
+              [
+                1797372131607,
+                990789632
+              ],
+              [
+                1797372132107,
+                979419136
+              ],
+              [
+                1797372132608,
+                987627520
+              ],
+              [
+                1797372133108,
+                978927616
+              ],
+              [
+                1797372133608,
+                987168768
+              ],
+              [
+                1797372134107,
+                997785600
+              ],
+              [
+                1797372134608,
+                987070464
+              ],
+              [
+                1797372135108,
+                1007271936
+              ],
+              [
+                1797372135608,
+                999800832
+              ]
+            ],
+            "availability": "measured"
+          }
+        }
+      ],
+      "trials": [
+        {
+          "index": 1,
+          "generationMs": 30883.639999985695,
+          "samples": 26227712,
+          "sampleRate": 24000,
+          "pcmSha256": "738ec9ff00f97a308bd99546111a4f6a9a106a4e8959203698a05dfad489cd8f",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 84,
+            "nonemptyChunks": true
+          },
+          "metrics": {
+            "firstPcmMs": 22.990000009536743,
+            "firstSourceChunkCompletedMs": 382.8249999284744,
+            "audioSeconds": 1092.8213333333333,
+            "realTimeFactor": 0.02826046587669015,
+            "minSamplesPerChunk": 278528,
+            "maxSamplesPerChunk": 363520
+          },
+          "audio": {
+            "sha256": "75e9537b2b289fd5b3c580a7a0a14bbba5c577dbd76606cc07e0bc2a2b7278bb",
+            "bytes": 52455468
+          }
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Capability checks run separately before timing. GPU dispatch does not imply GPU-exclusive execution.",
+    "Raw WAV is saved locally; opt-in audio publication is separate from timing and automatic result submission.",
+    "Sequential CPU campaign on AC at start. Order 13/38 by size group then SHA256 of sanoTTS-f6530fa-20261215|model ID. Other applications open, background CPU load variable. One observation.",
+    "RSS collector is Darwin libproc with executable SHA-256 bc1fd548207f811030746fc27da924bbf0099822c4fbe9e7a9e66bb1cc702d33.",
+    "Warm v3 samples 500 ms Chrome process-tree RSS only during the excluded full-article warm-up; the single scored article runs with RSS sampling disabled."
+  ]
+}

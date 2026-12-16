@@ -108,6 +108,12 @@ test('Kokopop leaves O(samples) PCM finiteness validation to the harness after t
   }
 });
 
+test('each Sano Kokopop profile reports the English article language', () => {
+  for (const profile of Object.values(SANO_KOKOPOP_PROFILES)) {
+    assert.equal(profile.info.settings.language, 'en', profile.id);
+  }
+});
+
 test('Kokopop settings disclose upstream long-form normalization and internal chunk behavior', () => {
   const settings = SANO_HEART_NANO_F32.info.settings;
   assert.match(settings.textInput, /LONG_FORM synthesis without pre-splitting/);
