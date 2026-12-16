@@ -1,0 +1,414 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-15t21-57-09-691z-sano-web-heartnano-dsp-cpu-warm-f4955716",
+  "createdAt": "2026-12-15T21:58:08.892Z",
+  "origin": "native",
+  "protocol": {
+    "id": "browser-tts-warm-v3",
+    "scenario": "warm",
+    "timingBoundary": "First source-chunk request through final CPU-readable PCM; excludes initialization, validation, hashing, WAV encoding and save. Optional articleCallPeakRssBytes spans the entire browser call including post-timer validation/export.",
+    "warmupRuns": 1,
+    "repetitions": 1,
+    "smoke": false,
+    "networkMbps": null
+  },
+  "environment": {
+    "machineLabel": "MacBook Pro (Apple M1 Pro, 16 GB)",
+    "os": "Darwin 25.6.0",
+    "arch": "arm64",
+    "cpu": "Apple M1 Pro",
+    "logicalCores": 8,
+    "ramBytes": 17179869184,
+    "chromeVersion": "Google Chrome 159.0.8154.59",
+    "gpu": null,
+    "headless": false
+  },
+  "fixture": {
+    "id": "english-20k-v1",
+    "sha256": "4cd173ad03d14ba96df6eb1e58b193c0c796032c114cfb954838b5150651eb0b",
+    "characters": 20000,
+    "chunks": 93
+  },
+  "source": {
+    "gitCommit": "14499b047321d43ff072bb257ba81934bdf63f25",
+    "dirty": false,
+    "manifestSha256": "e833f1d12bf46029302f4c86cafd35a9665f13429a696be68a8aa6642bff2b98"
+  },
+  "assets": [
+    {
+      "id": "sano-web-heartnano-dsp-license",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "bytes": 35147
+    },
+    {
+      "id": "sano-web-heartnano-dsp-web-snt-g2p-js",
+      "sha256": "3a4ada6f01bb2110e921d4920c2b8b48311d171c8ee891af7a53907556334b06",
+      "bytes": 72608
+    },
+    {
+      "id": "sano-web-heartnano-dsp-web-snt-g2p-wasm",
+      "sha256": "abc3af633f3822bf211116435fed97c8f716b1c5a3f33c7c2745256ebf6c58e3",
+      "bytes": 346363
+    },
+    {
+      "id": "sano-web-heartnano-dsp-web-snt-g2p-data",
+      "sha256": "8cc5ae7eab5e73b8ae5a2a4b7f7a4fef9786058733ce4ebccbcdbb67688ff2f3",
+      "bytes": 3266545
+    },
+    {
+      "id": "sano-web-heartnano-dsp-web-trellis-frontend-js",
+      "sha256": "1d8523bab2e96f03ea98131a3d575d92851d3870899435ba3a306804238e49b3",
+      "bytes": 20026
+    },
+    {
+      "id": "sano-web-heartnano-dsp-web-heartnano-dsp-js",
+      "sha256": "ea1a9a4c6969aca29c7d209c745d8035deba0595463b23dbbcdc1e19c6d920fb",
+      "bytes": 32569
+    },
+    {
+      "id": "sano-web-heartnano-dsp-web-voices-heartnano-dsp-meta-json",
+      "sha256": "622e51670782653dbe793ba5e66832774db7992c26a930016d5dac475ef19224",
+      "bytes": 8423
+    },
+    {
+      "id": "sano-web-heartnano-dsp-web-voices-heartnano-dsp-front-q8-bin",
+      "sha256": "a8681189df2e8299800c56179b66d8c274cc6756cee2114492ef9b6898354acb",
+      "bytes": 75504
+    },
+    {
+      "id": "sano-web-heartnano-dsp-web-voices-heartnano-dsp-dsp-decoder-f32-bin",
+      "sha256": "c453281fb2b408ec93af079e12838fd343857fb41b54397a10e77d1947b2ba15",
+      "bytes": 188936
+    },
+    {
+      "id": "sano-web-heartnano-dsp-web-voices-heartnano-dsp-README-md",
+      "sha256": "6d6ccd5030f929fb481889428392d42838079faad3d8222cc09a1d849965e37f",
+      "bytes": 4079
+    }
+  ],
+  "cells": [
+    {
+      "model": "sano-web-heartnano-dsp",
+      "support": {
+        "voiceCount": 1,
+        "bundledVoiceCount": 1,
+        "languageCount": 1,
+        "languages": [
+          "en"
+        ],
+        "scope": "Pinned heartnano-dsp browser voice",
+        "notes": "Official int8 front, FP32 harmonic-plus-noise DSP decoder; JavaScript synthesis and eSpeak WASM frontend on CPU.",
+        "sources": [
+          "https://github.com/Ampixa/sanoTTS/blob/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/heartnano-dsp/meta.json",
+          "https://github.com/Ampixa/sanoTTS/blob/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/heartnano-dsp/README.md"
+        ]
+      },
+      "backendRequested": "cpu",
+      "backendEffective": "cpu",
+      "status": "measured",
+      "reason": null,
+      "voice": "heart-nano 104k",
+      "precision": "INT8 front and FP32 DSP decoder",
+      "settings": {
+        "runtime": "official heartnano_dsp JavaScript and eSpeak WASM",
+        "modelRevision": "f6530fa957464dcf6960479fa1ab383f5c041f5d",
+        "voiceKey": "heartnano-dsp",
+        "language": "en",
+        "sampleRate": 24000,
+        "seed": "2236265385529901705",
+        "executionProviders": [
+          "javascript",
+          "wasm"
+        ],
+        "callPattern": "Official 120-character splitting and one DSP synthesis per piece."
+      },
+      "capability": {
+        "gpuDispatchVerified": false,
+        "description": "Official JavaScript synthesis and WebAssembly phonemization on CPU."
+      },
+      "warmup": [
+        {
+          "index": 1,
+          "generationMs": 27050.87999999523,
+          "samples": 32157184,
+          "sampleRate": 24000,
+          "pcmSha256": "a3700c832b9ca62473157931836d89e0194dd2709502f2cafb5631ca18561371",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 93,
+            "nonemptyChunks": true
+          },
+          "metrics": {
+            "firstPcmMs": 160.77499997615814,
+            "firstSourceChunkCompletedMs": 418.54499995708466,
+            "audioSeconds": 1339.8826666666666,
+            "realTimeFactor": 0.020188991672899143,
+            "minSamplesPerChunk": 267264,
+            "maxSamplesPerChunk": 422656,
+            "articleCallPeakRssBytes": 1098432512,
+            "generationMeanRssBytes": 888735820,
+            "generationRssSampleCount": 54
+          },
+          "memory": {
+            "scope": "owned-chrome-process-tree-rss-including-browser-baseline",
+            "generationStartedAtEpochMs": 1797371831933.525,
+            "finalPcmAtEpochMs": 1797371858984.405,
+            "samplingIntervalMs": 500,
+            "samples": [
+              [
+                1797371832427,
+                778616832
+              ],
+              [
+                1797371832927,
+                801538048
+              ],
+              [
+                1797371833427,
+                803864576
+              ],
+              [
+                1797371833928,
+                816365568
+              ],
+              [
+                1797371834427,
+                816889856
+              ],
+              [
+                1797371834927,
+                836812800
+              ],
+              [
+                1797371835427,
+                832471040
+              ],
+              [
+                1797371835928,
+                829014016
+              ],
+              [
+                1797371836428,
+                846413824
+              ],
+              [
+                1797371836927,
+                844414976
+              ],
+              [
+                1797371837427,
+                831275008
+              ],
+              [
+                1797371837927,
+                848068608
+              ],
+              [
+                1797371838428,
+                846954496
+              ],
+              [
+                1797371838928,
+                836796416
+              ],
+              [
+                1797371839427,
+                852213760
+              ],
+              [
+                1797371839927,
+                856424448
+              ],
+              [
+                1797371840427,
+                870121472
+              ],
+              [
+                1797371840927,
+                864600064
+              ],
+              [
+                1797371841428,
+                855310336
+              ],
+              [
+                1797371841927,
+                876036096
+              ],
+              [
+                1797371842427,
+                868155392
+              ],
+              [
+                1797371842927,
+                865796096
+              ],
+              [
+                1797371843427,
+                885784576
+              ],
+              [
+                1797371843928,
+                876085248
+              ],
+              [
+                1797371844428,
+                889405440
+              ],
+              [
+                1797371844927,
+                880082944
+              ],
+              [
+                1797371845427,
+                881475584
+              ],
+              [
+                1797371845927,
+                899858432
+              ],
+              [
+                1797371846428,
+                886636544
+              ],
+              [
+                1797371846927,
+                903757824
+              ],
+              [
+                1797371847427,
+                904740864
+              ],
+              [
+                1797371847927,
+                897761280
+              ],
+              [
+                1797371848428,
+                909639680
+              ],
+              [
+                1797371848928,
+                908820480
+              ],
+              [
+                1797371849427,
+                920338432
+              ],
+              [
+                1797371849927,
+                917340160
+              ],
+              [
+                1797371850427,
+                906477568
+              ],
+              [
+                1797371850928,
+                920354816
+              ],
+              [
+                1797371851427,
+                909541376
+              ],
+              [
+                1797371851927,
+                925073408
+              ],
+              [
+                1797371852427,
+                922107904
+              ],
+              [
+                1797371852927,
+                933773312
+              ],
+              [
+                1797371853428,
+                937361408
+              ],
+              [
+                1797371853928,
+                949387264
+              ],
+              [
+                1797371854427,
+                935985152
+              ],
+              [
+                1797371854927,
+                949452800
+              ],
+              [
+                1797371855427,
+                940654592
+              ],
+              [
+                1797371855927,
+                948781056
+              ],
+              [
+                1797371856428,
+                962494464
+              ],
+              [
+                1797371856928,
+                952696832
+              ],
+              [
+                1797371857427,
+                959234048
+              ],
+              [
+                1797371857927,
+                972095488
+              ],
+              [
+                1797371858427,
+                959774720
+              ],
+              [
+                1797371858928,
+                966606848
+              ]
+            ],
+            "availability": "measured"
+          }
+        }
+      ],
+      "trials": [
+        {
+          "index": 1,
+          "generationMs": 26613.365000009537,
+          "samples": 32157184,
+          "sampleRate": 24000,
+          "pcmSha256": "a3700c832b9ca62473157931836d89e0194dd2709502f2cafb5631ca18561371",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 93,
+            "nonemptyChunks": true
+          },
+          "metrics": {
+            "firstPcmMs": 83.30499994754791,
+            "firstSourceChunkCompletedMs": 303.8799999952316,
+            "audioSeconds": 1339.8826666666666,
+            "realTimeFactor": 0.019862459349681515,
+            "minSamplesPerChunk": 267264,
+            "maxSamplesPerChunk": 422656
+          },
+          "audio": {
+            "sha256": "77d01caa451cbc17a1c9217e7a1197a168d15e0a2624117f680069673c56dd6f",
+            "bytes": 64314412
+          }
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Capability checks run separately before timing. GPU dispatch does not imply GPU-exclusive execution.",
+    "Raw WAV is saved locally; opt-in audio publication is separate from timing and automatic result submission.",
+    "Sequential CPU campaign on AC at start. Order 8/38 by size group then SHA256 of sanoTTS-f6530fa-20261215|model ID. Other applications open, background CPU load variable. One observation.",
+    "RSS collector is Darwin libproc with executable SHA-256 bc1fd548207f811030746fc27da924bbf0099822c4fbe9e7a9e66bb1cc702d33.",
+    "Warm v3 samples 500 ms Chrome process-tree RSS only during the excluded full-article warm-up; the single scored article runs with RSS sampling disabled."
+  ]
+}

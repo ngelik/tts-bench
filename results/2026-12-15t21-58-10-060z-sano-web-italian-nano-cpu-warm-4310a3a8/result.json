@@ -1,0 +1,449 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-15t21-58-10-060z-sano-web-italian-nano-cpu-warm-4310a3a8",
+  "createdAt": "2026-12-15T21:59:10.570Z",
+  "origin": "native",
+  "protocol": {
+    "id": "browser-tts-warm-v3",
+    "scenario": "warm",
+    "timingBoundary": "First source-chunk request through final CPU-readable PCM; excludes initialization, validation, hashing, WAV encoding and save. Optional articleCallPeakRssBytes spans the entire browser call including post-timer validation/export.",
+    "warmupRuns": 1,
+    "repetitions": 1,
+    "smoke": false,
+    "networkMbps": null
+  },
+  "environment": {
+    "machineLabel": "MacBook Pro (Apple M1 Pro, 16 GB)",
+    "os": "Darwin 25.6.0",
+    "arch": "arm64",
+    "cpu": "Apple M1 Pro",
+    "logicalCores": 8,
+    "ramBytes": 17179869184,
+    "chromeVersion": "Google Chrome 159.0.8154.59",
+    "gpu": null,
+    "headless": false
+  },
+  "fixture": {
+    "id": "it-article-v1",
+    "language": "it",
+    "sha256": "9deb44d6edb942644c0e018446040f24984e2c2a032a9665b3bb4d4bff17023a",
+    "characters": 23584,
+    "unicodeCodePoints": 23584,
+    "utf8Bytes": 23786,
+    "chunks": 107,
+    "source": {
+      "type": "translation",
+      "description": "GPT-6 Luna produced an AI-assisted Standard Italian translation of the complete English benchmark fixture, preserving paragraph order and story details. Independently reviewed by AI for completeness and fidelity; no human or pronunciation review has been performed.",
+      "sourceFixtureId": "english-20k-v1",
+      "sourceSha256": "4cd173ad03d14ba96df6eb1e58b193c0c796032c114cfb954838b5150651eb0b",
+      "sourceLanguage": "en"
+    }
+  },
+  "source": {
+    "gitCommit": "14499b047321d43ff072bb257ba81934bdf63f25",
+    "dirty": false,
+    "manifestSha256": "e833f1d12bf46029302f4c86cafd35a9665f13429a696be68a8aa6642bff2b98"
+  },
+  "assets": [
+    {
+      "id": "sano-web-italian-nano-runtime-nano-piper-voice-js",
+      "sha256": "592a6df90cc1694fed2b2356a4ab90a6807be56cb25e476dc53f02d4aadfef28",
+      "bytes": 6673
+    },
+    {
+      "id": "sano-web-italian-nano-runtime-nano-dsp-js",
+      "sha256": "2e1226807101fda8c9bebadf28e1ace344ee56ddb541d33036246e17b4d6e418",
+      "bytes": 50939
+    },
+    {
+      "id": "sano-web-italian-nano-runtime-nano-front-js",
+      "sha256": "a671e2fc77aa3a2340725605decfae0999a5ce2484643a8dc694f49020a0409e",
+      "bytes": 13602
+    },
+    {
+      "id": "sano-web-italian-nano-runtime-piper-front-js",
+      "sha256": "2d8ab15071819e2cc245eb0eacf7b8e2ca9f2a364f60df368c361d86bab1bc3e",
+      "bytes": 2486
+    },
+    {
+      "id": "sano-web-italian-nano-runtime-snt-g2p-piper18-js",
+      "sha256": "7e24c8b9906e68c0745fafc035fcd98981e344f01d17f34cf69bd86e60dbfef8",
+      "bytes": 93474
+    },
+    {
+      "id": "sano-web-italian-nano-runtime-snt-g2p-piper18-wasm",
+      "sha256": "87b9d88746b3f0034f3891fd901d609d119b7561cf5ae6f21ca7600eb1de7c98",
+      "bytes": 332072
+    },
+    {
+      "id": "sano-web-italian-nano-runtime-snt-g2p-piper18-data",
+      "sha256": "53cbce56f0aa06caae50104865c22e442568a110b37c579db81d278435946158",
+      "bytes": 11552661
+    },
+    {
+      "id": "sano-web-italian-nano-meta-json",
+      "sha256": "c7632edd946331b1aafb37a3d49e9465716b68ff7c3490aacc12a44405bae2bf",
+      "bytes": 792
+    },
+    {
+      "id": "sano-web-italian-nano-front-q8-bin",
+      "sha256": "af3f832dc514c228b0b8674520467596af82c7785e49b0876e8b39edf0bf4b31",
+      "bytes": 99216
+    },
+    {
+      "id": "sano-web-italian-nano-dsp-decoder-npz",
+      "sha256": "68e34cdb0ab6eb0893e501143478b4b922775107bf4fd742b50f0c47a8c4eacb",
+      "bytes": 104164
+    },
+    {
+      "id": "sano-web-italian-nano-nano-q8-meta-h",
+      "sha256": "6badc0292f752dd295729417a24a0779356c96038b54b30202b38c84b1cf09e4",
+      "bytes": 6374
+    },
+    {
+      "id": "sano-web-italian-nano-piper-phoneme-config-json",
+      "sha256": "601eb622db7899b0add45960f9dc7a0856d9e0fb7bc586163e2b40085eaffdf7",
+      "bytes": 3748
+    },
+    {
+      "id": "sano-web-italian-nano-README-md",
+      "sha256": "d8f702bb9e70a72752f905b20b4f166c8541b6f1a77e8628a47c40b64c948824",
+      "bytes": 1237
+    },
+    {
+      "id": "sano-web-italian-nano-license",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "bytes": 35147
+    }
+  ],
+  "cells": [
+    {
+      "model": "sano-web-italian-nano",
+      "support": {
+        "voiceCount": 1,
+        "bundledVoiceCount": 1,
+        "languageCount": 1,
+        "languages": [
+          "it"
+        ],
+        "scope": "Pinned italian-nano browser voice",
+        "notes": "Official JavaScript neural inference with Piper 1.8 eSpeak WebAssembly frontend. INT8 front and FP16 decoder; CPU only.",
+        "sources": [
+          "https://github.com/Ampixa/sanoTTS/blob/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/italian-nano/meta.json",
+          "https://github.com/Ampixa/sanoTTS/blob/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/italian-nano/README.md"
+        ]
+      },
+      "backendRequested": "cpu",
+      "backendEffective": "cpu",
+      "status": "measured",
+      "reason": null,
+      "voice": "italian-nano",
+      "precision": "int8 front, float16 DSP decoder weights",
+      "settings": {
+        "runtime": "official sanoTTS browser JS and Piper 1.8 eSpeak WASM",
+        "modelRevision": "f6530fa957464dcf6960479fa1ab383f5c041f5d",
+        "voiceKey": "italian-nano",
+        "language": "it",
+        "espeakVoice": "it",
+        "sampleRate": 24000,
+        "seed": "2236265385529901705",
+        "executionProviders": [
+          "javascript",
+          "wasm"
+        ],
+        "callPattern": "Official stream per canonical source chunk; Piper sentence splitting retained."
+      },
+      "capability": {
+        "gpuDispatchVerified": false,
+        "description": "Official JavaScript neural synthesis and WebAssembly phonemization on CPU."
+      },
+      "warmup": [
+        {
+          "index": 1,
+          "generationMs": 27545.365000009537,
+          "samples": 29059840,
+          "sampleRate": 24000,
+          "pcmSha256": "33b7c0e59287ebfd67bf6342f39a86e22843478b34cad5153d8dcfc5d48a4c37",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 107,
+            "nonemptyChunks": true
+          },
+          "metrics": {
+            "firstPcmMs": 45.080000042915344,
+            "firstSourceChunkCompletedMs": 287.1950000524521,
+            "audioSeconds": 1210.8266666666666,
+            "realTimeFactor": 0.02274922229441831,
+            "minSamplesPerChunk": 235264,
+            "maxSamplesPerChunk": 343040,
+            "articleCallPeakRssBytes": 1138720768,
+            "generationMeanRssBytes": 954643251,
+            "generationRssSampleCount": 55
+          },
+          "memory": {
+            "scope": "owned-chrome-process-tree-rss-including-browser-baseline",
+            "generationStartedAtEpochMs": 1797371892562.44,
+            "finalPcmAtEpochMs": 1797371920107.805,
+            "samplingIntervalMs": 500,
+            "samples": [
+              [
+                1797371893056,
+                841809920
+              ],
+              [
+                1797371893556,
+                859684864
+              ],
+              [
+                1797371894056,
+                865255424
+              ],
+              [
+                1797371894556,
+                879542272
+              ],
+              [
+                1797371895056,
+                899416064
+              ],
+              [
+                1797371895556,
+                897155072
+              ],
+              [
+                1797371896056,
+                913244160
+              ],
+              [
+                1797371896556,
+                927612928
+              ],
+              [
+                1797371897056,
+                948125696
+              ],
+              [
+                1797371897556,
+                968278016
+              ],
+              [
+                1797371898056,
+                917094400
+              ],
+              [
+                1797371898556,
+                929300480
+              ],
+              [
+                1797371899056,
+                924467200
+              ],
+              [
+                1797371899557,
+                933838848
+              ],
+              [
+                1797371900056,
+                925450240
+              ],
+              [
+                1797371900556,
+                937934848
+              ],
+              [
+                1797371901056,
+                933314560
+              ],
+              [
+                1797371901556,
+                942587904
+              ],
+              [
+                1797371902057,
+                933904384
+              ],
+              [
+                1797371902556,
+                943161344
+              ],
+              [
+                1797371903056,
+                956940288
+              ],
+              [
+                1797371903556,
+                950157312
+              ],
+              [
+                1797371904056,
+                945242112
+              ],
+              [
+                1797371904556,
+                949387264
+              ],
+              [
+                1797371905056,
+                938459136
+              ],
+              [
+                1797371905556,
+                951320576
+              ],
+              [
+                1797371906056,
+                942505984
+              ],
+              [
+                1797371906556,
+                957562880
+              ],
+              [
+                1797371907056,
+                946847744
+              ],
+              [
+                1797371907558,
+                956973056
+              ],
+              [
+                1797371908057,
+                950730752
+              ],
+              [
+                1797371908558,
+                965656576
+              ],
+              [
+                1797371909057,
+                959627264
+              ],
+              [
+                1797371909558,
+                968753152
+              ],
+              [
+                1797371910057,
+                959807488
+              ],
+              [
+                1797371910557,
+                972374016
+              ],
+              [
+                1797371911057,
+                983646208
+              ],
+              [
+                1797371911557,
+                972767232
+              ],
+              [
+                1797371912057,
+                979419136
+              ],
+              [
+                1797371912557,
+                974323712
+              ],
+              [
+                1797371913057,
+                989872128
+              ],
+              [
+                1797371913557,
+                974897152
+              ],
+              [
+                1797371914057,
+                993230848
+              ],
+              [
+                1797371914557,
+                984023040
+              ],
+              [
+                1797371915057,
+                993542144
+              ],
+              [
+                1797371915557,
+                998473728
+              ],
+              [
+                1797371916057,
+                1003323392
+              ],
+              [
+                1797371916557,
+                997916672
+              ],
+              [
+                1797371917057,
+                1004584960
+              ],
+              [
+                1797371917557,
+                1012744192
+              ],
+              [
+                1797371918057,
+                1005010944
+              ],
+              [
+                1797371918557,
+                1005699072
+              ],
+              [
+                1797371919057,
+                1013514240
+              ],
+              [
+                1797371919557,
+                1006764032
+              ],
+              [
+                1797371920056,
+                1018101760
+              ]
+            ],
+            "availability": "measured"
+          }
+        }
+      ],
+      "trials": [
+        {
+          "index": 1,
+          "generationMs": 27449.789999961853,
+          "samples": 29059840,
+          "sampleRate": 24000,
+          "pcmSha256": "33b7c0e59287ebfd67bf6342f39a86e22843478b34cad5153d8dcfc5d48a4c37",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 107,
+            "nonemptyChunks": true
+          },
+          "metrics": {
+            "firstPcmMs": 12.024999976158142,
+            "firstSourceChunkCompletedMs": 255.1950000524521,
+            "audioSeconds": 1210.8266666666666,
+            "realTimeFactor": 0.022670288618212783,
+            "minSamplesPerChunk": 235264,
+            "maxSamplesPerChunk": 343040
+          },
+          "audio": {
+            "sha256": "bf276a003bfa7f7fb86633da292cad93f944b284e7acd17bf4e5c6f4fd329e23",
+            "bytes": 58119724
+          }
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Capability checks run separately before timing. GPU dispatch does not imply GPU-exclusive execution.",
+    "Raw WAV is saved locally; opt-in audio publication is separate from timing and automatic result submission.",
+    "Sequential CPU campaign on AC at start. Order 9/38 by size group then SHA256 of sanoTTS-f6530fa-20261215|model ID. Other applications open, background CPU load variable. One observation.",
+    "RSS collector is Darwin libproc with executable SHA-256 bc1fd548207f811030746fc27da924bbf0099822c4fbe9e7a9e66bb1cc702d33.",
+    "Warm v3 samples 500 ms Chrome process-tree RSS only during the excluded full-article warm-up; the single scored article runs with RSS sampling disabled."
+  ]
+}
