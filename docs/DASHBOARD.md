@@ -32,6 +32,11 @@ remain links to the existing GitHub release assets.
   Summary bars share a scale within each page. Charts and Table retain their
   full metric, evidence and recording controls. Older query links without a
   view still open Charts.
+- In Charts, Generation opens with the shortest warm generation time first,
+  independently for CPU and WebGPU. All languages lists each measured model
+  and edition with its article length. Select an article to compare the same
+  text, or choose By language (`group=language`) to see separate charts.
+  Reset restores Fastest first. Other metrics keep their language groups.
 - Use the plus buttons in Explorer or Map to pin two models from the same
   edition. Compare keeps those choices across searches, respects exact model
   subsets and offers separate CPU and WebGPU views. Changing edition clears

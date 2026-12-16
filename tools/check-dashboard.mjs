@@ -179,7 +179,13 @@ try {
   assert.equal(await page.getByRole('link', {name:'by TTS Buddy', exact:true}).getAttribute('href'), 'https://www.ttsbuddy.com/');
   await page.locator('#workspace .summary').first().waitFor();
   await page.locator('[data-view=charts]').click();
+  await page.locator('#charts > .chart-panel.cpu').waitFor();
+  assert.equal(await page.locator('[data-group=speed]').getAttribute('aria-pressed'),'true');
+  await page.locator('[data-group=language]').click();
   await page.locator('#charts .edition-section').first().waitFor();
+  await page.locator('#reset').click();
+  assert.equal(await page.locator('#charts > .chart-panel').count(),2,'Reset restores fastest first per backend');
+  assert.equal(new URL(page.url()).searchParams.has('group'),false);
   assert.equal(await page.locator('.comparison-note').isVisible(), false, 'The overview omits the comparison note');
   assert.equal(await page.locator('#language-hint, #updated, #language-ku-Arab-IQ, [data-edition="ku-Arab-IQ"]').count(), 0);
   assert.equal(await page.getByText('Hosted demo available', {exact:true}).count(), 0);
@@ -189,7 +195,7 @@ try {
     const model = expected.byLanguage[language].models.find(item => item.id === 'supertonic-3');
     const sample = model.playbackAudio.cpu;
     assert.equal(sample.resultId, model.warm.cpu.resultId);
-    const button = page.locator(`#charts [data-edition="${language}"] .chart-panel.cpu [data-play="supertonic-3"][data-backend="cpu"]`);
+    const button = page.locator(`#charts .chart-panel.cpu .bar-row[data-edition="${language}"] [data-play="supertonic-3"][data-backend="cpu"]`);
     await button.press('Enter');
     await page.waitForFunction(url => {
       const audio = document.querySelector('#sample-audio');
@@ -991,6 +997,9 @@ try {
     assert.equal(await syntheticPage.locator('#charts .bar-row[data-model="synthetic-dutch-diagnostic-only"]').count(), 0, 'Diagnostic-only model has no chart bar');
     assert.equal(await syntheticPage.locator('#charts .diagnostic-audio-group, #charts [data-diagnostic-play]').count(), 0, 'Dutch charts omit the diagnostic audio section');
     await syntheticPage.goto(new URL('?view=charts',base).href);
+    await syntheticPage.locator('#charts > .chart-panel.cpu').waitFor();
+    assert.equal(await syntheticPage.locator('#charts .bar-row[data-model="synthetic-dutch-diagnostic-only"]').count(), 0);
+    await syntheticPage.locator('[data-group=language]').click();
     await syntheticPage.locator('.edition-section[data-edition="nl"] .chart-panel.cpu').waitFor();
     assert.equal(await syntheticPage.locator('#model-count').innerText(), String(originalAllModelCount + 1), 'All Languages includes the unranked Dutch diagnostic configuration');
     assert.equal(await syntheticPage.locator('#score-count').innerText(), String(originalAllScoreCount), 'Adding a diagnostic configuration preserves all eligible timing counts');
