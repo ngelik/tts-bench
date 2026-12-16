@@ -24,6 +24,7 @@ const [cell] = receipt.cells;
 const modelId = process.argv[3] || 'sano-heart-nano-gguf-f32';
 assert.ok(SANO_KOKOPOP_PROFILES[modelId]);
 assert.equal(cell.model, modelId);
+assert.equal(cell.settings.language, 'en');
 assert.equal(cell.trials[0].sampleRate, SANO_KOKOPOP_PROFILES[modelId].info.settings.sampleRate);
 assert.equal(cell.backendRequested, 'webgpu');
 assert.equal(cell.backendEffective, 'webgpu+wasm');
