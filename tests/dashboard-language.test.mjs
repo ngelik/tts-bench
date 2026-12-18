@@ -407,6 +407,26 @@ test('language picker isolates metrics, audio, URL state and empty datasets in h
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`No overflow at ${width}px`);
     await page.screenshot({path:resolve(review,`mobile-uk-${width}.png`),fullPage:true});
   }
+  await page.setViewportSize({width:1440,height:1000});
+  await page.goto(`${base}?lang=en&view=charts&supports=uk`);
+  await page.locator('#charts .chart-panel.elapsed .bar-row').first().waitFor();
+  assert.equal(new URL(page.url()).searchParams.get('lang'),'uk','A measured support language opens its article benchmark');
+  assert.equal(new URL(page.url()).searchParams.has('supports'),false,'The legacy support link is canonicalized');
+  assert.equal(await page.locator('#fixture-language').innerText(),'12,345 Ukrainian characters');
+  assert.deepEqual(await page.locator('#charts .chart-panel.elapsed .bar-row').evaluateAll(rows => rows.map(row => ({
+    backend:row.dataset.backend,
+    seconds:parseFloat(row.querySelector('.bar-value .value').textContent.replace(/,/g,'')),
+  }))),[{backend:'cpu',seconds:7.25},{backend:'webgpu',seconds:8.5}],
+  'CPU and GPU share one elapsed-time ranking for the selected article');
+  const modelsBeforeSupportChoice = data.models;
+  data = {...data, models:data.models.map((model,index) => index === 0
+    ? {...model, support:{...model.support,languageCount:2,languages:['en','uk']}} : model)};
+  await page.goto(`${base}?lang=en&view=charts`);
+  await page.locator('#supported-language').selectOption('uk');
+  assert.equal(new URL(page.url()).searchParams.get('lang'),'uk','Choosing a measured language opens its benchmark');
+  assert.equal(new URL(page.url()).searchParams.has('supports'),false);
+  assert.equal(await page.locator('#charts .chart-panel.elapsed').count(),1);
+  data = {...data, models:modelsBeforeSupportChoice};
   data = {...data, byLanguage:{uk:{models:[]}}};
   await page.goto(`${base}?lang=uk`);
   await page.getByText('No published Ukrainian results yet.',{exact:true}).waitFor();

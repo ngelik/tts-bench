@@ -667,6 +667,15 @@ button[aria-pressed=true] .playback-icon .pause-shape { display:inline }
   flex:1 1 auto;
   min-width:0
 }
+.bar-backend {
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  flex:none;
+  color:var(--muted);
+  font:10px/1 var(--mono)
+}
+.bar-backend .key { margin:0 }
 .bar-label button {
   text-align:left;
   padding:0;

@@ -105,6 +105,16 @@ function registeredLanguages() {
 function normalizeLanguage(id) {
   return state.editions.some(entry => entry.id === id) ? id : 'all';
 }
+function benchmarkEditionForSupport(code) {
+  if (!code || code === 'all' || code === 'unlisted') return null;
+  const warmCount = edition => languageGroup(edition.id)?.models?.filter(hasWarmScore).length ?? 0;
+  const exact = state.editions.find(edition => edition.id === code && warmCount(edition) > 0);
+  if (exact) return exact.id;
+  const matches = state.editions.filter(edition => edition.id.split('-')[0] === code && warmCount(edition) > 0)
+    .sort((a, b) => warmCount(b) - warmCount(a));
+  if (!matches.length) return null;
+  return matches.length === 1 || warmCount(matches[0]) > warmCount(matches[1]) ? matches[0].id : null;
+}
 function stateUrl(language = state.language, {removeModel = false} = {}) {
   const url = new URL(location.href);
   const values = {lang:language === 'all' ? '' : language, q:$('#search').value,
@@ -299,6 +309,12 @@ function setLanguage(language, { push = true } = {}) {
 function restoreLocation() {
   const url = new URL(location.href), params = url.searchParams;
   if (params.has('cohort')) { params.delete('cohort'); history.replaceState(null,'',url); }
+  const benchmarkLanguage = benchmarkEditionForSupport(params.get('supports'));
+  if (benchmarkLanguage) {
+    params.set('lang', benchmarkLanguage);
+    params.delete('supports');
+    history.replaceState(null, '', url);
+  }
   const language = normalizeLanguage(params.get('lang'));
   if (params.has('lang') && language === 'all') { params.delete('lang'); history.replaceState(null,'',url); }
   if (language !== state.language) { stopPlayback(); state.language = language; }
@@ -529,9 +545,7 @@ function chartPanels(models, {combined = false} = {}) {
   const max = Math.max(1, ...models.flatMap(m => backends.map(b => eligible(m, b) ? get(m, b) : 0)));
   const heading = state.language === 'all' && !combined ? 'h4' : 'h3';
   const units = kind === 'generation' ? 'seconds' : kind === 'coverage' ? 'supported' : 'MB';
-  return backends.map(backend => {
-    const panelModels = models.filter(model => eligible(model, backend)).sort((a, b) => compareValues(a, b, get(a, backend), get(b, backend), kind === 'coverage' ? -1 : 1));
-    const chartRows = panelModels.map((model, index) => {
+  const renderRow = (model, backend, index, showBackend = false) => {
       const value = get(model, backend);
       const metric = kind === 'size' || kind === 'coverage' ? null : model[kind === 'generation' ? 'warm' : 'memory'][backend];
       const countLabel = kind === 'generation' && showWarmCounts(model) ? warmCountLabel(metric) : '';
@@ -555,13 +569,24 @@ function chartPanels(models, {combined = false} = {}) {
           ? `<a class="chart-play-button" data-chart-separate-sample href="./audio/?sample=${encodeURIComponent(separateSample.clip.path.split('/').at(-1))}" aria-label="${escape(separateSampleLabel)}" title="${escape(separateSampleLabel)}">Separate sample</a>`
           : '';
       const rank = kind === 'generation' ? `<span class="bar-rank">${index + 1}</span>` : '';
+      const backendLabel = showBackend ? `<span class="bar-backend"><i class="key ${backend === 'cpu' ? 'cpu' : 'gpu'}"></i>${labels[backend]}</span>` : '';
       const fixture = combined
         ? `<a class="bar-fixture" data-language="${escape(edition)}" href="${escape(languageHref(edition))}">${escape(fixtureDescription(edition))}</a>`
         : '';
-      return `<div class="bar-row" data-model="${escape(model.id)}" data-edition="${escape(edition)}">
-        <div class="bar-label">${rank}<span class="bar-title"><button type="button" data-detail="${escape(model.id)}">${escape(model.name)}</button>${playControl}</span><span class="bar-value">${score}${countLabel}</span></div>
+      return `<div class="bar-row ${backend === 'webgpu' ? 'gpu' : ''}" data-model="${escape(model.id)}" data-edition="${escape(edition)}" data-backend="${backend}">
+        <div class="bar-label">${rank}<span class="bar-title"><button type="button" data-detail="${escape(model.id)}">${escape(model.name)}</button>${backendLabel}${playControl}</span><span class="bar-value">${score}${countLabel}</span></div>
         ${fixture}<div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:${value / max * 100}%"></div></div></div>`;
-    }).join('');
+  };
+  if (kind === 'generation' && state.language !== 'all') {
+    const ranked = models.flatMap(model => ['cpu', 'webgpu'].filter(backend => eligible(model, backend))
+      .map(backend => ({model, backend, value:get(model, backend)})))
+      .sort((a, b) => a.value - b.value || a.model.name.localeCompare(b.model.name) || a.backend.localeCompare(b.backend));
+    const rows = ranked.map(({model, backend}, index) => renderRow(model, backend, index, true)).join('');
+    return `<section class="chart-panel elapsed" aria-label="Generation time chart"><h3>Generation time</h3><p class="chart-context">Warm generation · seconds · CPU and GPU · fastest first</p>${rows || '<p class="chart-empty">No eligible measurements.</p>'}</section>`;
+  }
+  return backends.map(backend => {
+    const panelModels = models.filter(model => eligible(model, backend)).sort((a, b) => compareValues(a, b, get(a, backend), get(b, backend), kind === 'coverage' ? -1 : 1));
+    const chartRows = panelModels.map((model, index) => renderRow(model, backend, index)).join('');
     const hasWarmupMemory = kind === 'memory' && panelModels.some(model => model.memory[backend]?.measurementPhase === 'excluded-warmup');
     const hasCachedMemory = kind === 'memory' && panelModels.some(model => model.memory[backend]?.scenario === 'cached');
     const memoryContext = hasWarmupMemory
@@ -585,9 +610,9 @@ function renderCharts(models, boards) {
     button.setAttribute('aria-pressed', String((button.dataset.group === 'language') === ui.groupByLanguage));
   }
   $('#chart-order').hidden = canGroup;
-  $('#chart-order').textContent = kind === 'generation' ? 'Fastest first' : kind === 'coverage' ? 'Reported support · broadest first' : 'Eligible results · lowest first';
+  $('#chart-order').textContent = kind === 'generation' ? state.language === 'all' ? 'Fastest per backend' : 'CPU + GPU · fastest first' : kind === 'coverage' ? 'Reported support · broadest first' : 'Eligible results · lowest first';
   $('#chart-fixtures').hidden = !combined;
-  $('#charts').classList.toggle('single', kind === 'size');
+  $('#charts').classList.toggle('single', kind === 'size' || kind === 'generation' && state.language !== 'all');
   $('#charts').classList.toggle('by-edition', Boolean(boards) && !combined);
   $('#charts').innerHTML = boards && !combined ? boards.map(({edition, rows}) => {
     const panels = rows.length ? `<div class="charts ${kind === 'size' ? 'single' : ''}">${chartPanels(rows)}</div>` : '<p class="chart-empty">Awaiting results</p>';
@@ -809,7 +834,18 @@ document.addEventListener('click', event => {
 });
 $('#search').addEventListener('input', () => { workspace.resetPages(); render(); syncUrl(); });
 $('#license').addEventListener('change', () => { render(); syncUrl(); });
-for (const id of capabilityFilters) $(`#${id}`).addEventListener('change',()=>{ render(); syncUrl(); });
+for (const id of capabilityFilters) $(`#${id}`).addEventListener('change',()=>{
+  if (id === 'supported-language') {
+    const benchmarkLanguage = benchmarkEditionForSupport($('#supported-language').value);
+    if (benchmarkLanguage) {
+      $('#supported-language').value = 'all';
+      if (benchmarkLanguage === state.language) { render(); syncUrl(); }
+      else setLanguage(benchmarkLanguage);
+      return;
+    }
+  }
+  render(); syncUrl();
+});
 $('#sort-select').addEventListener('change', () => {workspace.resetPages(); state.sort = $('#sort-select').value; state.direction = 1; render(); syncUrl();});
 $('#reset').addEventListener('click', reset);
 $('#clear-filters').addEventListener('click', clearNoResults);

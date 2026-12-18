@@ -276,6 +276,18 @@ try {
     assert.equal(await page.locator('#sort-select').inputValue(), 'cpu');
   };
   const assertChartOrder = async (models, metric) => {
+    if (metric === 'generation' && new URL(page.url()).searchParams.has('lang')) {
+      const expectedRows = models.flatMap(model => ['cpu','webgpu']
+        .filter(backend => eligibleWarm(model.warm[backend]))
+        .map(backend => ({model:model.id, name:model.name, backend, seconds:model.warm[backend].medianSeconds})))
+        .sort((a,b) => a.seconds-b.seconds || a.name.localeCompare(b.name) || a.backend.localeCompare(b.backend))
+        .map(({model,backend}) => ({model,backend}));
+      const panel = page.getByRole('region', {name:'Generation time chart',exact:true});
+      assert.deepEqual(await panel.locator('.bar-row').evaluateAll(rows => rows.map(row => ({
+        model:row.dataset.model,backend:row.dataset.backend,
+      }))),expectedRows,'A selected article ranks CPU and GPU results together by elapsed time');
+      return;
+    }
     const backends = metric === 'size' ? ['size'] : metric === 'coverage' ? ['languages','voices'] : ['cpu','webgpu'];
     for (const backend of backends) {
       const panelName = backend === 'size' ? 'Model size' : backend === 'cpu' ? 'CPU' : backend === 'webgpu' ? 'GPU' : backend === 'languages' ? 'Supported languages' : 'Supported voices';
@@ -502,7 +514,7 @@ try {
     retestChartUrl.searchParams.set('view', 'charts');
     await page.goto(retestChartUrl.href);
     await page.waitForFunction(() => document.querySelector('#visible-count')?.textContent === '1 result');
-    const chartStatus = page.locator('.chart-panel.gpu .bar-row').filter({has: page.locator('[data-detail="audio8-realistic-0.6b-int4"]')});
+    const chartStatus = page.locator('.chart-panel.elapsed .bar-row[data-backend="webgpu"]').filter({has: page.locator('[data-detail="audio8-realistic-0.6b-int4"]')});
     assert.equal(await chartStatus.count(), 0, 'An archived failed timing is not plotted');
     await page.goto(new URL('?lang=en&view=table',base).href);
     await page.waitForFunction(n => document.querySelectorAll('#model-rows tr').length === n, expectedResultModels.length);
@@ -517,7 +529,7 @@ try {
   assert.equal(await page.locator('#charts .bar-row').count(), expectedGeneration(campaignModels, 'cpu').length + expectedGeneration(campaignModels, 'webgpu').length);
   await assertChartOrder(campaignModels, 'generation');
   if (cosySelection?.selectionKind === 'operator-shortened-warm-selection') {
-    const chartRow = page.locator('.chart-panel.cpu .bar-row').filter({has: page.locator('[data-detail="fun-cosyvoice3-0.5b-2512"]')});
+    const chartRow = page.locator('.chart-panel.elapsed .bar-row[data-backend="cpu"]').filter({has: page.locator('[data-detail="fun-cosyvoice3-0.5b-2512"]')});
     const score = chartRow.locator('a.selection-report-link');
     assert.equal(await score.getAttribute('href'), cosySelectionReportUrl, 'The chart score also opens the readable selection report');
     assert.match(await score.getAttribute('title'), /Reviewed selection: 2 completed scored articles from 5 planned/);
@@ -526,8 +538,7 @@ try {
   for (const model of campaignResultModels) for (const backend of ['cpu', 'webgpu']) {
     const metric = model.warm[backend];
     if (metric.selectionKind !== 'operator-shortened-warm-selection') continue;
-    const panel = backend === 'cpu' ? 'cpu' : 'gpu';
-    const row = page.locator(`.chart-panel.${panel} .bar-row`).filter({has: page.locator(`[data-detail="${model.id}"]`)});
+    const row = page.locator(`.chart-panel.elapsed .bar-row[data-backend="${backend}"]`).filter({has: page.locator(`[data-detail="${model.id}"]`)});
     assert.equal(await row.locator('a.selection-report-link').getAttribute('href'), metric.selectionReportUrl);
   }
 
@@ -699,12 +710,32 @@ try {
     assert.equal(await page.locator(`#${id}`).isVisible(), true, `${id} is visible on desktop`);
     await assertFilterValues(id, filterParams[id], values.slice(1));
   }
-  const reportedLanguage = expectedResultModels.flatMap(capabilityCodes)[0];
-  assert.ok(reportedLanguage, 'At least one eligible configuration reports a supported language code');
   const supportedLanguageValues = await page.locator('#supported-language option').evaluateAll(options => options.map(option => option.value));
-  assert.ok(supportedLanguageValues.includes(reportedLanguage));
   assert.ok(supportedLanguageValues.includes('unlisted'));
-  await assertFilterValues('supported-language','supports',[reportedLanguage,'unlisted']);
+  const measuredEditions = ['en',...Object.entries(expected.byLanguage).filter(([,group]) => resultModels(group.models).length).map(([id]) => id)];
+  const metadataOnlyLanguage = supportedLanguageValues.find(code => !['all','unlisted'].includes(code) &&
+    !measuredEditions.some(edition => edition === code || edition.split('-')[0] === code));
+  assert.ok(metadataOnlyLanguage, 'A reported language without a published article still filters model support');
+  await assertFilterValues('supported-language','supports',[metadataOnlyLanguage,'unlisted']);
+  assert.ok(supportedLanguageValues.includes('pl'), 'Polish is available from the language filter');
+  await page.locator('#reset').click();
+  await page.locator('#supported-language').selectOption('pl');
+  assert.equal(new URL(page.url()).searchParams.get('lang'),'pl','Choosing Polish opens Polish article timings');
+  assert.equal(new URL(page.url()).searchParams.has('supports'),false);
+  await page.goto(new URL('?lang=en&view=charts&supports=pl',base).href);
+  await page.locator('#charts .chart-panel.elapsed .bar-row').first().waitFor();
+  assert.equal(new URL(page.url()).searchParams.get('lang'),'pl','The reported deep link resolves to the Polish article');
+  assert.equal(new URL(page.url()).searchParams.has('supports'),false);
+  assert.equal(await page.locator('#fixture-language').innerText(),`${expected.byLanguage.pl.fixture.characters.toLocaleString('en-US')} Polish characters`);
+  await assertChartOrder(resultModels(expected.byLanguage.pl.models),'generation');
+  for (const [code,edition] of [['es','es-ES'],['pt','pt-BR']]) {
+    await page.goto(new URL(`?lang=en&view=charts&supports=${code}`,base).href);
+    await page.locator('#charts .chart-panel.elapsed .bar-row').first().waitFor();
+    assert.equal(new URL(page.url()).searchParams.get('lang'),edition,`${code} opens the most measured regional benchmark`);
+    assert.equal(new URL(page.url()).searchParams.has('supports'),false);
+  }
+  await page.goto(new URL('?lang=en&view=table',base).href);
+  await page.waitForFunction(n => document.querySelectorAll('#model-rows tr').length === n, expectedResultModels.length);
 
   // Legacy cohort URLs are ignored so they cannot silently hide eligible rows.
   for (const oldCohort of ['paired','historical','source-cohort-v1']) {
@@ -740,7 +771,7 @@ try {
   await page.locator('[data-view="charts"]').click();
   for (const metric of ['generation','memory','size','coverage']) {
     await page.locator(`[data-metric="${metric}"]`).click();
-    assert.equal(await page.locator('.chart-panel').count(), metric === 'size' ? 1 : 2);
+    assert.equal(await page.locator('.chart-panel').count(), ['size','generation'].includes(metric) ? 1 : 2);
     const chartCount = metric === 'size' ? expectedResultModels.filter(model => Number.isFinite(model.modelMB)).length
       : metric === 'coverage' ? expectedResultModels.filter(model => capabilityCount(model.support?.languageCount) !== null).length + expectedResultModels.filter(model => capabilityCount(model.support?.voiceCount) !== null).length
       : metric === 'generation' ? expectedGeneration(expectedResultModels, 'cpu').length + expectedGeneration(expectedResultModels, 'webgpu').length
@@ -991,7 +1022,7 @@ try {
     await syntheticPage.waitForFunction(() => document.querySelector('#details')?.open);
     assert.equal(await syntheticPage.locator('#detail-title').innerText(), 'Synthetic no-result configuration', 'A direct model link still exposes its evidence details');
     await syntheticPage.goto(new URL('?lang=nl&view=charts',base).href);
-    await syntheticPage.locator('#charts .chart-panel.cpu').waitFor();
+    await syntheticPage.locator('#charts .chart-panel.elapsed').waitFor();
     assert.equal(await syntheticPage.locator('#model-count').innerText(), String(originalDutchResultModels.length), 'Diagnostic-only Dutch configuration does not change the existing result count');
     assert.equal(await syntheticPage.locator('#score-count').innerText(), String(originalDutchScoreCount), 'Diagnostic-only audio does not change the existing eligible timing score count');
     assert.equal(await syntheticPage.locator('#charts .bar-row[data-model="synthetic-dutch-diagnostic-only"]').count(), 0, 'Diagnostic-only model has no chart bar');
