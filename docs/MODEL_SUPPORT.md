@@ -140,6 +140,18 @@ Pinned benchmark checkpoint. One British English speaker in this checkpoint. The
 
 [Primary source 1](https://huggingface.co/rhasspy/piper-voices/resolve/e7229f7d33a10e145e109b886d661984201ac3c4/en/en_GB/southern_english_female/low/en_GB-southern_english_female-low.onnx.json), [Primary source 2](https://huggingface.co/rhasspy/piper-voices/raw/e7229f7d33a10e145e109b886d661984201ac3c4/en/en_GB/southern_english_female/low/MODEL_CARD).
 
+<a id="reverb-tts-int4"></a>
+
+## Reverb-TTS INT4 (ruNNtime)
+
+Supported preset voices: **16**. Bundled benchmark voices: **7**, one native-language voice per tested language. Supported languages: **7** (en, de, fr, es, it, pl, pt). This profile maps the registered `es-ES` article to Reverb's `es` language and the `pt-BR` article to `pt`. The model does not claim region-specific accents for those fixtures.
+
+The browser configuration uses the official `runntime@0.5.0` WebGPU engine, TypeGPU 0.12.5, the publisher's INT4 Reverb weights and D8E8 INT8 Higgs decoder. Verbalis 0.1.1 normalizes text inside the Chrome worker before tokenization. Each native preset is used with eight synthesis steps and seed zero; the official 100 ms edge trim remains enabled. There is no CPU/WASM path in this runtime. The seven article editions have different lengths, so timing across languages does not isolate a language effect. The published model card's parameter counts differ by table; this profile does not use them to shorten the warm protocol.
+
+To recreate the local runtime, run `npm ci`, `node tools/build-reverb-runtime.mjs`, then `npm run assets -- fetch --model reverb-tts-int4 --accept-license`. The bundle builder verifies the pinned output hash. Model and codec files stay in `.cache/public` and are hash-checked by `assets verify`. Read [licensing](LICENSING.md) before acknowledging the separate Reverb and codec terms. Benchmark audio publication requires its own approval.
+
+[Pinned Reverb card](https://huggingface.co/software-mansion/Reverb-TTS/blob/9e9eb5673cded5a27d7731cbe52c7c9ff568e2b2/README.md) · [Official browser guide](https://docs.swmansion.com/runntime/zoo/text-to-speech/) · [Pinned codec card](https://huggingface.co/software-mansion/higgs-audio-v2-tokenizer-Reverb/blob/e0d9ccd2935d7f953764a83b09444dc0677a44a0/README.md)
+
 <a id="supertonic-3"></a>
 
 ## Supertonic 3 FP32 (M3)
