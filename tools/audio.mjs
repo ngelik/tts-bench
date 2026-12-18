@@ -13,7 +13,10 @@ const promptedLiquidProfiles = new Set([
   'lfm3-audio-2b-gguf', 'lfm3-audio-2b-fusor-q7-cpu',
   'lfm3-omni-2b-gguf', 'lfm3-omni-2b-fusor-q7-cpu',
 ]);
-function audioAttribution(modelId, language, displayName) {
+export function audioAttribution(modelId, language, displayName) {
+  if (modelId === 'reverb-tts-int4') {
+    return `Synthetic ${language} benchmark voice from Reverb-TTS INT4 by Software Mansion. Native-language publisher preset. CC BY-NC 4.0 model terms; noncommercial evaluation sample. Higgs Audio v2 codec terms apply separately.`;
+  }
   if (modelId.startsWith('sano-web-')) {
     const teacher = modelId === 'sano-web-heartnano-dsp' ? ' Source voice from Kokoro-82M by hexgrad (af_heart).' : '';
     return `Synthetic benchmark narration by ${displayName} from Ampixa Labs. GPL-3.0-or-later browser distribution.${teacher} Evaluation sample only. No separate voice reuse rights are implied.`;

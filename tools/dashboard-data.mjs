@@ -7,6 +7,7 @@ import { getAssetLock } from '../lib/catalog.mjs';
 import { readResult, resultPaths, sha256, median, generationMemoryTrials, WARMUP_MEMORY_PROTOCOL } from './results.mjs';
 import { verifySource } from './provenance.mjs';
 import { checkAudio } from './audio.mjs';
+import { checkExamples } from './example-audio.mjs';
 import { loadDiagnosticAudio } from './diagnostic-audio.mjs';
 import { affectedTrials, waveformFinding, waveformReport } from '../audio/waveform-integrity.mjs';
 import { outputLengthNotes } from './output-notes.mjs';
@@ -258,7 +259,7 @@ function hasEligibleFullFixtureResult(results, fixtureId, selectedWarmResultIds)
 
 /** Pure assembly helper. Inputs must already be validated receipts and audio entries. */
 export function assembleDashboardData(input) {
-  const { results, models, audioEntries = [], diagnosticAudioEntries = [], campaignCells = [], fixtureRegistry = listBenchmarkFixtures() } = input;
+  const { results, models, audioEntries = [], exampleEntries = [], diagnosticAudioEntries = [], campaignCells = [], fixtureRegistry = listBenchmarkFixtures() } = input;
   const receiptModels = new Set(results.filter(result => !result.protocol.smoke).flatMap(result => result.cells.map(cell => cell.model)));
   const fixturesByLanguage = new Map();
   for (const fixture of fixtureRegistry) {
@@ -293,8 +294,9 @@ export function assembleDashboardData(input) {
     const localModels = Object.fromEntries(Object.entries(models).filter(([key, model]) =>
       tested.has(key) || scheduled.has(key) || diagnosticModels.has(key) || (!receiptModels.has(key) && defaultFixtureForModel(key) === fixture.id)));
     const localAudio = audioEntries.filter(entry => localIds.has(entry.resultId));
+    const localExamples = exampleEntries.filter(entry => entry.language === id);
     byLanguage[id] = {...assembleLanguageData({...input, models: localModels, results: localResults,
-      audioEntries: localAudio, diagnosticAudioEntries: localDiagnostics, campaignCells: localSchedule}), fixture: {
+      audioEntries: localAudio, exampleEntries: localExamples, diagnosticAudioEntries: localDiagnostics, campaignCells: localSchedule}), fixture: {
         id: fixture.id, language: id, articleFile: fixture.articleFile,
         characters: fixture.unicodeCodePoints, chunks: fixture.chunks,
       }};
@@ -305,7 +307,7 @@ export function assembleDashboardData(input) {
   const resultsById = new Map(results.map(result => [result.id, result]));
   const receiptCell = entry => [entry.resultId, entry.model, entry.backend].join('/');
   const activeAudio = new Map(activeModels.flatMap(model => model.audio).map(entry => [receiptCell(entry), entry]));
-  const recordings = enrichAudio(audioEntries, resultsById, new Map(), new Map()).map(entry => {
+  const recordings = [...enrichAudio(audioEntries, resultsById, new Map(), new Map()),...exampleEntries].map(entry => {
     const selection = activeAudio.get(receiptCell(entry));
     return {
       ...entry,
@@ -317,7 +319,7 @@ export function assembleDashboardData(input) {
   return {...en, languages, byLanguage: translations, recordings};
 }
 
-function assembleLanguageData({ results, models, audioEntries = [], diagnosticAudioEntries = [], campaignCells = [], warmSelection = null, warmSelections = [] }) {
+function assembleLanguageData({ results, models, audioEntries = [], exampleEntries = [], diagnosticAudioEntries = [], campaignCells = [], warmSelection = null, warmSelections = [] }) {
   const scheduledWarm = new Set(campaignCells.filter(cell => cell.scenario === 'warm')
     .map(cell => `${cell.model}/${cell.backend}`));
   const scheduledMemory = new Set(campaignCells.filter(cell => cell.scenario === 'cached' && cell.resources === true)
@@ -348,7 +350,7 @@ function assembleLanguageData({ results, models, audioEntries = [], diagnosticAu
     }
   }
   const resultsById = new Map(results.map(result => [result.id, result]));
-  const audio = enrichAudio(audioEntries, resultsById, selectedWarm, selectedMemory);
+  const audio = [...enrichAudio(audioEntries, resultsById, selectedWarm, selectedMemory),...exampleEntries.map(entry=>structuredClone(entry))];
   const byModelAudio = new Map();
   const byModelDiagnostics = new Map();
   for (const entry of diagnosticAudioEntries) {
@@ -475,9 +477,10 @@ export async function buildDashboardData() {
   // Existing audio validation also verifies every clip, its manifest provenance,
   // attribution and the source receipt. Reuse it rather than duplicating those rules.
   await checkAudio();
+  const exampleEntries=await checkExamples();
   verifySourcesOnce(results);
   const campaignCells = await readCampaignCells(lock.models);
   const warmSelections = await loadWarmSelections(results);
   const diagnosticAudio = await loadDiagnosticAudio();
-  return assembleDashboardData({ results, models: lock.models, audioEntries: audioManifest.entries, diagnosticAudioEntries: diagnosticAudio, campaignCells, warmSelections });
+  return assembleDashboardData({ results, models: lock.models, audioEntries: audioManifest.entries, exampleEntries, diagnosticAudioEntries: diagnosticAudio, campaignCells, warmSelections });
 }

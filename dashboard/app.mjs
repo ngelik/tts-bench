@@ -563,10 +563,11 @@ function chartPanels(models, {combined = false} = {}) {
       const chartPlayLabel = `Play or pause ${model.name} ${labels[backend]} recording for the ${editionName} edition, matching the displayed warm result`;
       const chartPlayPressed = sameRecording(sample, state.playing) && !audio.paused;
       const separateSampleLabel = `Listen to a separate ${model.name} ${labels[backend]} recording for the ${editionName} edition`;
+      const separatePlayPressed = sameRecording(separateSample, state.playing) && !audio.paused;
       const playControl = sample
         ? `<button type="button" class="chart-play-button" data-chart-play data-play="${escape(model.id)}" data-backend="${backend}" data-edition="${escape(edition)}" aria-label="${escape(chartPlayLabel)}" title="${escape(chartPlayLabel)}" aria-pressed="${chartPlayPressed}">${playbackIcon}</button>`
         : separateSample && !matchesAuditedWav(separateSample.full?.sha256)
-          ? `<a class="chart-play-button" data-chart-separate-sample href="./audio/?sample=${encodeURIComponent(separateSample.clip.path.split('/').at(-1))}" aria-label="${escape(separateSampleLabel)}" title="${escape(separateSampleLabel)}">Separate sample</a>`
+          ? `<button type="button" class="chart-play-button" data-chart-separate-sample data-play="${escape(model.id)}" data-backend="${backend}" data-edition="${escape(edition)}" aria-label="${escape(separateSampleLabel)}" title="${escape(separateSampleLabel)}" aria-pressed="${separatePlayPressed}">Separate sample</button>`
           : '';
       const rank = kind === 'generation' ? `<span class="bar-rank">${index + 1}</span>` : '';
       const backendLabel = showBackend ? `<span class="bar-backend"><i class="key ${backend === 'cpu' ? 'cpu' : 'gpu'}"></i>${labels[backend]}</span>` : '';
@@ -721,7 +722,8 @@ function openDetails(id, language = state.language) {
       ? `<a href="./audio/?sample=${encodeURIComponent(sample.clip.path.split('/').at(-1))}">Open diagnostic recording ↗</a>`
       : `<button class="listen-button" data-play="${escape(model.id)}" data-backend="${sample.backend}" aria-pressed="${sameRecording(sample,state.playing) && !audio.paused}">${playbackIcon} ${labels[sample.backend]} · ${fmt(sample.clip.seconds, 0)} seconds</button>`;
     const relation = sample.matchesSelectedWarm ? ' · matches the selected warm receipt' : sample.matchesSelectedMemory ? ' · matches the selected memory receipt' : ' · example from a separate receipt';
-    return `<li>${playAction}<p>${escape(sample.voice)} · ${escape(sample.language)} · ${escape(sample.scenario)} recording${relation}${diagnostic ? ' · waveform flagged; diagnostic playback only' : ''}</p><p>${escape(sample.attribution ?? '')}</p><p>Model terms: ${escape(sample.modelTerms ?? model.license.model)}</p>${sample.full?.url ? `<a href="${escape(sample.full.url)}">Full WAV ↗</a>` : ''}<a href="${escape(sample.reportUrl)}">Recording receipt ↗</a></li>`;
+    const sampleStatus = sample.sampleOnly ? ` · short Chrome smoke example; excluded from timing scores${sample.sourceDirty ? '; diagnostic source had local changes' : ''}` : '';
+    return `<li>${playAction}<p>${escape(sample.voice)} · ${escape(sample.language)} · ${escape(sample.scenario)} recording${relation}${sampleStatus}${diagnostic ? ' · waveform flagged; diagnostic playback only' : ''}</p><p>${escape(sample.attribution ?? '')}</p><p>Model terms: ${escape(sample.modelTerms ?? model.license.model)}</p>${sample.full?.url ? `<a href="${escape(sample.full.url)}">Full WAV ↗</a>` : ''}<a href="${escape(sample.reportUrl)}">Recording receipt ↗</a></li>`;
   }).join('') || '<li>No published recording.</li>';
   const diagnosticAudio = (model.diagnosticAudio ?? []).map(sample => `<li class="diagnostic-recording">
       <p><strong>Diagnostic only · excluded from scores and rankings</strong></p>
@@ -782,7 +784,7 @@ async function play(id, backend, edition = state.language, { diagnosticId, chart
   $('#player-tag').textContent = `${sample.clip.seconds}-SECOND AUDIO EXAMPLE`;
   $('#player-caption').textContent = sample.diagnosticOnly
     ? `${sample.voice} · ${sample.diagnosticStatus}`
-    : `${sample.voice} · ${sample.matchesSelectedWarm ? 'selected warm receipt' : `${sample.scenario} recording · separate receipt`}`;
+    : `${sample.voice} · ${sample.sampleOnly ? `short Chrome smoke example · excluded from timing scores${sample.sourceDirty ? ' · diagnostic source had local changes' : ''}` : sample.matchesSelectedWarm ? 'selected warm receipt' : `${sample.scenario} recording · separate receipt`}`;
   $('#player-caption').classList.toggle('has-playback-notice', Boolean(sample.playbackNotice));
   if (sample.playbackNotice) {
     $('#player-caption').textContent += ' · ' + sample.playbackNotice;

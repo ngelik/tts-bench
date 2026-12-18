@@ -338,7 +338,7 @@ async function verifySecondaryPages(page,label) {
   const audioUrls=await page.locator('#samples .audio-card audio').evaluateAll(nodes=>nodes.map(node=>node.src));
   assert.ok(audioUrls.length,`${label} listening page exposes recordings`);
   for (const url of audioUrls) {
-    assert.match(new URL(url).pathname,/\/audio\/samples\/[^/]+\.wav$/,'Listening page keeps immutable recordings at stable paths');
+    assert.match(new URL(url).pathname,/\/audio\/(?:samples|examples)\/[^/]+\.wav$/,'Listening page keeps immutable recordings at stable paths');
     assert.equal(new URL(url).searchParams.has('v'),false,'Listening page can reuse the immutable recording cache');
   }
   const publishedCountLabel=`${audioEntries.length} clips published`;
@@ -348,7 +348,7 @@ async function verifySecondaryPages(page,label) {
   await page.waitForFunction(count=>document.querySelectorAll('#samples .audio-card').length===count,audioEntries.length-diagnosticAudioPaths.size,{timeout:15000});
   if (diagnosticAudioPaths.size) await page.locator('#include-diagnostic').check();
   await page.waitForFunction(count=>document.querySelectorAll('#samples .audio-card').length===count,audioEntries.length,{timeout:15000});
-  const allShownPaths=await page.locator('#samples .audio-card').evaluateAll(cards=>cards.map(card=>`audio/samples/${card.dataset.sample}`));
+  const allShownPaths=await page.locator('#samples .audio-card').evaluateAll(cards=>cards.map(card=>card.dataset.path));
   assert.deepEqual(new Set(allShownPaths),new Set(audioPaths),`${label} all-language listening list reads every displayed and archived catalog recording`);
   if (archivedAudioEntries.length) {
     const archived=archivedAudioEntries[0];

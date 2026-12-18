@@ -9,12 +9,14 @@ import { getAssetLock } from '../lib/catalog.mjs';
 let dashboard;
 let results;
 let manifestEntries;
+let shortExampleEntries;
 
 before(async () => {
   dashboard = await buildDashboardData();
   const paths = await resultPaths('results');
   results = await Promise.all(paths.map(path => readResult(path, { publication: true })));
   manifestEntries = JSON.parse(await readFile('audio/manifest.json', 'utf8')).entries;
+  shortExampleEntries = JSON.parse(await readFile('audio/examples.json', 'utf8')).entries;
 });
 
 test('exports all catalog models with explicit warm, memory, license, and support fields', () => {
@@ -148,7 +150,7 @@ test('forms comparison-compatible cohorts and only pairs matching measured nativ
 });
 
 test('keeps every verified audio example and marks exact warm matches separately', () => {
-  const expectedCount = manifestEntries.length;
+  const expectedCount = manifestEntries.length + shortExampleEntries.length;
   const rows = [...dashboard.models, ...Object.values(dashboard.byLanguage).flatMap(group => group.models)];
   assert.equal(rows.reduce((sum, model) => sum + model.audio.length, 0), expectedCount);
   for (const model of rows) {
@@ -164,7 +166,7 @@ test('keeps every verified audio example and marks exact warm matches separately
       assert.equal(typeof entry.scenario, 'string');
       assert.equal(typeof entry.sourceCreatedAt, 'string');
       assert.ok(['native', 'historical-import'].includes(entry.sourceOrigin));
-      assert.ok(entry.reportUrl.startsWith('https://github.com/ngelik/tts-bench/blob/main/results/'));
+      assert.ok(entry.reportUrl.startsWith(`https://github.com/ngelik/tts-bench/blob/main/${entry.sampleOnly ? 'audio/receipts/' : 'results/'}`));
       assert.ok(Array.isArray(entry.sourceUrls) && entry.sourceUrls.length > 0);
       const warm = model.warm[entry.backend];
       assert.equal(entry.matchesSelectedWarm, warm.status === 'measured' && entry.resultId === warm.resultId);

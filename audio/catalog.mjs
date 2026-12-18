@@ -6,13 +6,14 @@ const identity = entry => JSON.stringify([
   entry.clip?.path, entry.clip?.sha256, entry.clip?.bytes, entry.clip?.startSample,
   entry.clip?.sampleRate, entry.clip?.samples, entry.clip?.seconds,
   entry.full?.url, entry.full?.sha256, entry.full?.bytes,
+  entry.sampleOnly,entry.sourceDirty,entry.receipt?.sha256,
 ]);
 
 export function listeningCatalog(catalog) {
   const currentModels = [...(catalog.models ?? []), ...Object.values(catalog.byLanguage ?? {}).flatMap(group => group.models ?? [])];
   const byPath = new Map();
   function add(entry) {
-    if (!/^audio\/samples\/[a-z0-9][a-z0-9._-]{0,239}\.wav$/.test(entry?.clip?.path ?? '')) throw new Error('Invalid published clip path');
+    if (!/^audio\/(?:samples|examples)\/[a-z0-9][a-z0-9._-]{0,239}\.wav$/.test(entry?.clip?.path ?? '')) throw new Error('Invalid published clip path');
     const previous = byPath.get(entry.clip.path);
     if (previous && identity(previous) !== identity(entry)) throw new Error(`Conflicting recording identity: ${entry.clip.path}`);
     byPath.set(entry.clip.path, entry);

@@ -102,7 +102,7 @@ test('language picker isolates metrics, audio, URL state and empty datasets in h
     try {
       if (path === '/assets/peaks.json') { res.setHeader('Content-Type','application/json'); res.end('{}'); return; }
       if (path === '/assets/data.json') { res.setHeader('Content-Type','application/json'); res.end(JSON.stringify(data)); return; }
-      if (['/audio/qa-en.wav','/audio/qa-uk.wav','/audio/qa-table.wav'].includes(path)) { res.setHeader('Content-Type','audio/wav'); res.end(tone()); return; }
+      if (['/audio/qa-en.wav','/audio/qa-uk.wav','/audio/qa-table.wav','/audio/qa-separate.wav'].includes(path)) { res.setHeader('Content-Type','audio/wav'); res.end(tone()); return; }
       const file = files.get(path);
       if (!file) { res.writeHead(404).end(); return; }
       res.setHeader('Content-Type',file[1]); res.end(await readFile(resolve(root,file[0])));
@@ -171,7 +171,11 @@ test('language picker isolates metrics, audio, URL state and empty datasets in h
   assert.equal(await page.locator('#charts [data-chart-separate-sample]').count(),1);
   const separate = page.locator(`#charts [data-edition=en] .bar-row[data-model="${en[2].id}"] [data-chart-separate-sample]`);
   assert.equal(await separate.innerText(),'Separate sample');
-  assert.equal(new URL(await separate.getAttribute('href'),base).searchParams.get('sample'),'qa-separate.wav');
+  assert.equal(await separate.getAttribute('data-play'),en[2].id);
+  await separate.click();
+  await page.waitForFunction(() => document.querySelector('#sample-audio').readyState >= 2);
+  assert.match(await page.locator('#sample-audio').getAttribute('src'),/qa-separate\.wav/);
+  await page.locator('#close-player').click();
   const ukrainianChartLabel = await ukrainianChartPlay.getAttribute('aria-label');
   assert.match(ukrainianChartLabel,/Ukrainian edition/,'All-languages playback identifies the edition in its accessible name');
   assert.equal(await ukrainianChartPlay.getAttribute('title'),ukrainianChartLabel,'The tooltip repeats the stable accessible name');

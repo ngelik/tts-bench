@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-18t00-30-12-756z-reverb-tts-int4-webgpu-warm-02589d2d",
+  "createdAt": "2026-12-18T00:30:32.429Z",
+  "origin": "native",
+  "protocol": {
+    "id": "browser-tts-warm-v1",
+    "scenario": "warm",
+    "timingBoundary": "First source-chunk request through final CPU-readable PCM; excludes initialization, validation, hashing, WAV encoding and save. Optional articleCallPeakRssBytes spans the entire browser call including post-timer validation/export.",
+    "warmupRuns": 0,
+    "repetitions": 1,
+    "smoke": true,
+    "networkMbps": null
+  },
+  "environment": {
+    "machineLabel": "Apple M1 Pro / 16 GiB",
+    "os": "Darwin 25.6.0",
+    "arch": "arm64",
+    "cpu": "Apple M1 Pro",
+    "logicalCores": 8,
+    "ramBytes": 17179869184,
+    "chromeVersion": "Google Chrome 159.0.8154.113",
+    "gpu": "apple",
+    "headless": false
+  },
+  "fixture": {
+    "id": "de-article-smoke-v1",
+    "language": "de",
+    "sha256": "c109f1b74be7a63c1e85517549021dde8fbdafdd9be066ba38a0dfc1aa947cf9",
+    "characters": 659,
+    "unicodeCodePoints": 659,
+    "utf8Bytes": 670,
+    "chunks": 3,
+    "source": {
+      "type": "translation",
+      "description": "AI-assisted German translation of the complete English benchmark fixture; revised after automated evaluator review. No human or pronunciation review has been performed.",
+      "sourceFixtureId": "english-20k-v1",
+      "sourceSha256": "4cd173ad03d14ba96df6eb1e58b193c0c796032c114cfb954838b5150651eb0b",
+      "sourceLanguage": "en"
+    }
+  },
+  "source": {
+    "gitCommit": "41d633dddcf10131508abee35ee1012a124259a3",
+    "dirty": true,
+    "manifestSha256": "5ae469eddc89f7c7cb2449b476eec66b3e29d113a45197577134b8071f70f753"
+  },
+  "assets": [
+    {
+      "id": "runtime:reverb-tts-int4:runntime:worker.mjs",
+      "sha256": "099bb0548d9469438e43a894b605fffa3622009ddee021ee8caf1a271a4fb084",
+      "bytes": 2373043
+    },
+    {
+      "id": "reverb-int4-weights",
+      "sha256": "7df6cca18cfe8039cc840721d7d32a84d4747d89e50c30526326a87a9c756e68",
+      "bytes": 190532806
+    },
+    {
+      "id": "reverb-codec-d8e8",
+      "sha256": "6f5da87e4bf48b8d15794271cce73983e02873da7e35d4583583b0adc160f3f3",
+      "bytes": 193091970
+    },
+    {
+      "id": "reverb-tokenizer",
+      "sha256": "11a8be5d2c46fe27ff15450e91c3cfdfc7b9949f2de8612ae2991d865c51b5fc",
+      "bytes": 2170389
+    },
+    {
+      "id": "reverb-model-card",
+      "sha256": "0c07904b3ab4e56c1c634ee15598bf1e6d0ecf1fa57df5508580c0d0497d037b",
+      "bytes": 15140
+    },
+    {
+      "id": "reverb-codec-card",
+      "sha256": "c82f0973ff5f0349ac7c812b93e4bfc5ef12f7842d689d8afee5536e5cbc2491",
+      "bytes": 4492
+    },
+    {
+      "id": "reverb-boson-license",
+      "sha256": "8b2e018eeb3967a4636ccc57528440b33c14dd6e02ad67571fc7759489dde9a0",
+      "bytes": 9172
+    },
+    {
+      "id": "reverb-voice-de_male_standard",
+      "sha256": "b9ab5c9485fca36c203ac33c9f97b3a500922f6f7de73ca198028639eb2ae8ad",
+      "bytes": 9466
+    },
+    {
+      "id": "reverb-voice-en_male_narrator_1",
+      "sha256": "e69282b398ae1d5adfbb81b462b0ab8d3d5c65c09a64eb72507fa7926e456f69",
+      "bytes": 7855
+    },
+    {
+      "id": "reverb-voice-es_male_standard_1",
+      "sha256": "287882480b440cde3b77b6f8e9828776cbbbdf59e0f1a8103302ed0d7cf610bb",
+      "bytes": 5365
+    },
+    {
+      "id": "reverb-voice-fr_male_standard",
+      "sha256": "6bdb764082b824729065037d9f61deaf6528f161f862045feb11fedf1e7770ff",
+      "bytes": 7772
+    },
+    {
+      "id": "reverb-voice-it_male_standard",
+      "sha256": "ee12da09566c21678a9787423bd70bad6320783b5071cd7e965ba06997cd26e9",
+      "bytes": 6448
+    },
+    {
+      "id": "reverb-voice-pl_male_standard",
+      "sha256": "5b0b1a001a756a76e8335f2fa8284c65f64325a2639722659e1501192d931309",
+      "bytes": 8867
+    },
+    {
+      "id": "reverb-voice-pt_male_standard",
+      "sha256": "0849dbf87865791cca55787359d40b18e845cbc1df97b4f69f456c7bad4567c6",
+      "bytes": 6436
+    }
+  ],
+  "cells": [
+    {
+      "model": "reverb-tts-int4",
+      "support": {
+        "voiceCount": 16,
+        "bundledVoiceCount": 7,
+        "languageCount": 7,
+        "languages": [
+          "en",
+          "de",
+          "fr",
+          "es",
+          "it",
+          "pl",
+          "pt"
+        ],
+        "scope": "Pinned Reverb-TTS checkpoint at 9e9eb5673cded5a27d7731cbe52c7c9ff568e2b2 and seven native-language preset voices; ruNNtime INT4 browser configuration.",
+        "sources": [
+          "https://huggingface.co/software-mansion/Reverb-TTS/blob/9e9eb5673cded5a27d7731cbe52c7c9ff568e2b2/README.md",
+          "https://docs.swmansion.com/runntime/zoo/text-to-speech/",
+          "https://huggingface.co/software-mansion/higgs-audio-v2-tokenizer-Reverb/blob/e0d9ccd2935d7f953764a83b09444dc0677a44a0/README.md"
+        ],
+        "notes": "The upstream checkpoint supplies 16 presets. Seven are staged, one matching each tested language. Browser runtime only supports WebGPU. Spanish uses es-ES and Portuguese pt-BR fixtures, mapped to model tags es and pt."
+      },
+      "backendRequested": "webgpu",
+      "backendEffective": "webgpu",
+      "status": "measured",
+      "reason": null,
+      "voice": "de_male_standard",
+      "precision": "INT4 Reverb and INT8 codec weights; FP32 math",
+      "settings": {
+        "language": "de",
+        "modelLanguage": "de",
+        "voice": "de_male_standard",
+        "voiceSourceLanguage": "de",
+        "steps": 8,
+        "seed": 0,
+        "sampleRate": 24000,
+        "frontend": "Verbalis 0.1.1 in Chrome worker",
+        "runtime": "ruNNtime 0.5.0 / TypeGPU 0.12.5",
+        "outputTrim": "official ruNNtime default 100 ms edge trim",
+        "gpuExecution": "Reverb and Higgs codec decoder in TypeGPU WebGPU kernels; CPU text normalization and PCM readback."
+      },
+      "capability": {
+        "gpuDispatchVerified": true,
+        "description": "Observed 3831 WebGPU compute dispatches during separate speech probe."
+      },
+      "warmup": [],
+      "trials": [
+        {
+          "index": 1,
+          "generationMs": 7538.245000004768,
+          "samples": 1059120,
+          "sampleRate": 24000,
+          "pcmSha256": "99f1940b29a8154c5c4ee116e55e9cfcea6939d0640520b3f90683895797a1c9",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 3,
+            "nonemptyChunks": true
+          },
+          "metrics": {
+            "firstPcmMs": 2559.1200000047684,
+            "firstSourceChunkCompletedMs": 2559.1750000715256,
+            "audioSeconds": 44.13,
+            "realTimeFactor": 0.17081905733072214,
+            "minSamplesPerChunk": 343680,
+            "maxSamplesPerChunk": 361200
+          },
+          "audio": {
+            "sha256": "196fb792b1ce9c5ace7e5ac8a23bba46cf5931cc7e98450f41cd758b31afef11",
+            "bytes": 2118284
+          }
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Capability checks run separately before timing. GPU dispatch does not imply GPU-exclusive execution.",
+    "Raw WAV is saved locally; opt-in audio publication is separate from timing and automatic result submission.",
+    "Source was dirty or changed during the run; this receipt is not eligible for publication."
+  ]
+}
