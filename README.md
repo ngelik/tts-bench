@@ -72,6 +72,7 @@ Warm and memory tables prefer native receipts that verify the registered model a
 - **E20**: M1 Pro (MacBook Pro) · Google Chrome 158.0.8127.108 · Darwin 25.6.0.
 - **E21**: MacBook Pro (Apple M1 Pro, 16 GB) · Google Chrome 159.0.8154.59 · Darwin 25.6.0.
 - **E22**: MacBook Pro (Apple M1 Pro, 16 GB) · Google Chrome 159.0.8154.108 · Darwin 25.6.0.
+- **E23**: MacBook Pro (Apple M1 Pro, 16 GB) · Google Chrome 159.0.8154.113 · Darwin 25.6.0.
 
 ### Arabic (ar) — ar-article-v1
 
@@ -175,6 +176,7 @@ Warm and memory tables prefer native receipts that verify the registered model a
 | SanoTTS german-nano (110,143 parameters) | E21 | 0.20 | [38.37 s (n=1)](results/2026-12-15t21-50-47-944z-sano-web-german-nano-cpu-warm-221163cb/summary.md) | — | Native; independent attempts |
 | SanoTTS german (1,565,324 parameters) | E22 | 3.13 | [371.59 s (n=1)](results/2026-12-15t23-35-59-056z-sano-web-german-cpu-warm-ccbaca72/summary.md) | — | Native; independent attempts |
 | SanoTTS german-tiny (511,611 parameters) | E22 | 1.02 | [145.87 s (n=1)](results/2026-12-15t22-37-20-270z-sano-web-german-tiny-cpu-warm-df3e64ce/summary.md) | — | Native; independent attempts |
+| Reverb-TTS INT4 (ruNNtime) | E23 | 383.62 | — | [275.08 s (n=5)](results/2026-12-18t01-07-24-869z-reverb-tts-int4-webgpu-warm-e8f3a4b8/summary.md) | Native; independent attempts |
 
 ### Greek (el) — el-article-v1
 
@@ -230,6 +232,7 @@ Warm and memory tables prefer native receipts that verify the registered model a
 | SanoTTS heartnano-dsp (104,215 parameters) | E21 | 0.26 | [26.61 s (n=1)](results/2026-12-15t21-57-09-691z-sano-web-heartnano-dsp-cpu-warm-f4955716/summary.md) | — | Native; independent attempts |
 | SanoTTS hfc-nano (110,143 parameters) | E21 | 0.20 | [27.17 s (n=1)](results/2026-12-15t21-52-12-324z-sano-web-hfc-nano-cpu-warm-5bdaf41f/summary.md) | — | Native; independent attempts |
 | SanoTTS kristin-nano (109,630 parameters) | E21 | 0.20 | [26.20 s (n=1)](results/2026-12-15t21-59-11-884z-sano-web-kristin-nano-cpu-warm-001dc08e/summary.md) | — | Native; independent attempts |
+| Reverb-TTS INT4 (ruNNtime) | E23 | 383.62 | — | [225.08 s (n=5)](results/2026-12-18t00-43-48-875z-reverb-tts-int4-webgpu-warm-3fe39a17/summary.md) | Native; independent attempts |
 | Supertonic 3 FP32 (M3) | E3 | 398.08 | [1332.06 s (n=5)](results/2026-11-10t07-43-34-755z-supertonic-3-cpu-warm-a07fded0/summary.md) | [67.09 s (n=5)](results/2026-11-10t09-58-29-882z-supertonic-3-webgpu-warm-97865808/summary.md) | Native; matched configuration |
 | Inflect Micro v2 FP32 | E4 | 37.75 | [916.34 s (n=5)](results/2026-11-10t17-52-21-838z-inflect-micro-v2-cpu-warm-c57a83a6/summary.md) | [48.23 s (n=5)](results/2026-11-11t02-50-06-191z-inflect-micro-v2-webgpu-warm-e21ef201/summary.md) | Native; matched configuration |
 | Inflect Micro v3 FP32 | E4 | 47.57 | [259.52 s (n=5)](results/2026-11-19t15-32-05-910z-inflect-micro-v3-cpu-warm-eeb09326/summary.md) | [218.89 s (n=5)](results/2026-11-19t21-04-48-801z-inflect-micro-v3-webgpu-warm-28aa8bb1/summary.md) | Native; matched configuration |
@@ -296,6 +299,7 @@ Warm and memory tables prefer native receipts that verify the registered model a
 | SanoTTS spanish-nano (110,143 parameters) | E21 | 0.20 | [28.70 s (n=1)](results/2026-12-15t22-00-38-236z-sano-web-spanish-nano-cpu-warm-e06ae174/summary.md) | — | Native; independent attempts |
 | SanoTTS spanish (1,562,924 parameters) | E22 | 3.13 | [434.31 s (n=1)](results/2026-12-15t23-21-48-331z-sano-web-spanish-cpu-warm-ba1d9568/summary.md) | — | Native; independent attempts |
 | SanoTTS spanish-tiny (510,411 parameters) | E22 | 1.02 | [137.68 s (n=1)](results/2026-12-15t22-20-11-547z-sano-web-spanish-tiny-cpu-warm-41de72fe/summary.md) | — | Native; independent attempts |
+| Reverb-TTS INT4 (ruNNtime) | E23 | 383.62 | — | [223.91 s (n=5)](results/2026-12-18t02-01-16-913z-reverb-tts-int4-webgpu-warm-59c058fa/summary.md) | Native; independent attempts |
 
 ### Estonian (et) — et-article-v1
 
@@ -352,6 +356,7 @@ Warm and memory tables prefer native receipts that verify the registered model a
 | Fun-CosyVoice3 0.5B (Q8/Q4 ONNX) | E17 | 905.67 | — | [1959.53 s (n=1)](results/2026-12-01t23-08-17-491z-fun-cosyvoice3-0.5b-2512-webgpu-warm-11637fa0/summary.md) | Native; independent attempts |
 | SanoTTS french-nano (110,143 parameters) | E21 | 0.20 | [35.15 s (n=1)](results/2026-12-15t21-49-30-580z-sano-web-french-nano-cpu-warm-5018bfff/summary.md) | — | Native; independent attempts |
 | SanoTTS french (1,565,324 parameters) | E22 | 3.13 | [373.43 s (n=1)](results/2026-12-16t00-25-01-026z-sano-web-french-cpu-warm-7b5098aa/summary.md) | — | Native; independent attempts |
+| Reverb-TTS INT4 (ruNNtime) | E23 | 383.62 | — | [240.89 s (n=5)](results/2026-12-18t01-36-27-455z-reverb-tts-int4-webgpu-warm-bf92b27c/summary.md) | Native; independent attempts |
 
 ### Gujarati (Latin) (gu-Latn) — gu-latn-article-v1
 
@@ -465,6 +470,7 @@ Warm and memory tables prefer native receipts that verify the registered model a
 | SanoTTS italian-nano (110,143 parameters) | E21 | 0.20 | [27.45 s (n=1)](results/2026-12-15t21-58-10-060z-sano-web-italian-nano-cpu-warm-4310a3a8/summary.md) | — | Native; independent attempts |
 | SanoTTS italian (1,565,484 parameters) | E22 | 3.13 | [381.13 s (n=1)](results/2026-12-16t02-33-33-637z-sano-web-italian-cpu-warm-2263c4ef/summary.md) | — | Native; independent attempts |
 | SanoTTS italian-tiny (511,691 parameters) | E22 | 1.02 | [175.37 s (n=1)](results/2026-12-15t22-42-34-224z-sano-web-italian-tiny-cpu-warm-eba097d4/summary.md) | — | Native; independent attempts |
+| Reverb-TTS INT4 (ruNNtime) | E23 | 383.62 | — | [281.41 s (n=5)](results/2026-12-18t02-23-57-788z-reverb-tts-int4-webgpu-warm-cc1b8b65/summary.md) | Native; independent attempts |
 
 ### Japanese (ja) — ja-article-v1
 
@@ -599,6 +605,7 @@ Warm and memory tables prefer native receipts that verify the registered model a
 | ZONOS3-Mini (Imogen) | E16 | Unknown | — | [207.82 s (n=1)](results/2026-12-01t12-11-34-461z-zonos3-mini-webgpu-warm-49a5be30/summary.md) | Native; independent attempts |
 | Phonon 40M Polish q8 | E18 | 74.55 | [302.20 s (n=1)](results/2026-12-10t22-54-23-287z-phonon-40m-pl-cpu-warm-51f32fce/summary.md) | — | Native; independent attempts |
 | SanoTTS polish (1,565,324 parameters) | E22 | 3.13 | [487.21 s (n=1)](results/2026-12-15t23-04-58-554z-sano-web-polish-cpu-warm-f5e63814/summary.md) | — | Native; independent attempts |
+| Reverb-TTS INT4 (ruNNtime) | E23 | 383.62 | — | [236.50 s (n=5)](results/2026-12-18t02-52-25-546z-reverb-tts-int4-webgpu-warm-13e1e390/summary.md) | Native; independent attempts |
 
 ### Brazilian Portuguese (pt-BR) — pt-br-article-v1
 
@@ -620,6 +627,7 @@ Warm and memory tables prefer native receipts that verify the registered model a
 | ZONOS3-Mini (Imogen) | E16 | Unknown | — | [218.56 s (n=1)](results/2026-12-01t11-56-48-112z-zonos3-mini-webgpu-warm-1b09c89a/summary.md) | Native; independent attempts |
 | SanoTTS portuguese (1,565,324 parameters) | E22 | 3.13 | [462.66 s (n=1)](results/2026-12-16t00-54-24-078z-sano-web-portuguese-cpu-warm-ef88ed66/summary.md) | — | Native; independent attempts |
 | SanoTTS portuguese-tiny (511,611 parameters) | E22 | 1.02 | [153.88 s (n=1)](results/2026-12-15t22-09-29-127z-sano-web-portuguese-tiny-cpu-warm-cd27e84c/summary.md) | — | Native; independent attempts |
+| Reverb-TTS INT4 (ruNNtime) | E23 | 383.62 | — | [241.44 s (n=5)](results/2026-12-18t03-16-21-813z-reverb-tts-int4-webgpu-warm-9f42abc1/summary.md) | Native; independent attempts |
 
 ### European Portuguese (pt-PT) — pt-pt-article-v1
 
@@ -4763,6 +4771,13 @@ Synthetic speech from the actual recorded runs. [Listening instructions and attr
 | 697 · 2026-12-16 | sano-web-hindi/cpu | hi / hi-article-v1 | warm / browser-tts-warm-v3 | measured | [Report](results/2026-12-16t02-07-47-309z-sano-web-hindi-cpu-warm-75595797/summary.md) | [SVG](results/2026-12-16t02-07-47-309z-sano-web-hindi-cpu-warm-75595797/chart.svg) |
 | 698 · 2026-12-16 | sano-web-russian/cpu | ru / ru-article-v1 | warm / browser-tts-warm-v3 | measured | [Report](results/2026-12-16t02-19-02-736z-sano-web-russian-cpu-warm-9543c2a2/summary.md) | [SVG](results/2026-12-16t02-19-02-736z-sano-web-russian-cpu-warm-9543c2a2/chart.svg) |
 | 699 · 2026-12-16 | sano-web-italian/cpu | it / it-article-v1 | warm / browser-tts-warm-v3 | measured | [Report](results/2026-12-16t02-33-33-637z-sano-web-italian-cpu-warm-2263c4ef/summary.md) | [SVG](results/2026-12-16t02-33-33-637z-sano-web-italian-cpu-warm-2263c4ef/chart.svg) |
+| 700 · 2026-12-18 | reverb-tts-int4/webgpu | en / english-20k-v1 | warm / browser-tts-warm-v1 | measured | [Report](results/2026-12-18t00-43-48-875z-reverb-tts-int4-webgpu-warm-3fe39a17/summary.md) | [SVG](results/2026-12-18t00-43-48-875z-reverb-tts-int4-webgpu-warm-3fe39a17/chart.svg) |
+| 701 · 2026-12-18 | reverb-tts-int4/webgpu | de / de-article-v1 | warm / browser-tts-warm-v1 | measured | [Report](results/2026-12-18t01-07-24-869z-reverb-tts-int4-webgpu-warm-e8f3a4b8/summary.md) | [SVG](results/2026-12-18t01-07-24-869z-reverb-tts-int4-webgpu-warm-e8f3a4b8/chart.svg) |
+| 702 · 2026-12-18 | reverb-tts-int4/webgpu | fr / fr-article-v1 | warm / browser-tts-warm-v1 | measured | [Report](results/2026-12-18t01-36-27-455z-reverb-tts-int4-webgpu-warm-bf92b27c/summary.md) | [SVG](results/2026-12-18t01-36-27-455z-reverb-tts-int4-webgpu-warm-bf92b27c/chart.svg) |
+| 703 · 2026-12-18 | reverb-tts-int4/webgpu | es-ES / es-es-article-v1 | warm / browser-tts-warm-v1 | measured | [Report](results/2026-12-18t02-01-16-913z-reverb-tts-int4-webgpu-warm-59c058fa/summary.md) | [SVG](results/2026-12-18t02-01-16-913z-reverb-tts-int4-webgpu-warm-59c058fa/chart.svg) |
+| 704 · 2026-12-18 | reverb-tts-int4/webgpu | it / it-article-v1 | warm / browser-tts-warm-v1 | measured | [Report](results/2026-12-18t02-23-57-788z-reverb-tts-int4-webgpu-warm-cc1b8b65/summary.md) | [SVG](results/2026-12-18t02-23-57-788z-reverb-tts-int4-webgpu-warm-cc1b8b65/chart.svg) |
+| 705 · 2026-12-18 | reverb-tts-int4/webgpu | pl / pl-article-v1 | warm / browser-tts-warm-v1 | measured | [Report](results/2026-12-18t02-52-25-546z-reverb-tts-int4-webgpu-warm-13e1e390/summary.md) | [SVG](results/2026-12-18t02-52-25-546z-reverb-tts-int4-webgpu-warm-13e1e390/chart.svg) |
+| 706 · 2026-12-18 | reverb-tts-int4/webgpu | pt-BR / pt-br-article-v1 | warm / browser-tts-warm-v1 | measured | [Report](results/2026-12-18t03-16-21-813z-reverb-tts-int4-webgpu-warm-9f42abc1/summary.md) | [SVG](results/2026-12-18t03-16-21-813z-reverb-tts-int4-webgpu-warm-9f42abc1/chart.svg) |
 
 </details>
 
