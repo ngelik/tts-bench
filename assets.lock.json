@@ -30190,6 +30190,162 @@
           "https://github.com/Ampixa/sanoTTS/blob/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/heartnano-dsp/README.md"
         ]
       }
+    },
+    "reverb-tts-int4": {
+      "displayName": "Reverb-TTS INT4 (ruNNtime)",
+      "modelRevision": "9e9eb5673cded5a27d7731cbe52c7c9ff568e2b2",
+      "runtime": {
+        "package": "runntime",
+        "version": "0.5.0",
+        "license": "MIT (ruNNtime, TypeGPU, Verbalis); third-party tokenizers retain their terms",
+        "files": [
+          {
+            "path": "worker.mjs",
+            "target": "runtimes/reverb-tts/0.5.0/worker.mjs",
+            "bytes": 2373043,
+            "sha256": "099bb0548d9469438e43a894b605fffa3622009ddee021ee8caf1a271a4fb084",
+            "generated": {
+              "artifactPath": "worker.mjs",
+              "build": "node tools/build-reverb-runtime.mjs (runntime 0.5.0, typegpu 0.12.5, verbalis 0.1.1, Vite 8.3.5)"
+            }
+          }
+        ]
+      },
+      "assets": [
+        {
+          "id": "reverb-int4-weights",
+          "target": "models/reverb-tts/9e9eb5673cded5a27d7731cbe52c7c9ff568e2b2/model/runntime/int4/model.safetensors",
+          "url": "https://huggingface.co/software-mansion/Reverb-TTS/resolve/9e9eb5673cded5a27d7731cbe52c7c9ff568e2b2/model/runntime/int4/model.safetensors",
+          "bytes": 190532806,
+          "sha256": "7df6cca18cfe8039cc840721d7d32a84d4747d89e50c30526326a87a9c756e68",
+          "kind": "model-weights"
+        },
+        {
+          "id": "reverb-codec-d8e8",
+          "target": "models/reverb-codec/e0d9ccd2935d7f953764a83b09444dc0677a44a0/model.safetensors",
+          "url": "https://huggingface.co/software-mansion/higgs-audio-v2-tokenizer-Reverb/resolve/e0d9ccd2935d7f953764a83b09444dc0677a44a0/combined/safetensors/d8e8/model.safetensors",
+          "bytes": 193091970,
+          "sha256": "6f5da87e4bf48b8d15794271cce73983e02873da7e35d4583583b0adc160f3f3",
+          "kind": "model-weights"
+        },
+        {
+          "id": "reverb-tokenizer",
+          "target": "models/reverb-tts/9e9eb5673cded5a27d7731cbe52c7c9ff568e2b2/model/tokenizer.json",
+          "url": "https://huggingface.co/software-mansion/Reverb-TTS/resolve/9e9eb5673cded5a27d7731cbe52c7c9ff568e2b2/model/tokenizer.json",
+          "bytes": 2170389,
+          "sha256": "11a8be5d2c46fe27ff15450e91c3cfdfc7b9949f2de8612ae2991d865c51b5fc",
+          "kind": "model-support"
+        },
+        {
+          "id": "reverb-model-card",
+          "target": "models/reverb-tts/9e9eb5673cded5a27d7731cbe52c7c9ff568e2b2/README.md",
+          "url": "https://huggingface.co/software-mansion/Reverb-TTS/resolve/9e9eb5673cded5a27d7731cbe52c7c9ff568e2b2/README.md",
+          "bytes": 15140,
+          "sha256": "0c07904b3ab4e56c1c634ee15598bf1e6d0ecf1fa57df5508580c0d0497d037b",
+          "kind": "model-support"
+        },
+        {
+          "id": "reverb-codec-card",
+          "target": "models/reverb-codec/e0d9ccd2935d7f953764a83b09444dc0677a44a0/README.md",
+          "url": "https://huggingface.co/software-mansion/higgs-audio-v2-tokenizer-Reverb/resolve/e0d9ccd2935d7f953764a83b09444dc0677a44a0/README.md",
+          "bytes": 4492,
+          "sha256": "c82f0973ff5f0349ac7c812b93e4bfc5ef12f7842d689d8afee5536e5cbc2491",
+          "kind": "model-support"
+        },
+        {
+          "id": "reverb-boson-license",
+          "target": "licenses/reverb-codec/BOSON-LICENSE",
+          "url": "https://huggingface.co/bosonai/higgs-audio-v2-tokenizer/resolve/815a03f1b57dcb5ae918db415f22cd0c8a6f0f54/LICENSE",
+          "bytes": 9172,
+          "sha256": "8b2e018eeb3967a4636ccc57528440b33c14dd6e02ad67571fc7759489dde9a0",
+          "kind": "license"
+        },
+        {
+          "id": "reverb-voice-de_male_standard",
+          "target": "models/reverb-tts/9e9eb5673cded5a27d7731cbe52c7c9ff568e2b2/voices/de_male_standard.json",
+          "url": "https://huggingface.co/software-mansion/Reverb-TTS/resolve/9e9eb5673cded5a27d7731cbe52c7c9ff568e2b2/voices/de_male_standard.json",
+          "bytes": 9466,
+          "sha256": "b9ab5c9485fca36c203ac33c9f97b3a500922f6f7de73ca198028639eb2ae8ad",
+          "kind": "model-support"
+        },
+        {
+          "id": "reverb-voice-en_male_narrator_1",
+          "target": "models/reverb-tts/9e9eb5673cded5a27d7731cbe52c7c9ff568e2b2/voices/en_male_narrator_1.json",
+          "url": "https://huggingface.co/software-mansion/Reverb-TTS/resolve/9e9eb5673cded5a27d7731cbe52c7c9ff568e2b2/voices/en_male_narrator_1.json",
+          "bytes": 7855,
+          "sha256": "e69282b398ae1d5adfbb81b462b0ab8d3d5c65c09a64eb72507fa7926e456f69",
+          "kind": "model-support"
+        },
+        {
+          "id": "reverb-voice-es_male_standard_1",
+          "target": "models/reverb-tts/9e9eb5673cded5a27d7731cbe52c7c9ff568e2b2/voices/es_male_standard_1.json",
+          "url": "https://huggingface.co/software-mansion/Reverb-TTS/resolve/9e9eb5673cded5a27d7731cbe52c7c9ff568e2b2/voices/es_male_standard_1.json",
+          "bytes": 5365,
+          "sha256": "287882480b440cde3b77b6f8e9828776cbbbdf59e0f1a8103302ed0d7cf610bb",
+          "kind": "model-support"
+        },
+        {
+          "id": "reverb-voice-fr_male_standard",
+          "target": "models/reverb-tts/9e9eb5673cded5a27d7731cbe52c7c9ff568e2b2/voices/fr_male_standard.json",
+          "url": "https://huggingface.co/software-mansion/Reverb-TTS/resolve/9e9eb5673cded5a27d7731cbe52c7c9ff568e2b2/voices/fr_male_standard.json",
+          "bytes": 7772,
+          "sha256": "6bdb764082b824729065037d9f61deaf6528f161f862045feb11fedf1e7770ff",
+          "kind": "model-support"
+        },
+        {
+          "id": "reverb-voice-it_male_standard",
+          "target": "models/reverb-tts/9e9eb5673cded5a27d7731cbe52c7c9ff568e2b2/voices/it_male_standard.json",
+          "url": "https://huggingface.co/software-mansion/Reverb-TTS/resolve/9e9eb5673cded5a27d7731cbe52c7c9ff568e2b2/voices/it_male_standard.json",
+          "bytes": 6448,
+          "sha256": "ee12da09566c21678a9787423bd70bad6320783b5071cd7e965ba06997cd26e9",
+          "kind": "model-support"
+        },
+        {
+          "id": "reverb-voice-pl_male_standard",
+          "target": "models/reverb-tts/9e9eb5673cded5a27d7731cbe52c7c9ff568e2b2/voices/pl_male_standard.json",
+          "url": "https://huggingface.co/software-mansion/Reverb-TTS/resolve/9e9eb5673cded5a27d7731cbe52c7c9ff568e2b2/voices/pl_male_standard.json",
+          "bytes": 8867,
+          "sha256": "5b0b1a001a756a76e8335f2fa8284c65f64325a2639722659e1501192d931309",
+          "kind": "model-support"
+        },
+        {
+          "id": "reverb-voice-pt_male_standard",
+          "target": "models/reverb-tts/9e9eb5673cded5a27d7731cbe52c7c9ff568e2b2/voices/pt_male_standard.json",
+          "url": "https://huggingface.co/software-mansion/Reverb-TTS/resolve/9e9eb5673cded5a27d7731cbe52c7c9ff568e2b2/voices/pt_male_standard.json",
+          "bytes": 6436,
+          "sha256": "0849dbf87865791cca55787359d40b18e845cbc1df97b4f69f456c7bad4567c6",
+          "kind": "model-support"
+        }
+      ],
+      "license": {
+        "model": "CC BY-NC 4.0 (Reverb weights); Boson Higgs Audio 2 Community License (codec)",
+        "runtime": "MIT (ruNNtime, TypeGPU, Verbalis); Apache-2.0 (@huggingface/tokenizers)",
+        "requiresAcceptance": true
+      },
+      "backends": [
+        "webgpu"
+      ],
+      "support": {
+        "voiceCount": 16,
+        "bundledVoiceCount": 7,
+        "languageCount": 7,
+        "languages": [
+          "en",
+          "de",
+          "fr",
+          "es",
+          "it",
+          "pl",
+          "pt"
+        ],
+        "scope": "Pinned Reverb-TTS checkpoint at 9e9eb5673cded5a27d7731cbe52c7c9ff568e2b2 and seven native-language preset voices; ruNNtime INT4 browser configuration.",
+        "sources": [
+          "https://huggingface.co/software-mansion/Reverb-TTS/blob/9e9eb5673cded5a27d7731cbe52c7c9ff568e2b2/README.md",
+          "https://docs.swmansion.com/runntime/zoo/text-to-speech/",
+          "https://huggingface.co/software-mansion/higgs-audio-v2-tokenizer-Reverb/blob/e0d9ccd2935d7f953764a83b09444dc0677a44a0/README.md"
+        ],
+        "notes": "The upstream checkpoint supplies 16 presets. Seven are staged, one matching each tested language. Browser runtime only supports WebGPU. Spanish uses es-ES and Portuguese pt-BR fixtures, mapped to model tags es and pt."
+      }
     }
   }
 }

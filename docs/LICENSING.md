@@ -6,6 +6,9 @@ their own licenses. A benchmark result is not a commercial-use clearance.
 
 | Component | Recorded license / publication boundary |
 |---|---|
+| Reverb-TTS checkpoint and preset voices | [CC BY-NC 4.0](https://huggingface.co/software-mansion/Reverb-TTS/blob/9e9eb5673cded5a27d7731cbe52c7c9ff568e2b2/README.md). This benchmark uses the publisher's INT4 browser weights for local noncommercial evaluation. Weights, voices and full recordings stay in ignored local storage. |
+| Reverb Higgs Audio v2 codec | The [Reverb codec card](https://huggingface.co/software-mansion/higgs-audio-v2-tokenizer-Reverb/blob/e0d9ccd2935d7f953764a83b09444dc0677a44a0/README.md) points to the [Boson Higgs Audio 2 Community License](https://huggingface.co/bosonai/higgs-audio-v2-tokenizer/blob/815a03f1b57dcb5ae918db415f22cd0c8a6f0f54/LICENSE). Its separate terms apply to the decoder. The codec remains in the ignored cache; do not redistribute it as MIT. |
+| Reverb browser runtime and normalization | `runntime@0.5.0`, `typegpu@0.12.5` and `verbalis@0.1.1` are MIT; `@huggingface/tokenizers@0.1.3` is Apache-2.0. The generated browser bundle stays in the ignored cache. |
 | Phonon 40M language checkpoints, tokenizers and bundled default voices | Gradium CC BY-NC 4.0, gated per checkpoint. Local noncommercial benchmark evaluation. The browser runtime is MIT OR Apache-2.0 and includes third-party notices. [Publisher release](https://huggingface.co/blog/phonon-15-languages) |
 | Phonon 31M weights, tokenizer, default voice | Apache-2.0 at the pinned revision |
 | Official `phonon-tts` runtime | MIT OR Apache-2.0; compiled dependencies retain notices |

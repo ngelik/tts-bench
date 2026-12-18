@@ -2887,6 +2887,7 @@ Counts describe the pinned model/catalog, not the number of voices or languages 
 | SanoTTS polish (1,565,324 parameters) | 1 | 1 | 1 (pl) | [Details](docs/MODEL_SUPPORT.md#sano-web-polish) |
 | SanoTTS en-hfc-26k (26,435 parameters) | 1 | 1 | 1 (en) | [Details](docs/MODEL_SUPPORT.md#sano-web-en-hfc-26k) |
 | SanoTTS heartnano-dsp (104,215 parameters) | 1 | 1 | 1 (en) | [Details](docs/MODEL_SUPPORT.md#sano-web-heartnano-dsp) |
+| Reverb-TTS INT4 (ruNNtime) | 16 | 7 | 7 | [Details](docs/MODEL_SUPPORT.md#reverb-tts-int4) |
 
 ### Controlled native comparisons
 

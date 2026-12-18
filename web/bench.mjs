@@ -56,6 +56,7 @@ import { createPivoAdapter } from './adapters/pivo.mjs';
 import { createWoofAdapter } from './adapters/woof.mjs';
 import { createPiperAdapter } from './adapters/piper.mjs';
 import { createSupertonicAdapter } from './adapters/supertonic.mjs';
+import { createReverbAdapter } from './adapters/reverb.mjs';
 
 import { createKokoroAdapter } from './adapters/kokoro.mjs';
 import { createMMSAdapter } from './adapters/mms.mjs';
@@ -169,6 +170,7 @@ const FACTORIES = {
   woof: createWoofAdapter,
   'piper-en-gb-southern-english-female-low': createPiperAdapter,
   'supertonic-3': createSupertonicAdapter,
+  'reverb-tts-int4': createReverbAdapter,
   'kokoro-82m': createKokoroAdapter,
   'mms-english': createMMSAdapter,
   'kitten-nano-0.8': createKittenAdapter,

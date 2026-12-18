@@ -35,6 +35,7 @@ test('catalog entries match the pinned browser backends', () => {
       "spanish", "spanish-tiny", "italian", "italian-tiny", "portuguese", "portuguese-tiny", "russian", "russian-tiny",
       "czech", "czech-tiny", "romanian", "romanian-tiny", "turkish", "turkish-tiny", "arabic", "polish", "en-hfc-26k", "heartnano-dsp"
     ].map(voice => "sano-web-" + voice),
+    'reverb-tts-int4',
   ]);
   const korean = getAssetLock().models['korean-tts'];
   assert.equal(korean.modelRevision, 'c63fc0de00de22203f4ccfd3dd8a2cd5a20f560c');
