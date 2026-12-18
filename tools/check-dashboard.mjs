@@ -728,6 +728,34 @@ try {
   assert.equal(new URL(page.url()).searchParams.has('supports'),false);
   assert.equal(await page.locator('#fixture-language').innerText(),`${expected.byLanguage.pl.fixture.characters.toLocaleString('en-US')} Polish characters`);
   await assertChartOrder(resultModels(expected.byLanguage.pl.models),'generation');
+  const polishReverbSample = expected.byLanguage.pl.models.find(model=>model.id==='reverb-tts-int4').playbackAudio.webgpu;
+  await page.locator('#sample-audio').evaluate(audio=>{ audio.muted=true; });
+  await page.locator('#charts .bar-row[data-model="reverb-tts-int4"] [data-chart-separate-sample]').click();
+  await page.waitForFunction(url=>{
+    const audio=document.querySelector('#sample-audio');
+    return audio.currentSrc===url&&!audio.paused&&audio.currentTime>.15;
+  },new URL(polishReverbSample.clip.path,base).href);
+  assert.equal(await page.locator('#player-receipt').getAttribute('href'),polishReverbSample.reportUrl);
+  await page.locator('#close-player').click();
+  for (const edition of ['en','de','fr','es-ES','it','pl','pt-BR']) {
+    const group = edition === 'en' ? expected : expected.byLanguage[edition];
+    const reverb = group.models.find(model => model.id === 'reverb-tts-int4');
+    const sample = reverb?.playbackAudio?.webgpu;
+    assert.ok(sample?.sampleOnly && sample.clip.seconds === 30, `${edition} Reverb has a separate short example`);
+    assert.notEqual(sample.resultId,reverb.warm.webgpu.resultId,'The smoke receipt is distinct from the timing receipt');
+    await page.goto(new URL(`?lang=${edition}&view=table&q=Reverb`,base).href);
+    const row = page.locator('#model-rows tr[data-model="reverb-tts-int4"]');
+    await row.waitFor();
+    await page.locator('#sample-audio').evaluate(audio => { audio.muted = true; });
+    await row.locator('[data-play="reverb-tts-int4"][data-backend="webgpu"]').click();
+    await page.waitForFunction(url => {
+      const audio = document.querySelector('#sample-audio');
+      return audio.currentSrc === url && !audio.paused && audio.currentTime > .15;
+    }, new URL(sample.clip.path,base).href);
+    assert.match(await page.locator('#player-caption').innerText(),/excluded from timing scores/);
+    assert.equal(await page.locator('#player-receipt').getAttribute('href'),sample.reportUrl);
+    await page.locator('#close-player').click();
+  }
   for (const [code,edition] of [['es','es-ES'],['pt','pt-BR']]) {
     await page.goto(new URL(`?lang=en&view=charts&supports=${code}`,base).href);
     await page.locator('#charts .chart-panel.elapsed .bar-row').first().waitFor();
@@ -1062,7 +1090,7 @@ try {
   await page.waitForFunction(count => document.querySelectorAll('#samples .audio-card').length === count, selectedHealthy.length);
   assert.ok((await page.locator('#show-all').innerText()).includes(`Show all ${expectedAudioEntries.length} clips`), 'Listening-room total includes every registered language');
   assert.ok((await page.locator('#status').innerText()).includes(`${expectedAudioEntries.length} clips published`), 'Listening-room status total includes all data.byLanguage recordings');
-  const defaultAudioPaths = await page.locator('#samples .audio-card').evaluateAll(cards => cards.map(card => `audio/samples/${card.dataset.sample}`));
+  const defaultAudioPaths = await page.locator('#samples .audio-card').evaluateAll(cards => cards.map(card => card.dataset.path));
   assert.deepEqual(new Set(defaultAudioPaths), new Set(selectedHealthy), 'The default listening page shows one healthy selected example per configuration/backend');
   const ukAudioEntries = (ukData?.models ?? []).flatMap(model => model.audio);
   const ukSelectedEntries = (ukData?.models ?? []).flatMap(model => ['cpu','webgpu'].map(backend => model.playbackAudio?.[backend]).filter(Boolean));
@@ -1125,7 +1153,7 @@ try {
   await page.waitForFunction(count => document.querySelectorAll('#samples .audio-card').length === count, expectedAudioEntries.length - flaggedAudioPaths.size);
   await page.locator('#include-diagnostic').check();
   await page.waitForFunction(count => document.querySelectorAll('#samples .audio-card').length === count, expectedAudioEntries.length);
-  const allAudioPaths = await page.locator('#samples .audio-card').evaluateAll(cards => cards.map(card => `audio/samples/${card.dataset.sample}`));
+  const allAudioPaths = await page.locator('#samples .audio-card').evaluateAll(cards => cards.map(card => card.dataset.path));
   assert.deepEqual(new Set(allAudioPaths), new Set(expectedAudioEntries.map(entry => entry.clip.path)), 'Show all retains old and current fixture edition recordings');
   const activeResultIds = new Set(activeAudioEntries.map(entry => entry.resultId));
   const archivedEntries = expectedAudioEntries.filter(entry => !activeResultIds.has(entry.resultId));

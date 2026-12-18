@@ -184,6 +184,18 @@ scored WAV. Keep the timing evidence as recorded. When only timing publication
 is authorized, tell the user that the voice example is still local and needs
 separate publication authorization.
 
+Before declaring any benchmark publication complete, check sample coverage for
+every newly tested model, language edition and measured backend with
+`node tools/check-model-samples.mjs --model MODEL`. A timing receipt alone is not
+evidence of a playable dashboard sample. Keep the scored WAV until the clip has
+been bound to its receipt, committed, deployed and played from the exact live
+result row. The command must pass for authorized recording publication. If audio
+publication is outside the user's approval, report the missing sample rows as a
+separate pending deliverable instead of claiming the dashboard is complete. If
+the original scored WAV has gone missing, do not use a smoke or regenerated WAV
+as if it were that scored recording. Label any separately approved short example
+with its own provenance and keep the old score unchanged.
+
 ```sh
 run_id=YOUR_RUN_ID
 npm run report -- "runs/$run_id/result.json"

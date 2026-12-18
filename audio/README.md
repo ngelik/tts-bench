@@ -2,9 +2,10 @@
 
 These recordings are synthetic speech from the benchmark's registered article
 fixtures. The original English fixture has 20,000 characters; translations retain
-their own exact text and actual counts. They are actual scored outputs, not
-upstream demo recordings.
-All model/backend samples are linked in the root README **Reference results** section.
+their own exact text and actual counts. Scored clips are actual benchmark outputs.
+Separately labeled smoke examples come from Chrome diagnostics; none are upstream
+demo recordings. Scored model/backend samples are linked in the root README
+**Reference results** section.
 
 [**Open the listening room**](https://ngelik.github.io/tts-bench/audio/) to play all published clips directly in your browser. Each README **Listen** link selects its exact recording. GitHub strips audio controls from README previews, so the players live on GitHub Pages. No installation or sign-in is needed; clips load only when played. The hosted page serves existing recordings and performs no synthesis.
 
@@ -46,6 +47,16 @@ full WAV hash and byte count. A clip contains the first 30 seconds (or the entir
 recording if shorter), copied as PCM16 with no normalization, editing, transcoding
 or re-synthesis. Only its RIFF size fields change. The clip limit is 3 MB, sufficient for 30 seconds of mono PCM16 up to 48 kHz. The source full WAV must match
 an actual scored receipt before the tool will create the clip.
+
+Reverb-TTS has seven separately labeled short examples in `audio/examples/`.
+They come from the original three-span Chrome smoke diagnostics, not from the
+published full-article timing receipts, whose WAVs were not retained. Each clip
+is pinned to its own smoke WAV hash and preserved receipt in `audio/receipts/`.
+Those diagnostics recorded local source changes, which are disclosed on the
+player; they do not modify or substantiate the seven published timing scores.
+The full smoke WAVs stay local. `node tools/check-model-samples.mjs --model
+reverb-tts-int4` checks that every measured language row has a short playable
+example.
 
 Language comes from the scored fixture and is checked against the shared fixture
 registry. Legacy English receipts remain compatible; a Ukrainian recording must

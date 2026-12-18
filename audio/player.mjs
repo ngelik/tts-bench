@@ -91,13 +91,14 @@ try {
   }
 
   function recordingCard(entry) {
-    if (!/^audio\/samples\/[a-z0-9._-]+\.wav$/.test(entry.clip.path) ||
+    if (!/^audio\/(?:samples|examples)\/[a-z0-9._-]+\.wav$/.test(entry.clip.path) ||
         (entry.full?.url != null && !entry.full.url.startsWith('https://github.com/ngelik/tts-bench/releases/download/'))) {
       throw new Error('Unexpected recording URL');
     }
     const card = document.createElement('article');
     card.className = 'audio-card';
     card.dataset.sample = entry.clip.path.split('/').at(-1);
+    card.dataset.path = entry.clip.path;
     card.dataset.model = entry.model;
     card.dataset.backend = entry.backend;
     const heading = document.createElement('h2');
@@ -105,7 +106,7 @@ try {
     const meta = document.createElement('p');
     meta.className = 'audio-meta';
     const relation = entry.matchesSelectedWarm ? 'selected timing run' : entry.matchesSelectedMemory ? 'selected RAM run' : 'separate run';
-    const sourceType = entry.scenario === 'cached' ? 'Cached audio' : 'Warm audio';
+    const sourceType = entry.sampleOnly ? 'Separate smoke example · excluded from timing scores' : entry.scenario === 'cached' ? 'Cached audio' : 'Warm audio';
     meta.textContent = `${new Intl.DisplayNames(['en'], {type: 'language'}).of(entry.language)} · ${sourceType} · repetition ${entry.trialIndex} · ${relation}`;
     const audio = document.createElement('audio');
     audio.controls = true;
@@ -122,6 +123,14 @@ try {
       notice.textContent = entry.playbackNotice;
       audio.setAttribute('controlslist', 'nodownload');
       card.append(notice);
+    }
+    if (entry.sampleOnly) {
+      const note = document.createElement('p');
+      note.className = 'playback-notice';
+      note.textContent = entry.sourceDirty
+        ? 'This is a separate Chrome smoke example, excluded from timing scores. Its diagnostic source had local changes; the receipt records that state.'
+        : 'This is a separate Chrome smoke example, excluded from timing scores.';
+      card.append(note);
     }
     card.append(audio, evidenceDetails(entry));
     if (diagnosticPaths.has(entry.clip.path)) {
