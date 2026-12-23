@@ -395,7 +395,7 @@ test('language picker isolates metrics, audio, URL state and empty datasets in h
     assert.equal(await page.locator('#sample-audio').getAttribute('src'),null);
   }
   await page.goto(`${base}?lang=uk&models=${en[0].id}&view=charts&metric=memory`);
-  await page.waitForFunction(() => document.querySelector('#language-uk').getAttribute('aria-current')==='page');
+  await page.waitForFunction(() => document.querySelector('#language-uk')?.getAttribute('aria-current')==='page');
   assert.equal(await page.locator('[data-metric=memory]').getAttribute('aria-pressed'),'true');
   await expectLanguage(page,'uk');
   assert.equal(new URL(page.url()).searchParams.get('models'),en[0].id);
@@ -506,7 +506,7 @@ test('language picker isolates metrics, audio, URL state and empty datasets in h
   assert.match(await page.locator('#model-rows').innerText(),/Languages not specified · Voices not specified/);
   await selectLanguage(page,'uk');
   await page.goBack();
-  await page.waitForFunction(()=>document.querySelector('#language-en').getAttribute('aria-current')==='page');
+  await page.waitForFunction(()=>document.querySelector('#language-en')?.getAttribute('aria-current')==='page');
   assert.equal(await page.locator('#voice-count').inputValue(),'unknown');
   await page.goForward();
   await expectLanguage(page,'uk');
