@@ -1282,3 +1282,27 @@ Actual timing coverage is in [Reference results](../README.md#reference-results)
 | vi | <a id="sano-web-vietnamese-nano"></a>[vietnamese-nano](https://github.com/Ampixa/sanoTTS/tree/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/vietnamese-nano) | 110,143 | 203,380 |
 | vi | <a id="sano-web-vietnamese"></a>[vietnamese](https://github.com/Ampixa/sanoTTS/tree/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/vietnamese) | 1,565,484 | 6,262,920 |
 | zh-Hans | <a id="sano-web-chinese-xiaoya"></a>[chinese-xiaoya](https://github.com/Ampixa/sanoTTS/tree/f6530fa957464dcf6960479fa1ab383f5c041f5d/web/voices/chinese-xiaoya) | 1,554,284 | 3,109,552 |
+
+<a id="neutts-nano-q4"></a>
+<a id="neutts-air-q4"></a>
+
+## Neuphonic NeuTTS Nano and Air
+
+Each profile supports one language (English) and stages one reference (Dave).
+Both models condition on reference speech, so the total number of supported
+voices is unknown. The French, German and Spanish Nano checkpoints are separate
+from this [English Nano](https://huggingface.co/neuphonic/neutts-nano-q4-gguf/tree/b5ef353abc40e5fc93f2363582408b6b31f58f3e)
+profile. [Air](https://huggingface.co/neuphonic/neutts-air-q4-gguf/tree/eac191e03231319e2c12df8611171834ab83f194)
+uses the same [reference](https://github.com/neuphonic/neutts/blob/4041ce56190932e061ba9103e3175ddc9f29e868/samples/dave.pt)
+and [decoder](https://huggingface.co/neuphonic/neucodec-onnx-decoder-int8/tree/d4b449d34211ffe3b5efc57fa464b37393f8ce7f).
+See the [browser configuration](ADDING_MODELS.md#neutts) and [terms](LICENSING.md#neutts).
+
+<a id="neutts-2e-local-q8"></a>
+
+## Neuphonic NeuTTS 2E local Q8_0
+
+The [English checkpoint](https://huggingface.co/neuphonic/neutts-2e/tree/0117b26976a087d56358f0a85a10d81294d3c6eb)
+supports one language. Its [four speakers](https://github.com/neuphonic/neutts/blob/4041ce56190932e061ba9103e3175ddc9f29e868/neutts/neutts_2e.py)
+are Emily, Paul, Sophie and Steven. This browser configuration stages one
+speaker, Emily, and selects neutral speech. The local conversion uses the
+published BF16 tensor shapes, Q8_0 matrices and FP32 normalization weights.

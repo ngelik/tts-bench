@@ -1,3 +1,4 @@
+import { createNeuTtsAdapter } from './adapters/neutts.mjs';
 import { createSoproAdapter } from './adapters/sopro.mjs';
 import { createEnglishVocaAdapter } from './adapters/english-voca-onnx.mjs';
 import { createTinyVocaAdapter } from './adapters/tiny-voca.mjs';
@@ -94,6 +95,9 @@ import { createBlueBuffAdapter } from './adapters/blue-buff.mjs';
 const statusNode = document.querySelector('#status');
 const state = { fixture: null, fixtureId: null, chunks: null, engine: null, model: null, backend: null, smoke: false };
 const FACTORIES = {
+  'neutts-2e-local-q8': () => createNeuTtsAdapter('2e'),
+  'neutts-nano-q4': () => createNeuTtsAdapter('nano'),
+  'neutts-air-q4': () => createNeuTtsAdapter('air'),
   'sopro-v2-turbo': createSoproAdapter,
   'tiny-voca': createTinyVocaAdapter,
   'tiny-voca-english': () => createEnglishVocaAdapter('tiny-voca-english'),

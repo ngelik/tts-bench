@@ -30346,6 +30346,462 @@
         ],
         "notes": "The upstream checkpoint supplies 16 presets. Seven are staged, one matching each tested language. Browser runtime only supports WebGPU. Spanish uses es-ES and Portuguese pt-BR fixtures, mapped to model tags es and pt."
       }
+    },
+    "neutts-nano-q4": {
+      "displayName": "NeuTTS Nano Q4_0 + NeuCodec INT8",
+      "modelRevision": "b5ef353abc40e5fc93f2363582408b6b31f58f3e",
+      "runtime": {
+        "package": "onnxruntime-web",
+        "version": "1.23.2",
+        "license": "MIT; bundled third-party notices apply",
+        "files": [
+          {
+            "path": "dist/ort.wasm.min.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort.wasm.min.mjs",
+            "bytes": 49856,
+            "sha256": "69751720f611e37d1ce2fa3c6ebaa80f949014752636c5f8887a63d40feadcc7"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.mjs",
+            "bytes": 20321,
+            "sha256": "90a557d15c02bac4504d95b67f431d8594635ed2a0a62a7f2cd83d090ff91d3e"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.wasm",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.wasm",
+            "bytes": 11905541,
+            "sha256": "45eaee27761ad883742a8d4b8fce1538d60ce43b51adf1726fafccc59b8c1a15"
+          },
+          {
+            "package": "phonemizer",
+            "version": "1.2.1",
+            "path": "dist/phonemizer.js",
+            "target": "runtimes/phonemizer/1.2.1/phonemizer.js",
+            "bytes": 1322380,
+            "sha256": "193481f474f7c1ea81df3195d18b45df8ef7254dbdccb3f193d60215c4897bec"
+          },
+          {
+            "package": "phonemizer",
+            "version": "1.2.1",
+            "path": "LICENSE",
+            "target": "licenses/phonemizer-1.2.1/LICENSE",
+            "bytes": 11357,
+            "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+          },
+          {
+            "path": "LICENSE",
+            "target": "licenses/onnxruntime-web-1.23.2/LICENSE",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/LICENSE.txt",
+            "bytes": 1073,
+            "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          },
+          {
+            "path": "ThirdPartyNotices.txt",
+            "target": "licenses/onnxruntime-web-1.23.2/ThirdPartyNotices.txt",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/ThirdPartyNotices.txt",
+            "bytes": 326866,
+            "sha256": "e9e90971a8e75a9a8ac0c6412e29c1202d079998389915aa485f46c816c3b4cc",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          },
+          {
+            "package": "@wllama/wllama",
+            "version": "4.1.0",
+            "path": "esm/index.js",
+            "target": "runtimes/wllama/4.1.0/index.js",
+            "bytes": 195370,
+            "sha256": "39fe66c525981b00933f01f2d974cca051fd408cac27cf00720f8daf0421ac39"
+          },
+          {
+            "package": "@wllama/wllama",
+            "version": "4.1.0",
+            "path": "esm/wasm/wllama.wasm",
+            "target": "runtimes/wllama/4.1.0/wllama.wasm",
+            "bytes": 10126184,
+            "sha256": "4479bbad00e1d88b434c846313ceac3e47b4fb96107e691546e78ea3d99f62f5"
+          },
+          {
+            "package": "@wllama/wllama",
+            "version": "4.1.0",
+            "path": "LICENCE",
+            "target": "licenses/wllama/4.1.0/LICENCE",
+            "bytes": 1071,
+            "sha256": "5866e3bd7e3cbd3f7c8bea6efd8a1e7fa7cc8de68c30f428aff7c6584a0fb720"
+          }
+        ]
+      },
+      "assets": [
+        {
+          "id": "neutts-nano-q4-neutts-nano-Q4_0.gguf",
+          "target": "models/neutts/neutts-nano-Q4_0.gguf",
+          "url": "https://huggingface.co/xybrid-ai/NeuTTS-Nano-Q4/resolve/a941568eabe1bc9df9c1151ae67964eef08e37ee/neutts-nano-Q4_0.gguf",
+          "bytes": 194600640,
+          "sha256": "85466ca06aeb487e5e8d0263367166e125969e3f4b07245db009aee223702c86",
+          "kind": "model-weights"
+        },
+        {
+          "id": "neutts-nano-q4-neucodec-decoder-int8.onnx",
+          "target": "models/neutts/neucodec-decoder-int8.onnx",
+          "url": "https://huggingface.co/xybrid-ai/NeuTTS-Air-Q4/resolve/2d53a4294fd992f3a55a291f8725d19f34e8d573/neucodec-decoder-int8.onnx",
+          "bytes": 312292102,
+          "sha256": "3ddd9e56396e6029e0e948ac0255c89c803f981f23dcf4c154f50820bd74a6b3",
+          "kind": "model-weights"
+        },
+        {
+          "id": "neutts-nano-q4-dave.pt",
+          "target": "models/neutts/dave.pt",
+          "url": "https://raw.githubusercontent.com/neuphonic/neutts/4041ce56190932e061ba9103e3175ddc9f29e868/samples/dave.pt",
+          "bytes": 2637,
+          "sha256": "6d3465d01ec65cb421ff2c1803c56ff91b9502b9303b3846989f04119523f361",
+          "kind": "model-support"
+        },
+        {
+          "id": "neutts-nano-q4-dave.txt",
+          "target": "models/neutts/dave.txt",
+          "url": "https://raw.githubusercontent.com/neuphonic/neutts/4041ce56190932e061ba9103e3175ddc9f29e868/samples/dave.txt",
+          "bytes": 172,
+          "sha256": "2b94a10f7bc2e181e29fa400267771bbc8f258e36ec19846607864906c4cd9fa",
+          "kind": "model-support"
+        },
+        {
+          "id": "neutts-nano-q4-LICENSE",
+          "target": "licenses/neutts/LICENSE",
+          "url": "https://raw.githubusercontent.com/neuphonic/neutts/4041ce56190932e061ba9103e3175ddc9f29e868/LICENSE",
+          "bytes": 11078,
+          "sha256": "bd94b97b12bd2f5f70a2d54b51e74a4a9cc057f18684f51492b51f2a8fef2fe9",
+          "kind": "license"
+        }
+      ],
+      "license": {
+        "model": "NeuTTS Open License 1.1 (backbone), Apache-2.0 (NeuCodec), NeuTTS Open License 1.1 (sample repository)",
+        "runtime": "MIT (wllama, ONNX Runtime Web), Apache-2.0 and GPL-3.0 (phonemizer and eSpeak NG)",
+        "requiresAcceptance": true
+      },
+      "backends": [
+        "cpu"
+      ],
+      "support": {
+        "voiceCount": null,
+        "bundledVoiceCount": 1,
+        "languageCount": 1,
+        "languages": [
+          "en"
+        ],
+        "scope": "Pinned English Q4_0 checkpoint with pre-encoded Dave reference",
+        "sources": [
+          "https://huggingface.co/neuphonic/neutts-nano-q4-gguf/tree/b5ef353abc40e5fc93f2363582408b6b31f58f3e",
+          "https://huggingface.co/neuphonic/neucodec-onnx-decoder-int8/tree/d4b449d34211ffe3b5efc57fa464b37393f8ce7f",
+          "https://github.com/neuphonic/neutts/blob/4041ce56190932e061ba9103e3175ddc9f29e868/neutts/neutts.py",
+          "https://github.com/neuphonic/neutts/blob/4041ce56190932e061ba9103e3175ddc9f29e868/samples/dave.pt",
+          "https://github.com/neuphonic/neutts/blob/4041ce56190932e061ba9103e3175ddc9f29e868/LICENSE"
+        ],
+        "notes": "Reference-conditioned synthesis has no fixed speaker count. The benchmark selects only Dave in US English. Public Xybrid files match both publisher weight digests."
+      }
+    },
+    "neutts-air-q4": {
+      "displayName": "NeuTTS Air Q4_0 + NeuCodec INT8",
+      "modelRevision": "eac191e03231319e2c12df8611171834ab83f194",
+      "runtime": {
+        "package": "onnxruntime-web",
+        "version": "1.23.2",
+        "license": "MIT; bundled third-party notices apply",
+        "files": [
+          {
+            "path": "dist/ort.wasm.min.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort.wasm.min.mjs",
+            "bytes": 49856,
+            "sha256": "69751720f611e37d1ce2fa3c6ebaa80f949014752636c5f8887a63d40feadcc7"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.mjs",
+            "bytes": 20321,
+            "sha256": "90a557d15c02bac4504d95b67f431d8594635ed2a0a62a7f2cd83d090ff91d3e"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.wasm",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.wasm",
+            "bytes": 11905541,
+            "sha256": "45eaee27761ad883742a8d4b8fce1538d60ce43b51adf1726fafccc59b8c1a15"
+          },
+          {
+            "package": "phonemizer",
+            "version": "1.2.1",
+            "path": "dist/phonemizer.js",
+            "target": "runtimes/phonemizer/1.2.1/phonemizer.js",
+            "bytes": 1322380,
+            "sha256": "193481f474f7c1ea81df3195d18b45df8ef7254dbdccb3f193d60215c4897bec"
+          },
+          {
+            "package": "phonemizer",
+            "version": "1.2.1",
+            "path": "LICENSE",
+            "target": "licenses/phonemizer-1.2.1/LICENSE",
+            "bytes": 11357,
+            "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+          },
+          {
+            "path": "LICENSE",
+            "target": "licenses/onnxruntime-web-1.23.2/LICENSE",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/LICENSE.txt",
+            "bytes": 1073,
+            "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          },
+          {
+            "path": "ThirdPartyNotices.txt",
+            "target": "licenses/onnxruntime-web-1.23.2/ThirdPartyNotices.txt",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/ThirdPartyNotices.txt",
+            "bytes": 326866,
+            "sha256": "e9e90971a8e75a9a8ac0c6412e29c1202d079998389915aa485f46c816c3b4cc",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          },
+          {
+            "package": "@wllama/wllama",
+            "version": "4.1.0",
+            "path": "esm/index.js",
+            "target": "runtimes/wllama/4.1.0/index.js",
+            "bytes": 195370,
+            "sha256": "39fe66c525981b00933f01f2d974cca051fd408cac27cf00720f8daf0421ac39"
+          },
+          {
+            "package": "@wllama/wllama",
+            "version": "4.1.0",
+            "path": "esm/wasm/wllama.wasm",
+            "target": "runtimes/wllama/4.1.0/wllama.wasm",
+            "bytes": 10126184,
+            "sha256": "4479bbad00e1d88b434c846313ceac3e47b4fb96107e691546e78ea3d99f62f5"
+          },
+          {
+            "package": "@wllama/wllama",
+            "version": "4.1.0",
+            "path": "LICENCE",
+            "target": "licenses/wllama/4.1.0/LICENCE",
+            "bytes": 1071,
+            "sha256": "5866e3bd7e3cbd3f7c8bea6efd8a1e7fa7cc8de68c30f428aff7c6584a0fb720"
+          }
+        ]
+      },
+      "assets": [
+        {
+          "id": "neutts-air-q4-neutts-air-Q4_0.gguf",
+          "target": "models/neutts/neutts-air-Q4_0.gguf",
+          "url": "https://huggingface.co/xybrid-ai/NeuTTS-Air-Q4/resolve/2d53a4294fd992f3a55a291f8725d19f34e8d573/neutts-air-Q4_0.gguf",
+          "bytes": 527054304,
+          "sha256": "bf66dc21b7588fe720cbdfeac1595e7b7c780515f8d8f1ff9a29062e4ac9119e",
+          "kind": "model-weights"
+        },
+        {
+          "id": "neutts-air-q4-neucodec-decoder-int8.onnx",
+          "target": "models/neutts/neucodec-decoder-int8.onnx",
+          "url": "https://huggingface.co/xybrid-ai/NeuTTS-Air-Q4/resolve/2d53a4294fd992f3a55a291f8725d19f34e8d573/neucodec-decoder-int8.onnx",
+          "bytes": 312292102,
+          "sha256": "3ddd9e56396e6029e0e948ac0255c89c803f981f23dcf4c154f50820bd74a6b3",
+          "kind": "model-weights"
+        },
+        {
+          "id": "neutts-air-q4-dave.pt",
+          "target": "models/neutts/dave.pt",
+          "url": "https://raw.githubusercontent.com/neuphonic/neutts/4041ce56190932e061ba9103e3175ddc9f29e868/samples/dave.pt",
+          "bytes": 2637,
+          "sha256": "6d3465d01ec65cb421ff2c1803c56ff91b9502b9303b3846989f04119523f361",
+          "kind": "model-support"
+        },
+        {
+          "id": "neutts-air-q4-dave.txt",
+          "target": "models/neutts/dave.txt",
+          "url": "https://raw.githubusercontent.com/neuphonic/neutts/4041ce56190932e061ba9103e3175ddc9f29e868/samples/dave.txt",
+          "bytes": 172,
+          "sha256": "2b94a10f7bc2e181e29fa400267771bbc8f258e36ec19846607864906c4cd9fa",
+          "kind": "model-support"
+        },
+        {
+          "id": "neutts-air-q4-LICENSE",
+          "target": "licenses/neutts/LICENSE",
+          "url": "https://raw.githubusercontent.com/neuphonic/neutts/4041ce56190932e061ba9103e3175ddc9f29e868/LICENSE",
+          "bytes": 11078,
+          "sha256": "bd94b97b12bd2f5f70a2d54b51e74a4a9cc057f18684f51492b51f2a8fef2fe9",
+          "kind": "license"
+        }
+      ],
+      "license": {
+        "model": "Apache-2.0 (backbone), Apache-2.0 (NeuCodec), NeuTTS Open License 1.1 (sample repository)",
+        "runtime": "MIT (wllama, ONNX Runtime Web), Apache-2.0 and GPL-3.0 (phonemizer and eSpeak NG)",
+        "requiresAcceptance": true
+      },
+      "backends": [
+        "cpu"
+      ],
+      "support": {
+        "voiceCount": null,
+        "bundledVoiceCount": 1,
+        "languageCount": 1,
+        "languages": [
+          "en"
+        ],
+        "scope": "Pinned English Q4_0 checkpoint with pre-encoded Dave reference",
+        "sources": [
+          "https://huggingface.co/neuphonic/neutts-air-q4-gguf/tree/eac191e03231319e2c12df8611171834ab83f194",
+          "https://huggingface.co/neuphonic/neucodec-onnx-decoder-int8/tree/d4b449d34211ffe3b5efc57fa464b37393f8ce7f",
+          "https://github.com/neuphonic/neutts/blob/4041ce56190932e061ba9103e3175ddc9f29e868/neutts/neutts.py",
+          "https://github.com/neuphonic/neutts/blob/4041ce56190932e061ba9103e3175ddc9f29e868/samples/dave.pt",
+          "https://github.com/neuphonic/neutts/blob/4041ce56190932e061ba9103e3175ddc9f29e868/LICENSE"
+        ],
+        "notes": "Reference-conditioned synthesis has no fixed speaker count. The benchmark selects only Dave in US English. Public Xybrid files match both publisher weight digests."
+      }
+    },
+    "neutts-2e-local-q8": {
+      "displayName": "NeuTTS 2E local Q8_0 + NeuCodec INT8",
+      "modelRevision": "0117b26976a087d56358f0a85a10d81294d3c6eb",
+      "runtime": {
+        "package": "onnxruntime-web",
+        "version": "1.23.2",
+        "license": "MIT; bundled third-party notices apply",
+        "files": [
+          {
+            "path": "dist/ort.wasm.min.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort.wasm.min.mjs",
+            "bytes": 49856,
+            "sha256": "69751720f611e37d1ce2fa3c6ebaa80f949014752636c5f8887a63d40feadcc7"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.mjs",
+            "bytes": 20321,
+            "sha256": "90a557d15c02bac4504d95b67f431d8594635ed2a0a62a7f2cd83d090ff91d3e"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.wasm",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.wasm",
+            "bytes": 11905541,
+            "sha256": "45eaee27761ad883742a8d4b8fce1538d60ce43b51adf1726fafccc59b8c1a15"
+          },
+          {
+            "path": "LICENSE",
+            "target": "licenses/onnxruntime-web-1.23.2/LICENSE",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/LICENSE.txt",
+            "bytes": 1073,
+            "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          },
+          {
+            "path": "ThirdPartyNotices.txt",
+            "target": "licenses/onnxruntime-web-1.23.2/ThirdPartyNotices.txt",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/ThirdPartyNotices.txt",
+            "bytes": 326866,
+            "sha256": "e9e90971a8e75a9a8ac0c6412e29c1202d079998389915aa485f46c816c3b4cc",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          },
+          {
+            "package": "@wllama/wllama",
+            "version": "4.1.0",
+            "path": "esm/index.js",
+            "target": "runtimes/wllama/4.1.0/index.js",
+            "bytes": 195370,
+            "sha256": "39fe66c525981b00933f01f2d974cca051fd408cac27cf00720f8daf0421ac39"
+          },
+          {
+            "package": "@wllama/wllama",
+            "version": "4.1.0",
+            "path": "esm/wasm/wllama.wasm",
+            "target": "runtimes/wllama/4.1.0/wllama.wasm",
+            "bytes": 10126184,
+            "sha256": "4479bbad00e1d88b434c846313ceac3e47b4fb96107e691546e78ea3d99f62f5"
+          },
+          {
+            "package": "@wllama/wllama",
+            "version": "4.1.0",
+            "path": "LICENCE",
+            "target": "licenses/wllama/4.1.0/LICENCE",
+            "bytes": 1071,
+            "sha256": "5866e3bd7e3cbd3f7c8bea6efd8a1e7fa7cc8de68c30f428aff7c6584a0fb720"
+          }
+        ]
+      },
+      "assets": [
+        {
+          "id": "neutts-2e-local-q8-gguf",
+          "target": "models/neutts/neutts-2e-local-Q8_0.gguf",
+          "bytes": 258664160,
+          "sha256": "cf95d3ddcdec9dddc4d92dde4c190bb5e23c4fc74bfa7d7bd87e8859a5c31930",
+          "kind": "model-weights",
+          "generated": {
+            "artifactPath": "neutts-2e-local-Q8_0.gguf",
+            "build": "Run python tools/build-neutts-2e.py --accept-license using gguf 0.19.0 and numpy 2.5.5. See docs/ADDING_MODELS.md."
+          }
+        },
+        {
+          "id": "neutts-2e-local-q8-neucodec-decoder-int8.onnx",
+          "target": "models/neutts/neucodec-decoder-int8.onnx",
+          "url": "https://huggingface.co/xybrid-ai/NeuTTS-Air-Q4/resolve/2d53a4294fd992f3a55a291f8725d19f34e8d573/neucodec-decoder-int8.onnx",
+          "bytes": 312292102,
+          "sha256": "3ddd9e56396e6029e0e948ac0255c89c803f981f23dcf4c154f50820bd74a6b3",
+          "kind": "model-weights"
+        },
+        {
+          "id": "neutts-2e-local-q8-emily.pt",
+          "target": "models/neutts/emily.pt",
+          "url": "https://raw.githubusercontent.com/neuphonic/neutts/4041ce56190932e061ba9103e3175ddc9f29e868/samples/emily.pt",
+          "bytes": 3163,
+          "sha256": "ec8e2c22f7859faa35d3e1bf7ce6e0546a4cee4fd1f6aa25264565ab0847cdca",
+          "kind": "model-support"
+        },
+        {
+          "id": "neutts-2e-local-q8-emily.txt",
+          "target": "models/neutts/emily.txt",
+          "url": "https://raw.githubusercontent.com/neuphonic/neutts/4041ce56190932e061ba9103e3175ddc9f29e868/samples/emily.txt",
+          "bytes": 147,
+          "sha256": "79ca2c33bcf80ab10ea57a81a92c754c94157746f5497c19e4684272ab7b2bbe",
+          "kind": "model-support"
+        },
+        {
+          "id": "neutts-2e-local-q8-LICENSE",
+          "target": "licenses/neutts/LICENSE",
+          "url": "https://raw.githubusercontent.com/neuphonic/neutts/4041ce56190932e061ba9103e3175ddc9f29e868/LICENSE",
+          "bytes": 11078,
+          "sha256": "bd94b97b12bd2f5f70a2d54b51e74a4a9cc057f18684f51492b51f2a8fef2fe9",
+          "kind": "license"
+        }
+      ],
+      "license": {
+        "model": "Apache-2.0 (backbone), Apache-2.0 (NeuCodec), NeuTTS Open License 1.1 (sample repository)",
+        "runtime": "MIT (wllama, ONNX Runtime Web)",
+        "requiresAcceptance": true
+      },
+      "backends": [
+        "cpu"
+      ],
+      "support": {
+        "voiceCount": 4,
+        "bundledVoiceCount": 1,
+        "languageCount": 1,
+        "languages": [
+          "en"
+        ],
+        "scope": "English NeuTTS 2E with a local Q8_0 conversion of the BF16 weights",
+        "sources": [
+          "https://huggingface.co/neuphonic/neutts-2e/tree/0117b26976a087d56358f0a85a10d81294d3c6eb",
+          "https://huggingface.co/neuphonic/neucodec-onnx-decoder-int8/tree/d4b449d34211ffe3b5efc57fa464b37393f8ce7f",
+          "https://github.com/neuphonic/neutts/blob/4041ce56190932e061ba9103e3175ddc9f29e868/neutts/neutts.py",
+          "https://github.com/neuphonic/neutts/blob/4041ce56190932e061ba9103e3175ddc9f29e868/samples/emily.pt",
+          "https://github.com/neuphonic/neutts/blob/4041ce56190932e061ba9103e3175ddc9f29e868/LICENSE",
+          "https://github.com/neuphonic/neutts/blob/4041ce56190932e061ba9103e3175ddc9f29e868/neutts/neutts_2e.py"
+        ],
+        "notes": "The publisher lists Emily, Paul, Sophie and Steven. The browser benchmark stages only Emily, with neutral emotion."
+      }
     }
   }
 }
