@@ -1,7 +1,7 @@
 import { Wllama } from '/runtimes/wllama/4.1.0/index.js';
 import * as ort from '/runtimes/onnxruntime-web/1.23.2/ort.wasm.min.mjs';
 import { fetchModelAsset } from '../cache-model-asset.mjs';
-import { referenceCodes, normalize2e, phones, speechCodes } from './neutts-text.mjs';
+import { referenceCodes, resolveEnglish, normalize2e, phones, speechCodes } from './neutts-text.mjs';
 
 const revisions = {
   '2e': '0117b26976a087d56358f0a85a10d81294d3c6eb',
@@ -42,8 +42,9 @@ async function generate(chunk) {
   }
 }
 
-async function initialize({ profile, backend, language, probe, probeText }) {
-  if (!Object.hasOwn(revisions, profile) || language !== 'en') throw new Error('Invalid NeuTTS profile');
+async function initialize({ profile, backend, fixtureId, language: requestedLanguage, probe, probeText }) {
+  const language = resolveEnglish(fixtureId, requestedLanguage);
+  if (!Object.hasOwn(revisions, profile)) throw new Error('Invalid NeuTTS profile');
   const bpe = profile === '2e';
   const voice = bpe ? 'Emily' : 'Dave';
   const info = { voice, precision: (bpe ? 'Local GGUF Q8_0' : 'GGUF Q4_0') + ' + NeuCodec INT8 ONNX', settings: {

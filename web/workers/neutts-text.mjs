@@ -1,5 +1,13 @@
 import { normalizeMms } from '../mms/normalize.mjs';
 
+// The original full English fixture omits language in its legacy receipt.
+export function resolveEnglish(fixtureId, language) {
+  if (fixtureId !== 'english-20k-v1' || (language !== undefined && language !== 'en')) {
+    throw new Error('NeuTTS requires the registered English article');
+  }
+  return 'en';
+}
+
 // These two pinned, uncompressed ZIP members are little-endian IntStorage.
 // Read only its raw conditioning codes. Never execute the pickle.
 export function referenceCodes(buffer, voice) {

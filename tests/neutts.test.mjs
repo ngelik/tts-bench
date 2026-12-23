@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { getModel } from '../lib/catalog.mjs';
-import { phones, speechCodes, referenceCodes, normalize2e } from '../web/workers/neutts-text.mjs';
+import { phones, speechCodes, referenceCodes, resolveEnglish, normalize2e } from '../web/workers/neutts-text.mjs';
 
 test('NeuTTS English profiles lock both publisher digests and the same Dave reference', () => {
   const nano = getModel('neutts-nano-q4'), air = getModel('neutts-air-q4');
@@ -37,4 +37,11 @@ test('2E uses the BPE prompt frontend and its own speaker and converted graph', 
   assert.ok(twoE.assets.some(asset => asset.target.endsWith('emily.pt')));
   assert.equal(normalize2e('“It’s ７:10.”'), '"It\'s 7:10."');
   assert.throws(() => normalize2e('<|speech_0|>'), /Invalid/);
+});
+
+test('NeuTTS accepts the legacy full English fixture and its smoke language only', () => {
+  assert.equal(resolveEnglish('english-20k-v1', undefined), 'en');
+  assert.equal(resolveEnglish('english-20k-v1', 'en'), 'en');
+  assert.throws(() => resolveEnglish('english-20k-v1', 'fr'), /English/);
+  assert.throws(() => resolveEnglish('fr-article-v1', undefined), /English/);
 });

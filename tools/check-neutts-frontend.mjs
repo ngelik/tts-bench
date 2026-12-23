@@ -36,7 +36,9 @@ try {
     const digest = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
     if (digest !== articleSha256 || chunks.length !== 93) throw new Error('Article mismatch');
     try {
-      await worker.initialize({ backend: 'cpu', language: 'en' });
+      const fixture = await window.bench.fixture(false, 'english-20k-v1');
+      const info = await worker.initialize({ backend: 'cpu', fixtureId: fixture.id, language: fixture.language });
+      if (info.settings.language !== 'en') throw new Error('Unresolved English language');
       const texts = chunks.map(({ start, end }) => text.slice(start, end));
       if (texts.join('') !== text) throw new Error('Incomplete article');
       const audit = await worker.diagnostic({ texts });
