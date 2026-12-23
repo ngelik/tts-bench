@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-23t08-00-49-483z-neutts-nano-spanish-q8-cpu-warm-2b2d228b",
+  "createdAt": "2026-12-23T08:03:13.561Z",
+  "origin": "native",
+  "protocol": {
+    "id": "browser-tts-warm-v3",
+    "scenario": "warm",
+    "timingBoundary": "First source-chunk request through final CPU-readable PCM; excludes initialization, validation, hashing, WAV encoding and save. Optional articleCallPeakRssBytes spans the entire browser call including post-timer validation/export.",
+    "warmupRuns": 1,
+    "repetitions": 1,
+    "smoke": false,
+    "networkMbps": null
+  },
+  "environment": {
+    "machineLabel": "MacBook Pro (Apple M1 Pro, 16 GB)",
+    "os": "Darwin 25.6.0",
+    "arch": "arm64",
+    "cpu": "Apple M1 Pro",
+    "logicalCores": 8,
+    "ramBytes": 17179869184,
+    "chromeVersion": "Google Chrome 159.0.8154.113",
+    "gpu": null,
+    "headless": false
+  },
+  "fixture": {
+    "id": "es-es-article-v1",
+    "language": "es-ES",
+    "sha256": "8acee2d2fe70fb184d7a3f30e000d4a7cf5a9e09fc7523f32e958e7b1451653e",
+    "characters": 22965,
+    "unicodeCodePoints": 22965,
+    "utf8Bytes": 23591,
+    "chunks": 105,
+    "source": {
+      "type": "translation",
+      "description": "Complete Spanish (Spain) translation of the English benchmark article by GPT-6 Luna. Codex independently reviewed all 27 source paragraphs and refined terminology, timing descriptions, dialogue and wording. Decimal commas and local clock notation preserve the original values. AI editorial review.",
+      "sourceFixtureId": "english-20k-v1",
+      "sourceSha256": "4cd173ad03d14ba96df6eb1e58b193c0c796032c114cfb954838b5150651eb0b",
+      "sourceLanguage": "en"
+    }
+  },
+  "source": {
+    "gitCommit": "e1da29ceb3acddbacd4601fd7ed5647f03ef6c68",
+    "dirty": false,
+    "manifestSha256": "bb0b1204f795af4b0434d8a35f9aec26f083f4b11647c9898694cc9085e7c203"
+  },
+  "assets": [
+    {
+      "id": "runtime:neutts-nano-spanish-q8:onnxruntime-web:dist/ort.wasm.min.mjs",
+      "sha256": "69751720f611e37d1ce2fa3c6ebaa80f949014752636c5f8887a63d40feadcc7",
+      "bytes": 49856
+    },
+    {
+      "id": "runtime:neutts-nano-spanish-q8:onnxruntime-web:dist/ort-wasm-simd-threaded.mjs",
+      "sha256": "90a557d15c02bac4504d95b67f431d8594635ed2a0a62a7f2cd83d090ff91d3e",
+      "bytes": 20321
+    },
+    {
+      "id": "runtime:neutts-nano-spanish-q8:onnxruntime-web:dist/ort-wasm-simd-threaded.wasm",
+      "sha256": "45eaee27761ad883742a8d4b8fce1538d60ce43b51adf1726fafccc59b8c1a15",
+      "bytes": 11905541
+    },
+    {
+      "id": "runtime:neutts-nano-spanish-q8:onnxruntime-web:LICENSE",
+      "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+      "bytes": 1073
+    },
+    {
+      "id": "runtime:neutts-nano-spanish-q8:onnxruntime-web:ThirdPartyNotices.txt",
+      "sha256": "e9e90971a8e75a9a8ac0c6412e29c1202d079998389915aa485f46c816c3b4cc",
+      "bytes": 326866
+    },
+    {
+      "id": "runtime:neutts-nano-spanish-q8:@wllama/wllama:esm/index.js",
+      "sha256": "39fe66c525981b00933f01f2d974cca051fd408cac27cf00720f8daf0421ac39",
+      "bytes": 195370
+    },
+    {
+      "id": "runtime:neutts-nano-spanish-q8:@wllama/wllama:esm/wasm/wllama.wasm",
+      "sha256": "4479bbad00e1d88b434c846313ceac3e47b4fb96107e691546e78ea3d99f62f5",
+      "bytes": 10126184
+    },
+    {
+      "id": "runtime:neutts-nano-spanish-q8:@wllama/wllama:LICENCE",
+      "sha256": "5866e3bd7e3cbd3f7c8bea6efd8a1e7fa7cc8de68c30f428aff7c6584a0fb720",
+      "bytes": 1071
+    },
+    {
+      "id": "neutts-nano-spanish-q8-neutts-nano-spanish-Q8_0.gguf",
+      "sha256": "137a2788aa0560c80f514468afb298f2e1c02194ef81f40c9f42fb8c14d16533",
+      "bytes": 252744416
+    },
+    {
+      "id": "neutts-nano-spanish-q8-neucodec-decoder-int8.onnx",
+      "sha256": "3ddd9e56396e6029e0e948ac0255c89c803f981f23dcf4c154f50820bd74a6b3",
+      "bytes": 312292102
+    },
+    {
+      "id": "neutts-nano-spanish-q8-mateo.pt",
+      "sha256": "51d5c9815b0c742e762d591961f722e30fb77bf8ff6d4accc4e479fde206df47",
+      "bytes": 2913
+    },
+    {
+      "id": "neutts-nano-spanish-q8-mateo.txt",
+      "sha256": "1d11e403d80a65b404c48b1f6a658ac339817abb9cfc0f64f7d222fe7de5d476",
+      "bytes": 103
+    },
+    {
+      "id": "neutts-nano-spanish-q8-LICENSE",
+      "sha256": "bd94b97b12bd2f5f70a2d54b51e74a4a9cc057f18684f51492b51f2a8fef2fe9",
+      "bytes": 11078
+    },
+    {
+      "id": "neutts-nano-spanish-q8-espeak-ng-js",
+      "sha256": "406c6655a6cacf34d84fc69dc4478c81b71518809080ce2d05df1b706d76429d",
+      "bytes": 178386
+    },
+    {
+      "id": "neutts-nano-spanish-q8-espeak-ng-wasm",
+      "sha256": "10d24bb7e4124e983aa9cd8cd96c52c8ea4b607d81956ec70846684e2827d532",
+      "bytes": 18485010
+    },
+    {
+      "id": "neutts-nano-spanish-q8-espeak-ng-license",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "bytes": 35149
+    }
+  ],
+  "cells": [
+    {
+      "model": "neutts-nano-spanish-q8",
+      "support": {
+        "voiceCount": null,
+        "bundledVoiceCount": 1,
+        "languageCount": 1,
+        "languages": [
+          "es-ES"
+        ],
+        "scope": "Pinned Spanish Q8_0 checkpoint with pre-encoded Mateo reference",
+        "sources": [
+          "https://huggingface.co/neuphonic/neutts-nano-spanish-q8-gguf/tree/cc6803185bdaabb1e0e6ec4d47dfb2f3d0b44749",
+          "https://huggingface.co/neuphonic/neucodec-onnx-decoder-int8/tree/d4b449d34211ffe3b5efc57fa464b37393f8ce7f",
+          "https://github.com/neuphonic/neutts/blob/4041ce56190932e061ba9103e3175ddc9f29e868/neutts/neutts.py",
+          "https://github.com/neuphonic/neutts/blob/4041ce56190932e061ba9103e3175ddc9f29e868/samples/mateo.pt",
+          "https://github.com/neuphonic/neutts/blob/4041ce56190932e061ba9103e3175ddc9f29e868/LICENSE"
+        ],
+        "notes": "Reference-conditioned synthesis has no fixed speaker count. The browser uses Mateo for the es-ES article. The public aoiandroid GGUF matches the Neuphonic SHA-256."
+      },
+      "backendRequested": "cpu",
+      "backendEffective": "cpu/wasm",
+      "status": "error",
+      "reason": "page.evaluate: Error: Invalid NeuCodec sequence\n    at worker.onmessage (http://127.0.0.1:62192/web/adapters/rpc-bridge.mjs:43:25)",
+      "voice": "Mateo",
+      "precision": "GGUF Q8_0 + NeuCodec INT8 ONNX",
+      "settings": {
+        "language": "es-ES",
+        "frontend": "eSpeak NG es with localized numbers, punctuation and stress",
+        "threads": 6,
+        "decoderThreads": 4,
+        "context": 2048,
+        "sampling": {
+          "seed": 42,
+          "temperature": 1,
+          "top_k": 50,
+          "top_p": 0.95,
+          "min_p": 0.05,
+          "repeat_penalty": 1,
+          "cache_prompt": false,
+          "stop": [
+            "<|SPEECH_GENERATION_END|>"
+          ]
+        },
+        "sampleRate": 24000,
+        "executionProviders": [
+          "wasm"
+        ],
+        "watermark": false,
+        "runtime": "wllama 4.1.0 / ONNX Runtime Web 1.23.2",
+        "referenceCodes": 318
+      },
+      "capability": {
+        "gpuDispatchVerified": null,
+        "description": "wllama CPU with zero GPU layers, WebAssembly-only NeuCodec decoder, CPU-readable PCM."
+      },
+      "warmup": [],
+      "trials": []
+    }
+  ],
+  "notes": [
+    "Capability checks run separately before timing. GPU dispatch does not imply GPU-exclusive execution.",
+    "Raw WAV is saved locally; opt-in audio publication is separate from timing and automatic result submission.",
+    "Campaign 2026-12-23T08-00-48-566Z-e436e1ecba79; cell 1/1; source e1da29ceb3acddbacd4601fd7ed5647f03ef6c68; fixture es-es-article-v1 (es-ES, 22965 JavaScript characters, 105 spans); requested n=1; effective n=1; Sequential French, German and Spanish Nano Q8 CPU profiles in disposable headed Chrome. One excluded full warm-up and one timed article each. Other applications open, temperature uncontrolled. Power connection checked at launch.",
+    "RSS collector is Darwin libproc with executable SHA-256 5dc41d53e881573661624350de6c4dc1f8d3eac6ad390ec32c67fabf49152889.",
+    "Warm v3 samples 500 ms Chrome process-tree RSS only during the excluded full-article warm-up; the single scored article runs with RSS sampling disabled."
+  ]
+}

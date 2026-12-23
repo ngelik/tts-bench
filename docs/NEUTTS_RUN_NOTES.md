@@ -1,6 +1,61 @@
-# Neuphonic English browser results
+# Neuphonic browser results
 
-[Dashboard](https://ngelik.github.io/tts-bench/?lang=en&q=NeuTTS) · [Comparison and receipts](../comparisons/neutts-english-cpu-v3/summary.md) · [Browser configuration](ADDING_MODELS.md#neutts)
+[English dashboard](https://ngelik.github.io/tts-bench/?lang=en&q=NeuTTS) · [English comparison and receipts](../comparisons/neutts-english-cpu-v3/summary.md) · [Browser configuration](ADDING_MODELS.md#neutts)
+
+## French, German and Spanish
+
+**All three Nano Q8_0 profiles generated audio faster than playback. Listening
+checks found missing or repeated speech in every language.** Seven Spanish
+passages containing 1,544 characters produced only 1.10 seconds of audio in total.
+Generation speed alone understates the problem for long-form reading.
+
+| Dashboard | Voice and first 30 seconds | Characters / spans | Generation and receipt | First PCM | Output | Real-time factor | Mean warm-up RSS |
+|---|---|---:|---:|---:|---:|---:|---:|
+| [French](https://ngelik.github.io/tts-bench/?lang=fr&q=NeuTTS&view=table) | [Juliette · listen](https://ngelik.github.io/tts-bench/audio/?sample=2026-12-23t06-48-30-491z-neutts-nano-french-q8-cpu-warm-4f4de598--neutts-nano-french-q8--cpu.wav) | 23,757 / 108 | [1,049.14 s](../results/2026-12-23t06-48-30-491z-neutts-nano-french-q8-cpu-warm-4f4de598/summary.md) | 9.10 s | 1,626.18 s | 0.645 | 1,907.96 MB |
+| [German](https://ngelik.github.io/tts-bench/?lang=de&q=NeuTTS&view=table) | [Greta · listen](https://ngelik.github.io/tts-bench/audio/?sample=2026-12-23t07-24-03-864z-neutts-nano-german-q8-cpu-warm-70574a66--neutts-nano-german-q8--cpu.wav) | 23,885 / 109 | [1,091.78 s](../results/2026-12-23t07-24-03-864z-neutts-nano-german-q8-cpu-warm-70574a66/summary.md) | 9.96 s | 1,812.94 s | 0.602 | 2,007.47 MB |
+| [Spanish (Spain)](https://ngelik.github.io/tts-bench/?lang=es-ES&q=NeuTTS&view=table) | [Mateo · listen](https://ngelik.github.io/tts-bench/audio/?sample=2026-12-23t08-07-43-243z-neutts-nano-spanish-q8-cpu-warm-aab39667--neutts-nano-spanish-q8--cpu.wav) | 22,965 / 105 | [848.00 s](../results/2026-12-23t08-07-43-243z-neutts-nano-spanish-q8-cpu-warm-aab39667/summary.md) | 10.14 s | 1,348.36 s | 0.629 | 1,971.85 MB |
+
+Each profile ran its own registered translation in headed Chrome 159.0.8154.113
+on an 8-core Apple M1 Pro MacBook Pro with 16 GiB RAM, native arm64. Each
+warm v3 measurement covers one article after an excluded full warm-up. Chrome
+process-tree RSS was sampled every 500 ms during warm-up only. All runs used
+CPU/WASM in sequential disposable profiles on AC power, with other apps open
+and uncontrolled thermal conditions. French ran first, followed by German
+and Spanish. Three-span offline checks recorded zero HTTP bytes during synthesis.
+
+Neuphonic supplies separate [language checkpoints](MODEL_SUPPORT.md#neutts-nano-french-q8)
+for Nano. Air and 2E cover English in the publisher profiles tested here.
+The Q8_0 files from aoiandroid matched the publisher's hashes. English Nano
+uses Q4_0. Text lengths, voices, weights and phonemization differ, so the rows
+describe separate workloads. The links play the unedited first 30 seconds of
+each scored article. Full recordings stay local.
+
+### Listening findings and Spanish recovery
+
+These are spot checks using zero-based fixture span IDs. Each scored article
+returned finite, nonempty 24 kHz PCM for every span. Those structural checks
+cannot establish complete narration.
+
+- French span 16 stopped near “l’escalier du nord” and omitted the following
+  sentence about the unsigned diagram.
+- German spans 11 and 36 dropped their endings. Span 106 took 29.52 seconds
+  with long pauses and garbled speech near the radio battery label.
+- Spanish opened with an extra syllable and repeated part of the first
+  passage. Spans 14, 20, 31, 37, 40, 81 and 97 produced 0.14, 0.32, 0.14,
+  0.10, 0.32, 0.06 and 0.02 seconds respectively. Spans 25, 79 and 87 also
+  produced less than six seconds each for over 200 characters.
+
+[The original Spanish attempt](../results/2026-12-23t08-00-49-483z-neutts-nano-spanish-q8-cpu-warm-2b2d228b/summary.md)
+ended in warm-up without a score. A separate Chrome diagnostic reproduced
+a single speech code on span 13, which would yield zero PCM samples. French,
+German and that first attempt used [e1da29c](https://github.com/ngelik/tts-bench/commit/e1da29ceb3acddbacd4601fd7ed5647f03ef6c68).
+[Spanish v2](https://github.com/ngelik/tts-bench/commit/6366f1e0fd16d79743d167fdaaa5c7346cabeb3a)
+splits such an input once within the same source span and times every call.
+The scored span 13 lasted 15.86 seconds and included audible errors. The
+adapter kept all decodable outputs, including unusually short ones. See
+[the exact policy](ADDING_MODELS.md#translated-neutts-nano-articles).
+
+## English
 
 Nano completed the article fastest. **Listening revealed missing speech in all
 three configurations.** The timings measure the cost of processing all 93
