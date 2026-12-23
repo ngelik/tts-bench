@@ -39,7 +39,9 @@ are zero-based indices in the [fixture manifest](../fixtures/en-20000.chunks.jso
   ending. Air span 91 also had an unusually long pause.
 
 All three profiles share the INT8 NeuCodec decoder. 2E uses a different voice,
-tokenizer and backbone precision. Local synthetic recordings remain unpublished.
+tokenizer and backbone precision. The dashboard plays the first 30 seconds of
+each scored recording. The full recordings stay local. Use the passage notes
+above when assessing omissions later in the article.
 
 ## Provenance and exclusions
 

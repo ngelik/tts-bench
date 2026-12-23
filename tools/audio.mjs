@@ -9,11 +9,22 @@ export function verifyAudioLanguage(entry,result){if(entry.language!==fixtureLan
 const sourceCache=new Map();
 const playbackNotices = {'tiny-voca-ar': "Benchmark evaluation recording. Upstream has not cleared the reference voice for client work.", 'tiny-voca-ja-tsukuyomi-chan': 'Tsukuyomi-chan Corpus (CV Rei Yumesaki, © Rei Yumesaki). Listening only. Secondary use is prohibited.', 'tiny-vanya': 'Use and sharing require compliance with Section 2 of the Dialogs OpenRAIL license.'};
 const playbackTermsPaths = {'tiny-vanya': 'audio/licenses/tiny-vanya-openrail.md'};
+const neuTtsVoices = {
+  'neutts-nano-q4': 'Dave',
+  'neutts-air-q4': 'Dave',
+  'neutts-2e-local-q8': 'Emily (neutral)',
+};
+for (const id of Object.keys(neuTtsVoices)) {
+  playbackNotices[id] = 'Synthetic speech for noncommercial evaluation. No Perth watermark applied.';
+}
 const promptedLiquidProfiles = new Set([
   'lfm3-audio-2b-gguf', 'lfm3-audio-2b-fusor-q7-cpu',
   'lfm3-omni-2b-gguf', 'lfm3-omni-2b-fusor-q7-cpu',
 ]);
 export function audioAttribution(modelId, language, displayName) {
+  if (Object.hasOwn(neuTtsVoices, modelId)) {
+    return `AI-generated English narration from Neuphonic’s ${displayName} using the ${neuTtsVoices[modelId]} reference. Noncommercial benchmark sample. No voice reuse rights are implied.`;
+  }
   if (modelId === 'reverb-tts-int4') {
     return `Synthetic ${language} benchmark voice from Reverb-TTS INT4 by Software Mansion. Native-language publisher preset. CC BY-NC 4.0 model terms; noncommercial evaluation sample. Higgs Audio v2 codec terms apply separately.`;
   }
