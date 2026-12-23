@@ -30802,6 +30802,498 @@
         ],
         "notes": "The publisher lists Emily, Paul, Sophie and Steven. The browser benchmark stages only Emily, with neutral emotion."
       }
+    },
+    "neutts-nano-french-q8": {
+      "displayName": "NeuTTS Nano French Q8_0 + NeuCodec INT8",
+      "modelRevision": "79ba1f67cba2ea3f25f428362f8392d51f92af2a",
+      "runtime": {
+        "package": "onnxruntime-web",
+        "version": "1.23.2",
+        "license": "MIT; bundled third-party notices apply",
+        "files": [
+          {
+            "path": "dist/ort.wasm.min.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort.wasm.min.mjs",
+            "bytes": 49856,
+            "sha256": "69751720f611e37d1ce2fa3c6ebaa80f949014752636c5f8887a63d40feadcc7"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.mjs",
+            "bytes": 20321,
+            "sha256": "90a557d15c02bac4504d95b67f431d8594635ed2a0a62a7f2cd83d090ff91d3e"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.wasm",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.wasm",
+            "bytes": 11905541,
+            "sha256": "45eaee27761ad883742a8d4b8fce1538d60ce43b51adf1726fafccc59b8c1a15"
+          },
+          {
+            "path": "LICENSE",
+            "target": "licenses/onnxruntime-web-1.23.2/LICENSE",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/LICENSE.txt",
+            "bytes": 1073,
+            "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          },
+          {
+            "path": "ThirdPartyNotices.txt",
+            "target": "licenses/onnxruntime-web-1.23.2/ThirdPartyNotices.txt",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/ThirdPartyNotices.txt",
+            "bytes": 326866,
+            "sha256": "e9e90971a8e75a9a8ac0c6412e29c1202d079998389915aa485f46c816c3b4cc",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          },
+          {
+            "package": "@wllama/wllama",
+            "version": "4.1.0",
+            "path": "esm/index.js",
+            "target": "runtimes/wllama/4.1.0/index.js",
+            "bytes": 195370,
+            "sha256": "39fe66c525981b00933f01f2d974cca051fd408cac27cf00720f8daf0421ac39"
+          },
+          {
+            "package": "@wllama/wllama",
+            "version": "4.1.0",
+            "path": "esm/wasm/wllama.wasm",
+            "target": "runtimes/wllama/4.1.0/wllama.wasm",
+            "bytes": 10126184,
+            "sha256": "4479bbad00e1d88b434c846313ceac3e47b4fb96107e691546e78ea3d99f62f5"
+          },
+          {
+            "package": "@wllama/wllama",
+            "version": "4.1.0",
+            "path": "LICENCE",
+            "target": "licenses/wllama/4.1.0/LICENCE",
+            "bytes": 1071,
+            "sha256": "5866e3bd7e3cbd3f7c8bea6efd8a1e7fa7cc8de68c30f428aff7c6584a0fb720"
+          }
+        ]
+      },
+      "assets": [
+        {
+          "id": "neutts-nano-french-q8-neutts-nano-french-Q8_0.gguf",
+          "target": "models/neutts/neutts-nano-french-Q8_0.gguf",
+          "url": "https://huggingface.co/aoiandroid/neutts-nano-french-q8-gguf/resolve/ebfe2e304f97253a8cdf55aaf73a2d498fe89fb6/neutts-nano-french-Q8_0.gguf",
+          "bytes": 252744416,
+          "sha256": "59cc68f83be912ea2d585b8d7b88f5de66026ced5520d2ca85f2289dc758c550",
+          "kind": "model-weights"
+        },
+        {
+          "id": "neutts-nano-french-q8-neucodec-decoder-int8.onnx",
+          "target": "models/neutts/neucodec-decoder-int8.onnx",
+          "url": "https://huggingface.co/xybrid-ai/NeuTTS-Air-Q4/resolve/2d53a4294fd992f3a55a291f8725d19f34e8d573/neucodec-decoder-int8.onnx",
+          "bytes": 312292102,
+          "sha256": "3ddd9e56396e6029e0e948ac0255c89c803f981f23dcf4c154f50820bd74a6b3",
+          "kind": "model-weights"
+        },
+        {
+          "id": "neutts-nano-french-q8-juliette.pt",
+          "target": "models/neutts/juliette.pt",
+          "url": "https://raw.githubusercontent.com/neuphonic/neutts/4041ce56190932e061ba9103e3175ddc9f29e868/samples/juliette.pt",
+          "bytes": 3233,
+          "sha256": "f8e28303116ba1064e78b72881250125ec29797f33804950bde4c8efb21413b4",
+          "kind": "model-support"
+        },
+        {
+          "id": "neutts-nano-french-q8-juliette.txt",
+          "target": "models/neutts/juliette.txt",
+          "url": "https://raw.githubusercontent.com/neuphonic/neutts/4041ce56190932e061ba9103e3175ddc9f29e868/samples/juliette.txt",
+          "bytes": 146,
+          "sha256": "93476fd69d2a146a0e5103ca7d324cd0cee426f9cdb08e0dc9d69aee4823a51f",
+          "kind": "model-support"
+        },
+        {
+          "id": "neutts-nano-french-q8-LICENSE",
+          "target": "licenses/neutts/LICENSE",
+          "url": "https://raw.githubusercontent.com/neuphonic/neutts/4041ce56190932e061ba9103e3175ddc9f29e868/LICENSE",
+          "bytes": 11078,
+          "sha256": "bd94b97b12bd2f5f70a2d54b51e74a4a9cc057f18684f51492b51f2a8fef2fe9",
+          "kind": "license"
+        },
+        {
+          "id": "neutts-nano-french-q8-espeak-ng-js",
+          "target": "runtimes/espeak-ng/npm-1.0.2/espeak-ng.js",
+          "url": "https://cdn.jsdelivr.net/npm/espeak-ng@1.0.2/dist/espeak-ng.js",
+          "bytes": 178386,
+          "sha256": "406c6655a6cacf34d84fc69dc4478c81b71518809080ce2d05df1b706d76429d",
+          "kind": "runtime"
+        },
+        {
+          "id": "neutts-nano-french-q8-espeak-ng-wasm",
+          "target": "runtimes/espeak-ng/npm-1.0.2/espeak-ng.wasm",
+          "url": "https://cdn.jsdelivr.net/npm/espeak-ng@1.0.2/dist/espeak-ng.wasm",
+          "bytes": 18485010,
+          "sha256": "10d24bb7e4124e983aa9cd8cd96c52c8ea4b607d81956ec70846684e2827d532",
+          "kind": "runtime"
+        },
+        {
+          "id": "neutts-nano-french-q8-espeak-ng-license",
+          "target": "licenses/espeak-ng/npm-1.0.2/LICENSE",
+          "url": "https://cdn.jsdelivr.net/npm/espeak-ng@1.0.2/LICENSE",
+          "bytes": 35149,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "kind": "license"
+        }
+      ],
+      "license": {
+        "model": "NeuTTS Open License 1.1 (backbone), Apache-2.0 (NeuCodec), NeuTTS Open License 1.1 (sample repository)",
+        "runtime": "MIT (wllama, ONNX Runtime Web), GPL-3.0 (eSpeak NG)",
+        "requiresAcceptance": true
+      },
+      "backends": [
+        "cpu"
+      ],
+      "support": {
+        "voiceCount": null,
+        "bundledVoiceCount": 1,
+        "languageCount": 1,
+        "languages": [
+          "fr"
+        ],
+        "scope": "Pinned French Q8_0 checkpoint with pre-encoded Juliette reference",
+        "sources": [
+          "https://huggingface.co/neuphonic/neutts-nano-french-q8-gguf/tree/79ba1f67cba2ea3f25f428362f8392d51f92af2a",
+          "https://huggingface.co/neuphonic/neucodec-onnx-decoder-int8/tree/d4b449d34211ffe3b5efc57fa464b37393f8ce7f",
+          "https://github.com/neuphonic/neutts/blob/4041ce56190932e061ba9103e3175ddc9f29e868/neutts/neutts.py",
+          "https://github.com/neuphonic/neutts/blob/4041ce56190932e061ba9103e3175ddc9f29e868/samples/juliette.pt",
+          "https://github.com/neuphonic/neutts/blob/4041ce56190932e061ba9103e3175ddc9f29e868/LICENSE"
+        ],
+        "notes": "Reference-conditioned synthesis has no fixed speaker count. The browser uses Juliette for the fr article. The public aoiandroid GGUF matches the Neuphonic SHA-256."
+      }
+    },
+    "neutts-nano-german-q8": {
+      "displayName": "NeuTTS Nano German Q8_0 + NeuCodec INT8",
+      "modelRevision": "cc687c9510bf4d7b007a476a6038d662759452c6",
+      "runtime": {
+        "package": "onnxruntime-web",
+        "version": "1.23.2",
+        "license": "MIT; bundled third-party notices apply",
+        "files": [
+          {
+            "path": "dist/ort.wasm.min.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort.wasm.min.mjs",
+            "bytes": 49856,
+            "sha256": "69751720f611e37d1ce2fa3c6ebaa80f949014752636c5f8887a63d40feadcc7"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.mjs",
+            "bytes": 20321,
+            "sha256": "90a557d15c02bac4504d95b67f431d8594635ed2a0a62a7f2cd83d090ff91d3e"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.wasm",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.wasm",
+            "bytes": 11905541,
+            "sha256": "45eaee27761ad883742a8d4b8fce1538d60ce43b51adf1726fafccc59b8c1a15"
+          },
+          {
+            "path": "LICENSE",
+            "target": "licenses/onnxruntime-web-1.23.2/LICENSE",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/LICENSE.txt",
+            "bytes": 1073,
+            "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          },
+          {
+            "path": "ThirdPartyNotices.txt",
+            "target": "licenses/onnxruntime-web-1.23.2/ThirdPartyNotices.txt",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/ThirdPartyNotices.txt",
+            "bytes": 326866,
+            "sha256": "e9e90971a8e75a9a8ac0c6412e29c1202d079998389915aa485f46c816c3b4cc",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          },
+          {
+            "package": "@wllama/wllama",
+            "version": "4.1.0",
+            "path": "esm/index.js",
+            "target": "runtimes/wllama/4.1.0/index.js",
+            "bytes": 195370,
+            "sha256": "39fe66c525981b00933f01f2d974cca051fd408cac27cf00720f8daf0421ac39"
+          },
+          {
+            "package": "@wllama/wllama",
+            "version": "4.1.0",
+            "path": "esm/wasm/wllama.wasm",
+            "target": "runtimes/wllama/4.1.0/wllama.wasm",
+            "bytes": 10126184,
+            "sha256": "4479bbad00e1d88b434c846313ceac3e47b4fb96107e691546e78ea3d99f62f5"
+          },
+          {
+            "package": "@wllama/wllama",
+            "version": "4.1.0",
+            "path": "LICENCE",
+            "target": "licenses/wllama/4.1.0/LICENCE",
+            "bytes": 1071,
+            "sha256": "5866e3bd7e3cbd3f7c8bea6efd8a1e7fa7cc8de68c30f428aff7c6584a0fb720"
+          }
+        ]
+      },
+      "assets": [
+        {
+          "id": "neutts-nano-german-q8-neutts-nano-german-Q8_0.gguf",
+          "target": "models/neutts/neutts-nano-german-Q8_0.gguf",
+          "url": "https://huggingface.co/aoiandroid/neutts-nano-german-q8-gguf/resolve/7389700fa55e27671569b59b78a92c0b5212cebe/neutts-nano-german-Q8_0.gguf",
+          "bytes": 252744320,
+          "sha256": "b304dcfa9078c4fb0e2f98bf5d3df1816d3e3dfac1c1cc444a7028a9dc2981e6",
+          "kind": "model-weights"
+        },
+        {
+          "id": "neutts-nano-german-q8-neucodec-decoder-int8.onnx",
+          "target": "models/neutts/neucodec-decoder-int8.onnx",
+          "url": "https://huggingface.co/xybrid-ai/NeuTTS-Air-Q4/resolve/2d53a4294fd992f3a55a291f8725d19f34e8d573/neucodec-decoder-int8.onnx",
+          "bytes": 312292102,
+          "sha256": "3ddd9e56396e6029e0e948ac0255c89c803f981f23dcf4c154f50820bd74a6b3",
+          "kind": "model-weights"
+        },
+        {
+          "id": "neutts-nano-german-q8-greta.pt",
+          "target": "models/neutts/greta.pt",
+          "url": "https://raw.githubusercontent.com/neuphonic/neutts/4041ce56190932e061ba9103e3175ddc9f29e868/samples/greta.pt",
+          "bytes": 2380,
+          "sha256": "3f7dc4ea53f3712eb17c08b90c4154ca1e64bc21d5257a8dacf4429778ee188b",
+          "kind": "model-support"
+        },
+        {
+          "id": "neutts-nano-german-q8-greta.txt",
+          "target": "models/neutts/greta.txt",
+          "url": "https://raw.githubusercontent.com/neuphonic/neutts/4041ce56190932e061ba9103e3175ddc9f29e868/samples/greta.txt",
+          "bytes": 68,
+          "sha256": "ab2acb4ed6c78b9c4fcce121f222a8ccdab90c8d228a3b06f539a57baa5bb796",
+          "kind": "model-support"
+        },
+        {
+          "id": "neutts-nano-german-q8-LICENSE",
+          "target": "licenses/neutts/LICENSE",
+          "url": "https://raw.githubusercontent.com/neuphonic/neutts/4041ce56190932e061ba9103e3175ddc9f29e868/LICENSE",
+          "bytes": 11078,
+          "sha256": "bd94b97b12bd2f5f70a2d54b51e74a4a9cc057f18684f51492b51f2a8fef2fe9",
+          "kind": "license"
+        },
+        {
+          "id": "neutts-nano-german-q8-espeak-ng-js",
+          "target": "runtimes/espeak-ng/npm-1.0.2/espeak-ng.js",
+          "url": "https://cdn.jsdelivr.net/npm/espeak-ng@1.0.2/dist/espeak-ng.js",
+          "bytes": 178386,
+          "sha256": "406c6655a6cacf34d84fc69dc4478c81b71518809080ce2d05df1b706d76429d",
+          "kind": "runtime"
+        },
+        {
+          "id": "neutts-nano-german-q8-espeak-ng-wasm",
+          "target": "runtimes/espeak-ng/npm-1.0.2/espeak-ng.wasm",
+          "url": "https://cdn.jsdelivr.net/npm/espeak-ng@1.0.2/dist/espeak-ng.wasm",
+          "bytes": 18485010,
+          "sha256": "10d24bb7e4124e983aa9cd8cd96c52c8ea4b607d81956ec70846684e2827d532",
+          "kind": "runtime"
+        },
+        {
+          "id": "neutts-nano-german-q8-espeak-ng-license",
+          "target": "licenses/espeak-ng/npm-1.0.2/LICENSE",
+          "url": "https://cdn.jsdelivr.net/npm/espeak-ng@1.0.2/LICENSE",
+          "bytes": 35149,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "kind": "license"
+        }
+      ],
+      "license": {
+        "model": "NeuTTS Open License 1.1 (backbone), Apache-2.0 (NeuCodec), NeuTTS Open License 1.1 (sample repository)",
+        "runtime": "MIT (wllama, ONNX Runtime Web), GPL-3.0 (eSpeak NG)",
+        "requiresAcceptance": true
+      },
+      "backends": [
+        "cpu"
+      ],
+      "support": {
+        "voiceCount": null,
+        "bundledVoiceCount": 1,
+        "languageCount": 1,
+        "languages": [
+          "de"
+        ],
+        "scope": "Pinned German Q8_0 checkpoint with pre-encoded Greta reference",
+        "sources": [
+          "https://huggingface.co/neuphonic/neutts-nano-german-q8-gguf/tree/cc687c9510bf4d7b007a476a6038d662759452c6",
+          "https://huggingface.co/neuphonic/neucodec-onnx-decoder-int8/tree/d4b449d34211ffe3b5efc57fa464b37393f8ce7f",
+          "https://github.com/neuphonic/neutts/blob/4041ce56190932e061ba9103e3175ddc9f29e868/neutts/neutts.py",
+          "https://github.com/neuphonic/neutts/blob/4041ce56190932e061ba9103e3175ddc9f29e868/samples/greta.pt",
+          "https://github.com/neuphonic/neutts/blob/4041ce56190932e061ba9103e3175ddc9f29e868/LICENSE"
+        ],
+        "notes": "Reference-conditioned synthesis has no fixed speaker count. The browser uses Greta for the de article. The public aoiandroid GGUF matches the Neuphonic SHA-256."
+      }
+    },
+    "neutts-nano-spanish-q8": {
+      "displayName": "NeuTTS Nano Spanish Q8_0 + NeuCodec INT8",
+      "modelRevision": "cc6803185bdaabb1e0e6ec4d47dfb2f3d0b44749",
+      "runtime": {
+        "package": "onnxruntime-web",
+        "version": "1.23.2",
+        "license": "MIT; bundled third-party notices apply",
+        "files": [
+          {
+            "path": "dist/ort.wasm.min.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort.wasm.min.mjs",
+            "bytes": 49856,
+            "sha256": "69751720f611e37d1ce2fa3c6ebaa80f949014752636c5f8887a63d40feadcc7"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.mjs",
+            "bytes": 20321,
+            "sha256": "90a557d15c02bac4504d95b67f431d8594635ed2a0a62a7f2cd83d090ff91d3e"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.wasm",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.wasm",
+            "bytes": 11905541,
+            "sha256": "45eaee27761ad883742a8d4b8fce1538d60ce43b51adf1726fafccc59b8c1a15"
+          },
+          {
+            "path": "LICENSE",
+            "target": "licenses/onnxruntime-web-1.23.2/LICENSE",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/LICENSE.txt",
+            "bytes": 1073,
+            "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          },
+          {
+            "path": "ThirdPartyNotices.txt",
+            "target": "licenses/onnxruntime-web-1.23.2/ThirdPartyNotices.txt",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/ThirdPartyNotices.txt",
+            "bytes": 326866,
+            "sha256": "e9e90971a8e75a9a8ac0c6412e29c1202d079998389915aa485f46c816c3b4cc",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          },
+          {
+            "package": "@wllama/wllama",
+            "version": "4.1.0",
+            "path": "esm/index.js",
+            "target": "runtimes/wllama/4.1.0/index.js",
+            "bytes": 195370,
+            "sha256": "39fe66c525981b00933f01f2d974cca051fd408cac27cf00720f8daf0421ac39"
+          },
+          {
+            "package": "@wllama/wllama",
+            "version": "4.1.0",
+            "path": "esm/wasm/wllama.wasm",
+            "target": "runtimes/wllama/4.1.0/wllama.wasm",
+            "bytes": 10126184,
+            "sha256": "4479bbad00e1d88b434c846313ceac3e47b4fb96107e691546e78ea3d99f62f5"
+          },
+          {
+            "package": "@wllama/wllama",
+            "version": "4.1.0",
+            "path": "LICENCE",
+            "target": "licenses/wllama/4.1.0/LICENCE",
+            "bytes": 1071,
+            "sha256": "5866e3bd7e3cbd3f7c8bea6efd8a1e7fa7cc8de68c30f428aff7c6584a0fb720"
+          }
+        ]
+      },
+      "assets": [
+        {
+          "id": "neutts-nano-spanish-q8-neutts-nano-spanish-Q8_0.gguf",
+          "target": "models/neutts/neutts-nano-spanish-Q8_0.gguf",
+          "url": "https://huggingface.co/aoiandroid/neutts-nano-spanish-q8-gguf/resolve/e9c7e5cbf5824c9049d2a6072c338c427a4864d4/neutts-nano-spanish-Q8_0.gguf",
+          "bytes": 252744416,
+          "sha256": "137a2788aa0560c80f514468afb298f2e1c02194ef81f40c9f42fb8c14d16533",
+          "kind": "model-weights"
+        },
+        {
+          "id": "neutts-nano-spanish-q8-neucodec-decoder-int8.onnx",
+          "target": "models/neutts/neucodec-decoder-int8.onnx",
+          "url": "https://huggingface.co/xybrid-ai/NeuTTS-Air-Q4/resolve/2d53a4294fd992f3a55a291f8725d19f34e8d573/neucodec-decoder-int8.onnx",
+          "bytes": 312292102,
+          "sha256": "3ddd9e56396e6029e0e948ac0255c89c803f981f23dcf4c154f50820bd74a6b3",
+          "kind": "model-weights"
+        },
+        {
+          "id": "neutts-nano-spanish-q8-mateo.pt",
+          "target": "models/neutts/mateo.pt",
+          "url": "https://raw.githubusercontent.com/neuphonic/neutts/4041ce56190932e061ba9103e3175ddc9f29e868/samples/mateo.pt",
+          "bytes": 2913,
+          "sha256": "51d5c9815b0c742e762d591961f722e30fb77bf8ff6d4accc4e479fde206df47",
+          "kind": "model-support"
+        },
+        {
+          "id": "neutts-nano-spanish-q8-mateo.txt",
+          "target": "models/neutts/mateo.txt",
+          "url": "https://raw.githubusercontent.com/neuphonic/neutts/4041ce56190932e061ba9103e3175ddc9f29e868/samples/mateo.txt",
+          "bytes": 103,
+          "sha256": "1d11e403d80a65b404c48b1f6a658ac339817abb9cfc0f64f7d222fe7de5d476",
+          "kind": "model-support"
+        },
+        {
+          "id": "neutts-nano-spanish-q8-LICENSE",
+          "target": "licenses/neutts/LICENSE",
+          "url": "https://raw.githubusercontent.com/neuphonic/neutts/4041ce56190932e061ba9103e3175ddc9f29e868/LICENSE",
+          "bytes": 11078,
+          "sha256": "bd94b97b12bd2f5f70a2d54b51e74a4a9cc057f18684f51492b51f2a8fef2fe9",
+          "kind": "license"
+        },
+        {
+          "id": "neutts-nano-spanish-q8-espeak-ng-js",
+          "target": "runtimes/espeak-ng/npm-1.0.2/espeak-ng.js",
+          "url": "https://cdn.jsdelivr.net/npm/espeak-ng@1.0.2/dist/espeak-ng.js",
+          "bytes": 178386,
+          "sha256": "406c6655a6cacf34d84fc69dc4478c81b71518809080ce2d05df1b706d76429d",
+          "kind": "runtime"
+        },
+        {
+          "id": "neutts-nano-spanish-q8-espeak-ng-wasm",
+          "target": "runtimes/espeak-ng/npm-1.0.2/espeak-ng.wasm",
+          "url": "https://cdn.jsdelivr.net/npm/espeak-ng@1.0.2/dist/espeak-ng.wasm",
+          "bytes": 18485010,
+          "sha256": "10d24bb7e4124e983aa9cd8cd96c52c8ea4b607d81956ec70846684e2827d532",
+          "kind": "runtime"
+        },
+        {
+          "id": "neutts-nano-spanish-q8-espeak-ng-license",
+          "target": "licenses/espeak-ng/npm-1.0.2/LICENSE",
+          "url": "https://cdn.jsdelivr.net/npm/espeak-ng@1.0.2/LICENSE",
+          "bytes": 35149,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "kind": "license"
+        }
+      ],
+      "license": {
+        "model": "NeuTTS Open License 1.1 (backbone), Apache-2.0 (NeuCodec), NeuTTS Open License 1.1 (sample repository)",
+        "runtime": "MIT (wllama, ONNX Runtime Web), GPL-3.0 (eSpeak NG)",
+        "requiresAcceptance": true
+      },
+      "backends": [
+        "cpu"
+      ],
+      "support": {
+        "voiceCount": null,
+        "bundledVoiceCount": 1,
+        "languageCount": 1,
+        "languages": [
+          "es-ES"
+        ],
+        "scope": "Pinned Spanish Q8_0 checkpoint with pre-encoded Mateo reference",
+        "sources": [
+          "https://huggingface.co/neuphonic/neutts-nano-spanish-q8-gguf/tree/cc6803185bdaabb1e0e6ec4d47dfb2f3d0b44749",
+          "https://huggingface.co/neuphonic/neucodec-onnx-decoder-int8/tree/d4b449d34211ffe3b5efc57fa464b37393f8ce7f",
+          "https://github.com/neuphonic/neutts/blob/4041ce56190932e061ba9103e3175ddc9f29e868/neutts/neutts.py",
+          "https://github.com/neuphonic/neutts/blob/4041ce56190932e061ba9103e3175ddc9f29e868/samples/mateo.pt",
+          "https://github.com/neuphonic/neutts/blob/4041ce56190932e061ba9103e3175ddc9f29e868/LICENSE"
+        ],
+        "notes": "Reference-conditioned synthesis has no fixed speaker count. The browser uses Mateo for the es-ES article. The public aoiandroid GGUF matches the Neuphonic SHA-256."
+      }
     }
   }
 }

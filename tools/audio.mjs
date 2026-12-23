@@ -5,6 +5,7 @@ import {readResult,sha256} from './results.mjs';
 import {getModel} from '../lib/catalog.mjs';
 import {verifySource} from './provenance.mjs';
 import {fixtureLanguage} from './fixture-language.mjs';
+import { nanoTranslations } from '../web/workers/neutts-text.mjs';
 export function verifyAudioLanguage(entry,result){if(entry.language!==fixtureLanguage(result))throw new Error('Audio language does not match scored fixture');}
 const sourceCache=new Map();
 const playbackNotices = {'tiny-voca-ar': "Benchmark evaluation recording. Upstream has not cleared the reference voice for client work.", 'tiny-voca-ja-tsukuyomi-chan': 'Tsukuyomi-chan Corpus (CV Rei Yumesaki, © Rei Yumesaki). Listening only. Secondary use is prohibited.', 'tiny-vanya': 'Use and sharing require compliance with Section 2 of the Dialogs OpenRAIL license.'};
@@ -13,6 +14,7 @@ const neuTtsVoices = {
   'neutts-nano-q4': 'Dave',
   'neutts-air-q4': 'Dave',
   'neutts-2e-local-q8': 'Emily (neutral)',
+  ...Object.fromEntries(Object.entries(nanoTranslations).map(([profile, config]) => ['neutts-' + profile + '-q8', config.voice])),
 };
 for (const id of Object.keys(neuTtsVoices)) {
   playbackNotices[id] = 'Synthetic speech for noncommercial evaluation. No Perth watermark applied.';
@@ -23,7 +25,8 @@ const promptedLiquidProfiles = new Set([
 ]);
 export function audioAttribution(modelId, language, displayName) {
   if (Object.hasOwn(neuTtsVoices, modelId)) {
-    return `AI-generated English narration from Neuphonic’s ${displayName} using the ${neuTtsVoices[modelId]} reference. Noncommercial benchmark sample. No voice reuse rights are implied.`;
+    const spoken = { en: 'English', fr: 'French', de: 'German', 'es-ES': 'Spanish' }[language];
+    return `AI-generated ${spoken} narration from Neuphonic’s ${displayName} using the ${neuTtsVoices[modelId]} reference. Noncommercial benchmark sample. No voice reuse rights are implied.`;
   }
   if (modelId === 'reverb-tts-int4') {
     return `Synthetic ${language} benchmark voice from Reverb-TTS INT4 by Software Mansion. Native-language publisher preset. CC BY-NC 4.0 model terms; noncommercial evaluation sample. Higgs Audio v2 codec terms apply separately.`;

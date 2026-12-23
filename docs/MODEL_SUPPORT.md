@@ -1306,3 +1306,23 @@ supports one language. Its [four speakers](https://github.com/neuphonic/neutts/b
 are Emily, Paul, Sophie and Steven. This browser configuration stages one
 speaker, Emily, and selects neutral speech. The local conversion uses the
 published BF16 tensor shapes, Q8_0 matrices and FP32 normalization weights.
+
+<a id="neutts-nano-french-q8"></a>
+<a id="neutts-nano-german-q8"></a>
+<a id="neutts-nano-spanish-q8"></a>
+
+## NeuTTS Nano Q8_0 for French, German and Spanish
+
+Each Neuphonic checkpoint supports one language. The benchmark bundles one
+pre-encoded reference per language. The models support reference conditioning,
+so the total voice counts are unknown.
+
+| Checkpoint | Article language | Reference |
+|---|---|---|
+| [Nano French](https://huggingface.co/neuphonic/neutts-nano-french-q8-gguf/tree/79ba1f67cba2ea3f25f428362f8392d51f92af2a) | fr | [Juliette](https://github.com/neuphonic/neutts/blob/4041ce56190932e061ba9103e3175ddc9f29e868/samples/juliette.pt) |
+| [Nano German](https://huggingface.co/neuphonic/neutts-nano-german-q8-gguf/tree/cc687c9510bf4d7b007a476a6038d662759452c6) | de | [Greta](https://github.com/neuphonic/neutts/blob/4041ce56190932e061ba9103e3175ddc9f29e868/samples/greta.pt) |
+| [Nano Spanish](https://huggingface.co/neuphonic/neutts-nano-spanish-q8-gguf/tree/cc6803185bdaabb1e0e6ec4d47dfb2f3d0b44749) | es-ES | [Mateo](https://github.com/neuphonic/neutts/blob/4041ce56190932e061ba9103e3175ddc9f29e868/samples/mateo.pt) |
+
+The [browser profiles](ADDING_MODELS.md#translated-neutts-nano-articles)
+share the INT8 NeuCodec decoder. The [upstream language map](https://github.com/neuphonic/neutts/blob/4041ce56190932e061ba9103e3175ddc9f29e868/neutts/neutts.py)
+selects a different phonemizer for each checkpoint.

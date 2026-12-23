@@ -284,3 +284,35 @@ npm run assets -- verify --model neutts-2e-local-q8 --accept-license
 node tools/check-neutts-frontend.mjs 2e
 npm run bench -- run --model neutts-2e-local-q8 --backend cpu --scenario offline --smoke --accept-license
 ```
+
+### Translated NeuTTS Nano articles
+
+The French, German and Spanish profiles use Neuphonic Q8_0 weights from
+public aoiandroid packages with matching publisher SHA-256 and size. English
+Nano uses different Q4_0 weights. Keep their results in separate fixture groups.
+
+| Profile | Fixture | eSpeak NG | Reference | Codes |
+|---|---|---|---|---:|
+| nano-french | fr-article-v1 | fr-fr | Juliette | 405 |
+| nano-german | de-article-v1 | de | Greta | 199 |
+| nano-spanish | es-es-article-v1 | es | Mateo | 318 |
+
+The multilingual eSpeak NG 1.0.2 WebAssembly package handles numbers and
+stress in the selected language. The worker keeps numeric separators within
+groups, preserves sentence punctuation, removes language switch markers and
+strips French syllable dashes. This browser implementation can differ from
+the publisher's Python normalization. It uses the same six-thread wllama
+and four-thread NeuCodec CPU settings as English.
+
+Choose a profile and its fixture from the table. Review the
+[terms](LICENSING.md#neutts) before acknowledging them.
+
+```sh
+profile=nano-french
+fixture=fr-article-v1
+model="neutts-$profile-q8"
+npm run assets -- fetch --model "$model" --accept-license
+npm run assets -- verify --model "$model" --accept-license
+node tools/check-neutts-frontend.mjs "$profile"
+npm run bench -- run --model "$model" --backend cpu --fixture "$fixture" --scenario offline --smoke --accept-license
+```
