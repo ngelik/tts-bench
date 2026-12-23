@@ -48,10 +48,17 @@ test('clip-only full audio metadata keeps the scored source digest without publi
  assert.throws(()=>verifyFullAudioReference({...full,sha256:'bad'},key),/digest or size/);
  assert.throws(()=>verifyFullAudioReference({...full,bytes:0},key),/digest or size/);
 });
-test('NeuTTS examples retain the scored English CPU voice and clip-only notice', async () => {
+test('NeuTTS examples retain each scored CPU language, voice and clip-only notice', async () => {
   const {entries} = JSON.parse(await readFile('audio/manifest.json'));
-  for (const [model, voice] of [['neutts-nano-q4', 'Dave'], ['neutts-air-q4', 'Dave'], ['neutts-2e-local-q8', 'Emily']]) {
-    const sample = entries.find(e => e.model === model && e.language === 'en' && e.backend === 'cpu' && e.voice === voice);
+  for (const [model, language, voice] of [
+    ['neutts-nano-q4', 'en', 'Dave'],
+    ['neutts-air-q4', 'en', 'Dave'],
+    ['neutts-2e-local-q8', 'en', 'Emily'],
+    ['neutts-nano-french-q8', 'fr', 'Juliette'],
+    ['neutts-nano-german-q8', 'de', 'Greta'],
+    ['neutts-nano-spanish-q8', 'es-ES', 'Mateo'],
+  ]) {
+    const sample = entries.find(e => e.model === model && e.language === language && e.backend === 'cpu' && e.voice === voice);
     assert.ok(sample, `Missing ${model} example for ${voice}`);
     assert.equal(sample.clip.seconds, 30);
     assert.equal(sample.full.url, null);
