@@ -1,7 +1,7 @@
 import { Wllama } from '/runtimes/wllama/4.1.0/index.js';
 import * as ort from '/runtimes/onnxruntime-web/1.23.2/ort.wasm.min.mjs';
 import { fetchModelAsset } from '../cache-model-asset.mjs';
-import { referenceCodes, resolveLanguage, nanoTranslations, normalize2e, phones, speechCodes } from './neutts-text.mjs';
+import { referenceCodes, resolveLanguage, nanoTranslations, normalize2e, phones, speechCodes, splitSingleton } from './neutts-text.mjs';
 
 const revisions = {
   '2e': '0117b26976a087d56358f0a85a10d81294d3c6eb',
@@ -44,9 +44,15 @@ async function prepare(text) {
   return { prompt, length: tokens.length };
 }
 
-async function generate(chunk) {
+async function generate(chunk, allowSplit = locale === 'es') {
   const { prompt, length } = await prepare(chunk.text);
   const result = await engine.createCompletion({ prompt, ...sampling, max_tokens: context - length, special: true });
+  const pieces = allowSplit && splitSingleton(chunk.text, result.choices[0]);
+  if (pieces) {
+    const parts = [];
+    for (const text of pieces) parts.push(...(await generate({ id: chunk.id, text }, false)).parts);
+    return { parts, sampleRate: 24000, completedChunkId: chunk.id };
+  }
   const codes = speechCodes(result.choices[0]);
   const tensor = new ort.Tensor('int32', codes, [1, 1, codes.length]);
   let outputs;
@@ -75,6 +81,7 @@ async function initialize({ profile, backend, fixtureId, language: requestedLang
     language, frontend: translated ? 'eSpeak NG ' + locale + ' with localized numbers, punctuation and stress' :
       bpe ? '2E BPE, NFKC, normalized quotes, neutral emotion' : 'MMS numeric expansion, eSpeak NG en-us with punctuation and stress',
     threads: 6, decoderThreads: 4, context, sampling, sampleRate: 24000,
+    ...(locale === 'es' ? { spanPolicy: 'Spanish v2: split once near midpoint on a single valid speech token, all calls timed' } : {}),
     executionProviders: ['wasm'], watermark: false, runtime: 'wllama 4.1.0 / ONNX Runtime Web 1.23.2',
   }};
   if (backend !== 'cpu') {

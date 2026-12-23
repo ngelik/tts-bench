@@ -46,7 +46,7 @@ test('NeuTTS accepts the legacy full English fixture and its smoke language only
   assert.throws(() => resolveEnglish('fr-article-v1', undefined), /English/);
 });
 
-import { nanoTranslations, resolveLanguage } from '../web/workers/neutts-text.mjs';
+import { nanoTranslations, resolveLanguage, splitSingleton } from '../web/workers/neutts-text.mjs';
 import { frontendLanguagesForModel, requiredFixtureForModel } from '../lib/benchmark-fixtures.mjs';
 import { audioAttribution } from '../tools/audio.mjs';
 
@@ -83,4 +83,18 @@ test('Localized speech keeps numeral groups, strips switching flags and removes 
       return ['a-b'];
     }, locale), 'a-b.');
   }
+});
+
+test('Spanish v2 only splits a normally stopped singleton and keeps all text in order', () => {
+  const choice = { text: '<|speech_19634|>', finish_reason: 'stop' };
+  const source = '   Una prueba. Otra frase bien clara.';
+  const pieces = splitSingleton(source, choice);
+  assert.deepEqual(pieces, ['   Una prueba.', ' Otra frase bien clara.']);
+  assert.equal(pieces.join(''), source);
+  assert.equal(splitSingleton('unidad', choice), null);
+  assert.equal(splitSingleton(source, { ...choice, finish_reason: 'length' }), null);
+  for (const text of ['', choice.text.repeat(2), '<|speech_65536|>', 'oops']) {
+    assert.equal(splitSingleton(source, { ...choice, text }), null);
+  }
+  assert.throws(() => speechCodes(choice), /sequence/);
 });

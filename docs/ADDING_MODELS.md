@@ -304,6 +304,14 @@ strips French syllable dashes. This browser implementation can differ from
 the publisher's Python normalization. It uses the same six-thread wllama
 and four-thread NeuCodec CPU settings as English.
 
+Spanish v2 handles a normal stop with a single valid speech code. NeuCodec
+would produce zero samples for that sequence. The adapter splits the original
+span once at the sentence break nearest the midpoint in the middle half,
+or the nearest whitespace there. It decodes both pieces in order, charges
+all three calls to the original span and preserves the article boundaries.
+Each piece must pass the original decoder checks. Invalid codes and token
+limit stops still fail. The receipt records this policy in `settings.spanPolicy`.
+
 Choose a profile and its fixture from the table. Review the
 [terms](LICENSING.md#neutts) before acknowledging them.
 
