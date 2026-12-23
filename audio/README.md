@@ -95,6 +95,7 @@ commercial-use clearance or a grant of rights in upstream voices.
 
 - Tiny Voca Japanese P1 by Ayousanz: AI-generated, non-official narration. Tsukuyomi-chan Corpus (CV Rei Yumesaki, © Rei Yumesaki). Listening only. Secondary use is prohibited. See the [Tsukuyomi-chan Corpus terms](https://tyc.rei-yumesaki.net/material/corpus/#terms3).
 - Phonon: Gradium; Pocket TTS and Mimi lineage by Kyutai. Pinned weights Apache-2.0.
+- NeuTTS by Neuphonic. Nano and Air use Dave, and 2E uses Emily in the neutral style. These synthetic English excerpts are for noncommercial evaluation. The browser implementation omits the optional Perth watermark. See the [model and reference terms](../docs/LICENSING.md#neutts) and [listening findings](../docs/NEUTTS_RUN_NOTES.md).
 - Paradee: Sahil Mahendrakar; Kokoro-82M teacher by hexgrad. Pinned model Apache-2.0.
 - Leokani: Milliwatt Labs; Kokoro-generated synthetic training speech. CC BY-NC 4.0 model terms; synthetic outputs retain the model's watermark.
 - PiVo: Leon Lehmann / Empero Research; Apache-2.0 acoustic component and BSD FARGAN-derived vocoder.
