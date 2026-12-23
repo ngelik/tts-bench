@@ -1,3 +1,4 @@
+import { miniVoices } from '../web/workers/neutts-mini-profile.mjs';
 import test from 'node:test';import assert from 'node:assert/strict';import {wavInfo,makeClip,MAX_CLIP_BYTES,verifyFullAudioReference} from '../tools/audio.mjs';
 function wave(seconds=31,rate=8000){const b=Buffer.alloc(44+rate*seconds*2);b.write('RIFF');b.writeUInt32LE(b.length-8,4);b.write('WAVEfmt ',8);b.writeUInt32LE(16,16);b.writeUInt16LE(1,20);b.writeUInt16LE(1,22);b.writeUInt32LE(rate,24);b.writeUInt32LE(rate*2,28);b.writeUInt16LE(2,32);b.writeUInt16LE(16,34);b.write('data',36);b.writeUInt32LE(b.length-44,40);for(let i=44;i<b.length;i+=2)b.writeInt16LE((i%100)-50,i);return b;}
 test('listening excerpt preserves exact initial PCM and caps duration at 30 seconds',()=>{const source=wave(),clip=makeClip(source);assert.equal(wavInfo(clip).seconds,30);assert.deepEqual(clip.subarray(44),source.subarray(44,44+8000*30*2));assert.equal(wavInfo(source).seconds,31);assert.equal(wavInfo(makeClip(wave(2))).seconds,2);});
@@ -57,6 +58,7 @@ test('NeuTTS examples retain each scored CPU language, voice and clip-only notic
     ['neutts-nano-french-q8', 'fr', 'Juliette'],
     ['neutts-nano-german-q8', 'de', 'Greta'],
     ['neutts-nano-spanish-q8', 'es-ES', 'Mateo'],
+    ...Object.entries(miniVoices).map(([language, voice]) => ['neutts-mini-1', language, voice]),
   ]) {
     const sample = entries.find(e => e.model === model && e.language === language && e.backend === 'cpu' && e.voice === voice);
     assert.ok(sample, `Missing ${model} example for ${voice}`);

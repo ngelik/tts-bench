@@ -2,6 +2,41 @@
 
 [English dashboard](https://ngelik.github.io/tts-bench/?lang=en&q=NeuTTS) · [English comparison and receipts](../comparisons/neutts-english-cpu-v3/summary.md) · [Browser configuration](ADDING_MODELS.md#neutts)
 
+## NeuTTS Mini 1
+
+**All nine languages generated faster than playback.** Across 161,520 characters in 738 article chunks,
+Chrome produced 212 minutes of speech in 146 minutes of timed generation.
+The first block of audio arrived in 225–519 ms after the first request.
+Each listening link plays the first 30 seconds of the scored recording.
+
+| Dashboard | Voice and sample | Characters / chunks | Generation and receipt | First PCM | Output | Real-time factor | Mean warm-up RSS |
+|---|---|---:|---:|---:|---:|---:|---:|
+| [English](https://ngelik.github.io/tts-bench/?lang=en&q=NeuTTS%20Mini&view=table) | [Amelia · listen](https://ngelik.github.io/tts-bench/audio/?sample=2026-12-23t17-34-28-236z-neutts-mini-1-cpu-warm-9802469c--neutts-mini-1--cpu.wav) | 20,000 / 93 | [832.87 s](../results/2026-12-23t17-34-28-236z-neutts-mini-1-cpu-warm-9802469c/result.json) | 305 ms | 1220.24 s | 0.683 | 1197 MB |
+| [French](https://ngelik.github.io/tts-bench/?lang=fr&q=NeuTTS%20Mini&view=table) | [Camille · listen](https://ngelik.github.io/tts-bench/audio/?sample=2026-12-23t18-02-31-681z-neutts-mini-1-cpu-warm-51030eae--neutts-mini-1--cpu.wav) | 23,757 / 108 | [1060.27 s](../results/2026-12-23t18-02-31-681z-neutts-mini-1-cpu-warm-51030eae/result.json) | 317 ms | 1356.40 s | 0.782 | 1044 MB |
+| [German](https://ngelik.github.io/tts-bench/?lang=de&q=NeuTTS%20Mini&view=table) | [Jonas · listen](https://ngelik.github.io/tts-bench/audio/?sample=2026-12-23t18-38-10-675z-neutts-mini-1-cpu-warm-e0b880e0--neutts-mini-1--cpu.wav) | 23,885 / 109 | [945.91 s](../results/2026-12-23t18-38-10-675z-neutts-mini-1-cpu-warm-e0b880e0/result.json) | 225 ms | 1375.32 s | 0.688 | 805 MB |
+| [Spanish](https://ngelik.github.io/tts-bench/?lang=es-ES&q=NeuTTS%20Mini&view=table) | [Lucia · listen](https://ngelik.github.io/tts-bench/audio/?sample=2026-12-23t19-10-01-770z-neutts-mini-1-cpu-warm-5da2cfd8--neutts-mini-1--cpu.wav) | 22,965 / 105 | [1028.23 s](../results/2026-12-23t19-10-01-770z-neutts-mini-1-cpu-warm-5da2cfd8/result.json) | 282 ms | 1517.06 s | 0.678 | 825 MB |
+| [Brazilian Portuguese](https://ngelik.github.io/tts-bench/?lang=pt-BR&q=NeuTTS%20Mini&view=table) | [Rafael · listen](https://ngelik.github.io/tts-bench/audio/?sample=2026-12-23t19-44-38-747z-neutts-mini-1-cpu-warm-140f1a64--neutts-mini-1--cpu.wav) | 22,164 / 101 | [1077.27 s](../results/2026-12-23t19-44-38-747z-neutts-mini-1-cpu-warm-140f1a64/result.json) | 227 ms | 1613.36 s | 0.668 | 914 MB |
+| [Italian](https://ngelik.github.io/tts-bench/?lang=it&q=NeuTTS%20Mini&view=table) | [Giulia · listen](https://ngelik.github.io/tts-bench/audio/?sample=2026-12-23t20-20-57-417z-neutts-mini-1-cpu-warm-a042030a--neutts-mini-1--cpu.wav) | 23,584 / 107 | [1074.59 s](../results/2026-12-23t20-20-57-417z-neutts-mini-1-cpu-warm-a042030a/result.json) | 302 ms | 1628.12 s | 0.660 | 855 MB |
+| [Korean](https://ngelik.github.io/tts-bench/?lang=ko&q=NeuTTS%20Mini&view=table) | [Minji · listen](https://ngelik.github.io/tts-bench/audio/?sample=2026-12-23t20-57-07-194z-neutts-mini-1-cpu-warm-964c0ac1--neutts-mini-1--cpu.wav) | 10,196 / 47 | [859.86 s](../results/2026-12-23t20-57-07-194z-neutts-mini-1-cpu-warm-964c0ac1/result.json) | 281 ms | 1315.60 s | 0.654 | 925 MB |
+| [Mandarin Chinese](https://ngelik.github.io/tts-bench/?lang=zh-Hans&q=NeuTTS%20Mini&view=table) | [Wei · listen](https://ngelik.github.io/tts-bench/audio/?sample=2026-12-23t21-26-15-533z-neutts-mini-1-cpu-warm-44302a68--neutts-mini-1--cpu.wav) | 6,570 / 30 | [843.22 s](../results/2026-12-23t21-26-15-533z-neutts-mini-1-cpu-warm-44302a68/result.json) | 519 ms | 1135.52 s | 0.743 | 987 MB |
+| [Japanese](https://ngelik.github.io/tts-bench/?lang=ja&q=NeuTTS%20Mini&view=table) | [Haruka · listen](https://ngelik.github.io/tts-bench/audio/?sample=2026-12-23t21-54-59-123z-neutts-mini-1-cpu-warm-1bcb0acd--neutts-mini-1--cpu.wav) | 8,399 / 38 | [1020.02 s](../results/2026-12-23t21-54-59-123z-neutts-mini-1-cpu-warm-1bcb0acd/result.json) | 271 ms | 1534.00 s | 0.665 | 1114 MB |
+
+**Listening notes.** I checked the opening of each recording. In Spanish, Lucia appears to read
+“mar.” (sea) as “marzo” (March) in the first sentence. The clip preserves this reading.
+The Spanish text is the Spain edition, paired with the publisher’s Latin American Spanish voice.
+All chunks produced finite, nonempty audio and passed the waveform checks. These checks cannot
+establish that every word was read correctly. No word error rate or listener score was measured.
+
+**Method.** On 23 December 2026, the [published adapter](https://github.com/ngelik/tts-bench/commit/d1041541f252a594af71e25adc275d2e52c9d7d2)
+ran the [Q8_0 model](https://huggingface.co/neuphonic/neutts-mini-1/tree/0d00c58515ae2063ef41a9781a64005a0bab6ed0)
+in headed Chrome 159.0.8154.113 on a MacBook Pro (M1 Pro, 8 cores, 16 GiB, native arm64, Darwin 25.6.0).
+Each language ran sequentially in table order on AC power with other applications open and temperature uncontrolled.
+Each warm v3 result uses one excluded full reading with browser process-tree RSS sampling, followed by one
+timed reading on CPU/WASM. Initialization is excluded. A factor of 0.7 means 0.7 seconds of generation per
+second of output. Article lengths differ, so compare models on the same language board.
+See [voice sources](MODEL_SUPPORT.md#neutts-mini-1), [runtime and segmentation](ADDING_MODELS.md#neutts-mini-1)
+and [recording terms](LICENSING.md#neutts-mini-1).
+
 ## French, German and Spanish
 
 **All three Nano Q8_0 profiles generated audio faster than playback. Listening
