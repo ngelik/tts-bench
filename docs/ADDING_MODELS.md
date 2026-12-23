@@ -324,3 +324,32 @@ npm run assets -- verify --model "$model" --accept-license
 node tools/check-neutts-frontend.mjs "$profile"
 npm run bench -- run --model "$model" --backend cpu --fixture "$fixture" --scenario offline --smoke --accept-license
 ```
+
+## NeuTTS Mini 1
+
+The CPU adapter runs Neuphonic's [C++ runtime](https://github.com/neuphonic/neutts/tree/4041ce56190932e061ba9103e3175ddc9f29e868/runtime)
+in a Chrome worker. Review [the terms](LICENSING.md#neutts-mini-1) and obtain approved access to
+[the pinned snapshot](https://huggingface.co/neuphonic/neutts-mini-1/tree/0d00c58515ae2063ef41a9781a64005a0bab6ed0).
+Download the backbone and decoder Q8_0 GGUFs, LICENSE, THIRD_PARTY_NOTICES.md, licenses/Apache-2.0.txt
+and the japanese directory, keeping the snapshot layout. No Core ML assets or cloning encoder are used.
+
+Use Python 3.12+, CMake (tested with 4.3.2), Ninja, curl, a native C++ compiler and Emscripten 4.0.23
+on PATH. The builder verifies the source archives, builds ICU's data packer on the host, embeds its
+output as a C array for WebAssembly, and checks the complete local asset set against the lock
+before staging it. The builder never reads account tokens. If a toolchain produces different bytes,
+review and version the change before scoring. Keep the binaries in the ignored cache.
+
+```sh
+python3 tools/build-neutts-mini.py --snapshot "$MINI_SNAPSHOT" --accept-license
+fixture=ja-article-v1
+npm run assets -- verify --model neutts-mini-1 --fixture "$fixture" --accept-license
+npm run bench -- run --model neutts-mini-1 --fixture "$fixture" --backend cpu --scenario offline --smoke --accept-license
+```
+
+Use the [same article and stock voice](MODEL_SUPPORT.md#neutts-mini-1) for the smoke and full warm run.
+The adapter uses ggml CPU, SIMD, four requested inference threads, seed 42 per call and the
+publisher's normaliser. It disables telemetry and the neural engine. For each fixed input chunk,
+the timed path balances calls at word boundaries, preferring punctuation, to stay below the 30-second
+limit. Maximum sizes are 160 UTF-16 units for Latin scripts, 76 for Korean, 54 for Japanese and
+52 for Chinese. Truncation and empty output fail the run. The first PCM event comes from the native
+stream callback. The original chunk ID is returned only after all its segments complete.

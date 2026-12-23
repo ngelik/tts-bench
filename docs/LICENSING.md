@@ -567,3 +567,20 @@ is marked Apache-2.0 by Neuphonic. The builder verifies the [public package](htt
 weights and tokenizer against the publisher's file hashes. The package has
 an earlier license file. Review both for other uses. The same limits apply
 to the local GGUF, Emily reference and generated recordings.
+
+## NeuTTS Mini 1
+
+Review the [model terms](https://huggingface.co/neuphonic/neutts-mini-1/blob/0d00c58515ae2063ef41a9781a64005a0bab6ed0/LICENSE)
+and [runtime license](https://github.com/neuphonic/neutts/blob/4041ce56190932e061ba9103e3175ddc9f29e868/LICENSE).
+The NeuTTS Open License 1.1 limits commercial use, including outputs. The local flag acknowledges
+those terms for this research benchmark. Access to the gated repository is separate.
+See [runtime dependencies](https://github.com/neuphonic/neutts/blob/4041ce56190932e061ba9103e3175ddc9f29e868/runtime/THIRD_PARTY_NOTICES.md)
+and the model notices for Qwen components (Apache 2.0) and the Japanese dictionary (BSD 3-Clause).
+
+[Stock voice provenance](https://github.com/neuphonic/neutts/blob/4041ce56190932e061ba9103e3175ddc9f29e868/neutts/voices/VOICES.md)
+lists recording IDs and processing. Amelia uses Common Voice 17.0 (CC0). The other eight profiles
+use Google FLEURS recordings (Conneau et al., 2022, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/))
+with FLoRes transcripts ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
+Neuphonic encoded the excerpts and also cleaned the Rafael and Haruka references.
+Only authorized 30-second synthetic benchmark excerpts may be submitted here. Keep all reference files,
+compiled runtime, weights and full recordings local.

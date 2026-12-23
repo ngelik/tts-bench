@@ -36,7 +36,7 @@ test('catalog entries match the pinned browser backends', () => {
       "czech", "czech-tiny", "romanian", "romanian-tiny", "turkish", "turkish-tiny", "arabic", "polish", "en-hfc-26k", "heartnano-dsp"
     ].map(voice => "sano-web-" + voice),
     'reverb-tts-int4', 'neutts-nano-q4', 'neutts-air-q4', 'neutts-2e-local-q8',
-    'neutts-nano-french-q8', 'neutts-nano-german-q8', 'neutts-nano-spanish-q8',
+    'neutts-nano-french-q8', 'neutts-nano-german-q8', 'neutts-nano-spanish-q8', 'neutts-mini-1',
   ]);
   const korean = getAssetLock().models['korean-tts'];
   assert.equal(korean.modelRevision, 'c63fc0de00de22203f4ccfd3dd8a2cd5a20f560c');

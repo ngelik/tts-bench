@@ -2944,6 +2944,7 @@ Counts describe the pinned model/catalog, not the number of voices or languages 
 | NeuTTS Nano French Q8_0 + NeuCodec INT8 | Unknown | 1 | 1 (fr) | [Details](docs/MODEL_SUPPORT.md#neutts-nano-french-q8) |
 | NeuTTS Nano German Q8_0 + NeuCodec INT8 | Unknown | 1 | 1 (de) | [Details](docs/MODEL_SUPPORT.md#neutts-nano-german-q8) |
 | NeuTTS Nano Spanish Q8_0 + NeuCodec INT8 | Unknown | 1 | 1 (es-ES) | [Details](docs/MODEL_SUPPORT.md#neutts-nano-spanish-q8) |
+| NeuTTS Mini 1 Q8_0 | 22 | 9 | 9 | [Details](docs/MODEL_SUPPORT.md#neutts-mini-1) |
 
 ### Controlled native comparisons
 

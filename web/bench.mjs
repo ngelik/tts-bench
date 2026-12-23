@@ -95,6 +95,7 @@ import { createBlueBuffAdapter } from './adapters/blue-buff.mjs';
 const statusNode = document.querySelector('#status');
 const state = { fixture: null, fixtureId: null, chunks: null, engine: null, model: null, backend: null, smoke: false };
 const FACTORIES = {
+  'neutts-mini-1': () => createNeuTtsAdapter('mini-1'),
   'neutts-2e-local-q8': () => createNeuTtsAdapter('2e'),
   'neutts-nano-q4': () => createNeuTtsAdapter('nano'),
   'neutts-nano-french-q8': () => createNeuTtsAdapter('nano-french'),
