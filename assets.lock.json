@@ -31294,6 +31294,357 @@
         ],
         "notes": "Reference-conditioned synthesis has no fixed speaker count. The browser uses Mateo for the es-ES article. The public aoiandroid GGUF matches the Neuphonic SHA-256."
       }
+    },
+    "neutts-mini-1": {
+      "displayName": "NeuTTS Mini 1 Q8_0",
+      "modelRevision": "0d00c58515ae2063ef41a9781a64005a0bab6ed0",
+      "runtime": {
+        "package": "neutts",
+        "version": "2.0.0",
+        "license": "NeuTTS Open License 1.1 and third-party notices",
+        "files": [
+          {
+            "path": "mini.mjs",
+            "target": "runtimes/neutts-mini-1/mini.mjs",
+            "bytes": 100449,
+            "sha256": "e8124506c4268bac954721770d5573fbd16732692efeb04bb43f1befd866e6ef",
+            "kind": "runtime",
+            "generated": {
+              "artifactPath": "mini.mjs",
+              "build": "Run python3 tools/build-neutts-mini.py --accept-license as documented in docs/ADDING_MODELS.md."
+            }
+          },
+          {
+            "path": "mini.wasm",
+            "target": "runtimes/neutts-mini-1/mini.wasm",
+            "bytes": 6544255,
+            "sha256": "49c29f45ff99f615c24acfa31b7e0237962da9b9998c056a749613220a6836b6",
+            "kind": "runtime",
+            "generated": {
+              "artifactPath": "mini.wasm",
+              "build": "Run python3 tools/build-neutts-mini.py --accept-license as documented in docs/ADDING_MODELS.md."
+            }
+          }
+        ]
+      },
+      "assets": [
+        {
+          "id": "neutts-mini-1-neutts-backbone-q8_0.gguf",
+          "target": "models/neutts-mini-1/neutts-backbone-q8_0.gguf",
+          "bytes": 54083840,
+          "sha256": "03385d49ed39ff33cb560cb996b4d687c2bd504d9f9cc4bc1e829ee6deb7c119",
+          "kind": "model-weights",
+          "url": "https://huggingface.co/neuphonic/neutts-mini-1/resolve/0d00c58515ae2063ef41a9781a64005a0bab6ed0/neutts-backbone-q8_0.gguf"
+        },
+        {
+          "id": "neutts-mini-1-neutts-decoder-q8_0.gguf",
+          "target": "models/neutts-mini-1/neutts-decoder-q8_0.gguf",
+          "bytes": 24452704,
+          "sha256": "3d08dd4dc9ba827b15aa14dc6e3f84bf5fee78d72f4e70ceb204090025bdc72d",
+          "kind": "model-weights",
+          "url": "https://huggingface.co/neuphonic/neutts-mini-1/resolve/0d00c58515ae2063ef41a9781a64005a0bab6ed0/neutts-decoder-q8_0.gguf"
+        },
+        {
+          "id": "neutts-mini-1-LICENSE",
+          "target": "models/neutts-mini-1/LICENSE",
+          "bytes": 11078,
+          "sha256": "bd94b97b12bd2f5f70a2d54b51e74a4a9cc057f18684f51492b51f2a8fef2fe9",
+          "kind": "license",
+          "url": "https://huggingface.co/neuphonic/neutts-mini-1/resolve/0d00c58515ae2063ef41a9781a64005a0bab6ed0/LICENSE"
+        },
+        {
+          "id": "neutts-mini-1-THIRD_PARTY_NOTICES.md",
+          "target": "models/neutts-mini-1/THIRD_PARTY_NOTICES.md",
+          "bytes": 2407,
+          "sha256": "2de9fcd01bab616fcd49dd545659d0e69a95f0823d5e7b6d6376a074983fc32c",
+          "kind": "license",
+          "url": "https://huggingface.co/neuphonic/neutts-mini-1/resolve/0d00c58515ae2063ef41a9781a64005a0bab6ed0/THIRD_PARTY_NOTICES.md"
+        },
+        {
+          "id": "neutts-mini-1-licenses-Apache-2.0.txt",
+          "target": "models/neutts-mini-1/licenses/Apache-2.0.txt",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "kind": "license",
+          "url": "https://huggingface.co/neuphonic/neutts-mini-1/resolve/0d00c58515ae2063ef41a9781a64005a0bab6ed0/licenses/Apache-2.0.txt"
+        },
+        {
+          "id": "neutts-mini-1-japanese-COPYING",
+          "target": "models/neutts-mini-1/japanese/COPYING",
+          "bytes": 5865,
+          "sha256": "f4eca42ebd930e2c6e57fca58319d989bebcd1510cb7714b149c50f5425135ea",
+          "kind": "license",
+          "fixtureLanguages": [
+            "ja"
+          ],
+          "url": "https://huggingface.co/neuphonic/neutts-mini-1/resolve/0d00c58515ae2063ef41a9781a64005a0bab6ed0/japanese/COPYING"
+        },
+        {
+          "id": "neutts-mini-1-japanese-char.bin",
+          "target": "models/neutts-mini-1/japanese/char.bin",
+          "bytes": 262496,
+          "sha256": "888ee94c5a8a7a26d24ab3f1b7155441351954fd51ea06b4a2f78bd742492b2f",
+          "kind": "tokenizer",
+          "fixtureLanguages": [
+            "ja"
+          ],
+          "url": "https://huggingface.co/neuphonic/neutts-mini-1/resolve/0d00c58515ae2063ef41a9781a64005a0bab6ed0/japanese/char.bin"
+        },
+        {
+          "id": "neutts-mini-1-japanese-matrix.bin",
+          "target": "models/neutts-mini-1/japanese/matrix.bin",
+          "bytes": 3792262,
+          "sha256": "62fd16b4f64c851d5dc352ef0d5740c5fc83ddc7c203b2b0b1fc5271969a14ce",
+          "kind": "tokenizer",
+          "fixtureLanguages": [
+            "ja"
+          ],
+          "url": "https://huggingface.co/neuphonic/neutts-mini-1/resolve/0d00c58515ae2063ef41a9781a64005a0bab6ed0/japanese/matrix.bin"
+        },
+        {
+          "id": "neutts-mini-1-japanese-sys.dic",
+          "target": "models/neutts-mini-1/japanese/sys.dic",
+          "bytes": 103073776,
+          "sha256": "ca57d9029691a70a5dfb99afc2844180256161d7130da65b1a867510e129b9a6",
+          "kind": "tokenizer",
+          "fixtureLanguages": [
+            "ja"
+          ],
+          "url": "https://huggingface.co/neuphonic/neutts-mini-1/resolve/0d00c58515ae2063ef41a9781a64005a0bab6ed0/japanese/sys.dic"
+        },
+        {
+          "id": "neutts-mini-1-japanese-unk.dic",
+          "target": "models/neutts-mini-1/japanese/unk.dic",
+          "bytes": 5690,
+          "sha256": "ce97851ecda075914fa3ffe7294a1ab34ee4f6d56ba6bf9197d74143b5dffbfe",
+          "kind": "tokenizer",
+          "fixtureLanguages": [
+            "ja"
+          ],
+          "url": "https://huggingface.co/neuphonic/neutts-mini-1/resolve/0d00c58515ae2063ef41a9781a64005a0bab6ed0/japanese/unk.dic"
+        },
+        {
+          "id": "neutts-mini-1-amelia.mtv",
+          "target": "models/neutts-mini-1/amelia.mtv",
+          "bytes": 88376,
+          "sha256": "70269ae8443989c559e65ff56c9d2e30bc9dd5f64bd411f4cc375f782011a48e",
+          "kind": "voice",
+          "fixtureLanguages": [
+            "en"
+          ],
+          "url": "https://raw.githubusercontent.com/neuphonic/neutts/4041ce56190932e061ba9103e3175ddc9f29e868/neutts/voices/amelia.mtv"
+        },
+        {
+          "id": "neutts-mini-1-camille.mtv",
+          "target": "models/neutts-mini-1/camille.mtv",
+          "bytes": 80180,
+          "sha256": "40803ece455a4b124c60212cee381cecb121b52a790bd5ebd4b898ee49b962a0",
+          "kind": "voice",
+          "fixtureLanguages": [
+            "fr"
+          ],
+          "url": "https://raw.githubusercontent.com/neuphonic/neutts/4041ce56190932e061ba9103e3175ddc9f29e868/neutts/voices/camille.mtv"
+        },
+        {
+          "id": "neutts-mini-1-jonas.mtv",
+          "target": "models/neutts-mini-1/jonas.mtv",
+          "bytes": 82200,
+          "sha256": "d786538fcb55b40fbfd677c56332b15f49d9d0dd5dc8e7e1f081404aa1c9d0c2",
+          "kind": "voice",
+          "fixtureLanguages": [
+            "de"
+          ],
+          "url": "https://raw.githubusercontent.com/neuphonic/neutts/4041ce56190932e061ba9103e3175ddc9f29e868/neutts/voices/jonas.mtv"
+        },
+        {
+          "id": "neutts-mini-1-lucia.mtv",
+          "target": "models/neutts-mini-1/lucia.mtv",
+          "bytes": 86332,
+          "sha256": "c759faa7ace5abb98a3515ae18ddc2c0e1ef577b64693d82bb0ececfc2e3e129",
+          "kind": "voice",
+          "fixtureLanguages": [
+            "es-ES"
+          ],
+          "url": "https://raw.githubusercontent.com/neuphonic/neutts/4041ce56190932e061ba9103e3175ddc9f29e868/neutts/voices/lucia.mtv"
+        },
+        {
+          "id": "neutts-mini-1-rafael.mtv",
+          "target": "models/neutts-mini-1/rafael.mtv",
+          "bytes": 80120,
+          "sha256": "03527b14499caf0c7a2a5f3860605670b00c55a6ffc57b33d8220534bb60ee31",
+          "kind": "voice",
+          "fixtureLanguages": [
+            "pt-BR"
+          ],
+          "url": "https://raw.githubusercontent.com/neuphonic/neutts/4041ce56190932e061ba9103e3175ddc9f29e868/neutts/voices/rafael.mtv"
+        },
+        {
+          "id": "neutts-mini-1-giulia.mtv",
+          "target": "models/neutts-mini-1/giulia.mtv",
+          "bytes": 94520,
+          "sha256": "997a2f16a32c73a2d1cc2d9454d27bf46f06d3ffbbf8bd81b003fe9660e5e3c8",
+          "kind": "voice",
+          "fixtureLanguages": [
+            "it"
+          ],
+          "url": "https://raw.githubusercontent.com/neuphonic/neutts/4041ce56190932e061ba9103e3175ddc9f29e868/neutts/voices/giulia.mtv"
+        },
+        {
+          "id": "neutts-mini-1-minji.mtv",
+          "target": "models/neutts-mini-1/minji.mtv",
+          "bytes": 90376,
+          "sha256": "1a80ca5b32a7c29dd18b892be07ab21c6abacbcdab50291b67402de67fdfa1b7",
+          "kind": "voice",
+          "fixtureLanguages": [
+            "ko"
+          ],
+          "url": "https://raw.githubusercontent.com/neuphonic/neutts/4041ce56190932e061ba9103e3175ddc9f29e868/neutts/voices/minji.mtv"
+        },
+        {
+          "id": "neutts-mini-1-wei.mtv",
+          "target": "models/neutts-mini-1/wei.mtv",
+          "bytes": 88508,
+          "sha256": "cc5b07399c4ed3b24f3c9be91e3d8d4f5c045bae2b9ea690cff7417f5181c1f8",
+          "kind": "voice",
+          "fixtureLanguages": [
+            "zh-Hans"
+          ],
+          "url": "https://raw.githubusercontent.com/neuphonic/neutts/4041ce56190932e061ba9103e3175ddc9f29e868/neutts/voices/wei.mtv"
+        },
+        {
+          "id": "neutts-mini-1-haruka.mtv",
+          "target": "models/neutts-mini-1/haruka.mtv",
+          "bytes": 96592,
+          "sha256": "a36b4389780693d10860b75aa97248b5e6412c4f551c194b96542c496ab1165d",
+          "kind": "voice",
+          "fixtureLanguages": [
+            "ja"
+          ],
+          "url": "https://raw.githubusercontent.com/neuphonic/neutts/4041ce56190932e061ba9103e3175ddc9f29e868/neutts/voices/haruka.mtv"
+        },
+        {
+          "id": "neutts-mini-1-voices.json",
+          "target": "models/neutts-mini-1/voices.json",
+          "bytes": 2351,
+          "sha256": "62eedd50ddaa7075f2bdf1476fadd4124ff7d23119b6d6bbfff3d0da442cd448",
+          "kind": "config",
+          "url": "https://raw.githubusercontent.com/neuphonic/neutts/4041ce56190932e061ba9103e3175ddc9f29e868/neutts/voices/voices.json"
+        },
+        {
+          "id": "neutts-mini-1-VOICES.md",
+          "target": "models/neutts-mini-1/VOICES.md",
+          "bytes": 3309,
+          "sha256": "e3989f74b9292b5dd276514a8e112852c8521d52eb65b6563a4869c01f463c23",
+          "kind": "license",
+          "url": "https://raw.githubusercontent.com/neuphonic/neutts/4041ce56190932e061ba9103e3175ddc9f29e868/neutts/voices/VOICES.md"
+        },
+        {
+          "id": "neutts-mini-1-base-acronyms.txt",
+          "target": "models/neutts-mini-1/base/acronyms.txt",
+          "bytes": 249,
+          "sha256": "9e653d0477290c36e0570901d3f6dbf35f369e06aa551dc23770bb700e154555",
+          "kind": "tokenizer",
+          "url": "https://raw.githubusercontent.com/neuphonic/neutts/4041ce56190932e061ba9103e3175ddc9f29e868/runtime/src/runtime/text/resources/base/acronyms.txt"
+        },
+        {
+          "id": "neutts-mini-1-english-acronyms.txt",
+          "target": "models/neutts-mini-1/english/acronyms.txt",
+          "bytes": 447,
+          "sha256": "8e4a9a8337bda4ae2a708e32fba44eb5ac858e1200830604634dedad0e613251",
+          "kind": "tokenizer",
+          "url": "https://raw.githubusercontent.com/neuphonic/neutts/4041ce56190932e061ba9103e3175ddc9f29e868/runtime/src/runtime/text/resources/english/acronyms.txt"
+        },
+        {
+          "id": "neutts-mini-1-french-acronyms.txt",
+          "target": "models/neutts-mini-1/french/acronyms.txt",
+          "bytes": 26,
+          "sha256": "2da5437f5870ee8d32b98f4af14c9a76a5f4decee87497c16611d4a43a7ba33c",
+          "kind": "tokenizer",
+          "url": "https://raw.githubusercontent.com/neuphonic/neutts/4041ce56190932e061ba9103e3175ddc9f29e868/runtime/src/runtime/text/resources/french/acronyms.txt"
+        },
+        {
+          "id": "neutts-mini-1-german-acronyms.txt",
+          "target": "models/neutts-mini-1/german/acronyms.txt",
+          "bytes": 208,
+          "sha256": "9d1e2f5bc7c544f5348f96241828e64300cd8ca53f122023d736a7879e025678",
+          "kind": "tokenizer",
+          "url": "https://raw.githubusercontent.com/neuphonic/neutts/4041ce56190932e061ba9103e3175ddc9f29e868/runtime/src/runtime/text/resources/german/acronyms.txt"
+        },
+        {
+          "id": "neutts-mini-1-spanish-acronyms.txt",
+          "target": "models/neutts-mini-1/spanish/acronyms.txt",
+          "bytes": 48,
+          "sha256": "794cea3e618ce1e161112667bd16ba4a1deffaff3eb6f555b2bb46139caf45bc",
+          "kind": "tokenizer",
+          "url": "https://raw.githubusercontent.com/neuphonic/neutts/4041ce56190932e061ba9103e3175ddc9f29e868/runtime/src/runtime/text/resources/spanish/acronyms.txt"
+        },
+        {
+          "id": "neutts-mini-1-portuguese-acronyms.txt",
+          "target": "models/neutts-mini-1/portuguese/acronyms.txt",
+          "bytes": 32,
+          "sha256": "e3c7292c00a8ddc6f11789fceac7a6383c5810e729da96206b1cd1db9a47ba1a",
+          "kind": "tokenizer",
+          "url": "https://raw.githubusercontent.com/neuphonic/neutts/4041ce56190932e061ba9103e3175ddc9f29e868/runtime/src/runtime/text/resources/portuguese/acronyms.txt"
+        },
+        {
+          "id": "neutts-mini-1-korean-acronyms.txt",
+          "target": "models/neutts-mini-1/korean/acronyms.txt",
+          "bytes": 40,
+          "sha256": "6b31155fc7cf4154190f8391f64dd917f2729164979dfb228982a09b4203ec71",
+          "kind": "tokenizer",
+          "url": "https://raw.githubusercontent.com/neuphonic/neutts/4041ce56190932e061ba9103e3175ddc9f29e868/runtime/src/runtime/text/resources/korean/acronyms.txt"
+        },
+        {
+          "id": "neutts-mini-1-zh_g2p.bin",
+          "target": "models/neutts-mini-1/zh_g2p.bin",
+          "bytes": 14364384,
+          "sha256": "07db49a42334a808513a469bdc49d0b710fbabf855e69af0b8482a3f8c2aee30",
+          "kind": "tokenizer",
+          "fixtureLanguages": [
+            "zh-Hans"
+          ],
+          "generated": {
+            "artifactPath": "zh_g2p.bin",
+            "build": "Run python3 tools/build-neutts-mini.py --accept-license as documented in docs/ADDING_MODELS.md."
+          }
+        }
+      ],
+      "license": {
+        "model": "NeuTTS Open License 1.1, Qwen components Apache-2.0, Japanese dictionary BSD-3-Clause, Common Voice CC0, FLEURS CC BY 4.0 and FLoRes CC BY-SA 4.0",
+        "runtime": "NeuTTS Open License 1.1 and third-party notices",
+        "requiresAcceptance": true
+      },
+      "backends": [
+        "cpu"
+      ],
+      "support": {
+        "voiceCount": 22,
+        "bundledVoiceCount": 9,
+        "languageCount": 9,
+        "languages": [
+          "en",
+          "fr",
+          "de",
+          "es-ES",
+          "pt-BR",
+          "it",
+          "ko",
+          "zh-Hans",
+          "ja"
+        ],
+        "scope": "Mini 1 Q8_0 stock voices, one per language. Voice cloning excluded.",
+        "sources": [
+          "https://huggingface.co/neuphonic/neutts-mini-1/tree/0d00c58515ae2063ef41a9781a64005a0bab6ed0",
+          "https://github.com/neuphonic/neutts/blob/4041ce56190932e061ba9103e3175ddc9f29e868/neutts/voices/VOICES.md",
+          "https://github.com/neuphonic/neutts/blob/4041ce56190932e061ba9103e3175ddc9f29e868/runtime/THIRD_PARTY_NOTICES.md",
+          "https://github.com/neuphonic/neutts/blob/4041ce56190932e061ba9103e3175ddc9f29e868/LICENSE",
+          "https://github.com/neuphonic/neutts/blob/4041ce56190932e061ba9103e3175ddc9f29e868/neutts/voices/voices.json",
+          "https://huggingface.co/datasets/google/fleurs",
+          "https://creativecommons.org/licenses/by/4.0/",
+          "https://creativecommons.org/licenses/by-sa/4.0/"
+        ],
+        "notes": "Nine base languages. Spanish uses the es-ES article with Lucia (Latin American Spanish), Portuguese uses Rafael (Brazil), and Chinese uses Wei (Mandarin, simplified script). Locale tags identify articles."
+      }
     }
   }
 }

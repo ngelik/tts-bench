@@ -1326,3 +1326,23 @@ so the total voice counts are unknown.
 The [browser profiles](ADDING_MODELS.md#translated-neutts-nano-articles)
 share the INT8 NeuCodec decoder. The [upstream language map](https://github.com/neuphonic/neutts/blob/4041ce56190932e061ba9103e3175ddc9f29e868/neutts/neutts.py)
 selects a different phonemizer for each checkpoint.
+
+<a id="neutts-mini-1"></a>
+## NeuTTS Mini 1
+
+[Mini 1](https://huggingface.co/neuphonic/neutts-mini-1/tree/0d00c58515ae2063ef41a9781a64005a0bab6ed0)
+supports nine languages and [22 stock voices](https://github.com/neuphonic/neutts/blob/4041ce56190932e061ba9103e3175ddc9f29e868/neutts/voices/VOICES.md).
+The [browser adapter](ADDING_MODELS.md#neutts-mini-1) selects the first listed voice for each language.
+The article locale describes the text. Lucia's reference is Latin American Spanish.
+
+| Language | Article | Voice |
+| --- | --- | --- |
+| English | english-20k-v1 | Amelia |
+| French | fr-article-v1 | Camille |
+| German | de-article-v1 | Jonas |
+| Spanish | es-es-article-v1 | Lucia |
+| Brazilian Portuguese | pt-br-article-v1 | Rafael |
+| Italian | it-article-v1 | Giulia |
+| Korean | ko-article-v1 | Minji |
+| Mandarin Chinese | zh-hans-article-v1 | Wei |
+| Japanese | ja-article-v1 | Haruka |

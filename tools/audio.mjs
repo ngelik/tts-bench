@@ -5,10 +5,12 @@ import {readResult,sha256} from './results.mjs';
 import {getModel} from '../lib/catalog.mjs';
 import {verifySource} from './provenance.mjs';
 import {fixtureLanguage} from './fixture-language.mjs';
+import { miniVoices } from '../web/workers/neutts-mini-profile.mjs';
 import { nanoTranslations } from '../web/workers/neutts-text.mjs';
 export function verifyAudioLanguage(entry,result){if(entry.language!==fixtureLanguage(result))throw new Error('Audio language does not match scored fixture');}
 const sourceCache=new Map();
 const playbackNotices = {'tiny-voca-ar': "Benchmark evaluation recording. Upstream has not cleared the reference voice for client work.", 'tiny-voca-ja-tsukuyomi-chan': 'Tsukuyomi-chan Corpus (CV Rei Yumesaki, © Rei Yumesaki). Listening only. Secondary use is prohibited.', 'tiny-vanya': 'Use and sharing require compliance with Section 2 of the Dialogs OpenRAIL license.'};
+playbackNotices['neutts-mini-1'] = 'Synthetic speech for noncommercial evaluation. NeuTTS Open License 1.1 applies. No voice reuse rights are implied.';
 const playbackTermsPaths = {'tiny-vanya': 'audio/licenses/tiny-vanya-openrail.md'};
 const neuTtsVoices = {
   'neutts-nano-q4': 'Dave',
@@ -24,6 +26,13 @@ const promptedLiquidProfiles = new Set([
   'lfm3-omni-2b-gguf', 'lfm3-omni-2b-fusor-q7-cpu',
 ]);
 export function audioAttribution(modelId, language, displayName) {
+  if (modelId === 'neutts-mini-1') {
+    if (!Object.hasOwn(miniVoices, language)) throw new Error('Unsupported Mini 1 sample language');
+    const source = language === 'en' ? 'Mozilla Common Voice 17.0 (CC0)' :
+      'Google FLEURS (Conneau et al., 2022, CC BY 4.0), transcript from FLoRes (CC BY-SA 4.0)';
+    const processed = ['ja', 'pt-BR'].includes(language) ? 'cleaned and encoded' : 'encoded';
+    return `AI-generated ${language} narration from Neuphonic’s ${displayName}. Stock voice ${miniVoices[language]} uses an excerpt from ${source}, ${processed} by Neuphonic. See VOICES.md for the recording ID.`;
+  }
   if (Object.hasOwn(neuTtsVoices, modelId)) {
     const spoken = { en: 'English', fr: 'French', de: 'German', 'es-ES': 'Spanish' }[language];
     return `AI-generated ${spoken} narration from Neuphonic’s ${displayName} using the ${neuTtsVoices[modelId]} reference. Noncommercial benchmark sample. No voice reuse rights are implied.`;
@@ -61,6 +70,9 @@ export function audioAttribution(modelId, language, displayName) {
 }
 export function verifyAudioAttribution(entry) {
   if (entry.model === 'pitput') throw new Error('Pitput’s audio terms prohibit redistribution');
+  if (entry.model === 'neutts-mini-1' && entry.voice !== miniVoices[entry.language]) {
+    throw new Error('Mini 1 voice does not match the scored language');
+  }
   const model = getModel(entry.model);
   const notice = playbackNotices[entry.model];
   if (entry.playbackNotice !== notice || entry.playbackTermsPath !== playbackTermsPaths[entry.model] || (notice && entry.full?.url != null)) {
