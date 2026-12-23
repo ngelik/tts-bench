@@ -73,6 +73,19 @@ export async function phones(text, phonemize, locale = 'en-us') {
   return output.join('').replace(/\s+/gu, ' ').trim();
 }
 
+// A single NeuCodec code yields zero samples. Spanish v2 can reprocess
+// that input once as two contiguous pieces, within the original span timer.
+export function splitSingleton(text, choice) {
+  const match = /^<\|speech_(\d{1,5})\|>$/.exec(choice.text);
+  if (choice.finish_reason !== 'stop' || !match || Number(match[1]) > 65535) return null;
+  const middle = text.length / 2;
+  const boundaries = Array.from(text.matchAll(/\s+/gu), m => m.index)
+    .filter(i => i >= middle / 2 && i <= middle * 1.5 && text.slice(0, i).trim() && text.slice(i).trim())
+    .sort((a, b) => Math.abs(a - middle) - Math.abs(b - middle));
+  const at = boundaries.find(i => /[.!?]/u.test(text[i - 1])) ?? boundaries[0];
+  return at === undefined ? null : [text.slice(0, at), text.slice(at)];
+}
+
 export function speechCodes(choice) {
   if (choice.finish_reason !== 'stop') throw new Error('NeuTTS generation did not stop normally');
   const text = choice.text;
