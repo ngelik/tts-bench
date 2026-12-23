@@ -541,3 +541,25 @@ individual [voice sources](MODEL_SUPPORT.md#ampixa-browser-demo-december-2026)
 and contact Ampixa for commercial licensing inquiries. Evaluation recordings
 use original benchmark texts. No separate grant for voice reuse or independent
 audit of speaker consent is implied.
+
+## NeuTTS
+
+Neuphonic's [pinned license summary](https://github.com/neuphonic/neutts/blob/4041ce56190932e061ba9103e3175ddc9f29e868/README.md#licence)
+identifies Apache-2.0 for Air and the [NeuTTS Open License 1.1](https://github.com/neuphonic/neutts/blob/4041ce56190932e061ba9103e3175ddc9f29e868/LICENSE)
+for Nano and the upstream repository. Review its commercial use limits including
+section 5. The benchmark treats the Dave sample files under the repository
+terms. No separate voice redistribution permission is assumed.
+[NeuCodec INT8](https://huggingface.co/neuphonic/neucodec-onnx-decoder-int8/tree/d4b449d34211ffe3b5efc57fa464b37393f8ce7f)
+is marked Apache-2.0. The public Xybrid packages supply GGUF and ONNX files
+with the publisher's exact SHA-256 values. The upstream files and recordings
+stay local for research. The browser port produces synthetic speech and omits
+the optional Python watermark postprocessor. No recording release is implied.
+
+wllama and llama.cpp use MIT, ONNX Runtime Web uses MIT with third-party
+notices, and phonemizer includes Apache-2.0 code and GPL eSpeak NG.
+
+The [2E checkpoint](https://huggingface.co/neuphonic/neutts-2e/tree/0117b26976a087d56358f0a85a10d81294d3c6eb)
+is marked Apache-2.0 by Neuphonic. The builder verifies the [public package](https://huggingface.co/suryatmodulus/neutts-2e/tree/b3f916a981aa0558a0f78e93cadc90496b2e6b10)
+weights and tokenizer against the publisher's file hashes. The package has
+an earlier license file. Review both for other uses. Keep the local GGUF,
+Emily reference and recordings under the same research boundary as above.

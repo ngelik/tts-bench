@@ -235,3 +235,52 @@ utterance. After staging either profile, run `node tools/check-kale-frontend.mjs
 to verify the whole English fixture in headed Chrome. The audit checks that every
 emitted utterance preserves its full IPA, numbers are expanded and the token IDs
 contain every supported phoneme after the official Kokoro-native rules.
+
+## NeuTTS
+
+The English CPU profiles implement the [Neuphonic GGUF prompt and decoder interface](https://github.com/neuphonic/neutts/blob/4041ce56190932e061ba9103e3175ddc9f29e868/neutts/neutts.py)
+in a browser worker. Both use the published Q4_0 backbone and INT8 ONNX decoder.
+The reference consists of the official Dave transcript and 372 pre-encoded
+speech codes. The worker reads the raw integer member of the pinned archive
+without executing Python or deserializing pickle. The benchmark spells numbers
+with the shared MMS helper, retains punctuation and runs US English eSpeak NG
+in the browser. Its pronunciation and seeded sampling may differ from Python.
+
+After reviewing the [terms](LICENSING.md#neutts), select `nano` or `air` and run
+
+```sh
+profile=nano
+model="neutts-$profile-q4"
+npm run assets -- fetch --model "$model" --accept-license
+npm run assets -- verify --model "$model" --accept-license
+node tools/check-neutts-frontend.mjs "$profile"
+npm run bench -- run --model "$model" --fixture english-20k-v1 --backend cpu --scenario offline --smoke --accept-license
+```
+
+The frontend check builds prompts for all 93 ordered spans. wllama uses six
+CPU threads, zero GPU layers, a 2,048-token context and seed 42. The entire
+speech sequence is sent to the four-thread WASM decoder as int32 codes.
+The worker rejects length stops, unexpected symbols, invalid code ranges
+and incorrect PCM lengths. It returns mono 24 kHz audio after each span.
+No WebGPU profile is registered.
+
+### Local NeuTTS 2E conversion
+
+2E uses Emily's 402 reference codes, neutral speech, NFKC and straight quotes
+with the pinned Qwen BPE tokenizer. It shares the CPU execution settings
+and NeuCodec decoder above. Its input has no eSpeak preprocessing.
+The source package matches the publisher's BF16 weights, tokenizer and
+configuration. The builder uses GGUF's Qwen3 tensor mapping for all 310 tensors,
+quantizes matrices to Q8_0, retains norms in FP32 and verifies the output hash.
+This is a separate conversion from Neuphonic's GGUF packages.
+Reproduce using Python 3.14 for conversion only after reviewing the terms.
+
+```sh
+python3 -m venv .cache/neuphonic/gguf-env
+.cache/neuphonic/gguf-env/bin/python -m pip install gguf==0.19.0 numpy==2.5.5
+.cache/neuphonic/gguf-env/bin/python tools/build-neutts-2e.py --accept-license
+npm run assets -- fetch --model neutts-2e-local-q8 --accept-license
+npm run assets -- verify --model neutts-2e-local-q8 --accept-license
+node tools/check-neutts-frontend.mjs 2e
+npm run bench -- run --model neutts-2e-local-q8 --backend cpu --scenario offline --smoke --accept-license
+```

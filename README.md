@@ -2896,6 +2896,9 @@ Counts describe the pinned model/catalog, not the number of voices or languages 
 | SanoTTS en-hfc-26k (26,435 parameters) | 1 | 1 | 1 (en) | [Details](docs/MODEL_SUPPORT.md#sano-web-en-hfc-26k) |
 | SanoTTS heartnano-dsp (104,215 parameters) | 1 | 1 | 1 (en) | [Details](docs/MODEL_SUPPORT.md#sano-web-heartnano-dsp) |
 | Reverb-TTS INT4 (ruNNtime) | 16 | 7 | 7 | [Details](docs/MODEL_SUPPORT.md#reverb-tts-int4) |
+| NeuTTS Nano Q4_0 + NeuCodec INT8 | Unknown | 1 | 1 (en) | [Details](docs/MODEL_SUPPORT.md#neutts-nano-q4) |
+| NeuTTS Air Q4_0 + NeuCodec INT8 | Unknown | 1 | 1 (en) | [Details](docs/MODEL_SUPPORT.md#neutts-air-q4) |
+| NeuTTS 2E local Q8_0 + NeuCodec INT8 | 4 | 1 | 1 (en) | [Details](docs/MODEL_SUPPORT.md#neutts-2e-local-q8) |
 
 ### Controlled native comparisons
 
