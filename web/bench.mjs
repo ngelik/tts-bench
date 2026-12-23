@@ -97,6 +97,9 @@ const state = { fixture: null, fixtureId: null, chunks: null, engine: null, mode
 const FACTORIES = {
   'neutts-2e-local-q8': () => createNeuTtsAdapter('2e'),
   'neutts-nano-q4': () => createNeuTtsAdapter('nano'),
+  'neutts-nano-french-q8': () => createNeuTtsAdapter('nano-french'),
+  'neutts-nano-german-q8': () => createNeuTtsAdapter('nano-german'),
+  'neutts-nano-spanish-q8': () => createNeuTtsAdapter('nano-spanish'),
   'neutts-air-q4': () => createNeuTtsAdapter('air'),
   'sopro-v2-turbo': createSoproAdapter,
   'tiny-voca': createTinyVocaAdapter,

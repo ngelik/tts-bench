@@ -547,17 +547,20 @@ audit of speaker consent is implied.
 Neuphonic's [pinned license summary](https://github.com/neuphonic/neutts/blob/4041ce56190932e061ba9103e3175ddc9f29e868/README.md#licence)
 identifies Apache-2.0 for Air and the [NeuTTS Open License 1.1](https://github.com/neuphonic/neutts/blob/4041ce56190932e061ba9103e3175ddc9f29e868/LICENSE)
 for Nano and the upstream repository. Review its commercial use limits including
-section 5. The benchmark treats the Dave sample files under the repository
+section 5. The benchmark treats the pre-encoded speaker references and their transcripts under the repository
 terms. No separate voice redistribution permission is assumed.
 [NeuCodec INT8](https://huggingface.co/neuphonic/neucodec-onnx-decoder-int8/tree/d4b449d34211ffe3b5efc57fa464b37393f8ce7f)
 is marked Apache-2.0. The public Xybrid packages supply GGUF and ONNX files
-with the publisher's exact SHA-256 values. The dashboard shares only the first
-30 seconds of each synthetic English benchmark narration for noncommercial
+with the publisher's exact SHA-256 values. For French, German and Spanish
+the public aoiandroid Nano Q8_0 files match Neuphonic's file sizes and hashes.
+The dashboard shares only the first
+30 seconds of each synthetic benchmark narration for noncommercial
 evaluation. The browser port omits the optional Perth watermark postprocessor.
 Reference files, weights and full recordings stay local.
 
 wllama and llama.cpp use MIT, ONNX Runtime Web uses MIT with third-party
-notices, and phonemizer includes Apache-2.0 code and GPL eSpeak NG.
+notices, and the English phonemizer includes Apache-2.0 code and GPL eSpeak NG.
+The translated Nano profiles use the GPL-3.0 eSpeak NG WebAssembly package.
 
 The [2E checkpoint](https://huggingface.co/neuphonic/neutts-2e/tree/0117b26976a087d56358f0a85a10d81294d3c6eb)
 is marked Apache-2.0 by Neuphonic. The builder verifies the [public package](https://huggingface.co/suryatmodulus/neutts-2e/tree/b3f916a981aa0558a0f78e93cadc90496b2e6b10)

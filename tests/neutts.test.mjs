@@ -45,3 +45,42 @@ test('NeuTTS accepts the legacy full English fixture and its smoke language only
   assert.throws(() => resolveEnglish('english-20k-v1', 'fr'), /English/);
   assert.throws(() => resolveEnglish('fr-article-v1', undefined), /English/);
 });
+
+import { nanoTranslations, resolveLanguage } from '../web/workers/neutts-text.mjs';
+import { frontendLanguagesForModel, requiredFixtureForModel } from '../lib/benchmark-fixtures.mjs';
+import { audioAttribution } from '../tools/audio.mjs';
+
+test('Nano Q8 binds each translated article, eSpeak runtime, publisher revision and voice', () => {
+  for (const [profile, config] of Object.entries(nanoTranslations)) {
+    const id = 'neutts-' + profile + '-q8', model = getModel(id);
+    const { fixture, language, voice, revision } = config;
+    assert.equal(model.modelRevision, revision);
+    assert.equal(requiredFixtureForModel(id), fixture);
+    assert.deepEqual(frontendLanguagesForModel(id), [language]);
+    assert.deepEqual(model.support.languages, [language]);
+    assert.equal(resolveLanguage(profile, fixture, language), language);
+    assert.throws(() => resolveLanguage(profile, 'english-20k-v1', language), /article/);
+    assert.throws(() => resolveLanguage(profile, fixture, 'en'), /article/);
+    assert.ok(model.assets.some(a => a.target.endsWith('/' + voice.toLowerCase() + '.pt')));
+    assert.ok(model.assets.some(a => a.target.endsWith('/espeak-ng.wasm')));
+    assert.ok(model.assets.some(a => a.target.endsWith(profile + '-Q8_0.gguf')));
+    const credit = audioAttribution(id, language, model.displayName);
+    assert.ok(credit.includes(voice) && credit.includes('Neuphonic') && !credit.includes('English'));
+  }
+});
+
+test('Localized speech keeps numeral groups, strips switching flags and removes French syllable dashes', async () => {
+  const heard = [];
+  assert.equal(await phones('Bonjour, 1,8 !', (piece, locale) => {
+    heard.push([piece, locale]);
+    return [piece === 'Bonjour' ? 'bɔ̃-ʒˈuʁ' : '(fr)œ̃'];
+  }, 'fr-fr'), 'bɔ̃ʒˈuʁ, œ̃ !');
+  assert.deepEqual(heard, [['Bonjour', 'fr-fr'], ['1,8', 'fr-fr']]);
+  for (const locale of ['de', 'es']) {
+    assert.equal(await phones('7:10.', (piece, lang) => {
+      assert.equal(piece, '7:10');
+      assert.equal(lang, locale);
+      return ['a-b'];
+    }, locale), 'a-b.');
+  }
+});
