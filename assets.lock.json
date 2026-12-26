@@ -31645,6 +31645,253 @@
         ],
         "notes": "Nine base languages. Spanish uses the es-ES article with Lucia (Latin American Spanish), Portuguese uses Rafael (Brazil), and Chinese uses Wei (Mandarin, simplified script). Locale tags identify articles."
       }
+    },
+    "koyori-tts-nano": {
+      "displayName": "Koyori-TTS Nano 2.0 (Koyori)",
+      "modelRevision": "20dd6719bc9cc012eaf5203051fb491ab21a4272",
+      "runtime": {
+        "package": "Koyori-TTS Nano browser WASM",
+        "version": "20dd6719bc9cc012eaf5203051fb491ab21a4272",
+        "license": "Apache-2.0",
+        "files": []
+      },
+      "assets": [
+        {
+          "id": "koyori-tts-nano-docs-assets-nano.js",
+          "target": "models/koyori-tts-nano/docs/assets/nano.js",
+          "url": "https://raw.githubusercontent.com/yossy79/Koyori-TTS-Nano/20dd6719bc9cc012eaf5203051fb491ab21a4272/docs/assets/nano.js",
+          "kind": "model-weights",
+          "bytes": 1642396,
+          "sha256": "4beef94a559e4ad197ae2b76f93fa524c96c8c059e1feadca1ef67f743abb503"
+        },
+        {
+          "id": "koyori-tts-nano-LICENSE",
+          "target": "models/koyori-tts-nano/LICENSE",
+          "url": "https://raw.githubusercontent.com/yossy79/Koyori-TTS-Nano/20dd6719bc9cc012eaf5203051fb491ab21a4272/LICENSE",
+          "kind": "license",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "id": "koyori-tts-nano-LICENSE-model.md",
+          "target": "models/koyori-tts-nano/LICENSE-model.md",
+          "url": "https://raw.githubusercontent.com/yossy79/Koyori-TTS-Nano/20dd6719bc9cc012eaf5203051fb491ab21a4272/LICENSE-model.md",
+          "kind": "license",
+          "bytes": 2409,
+          "sha256": "80f18765e44f5661fd8e1b03191b602e3a642ee295b0fc125cf8f6129d995e96"
+        },
+        {
+          "id": "koyori-tts-nano-NOTICE",
+          "target": "models/koyori-tts-nano/NOTICE",
+          "url": "https://raw.githubusercontent.com/yossy79/Koyori-TTS-Nano/20dd6719bc9cc012eaf5203051fb491ab21a4272/NOTICE",
+          "kind": "license",
+          "bytes": 275,
+          "sha256": "07e27ff36845bc5a2518d57854090106ca371f7ace8cd3e0ce55870f0bbc6989"
+        },
+        {
+          "id": "koyori-tts-nano-speakers-koyori-NOTICE.md",
+          "target": "models/koyori-tts-nano/speakers/koyori/NOTICE.md",
+          "url": "https://raw.githubusercontent.com/yossy79/Koyori-TTS-Nano/20dd6719bc9cc012eaf5203051fb491ab21a4272/speakers/koyori/NOTICE.md",
+          "kind": "license",
+          "bytes": 2431,
+          "sha256": "c2d6e2a4d1f950263e102a7a1e8abb3dcf74175b32733527f2af148b0e9afde3"
+        },
+        {
+          "id": "koyori-tts-nano-WASM-NOTICES.txt",
+          "target": "models/koyori-tts-nano/WASM-NOTICES.txt",
+          "url": "https://raw.githubusercontent.com/yossy79/Koyori-TTS-Nano/20dd6719bc9cc012eaf5203051fb491ab21a4272/WASM-NOTICES.txt",
+          "kind": "license",
+          "bytes": 43585,
+          "sha256": "1fd42370d2cbaf34e859aaed10c51cece03bcd665dbfe949c00245e79f4dbb93"
+        },
+        {
+          "id": "koyori-tts-nano-THIRD_PARTY_NOTICES.md",
+          "target": "models/koyori-tts-nano/THIRD_PARTY_NOTICES.md",
+          "url": "https://raw.githubusercontent.com/yossy79/Koyori-TTS-Nano/20dd6719bc9cc012eaf5203051fb491ab21a4272/THIRD_PARTY_NOTICES.md",
+          "kind": "license",
+          "bytes": 6296,
+          "sha256": "9b513bdf2ac58788adbbaec8796a621f2aa1a015029acd9d4a2c61aa1cd60f4a"
+        }
+      ],
+      "license": {
+        "model": "Koyori Model License 2.0 and Koyori Voice Terms 1.0",
+        "runtime": "Apache-2.0 and WASI notices",
+        "requiresAcceptance": true
+      },
+      "backends": [
+        "cpu"
+      ],
+      "support": {
+        "voiceCount": 1,
+        "bundledVoiceCount": 1,
+        "languageCount": 1,
+        "languages": [
+          "ja"
+        ],
+        "scope": "Japanese A34 with the bundled Koyori voice and browser kanji reader.",
+        "notes": "24 kHz CPU WASM. The browser bundle includes the reader and executable. Finished narration for listening only.",
+        "sources": [
+          "https://github.com/yossy79/Koyori-TTS-Nano/blob/20dd6719bc9cc012eaf5203051fb491ab21a4272/speakers/koyori/MODEL_CARD.md",
+          "https://github.com/yossy79/Koyori-TTS-Nano/blob/20dd6719bc9cc012eaf5203051fb491ab21a4272/speakers/koyori/NOTICE.md",
+          "https://github.com/yossy79/Koyori-TTS-Nano/blob/20dd6719bc9cc012eaf5203051fb491ab21a4272/README.en.md"
+        ]
+      }
+    },
+    "chibi-tts-int4": {
+      "displayName": "chibi-tts INT4 (yamato)",
+      "modelRevision": "f1d97065f3bd87586e2af41aef24e9acc8569c95",
+      "runtime": {
+        "package": "chibi-runtime",
+        "version": "0.6.0",
+        "license": "Apache-2.0",
+        "files": [
+          {
+            "path": "LICENSE",
+            "target": "runtimes/chibi-runtime/0.6.0/LICENSE",
+            "bytes": 11341,
+            "sha256": "36dbd4235ba07efde1f88e70f553403b04a0d964892d21afbcdb28f41bcd3bd8"
+          },
+          {
+            "path": "js/tts.mjs",
+            "target": "runtimes/chibi-runtime/0.6.0/js/tts.mjs",
+            "bytes": 8151,
+            "sha256": "37f0caa6ee43161cc813bd4cfcb970009ac8f592fcffdeaea15699e517d36eaf"
+          },
+          {
+            "path": "js/yomi.mjs",
+            "target": "runtimes/chibi-runtime/0.6.0/js/yomi.mjs",
+            "bytes": 1967,
+            "sha256": "1ac974e3949b38fa9b77dce539eb648612e2a5bb7aa3d0b49e7b1efc977aeccb"
+          },
+          {
+            "path": "js/catalog.mjs",
+            "target": "runtimes/chibi-runtime/0.6.0/js/catalog.mjs",
+            "bytes": 3074,
+            "sha256": "c855fff9d88a4b0e06f75dae394866374d49a44ee9b241681419f8bf8ceaab08"
+          },
+          {
+            "path": "js/frontend.js",
+            "target": "runtimes/chibi-runtime/0.6.0/js/frontend.js",
+            "bytes": 11325,
+            "sha256": "0eb2690c232e02c55dcde8a5f13c6d576f07545959025ddc845f7e7e1ecb5879"
+          },
+          {
+            "path": "js/fetch.mjs",
+            "target": "runtimes/chibi-runtime/0.6.0/js/fetch.mjs",
+            "bytes": 8571,
+            "sha256": "5cee044d1d8969f0e97132edf6e1855c234d9385fe6ea8361dcce320213a2ab6"
+          },
+          {
+            "path": "js/layer1.mjs",
+            "target": "runtimes/chibi-runtime/0.6.0/js/layer1.mjs",
+            "bytes": 6752,
+            "sha256": "ba8f26aa6ab06c88286701c08977d997db3476bef2b55341b64b3c8f2079c5f2"
+          },
+          {
+            "path": "js/load.mjs",
+            "target": "runtimes/chibi-runtime/0.6.0/js/load.mjs",
+            "bytes": 3030,
+            "sha256": "cbab8f3ddf8072fe72a92d30b8dc5ab4db35fad7d0c1060ff9b8f4e71014192b"
+          },
+          {
+            "path": "dist/tts/web/relaxed/chibi_tts.js",
+            "target": "runtimes/chibi-runtime/0.6.0/dist/tts/web/relaxed/chibi_tts.js",
+            "bytes": 15135,
+            "sha256": "80c5eb1e14da48d30bc0fac9af9bfd72bf02a8b0a62384dd1a5568a0320a3c47"
+          },
+          {
+            "path": "dist/tts/web/relaxed/chibi_tts_bg.wasm",
+            "target": "runtimes/chibi-runtime/0.6.0/dist/tts/web/relaxed/chibi_tts_bg.wasm",
+            "bytes": 184218,
+            "sha256": "55d4159cd0e62c50001d48c374b036be6c10dc374607c2ad58e79623bdf7a5d0"
+          },
+          {
+            "path": "dist/tts/web/simd/chibi_tts.js",
+            "target": "runtimes/chibi-runtime/0.6.0/dist/tts/web/simd/chibi_tts.js",
+            "bytes": 15135,
+            "sha256": "80c5eb1e14da48d30bc0fac9af9bfd72bf02a8b0a62384dd1a5568a0320a3c47"
+          },
+          {
+            "path": "dist/tts/web/simd/chibi_tts_bg.wasm",
+            "target": "runtimes/chibi-runtime/0.6.0/dist/tts/web/simd/chibi_tts_bg.wasm",
+            "bytes": 182606,
+            "sha256": "25cd8696cee0b0026e3761b4b18715c76c825b16412bb841ea082f0504cc37fe"
+          },
+          {
+            "path": "dist/yomi/web/relaxed/chibi_yomi.js",
+            "target": "runtimes/chibi-runtime/0.6.0/dist/yomi/web/relaxed/chibi_yomi.js",
+            "bytes": 18448,
+            "sha256": "5a91aec692db85d2b6c2851ebb98c70f64fb4c314b4559ea971a8d60b17eda7a"
+          },
+          {
+            "path": "dist/yomi/web/relaxed/chibi_yomi_bg.wasm",
+            "target": "runtimes/chibi-runtime/0.6.0/dist/yomi/web/relaxed/chibi_yomi_bg.wasm",
+            "bytes": 246814,
+            "sha256": "927404ff54f5c8e58265655a3e63726fd9e728fb92b1a146eb4d501acf83bdb9"
+          },
+          {
+            "path": "dist/yomi/web/simd/chibi_yomi.js",
+            "target": "runtimes/chibi-runtime/0.6.0/dist/yomi/web/simd/chibi_yomi.js",
+            "bytes": 18448,
+            "sha256": "5a91aec692db85d2b6c2851ebb98c70f64fb4c314b4559ea971a8d60b17eda7a"
+          },
+          {
+            "path": "dist/yomi/web/simd/chibi_yomi_bg.wasm",
+            "target": "runtimes/chibi-runtime/0.6.0/dist/yomi/web/simd/chibi_yomi_bg.wasm",
+            "bytes": 245292,
+            "sha256": "3f37dcf7e67a6d8245bdf78e492367787fccad40956fecda7009c8834c1c497f"
+          }
+        ]
+      },
+      "assets": [
+        {
+          "id": "chibi-tts-int4-chibi-tts-chibi-runtime-chibi-tts-int4.gguf",
+          "target": "models/chibi-tts-int4/chibi-tts/chibi-runtime/chibi-tts-int4.gguf",
+          "url": "https://huggingface.co/simulacra-inc/chibi-tts/resolve/f1d97065f3bd87586e2af41aef24e9acc8569c95/chibi-runtime/chibi-tts-int4.gguf",
+          "kind": "model-weights",
+          "bytes": 3100096,
+          "sha256": "1679d028b8a70e3fe5838b1b96be94ec3f97dd375dfd7122b038b9cdd1004fe2"
+        },
+        {
+          "id": "chibi-tts-int4-chibi-yomi-chibi-runtime-chibi-yomi-int4.gguf",
+          "target": "models/chibi-tts-int4/chibi-yomi/chibi-runtime/chibi-yomi-int4.gguf",
+          "url": "https://huggingface.co/simulacra-inc/chibi-yomi/resolve/d76d99c3c193db5bdd3086cb1723e80fb70749fd/chibi-runtime/chibi-yomi-int4.gguf",
+          "kind": "model-weights",
+          "bytes": 6764960,
+          "sha256": "a3257c28c7c8666c9918bcd59e9865098d94382af58bb515198816bade85a873"
+        },
+        {
+          "id": "chibi-tts-int4-chibi-yomi-words.tsv",
+          "target": "models/chibi-tts-int4/chibi-yomi/words.tsv",
+          "url": "https://huggingface.co/simulacra-inc/chibi-yomi/resolve/d76d99c3c193db5bdd3086cb1723e80fb70749fd/words.tsv",
+          "kind": "tokenizer",
+          "bytes": 193974,
+          "sha256": "81fe65501b38d1428b8b23b721163d4cd80a2add9789f30fa1b66f799c0e5c3e"
+        }
+      ],
+      "license": {
+        "model": "Apache-2.0",
+        "runtime": "Apache-2.0",
+        "requiresAcceptance": false
+      },
+      "backends": [
+        "cpu"
+      ],
+      "support": {
+        "voiceCount": 2,
+        "bundledVoiceCount": 2,
+        "languageCount": 1,
+        "languages": [
+          "ja"
+        ],
+        "scope": "Japanese chibi-tts INT4 with chibi-yomi INT4 and the official runtime dictionary.",
+        "notes": "24 kHz CPU WASM. Bundled yamato and mio voices. The benchmark selects yamato.",
+        "sources": [
+          "https://huggingface.co/simulacra-inc/chibi-tts/tree/f1d97065f3bd87586e2af41aef24e9acc8569c95",
+          "https://huggingface.co/simulacra-inc/chibi-yomi/tree/d76d99c3c193db5bdd3086cb1723e80fb70749fd",
+          "https://github.com/simulacra-inc/chibi-runtime/tree/5108208f8384fe90f5bcc4cec58a6d9a9b08fb5d"
+        ]
+      }
     }
   }
 }

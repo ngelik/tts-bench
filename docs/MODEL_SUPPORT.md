@@ -1346,3 +1346,20 @@ The article locale describes the text. Lucia's reference is Latin American Spani
 | Korean | ko-article-v1 | Minji |
 | Mandarin Chinese | zh-hans-article-v1 | Wei |
 | Japanese | ja-article-v1 | Haruka |
+
+<a id="koyori-tts-nano"></a>
+## Koyori-TTS Nano 2.0
+
+The [A34 model card](https://github.com/yossy79/Koyori-TTS-Nano/blob/20dd6719bc9cc012eaf5203051fb491ab21a4272/speakers/koyori/MODEL_CARD.md)
+lists one Japanese synthetic speaker, Koyori. This profile uses the bundled voice,
+browser kanji reader and CPU WASM at 24 kHz. The 122,599 count covers the
+acoustic model. The bundle size also includes the reader and executable.
+
+<a id="chibi-tts-int4"></a>
+## chibi-tts INT4
+
+[Japanese chibi-tts](https://huggingface.co/simulacra-inc/chibi-tts/tree/f1d97065f3bd87586e2af41aef24e9acc8569c95)
+bundles yamato and mio. This profile selects yamato at speed 1 and includes
+[chibi-yomi](https://huggingface.co/simulacra-inc/chibi-yomi/tree/d76d99c3c193db5bdd3086cb1723e80fb70749fd)
+for readings. Together the two models have 14,809,070 parameters before quantization.
+Both Japanese profiles use ja-article-v1. See [implementation notes](ADDING_MODELS.md#japanese-wasm).

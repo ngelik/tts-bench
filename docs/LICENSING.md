@@ -584,3 +584,23 @@ with FLoRes transcripts ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-
 Neuphonic encoded the excerpts and also cleaned the Rafael and Haruka references.
 Only authorized 30-second synthetic benchmark excerpts may be submitted here. Keep all reference files,
 compiled runtime, weights and full recordings local.
+
+## Koyori-TTS Nano 2.0
+
+The [pinned release](https://github.com/yossy79/Koyori-TTS-Nano/tree/20dd6719bc9cc012eaf5203051fb491ab21a4272)
+uses Apache-2.0 for original code, Koyori Model License 2.0 for model data and
+[Koyori Voice Terms 1.0](https://github.com/yossy79/Koyori-TTS-Nano/blob/20dd6719bc9cc012eaf5203051fb491ab21a4272/speakers/koyori/NOTICE.md)
+for synthesized speech. The public excerpt is finished Japanese narration for
+listening only. Do not redistribute it as reusable audio material or use it to
+provide the voice to others. Keep the full article local. The upstream release
+credits Irodori-TTS, ROHAN, Tatoeba and the reader corpora. The cached browser
+bundle has separate WASI notices. Review the Japanese terms before accepting.
+
+## chibi-tts INT4
+
+[Voice weights](https://huggingface.co/simulacra-inc/chibi-tts/blob/f1d97065f3bd87586e2af41aef24e9acc8569c95/README.md),
+[reader](https://huggingface.co/simulacra-inc/chibi-yomi/blob/d76d99c3c193db5bdd3086cb1723e80fb70749fd/README.md)
+and [runtime](https://github.com/simulacra-inc/chibi-runtime/tree/5108208f8384fe90f5bcc4cec58a6d9a9b08fb5d)
+declare Apache-2.0. The publisher credits Tiny Voca and synthetic Irodori-TTS
+training speech for both voices. The evaluation excerpt uses yamato. Training
+data and dictionaries retain their respective upstream notices.

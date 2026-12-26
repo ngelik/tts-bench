@@ -1,3 +1,4 @@
+import { createJapaneseAdapter } from './adapters/japanese-wasm.mjs';
 import { createNeuTtsAdapter } from './adapters/neutts.mjs';
 import { createSoproAdapter } from './adapters/sopro.mjs';
 import { createEnglishVocaAdapter } from './adapters/english-voca-onnx.mjs';
@@ -95,6 +96,8 @@ import { createBlueBuffAdapter } from './adapters/blue-buff.mjs';
 const statusNode = document.querySelector('#status');
 const state = { fixture: null, fixtureId: null, chunks: null, engine: null, model: null, backend: null, smoke: false };
 const FACTORIES = {
+  'koyori-tts-nano': () => createJapaneseAdapter('koyori-tts-nano'),
+  'chibi-tts-int4': () => createJapaneseAdapter('chibi-tts-int4'),
   'neutts-mini-1': () => createNeuTtsAdapter('mini-1'),
   'neutts-2e-local-q8': () => createNeuTtsAdapter('2e'),
   'neutts-nano-q4': () => createNeuTtsAdapter('nano'),

@@ -859,5 +859,17 @@
     "parameterCountSource": "https://huggingface.co/neuphonic/neutts-mini-1/tree/0d00c58515ae2063ef41a9781a64005a0bab6ed0",
     "upstreamModelCard": "https://huggingface.co/neuphonic/neutts-mini-1/tree/0d00c58515ae2063ef41a9781a64005a0bab6ed0",
     "scope": "GGUF logical tensor elements counted with gguf 0.19.0 for the pinned Q8_0 backbone (37,043,409) and decoder (10,731,473). Excludes the unused voice encoder."
+  },
+  "koyori-tts-nano": {
+    "parameterCount": 122599,
+    "countKind": "exact",
+    "parameterCountSource": "https://github.com/yossy79/Koyori-TTS-Nano/blob/20dd6719bc9cc012eaf5203051fb491ab21a4272/speakers/koyori/MODEL_CARD.md",
+    "scope": "A34 acoustic model only. The Japanese browser reader is separate."
+  },
+  "chibi-tts-int4": {
+    "parameterCount": 14809070,
+    "countKind": "exact",
+    "parameterCountSource": "https://huggingface.co/simulacra-inc/chibi-tts/tree/f1d97065f3bd87586e2af41aef24e9acc8569c95",
+    "scope": "Sum of the published speech tensors (4,533,067) and chibi-yomi reading model (10,276,003) before GGUF quantization. Reader source: https://huggingface.co/simulacra-inc/chibi-yomi/tree/d76d99c3c193db5bdd3086cb1723e80fb70749fd"
   }
 }
