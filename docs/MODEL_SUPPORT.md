@@ -1373,3 +1373,18 @@ Both Japanese profiles use ja-article-v1. See [implementation notes](ADDING_MODE
 ## MeloTTS ONNX with BERT disabled
 
 The [six exports](https://huggingface.co/MiaoMint/MeloTTS-ONNX/tree/7a50512ba14a067701943e18b6636a6a18e7c69a/onnx_exports) use separate FP32 graphs for English v2, Mandarin, French, Spanish, Korean and Japanese. Each selects speaker 0 except Mandarin (1). English v2 metadata lists five speakers while the README lists four, so its count remains unknown. Each other graph lists one. All run at 44.1 kHz. The [exporter](https://huggingface.co/MiaoMint/MeloTTS-ONNX/blob/7a50512ba14a067701943e18b6636a6a18e7c69a/export-onnx.py) sets BERT inputs to zero. These timings and samples describe only that configuration.
+
+<a id="chattts-int8"></a>
+## ChatTTS INT8 (LiveBabel)
+
+[Selected browser export](https://huggingface.co/XHxiehuan/LiveBabel-ChatTTS-ONNX/tree/f5172704b11e0861b02833904720fd01d259ee3e) of the [upstream checkpoint family](https://huggingface.co/2Noise/ChatTTS/tree/1a3c04a8b0651689bd9242fbb55b1f4b5a9aef84). Bundled LiveBabel speaker, direct speech prompts with no text refinement. Pinned browser profile only. English and Mandarin. See the text and decoding choices in [the worker](../web/workers/chattts.mjs).
+
+<a id="f5-tts-onnx"></a>
+## F5-TTS ONNX (CreativeHub008)
+
+[Selected browser export](https://huggingface.co/CreativeHub008/F5TTS-onnx/tree/42ca9ce72c336f113e80b4f5a8460f26aeac064c) of the [upstream checkpoint family](https://huggingface.co/SWivid/F5-TTS/tree/84e5a410d9cead4de2f847e7c9369a6440bdfaca). Reference-conditioned speech with a synthetic Tiny Voca prefix from the corresponding locale. Pinned browser profile only. English and Mandarin. See the text and decoding choices in [the worker](../web/workers/f5-tts.mjs).
+
+<a id="chatterbox-v3-q4"></a>
+## Chatterbox Multilingual V3 Q4 (greedy)
+
+[Selected browser export](https://huggingface.co/avraham123/tale-me-chatterbox-v3-browser/tree/33e0ac0f367f1d4ad4313ff4e14b20d58b277483) of the [upstream checkpoint family](https://huggingface.co/ResembleAI/chatterbox/tree/5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18). Built-in Resemble speaker. Custom greedy decoding and mandatory Perth watermark. Pinned browser profile only. The upstream Malay language has no registered article. See the text and decoding choices in [the worker](../web/workers/chatterbox-v3.mjs).

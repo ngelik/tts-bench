@@ -615,3 +615,15 @@ and pypinyin material. French and Spanish use the separate eSpeak NG runtime
 runtime and dictionaries retain their respective notices. The short examples
 are synthetic evaluation samples using bundled presets. No right to impersonate
 a speaker or redistribute training recordings is asserted.
+
+## ChatTTS INT8 (LiveBabel)
+
+2Noise ChatTTS, LiveBabel INT8 export by XHxiehuan. Bundled speaker. CC BY-NC 4.0, noncommercial evaluation. [Upstream terms](https://huggingface.co/2Noise/ChatTTS/tree/1a3c04a8b0651689bd9242fbb55b1f4b5a9aef84) and [conversion notes](https://huggingface.co/XHxiehuan/LiveBabel-ChatTTS-ONNX/tree/f5172704b11e0861b02833904720fd01d259ee3e). Runtime libraries and dictionaries retain their own notices.
+
+## F5-TTS ONNX (CreativeHub008)
+
+SWivid F5-TTS, CreativeHub008 ONNX export, CC BY-NC 4.0. Synthetic Tiny Voca reference from oddadmix (English) or Xiaoliukuailiu (Mandarin). Noncommercial evaluation. [Upstream terms](https://huggingface.co/SWivid/F5-TTS/tree/84e5a410d9cead4de2f847e7c9369a6440bdfaca) and [conversion notes](https://huggingface.co/CreativeHub008/F5TTS-onnx/tree/42ca9ce72c336f113e80b4f5a8460f26aeac064c). Runtime libraries and dictionaries retain their own notices.
+
+## Chatterbox Multilingual V3 Q4 (greedy)
+
+Resemble AI Chatterbox Multilingual V3, Tale Me browser ONNX conversion by avraham123. Built-in voice with Perth watermark. MIT. [Upstream terms](https://huggingface.co/ResembleAI/chatterbox/tree/5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18) and [conversion notes](https://huggingface.co/avraham123/tale-me-chatterbox-v3-browser/tree/33e0ac0f367f1d4ad4313ff4e14b20d58b277483). Runtime libraries and dictionaries retain their own notices.

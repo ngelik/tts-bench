@@ -32762,6 +32762,805 @@
         "scope": "French ONNX export only. The benchmark selects speaker ID 0.",
         "notes": "BERT embeddings are zeroed by the exporter. One selected preset."
       }
+    },
+    "chattts-int8": {
+      "displayName": "ChatTTS INT8 (LiveBabel)",
+      "modelRevision": "f5172704b11e0861b02833904720fd01d259ee3e",
+      "runtime": {
+        "package": "onnxruntime-web",
+        "version": "1.23.2",
+        "license": "MIT; bundled third-party notices apply",
+        "files": [
+          {
+            "path": "dist/ort.wasm.min.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort.wasm.min.mjs",
+            "bytes": 49856,
+            "sha256": "69751720f611e37d1ce2fa3c6ebaa80f949014752636c5f8887a63d40feadcc7"
+          },
+          {
+            "path": "dist/ort.webgpu.min.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort.webgpu.min.mjs",
+            "bytes": 66261,
+            "sha256": "8ae8f1340dd86f8aaa5acc0fd5ec2f42ae874ffd7c9cd804281b73fd177c9864"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.mjs",
+            "bytes": 20321,
+            "sha256": "90a557d15c02bac4504d95b67f431d8594635ed2a0a62a7f2cd83d090ff91d3e"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.wasm",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.wasm",
+            "bytes": 11905541,
+            "sha256": "45eaee27761ad883742a8d4b8fce1538d60ce43b51adf1726fafccc59b8c1a15"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.asyncify.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.asyncify.mjs",
+            "bytes": 51913,
+            "sha256": "249b4dc791f081d33bd11760bfd669fe85f97289e679bbeb291b874272125dff"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.asyncify.wasm",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.asyncify.wasm",
+            "bytes": 25499390,
+            "sha256": "babec0bbddb6d3082623b99b7e1391b75e0729bcca076ff8424d7753af97fada"
+          },
+          {
+            "path": "LICENSE",
+            "target": "licenses/onnxruntime-web-1.23.2/LICENSE",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/LICENSE.txt",
+            "bytes": 1073,
+            "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          },
+          {
+            "path": "ThirdPartyNotices.txt",
+            "target": "licenses/onnxruntime-web-1.23.2/ThirdPartyNotices.txt",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/ThirdPartyNotices.txt",
+            "bytes": 326866,
+            "sha256": "e9e90971a8e75a9a8ac0c6412e29c1202d079998389915aa485f46c816c3b4cc",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          },
+          {
+            "package": "@huggingface/tokenizers",
+            "version": "0.1.3",
+            "path": "dist/tokenizers.mjs",
+            "target": "runtimes/tokenizers/0.1.3/tokenizers.mjs",
+            "bytes": 81970,
+            "sha256": "6d92e25f9576e67124b3a3f910f5cc1df95a42bde4df4f5387f62dee4554f301"
+          },
+          {
+            "package": "@huggingface/tokenizers",
+            "version": "0.1.3",
+            "path": "LICENSE",
+            "target": "runtimes/tokenizers/0.1.3/LICENSE",
+            "bytes": 11357,
+            "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+          }
+        ]
+      },
+      "assets": [
+        {
+          "id": "chattts-int8-models-xhxiehuan-chattts-int8-decoder.int8.onnx",
+          "target": "models/xhxiehuan/chattts-int8/decoder.int8.onnx",
+          "kind": "model-weights",
+          "url": "https://huggingface.co/XHxiehuan/LiveBabel-ChatTTS-ONNX/resolve/f5172704b11e0861b02833904720fd01d259ee3e/chattts-int8/decoder.int8.onnx",
+          "bytes": 26388551,
+          "sha256": "15c0afe0a0d3e3ecfb842c63add3ac1c9e914be96ea4795cf9199c909448309d"
+        },
+        {
+          "id": "chattts-int8-models-xhxiehuan-chattts-int8-default_speaker.bin",
+          "target": "models/xhxiehuan/chattts-int8/default_speaker.bin",
+          "kind": "voice",
+          "url": "https://huggingface.co/XHxiehuan/LiveBabel-ChatTTS-ONNX/resolve/f5172704b11e0861b02833904720fd01d259ee3e/chattts-int8/default_speaker.bin",
+          "bytes": 3072,
+          "sha256": "aa6d5f32f03de07fef6e8a992fb0ba9a89571fdeaf4e779b6692bb0d563b6f43"
+        },
+        {
+          "id": "chattts-int8-models-xhxiehuan-chattts-int8-gpt_decode.int8.onnx",
+          "target": "models/xhxiehuan/chattts-int8/gpt_decode.int8.onnx",
+          "kind": "model-weights",
+          "url": "https://huggingface.co/XHxiehuan/LiveBabel-ChatTTS-ONNX/resolve/f5172704b11e0861b02833904720fd01d259ee3e/chattts-int8/gpt_decode.int8.onnx",
+          "bytes": 195347993,
+          "sha256": "e709fc383edc234def45fe13699a568d829a5e1895487c5e2222be378bd873f4"
+        },
+        {
+          "id": "chattts-int8-models-xhxiehuan-chattts-int8-gpt_prefill.int8.onnx",
+          "target": "models/xhxiehuan/chattts-int8/gpt_prefill.int8.onnx",
+          "kind": "model-weights",
+          "url": "https://huggingface.co/XHxiehuan/LiveBabel-ChatTTS-ONNX/resolve/f5172704b11e0861b02833904720fd01d259ee3e/chattts-int8/gpt_prefill.int8.onnx",
+          "bytes": 256337910,
+          "sha256": "8c9a749a8ad95d41b8cc673f2c233ca8a364257ce19c287376ec17a7be19a422"
+        },
+        {
+          "id": "chattts-int8-models-xhxiehuan-chattts-int8-vocos.int8.onnx",
+          "target": "models/xhxiehuan/chattts-int8/vocos.int8.onnx",
+          "kind": "model-weights",
+          "url": "https://huggingface.co/XHxiehuan/LiveBabel-ChatTTS-ONNX/resolve/f5172704b11e0861b02833904720fd01d259ee3e/chattts-int8/vocos.int8.onnx",
+          "bytes": 13734664,
+          "sha256": "2980a8b99f7cd0848c75e9d80818af3eee213d702ba7eb588a11739170aa60d0"
+        },
+        {
+          "id": "chattts-int8-models-xhxiehuan-chattts-int8-tokenizer.json",
+          "target": "models/xhxiehuan/chattts-int8/tokenizer.json",
+          "kind": "tokenizer",
+          "url": "https://huggingface.co/2Noise/ChatTTS/resolve/1a3c04a8b0651689bd9242fbb55b1f4b5a9aef84/asset/tokenizer/tokenizer.json",
+          "bytes": 448604,
+          "sha256": "843838a64e121e23e774cc75874c6fe862198d9f7dd43747914633a8fd89c20e"
+        },
+        {
+          "id": "chattts-int8-models-xhxiehuan-chattts-int8-tokenizer_config.json",
+          "target": "models/xhxiehuan/chattts-int8/tokenizer_config.json",
+          "kind": "tokenizer",
+          "url": "https://huggingface.co/2Noise/ChatTTS/resolve/1a3c04a8b0651689bd9242fbb55b1f4b5a9aef84/asset/tokenizer/tokenizer_config.json",
+          "bytes": 11028,
+          "sha256": "43e9d658b554fa5ee8d8e1d763349323bfef1ed7a89c0794220ab8861387d421"
+        }
+      ],
+      "license": {
+        "model": "CC BY-NC 4.0 upstream weights, noncommercial evaluation",
+        "runtime": "MIT and Apache-2.0",
+        "requiresAcceptance": true
+      },
+      "backends": [
+        "cpu",
+        "webgpu"
+      ],
+      "support": {
+        "voiceCount": null,
+        "bundledVoiceCount": 1,
+        "languageCount": 2,
+        "languages": [
+          "en",
+          "zh-Hans"
+        ],
+        "scope": "Bundled LiveBabel speaker, direct speech prompts with no text refinement. Pinned browser profile only. English and Mandarin.",
+        "notes": "Generated benchmark samples only. Browser decoding and preprocessing are specific to the registered profile.",
+        "sources": [
+          "https://huggingface.co/XHxiehuan/LiveBabel-ChatTTS-ONNX/tree/f5172704b11e0861b02833904720fd01d259ee3e",
+          "https://huggingface.co/2Noise/ChatTTS/tree/1a3c04a8b0651689bd9242fbb55b1f4b5a9aef84"
+        ]
+      }
+    },
+    "f5-tts-onnx": {
+      "displayName": "F5-TTS ONNX (CreativeHub008)",
+      "modelRevision": "42ca9ce72c336f113e80b4f5a8460f26aeac064c",
+      "runtime": {
+        "package": "onnxruntime-web",
+        "version": "1.23.2",
+        "license": "MIT; bundled third-party notices apply",
+        "files": [
+          {
+            "path": "dist/ort.wasm.min.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort.wasm.min.mjs",
+            "bytes": 49856,
+            "sha256": "69751720f611e37d1ce2fa3c6ebaa80f949014752636c5f8887a63d40feadcc7"
+          },
+          {
+            "path": "dist/ort.webgpu.min.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort.webgpu.min.mjs",
+            "bytes": 66261,
+            "sha256": "8ae8f1340dd86f8aaa5acc0fd5ec2f42ae874ffd7c9cd804281b73fd177c9864"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.mjs",
+            "bytes": 20321,
+            "sha256": "90a557d15c02bac4504d95b67f431d8594635ed2a0a62a7f2cd83d090ff91d3e"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.wasm",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.wasm",
+            "bytes": 11905541,
+            "sha256": "45eaee27761ad883742a8d4b8fce1538d60ce43b51adf1726fafccc59b8c1a15"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.asyncify.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.asyncify.mjs",
+            "bytes": 51913,
+            "sha256": "249b4dc791f081d33bd11760bfd669fe85f97289e679bbeb291b874272125dff"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.asyncify.wasm",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.asyncify.wasm",
+            "bytes": 25499390,
+            "sha256": "babec0bbddb6d3082623b99b7e1391b75e0729bcca076ff8424d7753af97fada"
+          },
+          {
+            "path": "LICENSE",
+            "target": "licenses/onnxruntime-web-1.23.2/LICENSE",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/LICENSE.txt",
+            "bytes": 1073,
+            "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          },
+          {
+            "path": "ThirdPartyNotices.txt",
+            "target": "licenses/onnxruntime-web-1.23.2/ThirdPartyNotices.txt",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/ThirdPartyNotices.txt",
+            "bytes": 326866,
+            "sha256": "e9e90971a8e75a9a8ac0c6412e29c1202d079998389915aa485f46c816c3b4cc",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          }
+        ]
+      },
+      "assets": [
+        {
+          "id": "f5-tts-onnx-models-creativehub008-F5_Decode.onnx",
+          "target": "models/creativehub008/F5_Decode.onnx",
+          "kind": "model-weights",
+          "url": "https://huggingface.co/CreativeHub008/F5TTS-onnx/resolve/42ca9ce72c336f113e80b4f5a8460f26aeac064c/F5_Decode.onnx",
+          "bytes": 62546909,
+          "sha256": "d7343a2dba7eae7b61a01e66a2cbc21e5eeeef162f32757bba218e18d681f3f2"
+        },
+        {
+          "id": "f5-tts-onnx-models-creativehub008-F5_Preprocess.onnx",
+          "target": "models/creativehub008/F5_Preprocess.onnx",
+          "kind": "model-weights",
+          "url": "https://huggingface.co/CreativeHub008/F5TTS-onnx/resolve/42ca9ce72c336f113e80b4f5a8460f26aeac064c/F5_Preprocess.onnx",
+          "bytes": 68540686,
+          "sha256": "6ad9d637f02db0114f76f511a0872bc969705cef8ffda85d82798e8e408f606d"
+        },
+        {
+          "id": "f5-tts-onnx-models-creativehub008-F5_Transformer.onnx",
+          "target": "models/creativehub008/F5_Transformer.onnx",
+          "kind": "model-weights",
+          "url": "https://huggingface.co/CreativeHub008/F5TTS-onnx/resolve/42ca9ce72c336f113e80b4f5a8460f26aeac064c/F5_Transformer.onnx",
+          "bytes": 1321996016,
+          "sha256": "0ed2e59b1a61fb447226b8e3eddac11ba7ec06057bde92ba97e51c32e840973a"
+        },
+        {
+          "id": "f5-tts-onnx-models-creativehub008-vocab.txt",
+          "target": "models/creativehub008/vocab.txt",
+          "kind": "tokenizer",
+          "url": "https://huggingface.co/CreativeHub008/F5TTS-onnx/resolve/42ca9ce72c336f113e80b4f5a8460f26aeac064c/vocab.txt",
+          "bytes": 13800,
+          "sha256": "2a05f992e00af9b0bd3800a8d23e78d520dbd705284ed2eedb5f4bd29398fa3c"
+        },
+        {
+          "id": "f5-tts-onnx-tiny-voca-zh-xiaoliukuailiu-pypinyin-0-55-0-py2-py3-none-any-whl",
+          "target": "models/tiny-voca-zh-xiaoliukuailiu/f1f361831f4be8eab78ecec72991d92081752640/pypinyin-0.55.0-py2.py3-none-any.whl",
+          "bytes": 840203,
+          "sha256": "d53b1e8ad2cdb815fb2cb604ed3123372f5a28c6f447571244aca36fc62a286f",
+          "kind": "frontend",
+          "url": "https://files.pythonhosted.org/packages/b9/7b/4cabc76fcc21c3c7d5c671d8783984d30ac9d3bb387c4ba784fca3cdfa3a/pypinyin-0.55.0-py2.py3-none-any.whl",
+          "fixtureLanguages": [
+            "zh-Hans"
+          ]
+        },
+        {
+          "id": "f5-tts-onnx-tiny-voca-zh-xiaoliukuailiu-pyodide-pyodide-js",
+          "target": "runtimes/pyodide/0.26.4/pyodide.js",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js",
+          "bytes": 14761,
+          "sha256": "c0069107621d5b942a659e737a12e774cc0451feaa2256f475d72e071d844ec7",
+          "kind": "runtime",
+          "fixtureLanguages": [
+            "zh-Hans"
+          ]
+        },
+        {
+          "id": "f5-tts-onnx-tiny-voca-zh-xiaoliukuailiu-pyodide-pyodide-asm-js",
+          "target": "runtimes/pyodide/0.26.4/pyodide.asm.js",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.asm.js",
+          "bytes": 1229099,
+          "sha256": "919560652ed3dad3707cb3a394785da1e046fb13dc0defa162058ff230cb7eed",
+          "kind": "runtime",
+          "fixtureLanguages": [
+            "zh-Hans"
+          ]
+        },
+        {
+          "id": "f5-tts-onnx-tiny-voca-zh-xiaoliukuailiu-pyodide-pyodide-asm-wasm",
+          "target": "runtimes/pyodide/0.26.4/pyodide.asm.wasm",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.asm.wasm",
+          "bytes": 10088051,
+          "sha256": "b7e66a19427a55010ac3367c1b6c64b893f9826f783412945fdf0c3337f3bc94",
+          "kind": "runtime",
+          "fixtureLanguages": [
+            "zh-Hans"
+          ]
+        },
+        {
+          "id": "f5-tts-onnx-tiny-voca-zh-xiaoliukuailiu-pyodide-python_stdlib-zip",
+          "target": "runtimes/pyodide/0.26.4/python_stdlib.zip",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/python_stdlib.zip",
+          "bytes": 2341872,
+          "sha256": "72894522b791858b9d613ac786b951d8b5094035dcf376313ea24a466810f336",
+          "kind": "runtime",
+          "fixtureLanguages": [
+            "zh-Hans"
+          ]
+        },
+        {
+          "id": "f5-tts-onnx-tiny-voca-zh-xiaoliukuailiu-pyodide-pyodide-lock-json",
+          "target": "runtimes/pyodide/0.26.4/pyodide-lock.json",
+          "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide-lock.json",
+          "bytes": 106335,
+          "sha256": "cd50b49de944c579045e122fe8628b31f9ce446379f032f36c05e273d38766e0",
+          "kind": "runtime",
+          "fixtureLanguages": [
+            "zh-Hans"
+          ]
+        },
+        {
+          "id": "f5-tts-onnx-tiny-voca-zh-xiaoliukuailiu-pyodide-license",
+          "target": "licenses/tiny-voca/PYODIDE-MPL-2.0.txt",
+          "url": "https://raw.githubusercontent.com/pyodide/pyodide/0.26.4/LICENSE",
+          "bytes": 16725,
+          "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+          "kind": "license",
+          "fixtureLanguages": [
+            "zh-Hans"
+          ]
+        },
+        {
+          "id": "f5-tts-onnx-tiny-voca-zh-xiaoliukuailiu-cpython-license",
+          "target": "licenses/tiny-voca/CPYTHON-LICENSE.txt",
+          "url": "https://raw.githubusercontent.com/python/cpython/v3.12.1/LICENSE",
+          "bytes": 13936,
+          "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+          "kind": "license",
+          "fixtureLanguages": [
+            "zh-Hans"
+          ]
+        },
+        {
+          "id": "f5-tts-onnx-en-reference",
+          "target": "models/creativehub008/en-reference.wav",
+          "kind": "voice",
+          "url": "https://raw.githubusercontent.com/ngelik/tts-bench/15c2bb8aba47ba511f44056f8a04e2c29f9c4a77/audio/samples/2026-12-07t12-58-01-698z-tiny-voca-english-cpu-warm-e03cae53--tiny-voca-english--cpu.wav",
+          "sourcePath": "audio/samples/2026-12-07t12-58-01-698z-tiny-voca-english-cpu-warm-e03cae53--tiny-voca-english--cpu.wav",
+          "fixtureLanguages": [
+            "en"
+          ],
+          "bytes": 1440044,
+          "sha256": "2302c2d56ac797559f79936119df2a9a80fcf9ccdb7904fafddf09a27b5a2841"
+        },
+        {
+          "id": "f5-tts-onnx-zh-Hans-reference",
+          "target": "models/creativehub008/zh-Hans-reference.wav",
+          "kind": "voice",
+          "url": "https://raw.githubusercontent.com/ngelik/tts-bench/15c2bb8aba47ba511f44056f8a04e2c29f9c4a77/audio/samples/2026-12-07t23-44-58-544z-tiny-voca-zh-xiaoliukuailiu-cpu-warm-f7f707ec--tiny-voca-zh-xiaoliukuailiu--cpu.wav",
+          "sourcePath": "audio/samples/2026-12-07t23-44-58-544z-tiny-voca-zh-xiaoliukuailiu-cpu-warm-f7f707ec--tiny-voca-zh-xiaoliukuailiu--cpu.wav",
+          "fixtureLanguages": [
+            "zh-Hans"
+          ],
+          "bytes": 1440044,
+          "sha256": "d3caff817e599e0e7300bc8c4b3ac50bfd79fe44cb510358c09042e9d395d314"
+        }
+      ],
+      "license": {
+        "model": "CC BY-NC 4.0 upstream weights, noncommercial evaluation",
+        "runtime": "MIT, MPL-2.0, PSF and pypinyin MIT",
+        "requiresAcceptance": true
+      },
+      "backends": [
+        "cpu",
+        "webgpu"
+      ],
+      "support": {
+        "voiceCount": null,
+        "bundledVoiceCount": 0,
+        "languageCount": 2,
+        "languages": [
+          "en",
+          "zh-Hans"
+        ],
+        "scope": "Reference-conditioned speech with a synthetic Tiny Voca prefix from the corresponding locale. Pinned browser profile only. English and Mandarin.",
+        "notes": "Generated benchmark samples only. Browser decoding and preprocessing are specific to the registered profile.",
+        "sources": [
+          "https://huggingface.co/CreativeHub008/F5TTS-onnx/tree/42ca9ce72c336f113e80b4f5a8460f26aeac064c",
+          "https://huggingface.co/SWivid/F5-TTS/tree/84e5a410d9cead4de2f847e7c9369a6440bdfaca",
+          "https://raw.githubusercontent.com/ngelik/tts-bench/15c2bb8aba47ba511f44056f8a04e2c29f9c4a77/audio/samples/2026-12-07t12-58-01-698z-tiny-voca-english-cpu-warm-e03cae53--tiny-voca-english--cpu.wav",
+          "https://raw.githubusercontent.com/ngelik/tts-bench/15c2bb8aba47ba511f44056f8a04e2c29f9c4a77/audio/samples/2026-12-07t23-44-58-544z-tiny-voca-zh-xiaoliukuailiu-cpu-warm-f7f707ec--tiny-voca-zh-xiaoliukuailiu--cpu.wav"
+        ]
+      }
+    },
+    "chatterbox-v3-q4": {
+      "displayName": "Chatterbox Multilingual V3 Q4 (greedy)",
+      "modelRevision": "33e0ac0f367f1d4ad4313ff4e14b20d58b277483",
+      "runtime": {
+        "package": "onnxruntime-web",
+        "version": "1.23.2",
+        "license": "MIT; bundled third-party notices apply",
+        "files": [
+          {
+            "path": "dist/ort.wasm.min.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort.wasm.min.mjs",
+            "bytes": 49856,
+            "sha256": "69751720f611e37d1ce2fa3c6ebaa80f949014752636c5f8887a63d40feadcc7"
+          },
+          {
+            "path": "dist/ort.webgpu.min.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort.webgpu.min.mjs",
+            "bytes": 66261,
+            "sha256": "8ae8f1340dd86f8aaa5acc0fd5ec2f42ae874ffd7c9cd804281b73fd177c9864"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.mjs",
+            "bytes": 20321,
+            "sha256": "90a557d15c02bac4504d95b67f431d8594635ed2a0a62a7f2cd83d090ff91d3e"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.wasm",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.wasm",
+            "bytes": 11905541,
+            "sha256": "45eaee27761ad883742a8d4b8fce1538d60ce43b51adf1726fafccc59b8c1a15"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.asyncify.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.asyncify.mjs",
+            "bytes": 51913,
+            "sha256": "249b4dc791f081d33bd11760bfd669fe85f97289e679bbeb291b874272125dff"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.asyncify.wasm",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.asyncify.wasm",
+            "bytes": 25499390,
+            "sha256": "babec0bbddb6d3082623b99b7e1391b75e0729bcca076ff8424d7753af97fada"
+          },
+          {
+            "path": "LICENSE",
+            "target": "licenses/onnxruntime-web-1.23.2/LICENSE",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/LICENSE.txt",
+            "bytes": 1073,
+            "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          },
+          {
+            "path": "ThirdPartyNotices.txt",
+            "target": "licenses/onnxruntime-web-1.23.2/ThirdPartyNotices.txt",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/ThirdPartyNotices.txt",
+            "bytes": 326866,
+            "sha256": "e9e90971a8e75a9a8ac0c6412e29c1202d079998389915aa485f46c816c3b4cc",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          },
+          {
+            "package": "@huggingface/tokenizers",
+            "version": "0.1.3",
+            "path": "dist/tokenizers.mjs",
+            "target": "runtimes/tokenizers/0.1.3/tokenizers.mjs",
+            "bytes": 81970,
+            "sha256": "6d92e25f9576e67124b3a3f910f5cc1df95a42bde4df4f5387f62dee4554f301"
+          },
+          {
+            "package": "@huggingface/tokenizers",
+            "version": "0.1.3",
+            "path": "LICENSE",
+            "target": "runtimes/tokenizers/0.1.3/LICENSE",
+            "bytes": 11357,
+            "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+          },
+          {
+            "path": "LICENSE",
+            "target": "runtimes/chibi-runtime/0.6.0/LICENSE",
+            "bytes": 11341,
+            "sha256": "36dbd4235ba07efde1f88e70f553403b04a0d964892d21afbcdb28f41bcd3bd8",
+            "package": "chibi-runtime",
+            "version": "0.6.0"
+          },
+          {
+            "path": "js/yomi.mjs",
+            "target": "runtimes/chibi-runtime/0.6.0/js/yomi.mjs",
+            "bytes": 1967,
+            "sha256": "1ac974e3949b38fa9b77dce539eb648612e2a5bb7aa3d0b49e7b1efc977aeccb",
+            "package": "chibi-runtime",
+            "version": "0.6.0"
+          },
+          {
+            "path": "js/catalog.mjs",
+            "target": "runtimes/chibi-runtime/0.6.0/js/catalog.mjs",
+            "bytes": 3074,
+            "sha256": "c855fff9d88a4b0e06f75dae394866374d49a44ee9b241681419f8bf8ceaab08",
+            "package": "chibi-runtime",
+            "version": "0.6.0"
+          },
+          {
+            "path": "js/frontend.js",
+            "target": "runtimes/chibi-runtime/0.6.0/js/frontend.js",
+            "bytes": 11325,
+            "sha256": "0eb2690c232e02c55dcde8a5f13c6d576f07545959025ddc845f7e7e1ecb5879",
+            "package": "chibi-runtime",
+            "version": "0.6.0"
+          },
+          {
+            "path": "js/fetch.mjs",
+            "target": "runtimes/chibi-runtime/0.6.0/js/fetch.mjs",
+            "bytes": 8571,
+            "sha256": "5cee044d1d8969f0e97132edf6e1855c234d9385fe6ea8361dcce320213a2ab6",
+            "package": "chibi-runtime",
+            "version": "0.6.0"
+          },
+          {
+            "path": "js/layer1.mjs",
+            "target": "runtimes/chibi-runtime/0.6.0/js/layer1.mjs",
+            "bytes": 6752,
+            "sha256": "ba8f26aa6ab06c88286701c08977d997db3476bef2b55341b64b3c8f2079c5f2",
+            "package": "chibi-runtime",
+            "version": "0.6.0"
+          },
+          {
+            "path": "js/load.mjs",
+            "target": "runtimes/chibi-runtime/0.6.0/js/load.mjs",
+            "bytes": 3030,
+            "sha256": "cbab8f3ddf8072fe72a92d30b8dc5ab4db35fad7d0c1060ff9b8f4e71014192b",
+            "package": "chibi-runtime",
+            "version": "0.6.0"
+          },
+          {
+            "path": "dist/yomi/web/relaxed/chibi_yomi.js",
+            "target": "runtimes/chibi-runtime/0.6.0/dist/yomi/web/relaxed/chibi_yomi.js",
+            "bytes": 18448,
+            "sha256": "5a91aec692db85d2b6c2851ebb98c70f64fb4c314b4559ea971a8d60b17eda7a",
+            "package": "chibi-runtime",
+            "version": "0.6.0"
+          },
+          {
+            "path": "dist/yomi/web/relaxed/chibi_yomi_bg.wasm",
+            "target": "runtimes/chibi-runtime/0.6.0/dist/yomi/web/relaxed/chibi_yomi_bg.wasm",
+            "bytes": 246814,
+            "sha256": "927404ff54f5c8e58265655a3e63726fd9e728fb92b1a146eb4d501acf83bdb9",
+            "package": "chibi-runtime",
+            "version": "0.6.0"
+          },
+          {
+            "path": "dist/yomi/web/simd/chibi_yomi.js",
+            "target": "runtimes/chibi-runtime/0.6.0/dist/yomi/web/simd/chibi_yomi.js",
+            "bytes": 18448,
+            "sha256": "5a91aec692db85d2b6c2851ebb98c70f64fb4c314b4559ea971a8d60b17eda7a",
+            "package": "chibi-runtime",
+            "version": "0.6.0"
+          },
+          {
+            "path": "dist/yomi/web/simd/chibi_yomi_bg.wasm",
+            "target": "runtimes/chibi-runtime/0.6.0/dist/yomi/web/simd/chibi_yomi_bg.wasm",
+            "bytes": 245292,
+            "sha256": "3f37dcf7e67a6d8245bdf78e492367787fccad40956fecda7009c8834c1c497f",
+            "package": "chibi-runtime",
+            "version": "0.6.0"
+          }
+        ]
+      },
+      "assets": [
+        {
+          "id": "chatterbox-v3-q4-models-chatterbox-v3-LICENSE",
+          "target": "models/chatterbox-v3/LICENSE",
+          "kind": "license",
+          "url": "https://huggingface.co/avraham123/tale-me-chatterbox-v3-browser/resolve/33e0ac0f367f1d4ad4313ff4e14b20d58b277483/LICENSE",
+          "bytes": 1067,
+          "sha256": "4248e910a928849fe5815a0f9236e17fa07768d95b9193212752c464b93d6caa"
+        },
+        {
+          "id": "chatterbox-v3-q4-models-chatterbox-v3-LICENSE-PERTH",
+          "target": "models/chatterbox-v3/LICENSE-PERTH",
+          "kind": "license",
+          "url": "https://huggingface.co/avraham123/tale-me-chatterbox-v3-browser/resolve/33e0ac0f367f1d4ad4313ff4e14b20d58b277483/LICENSE-PERTH",
+          "bytes": 1068,
+          "sha256": "4543f6777abede354f09bc2ba6580bd475c364e7d6f39315bf9d315d033b48f4"
+        },
+        {
+          "id": "chatterbox-v3-q4-models-chatterbox-v3-LICENSE-TRANSFORMERS-JS",
+          "target": "models/chatterbox-v3/LICENSE-TRANSFORMERS-JS",
+          "kind": "license",
+          "url": "https://huggingface.co/avraham123/tale-me-chatterbox-v3-browser/resolve/33e0ac0f367f1d4ad4313ff4e14b20d58b277483/LICENSE-TRANSFORMERS-JS",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "id": "chatterbox-v3-q4-models-chatterbox-v3-config.json",
+          "target": "models/chatterbox-v3/config.json",
+          "kind": "config",
+          "url": "https://huggingface.co/avraham123/tale-me-chatterbox-v3-browser/resolve/33e0ac0f367f1d4ad4313ff4e14b20d58b277483/config.json",
+          "bytes": 1204,
+          "sha256": "38d3ea0d446762959e8bf654fe33862b17965328fc5d1c80f54f49746fc5ec74"
+        },
+        {
+          "id": "chatterbox-v3-q4-models-chatterbox-v3-conversion-manifest.json",
+          "target": "models/chatterbox-v3/conversion-manifest.json",
+          "kind": "config",
+          "url": "https://huggingface.co/avraham123/tale-me-chatterbox-v3-browser/resolve/33e0ac0f367f1d4ad4313ff4e14b20d58b277483/conversion-manifest.json",
+          "bytes": 3662,
+          "sha256": "9666af7ecabdd3df1eb700937c7e2cd595cd166cb4b2cb906956f94bfebea9dc"
+        },
+        {
+          "id": "chatterbox-v3-q4-models-chatterbox-v3-default_speaker.safetensors",
+          "target": "models/chatterbox-v3/default_speaker.safetensors",
+          "kind": "voice",
+          "url": "https://huggingface.co/avraham123/tale-me-chatterbox-v3-browser/resolve/33e0ac0f367f1d4ad4313ff4e14b20d58b277483/default_speaker.safetensors",
+          "bytes": 238312,
+          "sha256": "6de89c40e1b12f0ecd6ee0183f57a1c4999eec4488049167dd322b2bf5b34f14"
+        },
+        {
+          "id": "chatterbox-v3-q4-models-chatterbox-v3-generation_config.json",
+          "target": "models/chatterbox-v3/generation_config.json",
+          "kind": "config",
+          "url": "https://huggingface.co/avraham123/tale-me-chatterbox-v3-browser/resolve/33e0ac0f367f1d4ad4313ff4e14b20d58b277483/generation_config.json",
+          "bytes": 104,
+          "sha256": "e1d3ddeede096de85aae6e012615427ec38c7c39a7d7a033ee32a602f8eb84ed"
+        },
+        {
+          "id": "chatterbox-v3-q4-models-chatterbox-v3-onnx-conditional_decoder.onnx",
+          "target": "models/chatterbox-v3/onnx/conditional_decoder.onnx",
+          "kind": "model-support",
+          "url": "https://huggingface.co/avraham123/tale-me-chatterbox-v3-browser/resolve/33e0ac0f367f1d4ad4313ff4e14b20d58b277483/onnx/conditional_decoder.onnx",
+          "bytes": 6350448,
+          "sha256": "1656d0d31332bae1854839959a3139300ebb67c178651dfa3f8c5fbfa5351351"
+        },
+        {
+          "id": "chatterbox-v3-q4-models-chatterbox-v3-onnx-conditional_decoder.onnx_data",
+          "target": "models/chatterbox-v3/onnx/conditional_decoder.onnx_data",
+          "kind": "model-weights",
+          "url": "https://huggingface.co/avraham123/tale-me-chatterbox-v3-browser/resolve/33e0ac0f367f1d4ad4313ff4e14b20d58b277483/onnx/conditional_decoder.onnx_data",
+          "bytes": 533970816,
+          "sha256": "51d58345a272747665ec9d5bb61e01835258a940e321a288582ac4c18cf01b5a"
+        },
+        {
+          "id": "chatterbox-v3-q4-models-chatterbox-v3-onnx-embed_tokens.onnx",
+          "target": "models/chatterbox-v3/onnx/embed_tokens.onnx",
+          "kind": "model-support",
+          "url": "https://huggingface.co/avraham123/tale-me-chatterbox-v3-browser/resolve/33e0ac0f367f1d4ad4313ff4e14b20d58b277483/onnx/embed_tokens.onnx",
+          "bytes": 13647,
+          "sha256": "ff9601838aeecf46b7991b78f86da464356f20944848c23ff4f30ee4226bd22b"
+        },
+        {
+          "id": "chatterbox-v3-q4-models-chatterbox-v3-onnx-embed_tokens.onnx_data",
+          "target": "models/chatterbox-v3/onnx/embed_tokens.onnx_data",
+          "kind": "model-weights",
+          "url": "https://huggingface.co/avraham123/tale-me-chatterbox-v3-browser/resolve/33e0ac0f367f1d4ad4313ff4e14b20d58b277483/onnx/embed_tokens.onnx_data",
+          "bytes": 68808704,
+          "sha256": "d263116bec8ae582953c99bdffa9ecd53914d1ae2732da8455e361ed5baa2a9a"
+        },
+        {
+          "id": "chatterbox-v3-q4-models-chatterbox-v3-onnx-implicit_watermarker_24000.onnx",
+          "target": "models/chatterbox-v3/onnx/implicit_watermarker_24000.onnx",
+          "kind": "model-support",
+          "url": "https://huggingface.co/avraham123/tale-me-chatterbox-v3-browser/resolve/33e0ac0f367f1d4ad4313ff4e14b20d58b277483/onnx/implicit_watermarker_24000.onnx",
+          "bytes": 44568,
+          "sha256": "987d98b2544cf557eb8a10c784661c0e514a1fdb95001134e9d28061361c9a95"
+        },
+        {
+          "id": "chatterbox-v3-q4-models-chatterbox-v3-onnx-implicit_watermarker_24000.onnx_data",
+          "target": "models/chatterbox-v3/onnx/implicit_watermarker_24000.onnx_data",
+          "kind": "model-weights",
+          "url": "https://huggingface.co/avraham123/tale-me-chatterbox-v3-browser/resolve/33e0ac0f367f1d4ad4313ff4e14b20d58b277483/onnx/implicit_watermarker_24000.onnx_data",
+          "bytes": 26253312,
+          "sha256": "1295d00dbe1fcc748a488aed045e56a16cfb84cce4c9b6a08fbbbdf1f0844b3d"
+        },
+        {
+          "id": "chatterbox-v3-q4-models-chatterbox-v3-onnx-language_model_q4f16.onnx",
+          "target": "models/chatterbox-v3/onnx/language_model_q4f16.onnx",
+          "kind": "model-support",
+          "url": "https://huggingface.co/avraham123/tale-me-chatterbox-v3-browser/resolve/33e0ac0f367f1d4ad4313ff4e14b20d58b277483/onnx/language_model_q4f16.onnx",
+          "bytes": 231230,
+          "sha256": "2f3f64b3d5cda01778a0bf2f432f4ba4744bf243d41ac7ce26e9a1a9ef5d7773"
+        },
+        {
+          "id": "chatterbox-v3-q4-models-chatterbox-v3-onnx-language_model_q4f16.onnx_data",
+          "target": "models/chatterbox-v3/onnx/language_model_q4f16.onnx_data",
+          "kind": "model-weights",
+          "url": "https://huggingface.co/avraham123/tale-me-chatterbox-v3-browser/resolve/33e0ac0f367f1d4ad4313ff4e14b20d58b277483/onnx/language_model_q4f16.onnx_data",
+          "bytes": 304807936,
+          "sha256": "4794bfa4320de7f51cd9160f14adadce9a67672a30041659ac38441651dc2cd5"
+        },
+        {
+          "id": "chatterbox-v3-q4-models-chatterbox-v3-preprocessor_config.json",
+          "target": "models/chatterbox-v3/preprocessor_config.json",
+          "kind": "config",
+          "url": "https://huggingface.co/avraham123/tale-me-chatterbox-v3-browser/resolve/33e0ac0f367f1d4ad4313ff4e14b20d58b277483/preprocessor_config.json",
+          "bytes": 131,
+          "sha256": "6c5fce68962cda6ade12ee3cc07498aac4122e0d26cdb8a791889ee7fc59a8b8"
+        },
+        {
+          "id": "chatterbox-v3-q4-models-chatterbox-v3-tokenizer.json",
+          "target": "models/chatterbox-v3/tokenizer.json",
+          "kind": "tokenizer",
+          "url": "https://huggingface.co/avraham123/tale-me-chatterbox-v3-browser/resolve/33e0ac0f367f1d4ad4313ff4e14b20d58b277483/tokenizer.json",
+          "bytes": 73148,
+          "sha256": "21babf4859a8fa4c8bf098fc68ef558b681c29a21a60f1acd264fa47b63cd537"
+        },
+        {
+          "id": "chatterbox-v3-q4-models-chatterbox-v3-tokenizer_config.json",
+          "target": "models/chatterbox-v3/tokenizer_config.json",
+          "kind": "tokenizer",
+          "url": "https://huggingface.co/avraham123/tale-me-chatterbox-v3-browser/resolve/33e0ac0f367f1d4ad4313ff4e14b20d58b277483/tokenizer_config.json",
+          "bytes": 252,
+          "sha256": "beda419a450bbc29ccc560e54e68225fc88309607a2e06ecca34fd8c0c152006"
+        },
+        {
+          "id": "chatterbox-v3-q4-melotts-onnx-ja-chibi-tts-int4-chibi-yomi-chibi-runtime-chibi-yomi-int4.gguf",
+          "target": "models/chibi-tts-int4/chibi-yomi/chibi-runtime/chibi-yomi-int4.gguf",
+          "url": "https://huggingface.co/simulacra-inc/chibi-yomi/resolve/d76d99c3c193db5bdd3086cb1723e80fb70749fd/chibi-runtime/chibi-yomi-int4.gguf",
+          "kind": "model-weights",
+          "bytes": 6764960,
+          "sha256": "a3257c28c7c8666c9918bcd59e9865098d94382af58bb515198816bade85a873",
+          "fixtureLanguages": [
+            "ja"
+          ]
+        },
+        {
+          "id": "chatterbox-v3-q4-melotts-onnx-ja-chibi-tts-int4-chibi-yomi-words.tsv",
+          "target": "models/chibi-tts-int4/chibi-yomi/words.tsv",
+          "url": "https://huggingface.co/simulacra-inc/chibi-yomi/resolve/d76d99c3c193db5bdd3086cb1723e80fb70749fd/words.tsv",
+          "kind": "tokenizer",
+          "bytes": 193974,
+          "sha256": "81fe65501b38d1428b8b23b721163d4cd80a2add9789f30fa1b66f799c0e5c3e",
+          "fixtureLanguages": [
+            "ja"
+          ]
+        },
+        {
+          "id": "chatterbox-v3-q4-models-chatterbox-v3-Cangjie5_TC.json",
+          "target": "models/chatterbox-v3/Cangjie5_TC.json",
+          "kind": "tokenizer",
+          "url": "https://huggingface.co/ResembleAI/chatterbox/resolve/5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18/Cangjie5_TC.json",
+          "bytes": 1920163,
+          "sha256": "7073fd9de919443ae88e0bd2449917a65fe54898a4413ed1edcc4b67f28bce8c",
+          "fixtureLanguages": [
+            "zh-Hans"
+          ]
+        }
+      ],
+      "license": {
+        "model": "MIT, including Perth",
+        "runtime": "MIT and Apache-2.0",
+        "requiresAcceptance": false
+      },
+      "backends": [
+        "cpu",
+        "webgpu"
+      ],
+      "support": {
+        "voiceCount": null,
+        "bundledVoiceCount": 1,
+        "languageCount": 23,
+        "languages": [
+          "en",
+          "zh-Hans",
+          "ja",
+          "ko",
+          "fr",
+          "es-ES",
+          "de",
+          "it",
+          "pt-BR",
+          "hi",
+          "nl",
+          "pl",
+          "tr",
+          "sv",
+          "da",
+          "nb",
+          "fi",
+          "el",
+          "ar",
+          "he",
+          "ru",
+          "sw",
+          "ms"
+        ],
+        "scope": "Built-in Resemble speaker. Custom greedy decoding and mandatory Perth watermark. Pinned browser profile only. The upstream Malay language has no registered article.",
+        "notes": "Generated benchmark samples only. Browser decoding and preprocessing are specific to the registered profile.",
+        "sources": [
+          "https://huggingface.co/avraham123/tale-me-chatterbox-v3-browser/tree/33e0ac0f367f1d4ad4313ff4e14b20d58b277483",
+          "https://huggingface.co/ResembleAI/chatterbox/tree/5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18"
+        ]
+      }
     }
   }
 }

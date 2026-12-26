@@ -393,3 +393,39 @@ Hangul and reduces final consonants to the export inventory. Spanish and French
 use eSpeak NG IPA. These lightweight frontends can change pronunciation,
 prosody and speed relative to the upstream Python pipeline. Timing a complete
 article does not establish transcription accuracy or native voice quality.
+
+## ChatTTS INT8, Chatterbox Multilingual V3 Q4 and F5-TTS ONNX
+
+These adapters run custom browser inference. Results identify the pinned export,
+voice conditioning, fixed input transformation, runtime and provider. They do
+not establish parity with Python synthesis. All three use four WASM threads,
+local assets and 24 kHz output. The GPU configurations permit WASM operators
+and require a separate probe with actual hardware compute dispatch.
+
+* ChatTTS uses the LiveBabel INT8 prefill, incremental decoder, DVAE and Vocos
+  graphs. The official tokenizer frames the bundled normalized speaker and
+  direct text with speed 5. Sampling uses four codebooks, temperature 0.3,
+  top 20, repetition penalty 1.05 over 16 positions, and a fixed seed of 42
+  per utterance. The two unavailable Han characters in 榅桲 are represented
+  phonetically by 温坡. No refinement model runs. The inverse STFT uses a
+  1,024 point periodic Hann window, hop 256 and centered overlap-add.
+* Chatterbox uses the built-in speaker vectors from the V3 conversion and greedy
+  decoding with repetition penalty 1.2. It caps generation at 600 speech tokens
+  and fails if no stop arrives. Input uses lowercase NFKD and language tags.
+  Mandarin uses the upstream Cangjie table, Japanese uses chibi-yomi, Korean
+  decomposes into Jamo. Russian stress and Hebrew diacritization are omitted.
+  WebGPU applies to the transformer. Embeddings, S3Gen and Perth use WASM.
+  The decoder receives three silence tokens after speech. Each utterance
+  is trimmed to 960 samples per generated token excluding the final token,
+  then passed through the Perth watermark graph before returning PCM.
+* F5-TTS uses CreativeHub008's three original-weight conversion graphs.
+  Conditioning uses a 4.00-second prefix of the synthetic English a000 voice
+  or a 4.84-second prefix of the synthetic Mandarin ZH_F1 voice. Source
+  recordings are the previous independent Tiny Voca CPU clips bound in the
+  asset manifest. The reference transcript overlaps the start of the article.
+  The decoder removes the reference segment. Duration follows the ratio of
+  UTF-8 byte lengths with speed 1. English uses the export character vocabulary,
+  Mandarin uses pypinyin 0.55.0. Missing neutral readings of 个, 桲 and 夫
+  use ge4, po2 and fu1. Fullwidth colons and semicolons map to ASCII
+  colons and Chinese commas. The 31 transformer updates use the embedded
+  schedule and initial noise is unseeded. Preprocessing and decoding use WASM.
