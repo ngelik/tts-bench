@@ -4,7 +4,7 @@ import {readFileSync as read} from 'node:fs';
 import {getModel} from '../lib/catalog.mjs';
 import {getModelParameters} from '../lib/model-parameters.mjs';
 import {frontendLanguagesForModel} from '../lib/benchmark-fixtures.mjs';
-import {speechParts,plain,cangjie,kana,languages,f5Symbol} from '../web/workers/generative-text.mjs';
+import {blockCycles,finishClause,speechParts,plain,cangjie,kana,languages,f5Symbol} from '../web/workers/generative-text.mjs';
 
 test('browser exports pin every model and speech component below the size limit',()=>{
   for(const id of ['chattts-int8','chatterbox-v3-q4','f5-tts-onnx']){
@@ -64,4 +64,21 @@ test('read Japanese numbers before applying Chatterbox utterance boundaries',()=
   const reader={read:text=>JSON.stringify({reading:text})};
   const source='テオが計画に北階段が含まれるか尋ねると、町が追加で26,000ドルを承認すれば';
   assert.match(speechParts(kana(source,reader),38).join(''),/二万六千/);
+});
+
+test('Chatterbox v2 closes clauses and suppresses previously emitted speech six-grams',()=>{
+  assert.equal(finishClause('the harbor bell,'),'the harbor bell.');
+  assert.equal(finishClause('あなたは？'),'あなたは?');
+  assert.equal(finishClause('متى؟'),'متى؟');
+  assert.equal(finishClause('A single word'),'A single word.');
+  assert.throws(()=>finishClause(','));
+  const logits=new Float32Array(8194).fill(1);
+  blockCycles(logits,[1,2,3,4,5,6,1,2,3,4,5,7,1,2,3,4,5]);
+  assert.equal(logits[6],-Infinity);
+  assert.equal(logits[7],-Infinity);
+  assert.equal(logits[5],1);
+  assert.equal(logits[6562],1);
+  const first=new Float32Array(8194).fill(1);
+  blockCycles(first,[1,2,3,4,5]);
+  assert(first.every(x=>x===1));
 });
