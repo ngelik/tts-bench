@@ -353,3 +353,25 @@ the timed path balances calls at word boundaries, preferring punctuation, to sta
 limit. Maximum sizes are 160 UTF-16 units for Latin scripts, 76 for Korean, 54 for Japanese and
 52 for Chinese. Truncation and empty output fail the run. The first PCM event comes from the native
 stream callback. The original chunk ID is returned only after all its segments complete.
+
+## Japanese WASM
+
+Use the CPU backend and ja-article-v1 for both models. Stage each model with
+`npm run assets -- fetch --model MODEL`, then verify with `assets verify`.
+Add `--accept-license` for koyori-tts-nano after reading [the terms](LICENSING.md#koyori-tts-nano-20).
+Both adapters use a single worker and return 24 kHz mono audio.
+
+- `koyori-tts-nano` loads the official browser bundle. It reads phrases at
+  punctuation, removes quotation marks and name separators, and groups kana
+  into at most 28 mora units while keeping small kana and long marks attached.
+  WASM rejects inputs over 64 phones. A disclosed kana reading of 1962–1974
+  avoids a predicted long vowel after a nasal. PCM16 is divided by 32768.
+- `chibi-tts-int4` uses chibi-runtime 0.6.0 with local voice and reader GGUFs,
+  dictionary and the runtime's own SIMD selection. Speaker.speak returns one
+  complete span with the built-in peak limiter. The adapter checks the returned
+  utterances for lexical coverage and unknown phones.
+
+Both normalize numbers, ranges, units and identifiers inside timed source spans.
+Two boundaries divide 31,400 and A-17. Tests require that normalization across the
+38 spans reassembles exactly as for the complete article. Reading correctness
+and pronunciation still require human review. Neither runtime implements WebGPU.
