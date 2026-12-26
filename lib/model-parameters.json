@@ -871,5 +871,41 @@
     "countKind": "exact",
     "parameterCountSource": "https://huggingface.co/simulacra-inc/chibi-tts/tree/f1d97065f3bd87586e2af41aef24e9acc8569c95",
     "scope": "Sum of the published speech tensors (4,533,067) and chibi-yomi reading model (10,276,003) before GGUF quantization. Reader source: https://huggingface.co/simulacra-inc/chibi-yomi/tree/d76d99c3c193db5bdd3086cb1723e80fb70749fd"
+  },
+  "melotts-onnx-en": {
+    "parameterCount": 42190620,
+    "countKind": "exact",
+    "parameterCountSource": "https://huggingface.co/MiaoMint/MeloTTS-ONNX/resolve/7a50512ba14a067701943e18b6636a6a18e7c69a/onnx_exports/en_v2/model.onnx",
+    "scope": "Logical ONNX initializer elements, excluding BERT."
+  },
+  "melotts-onnx-zh": {
+    "parameterCount": 42167964,
+    "countKind": "exact",
+    "parameterCountSource": "https://huggingface.co/MiaoMint/MeloTTS-ONNX/resolve/7a50512ba14a067701943e18b6636a6a18e7c69a/onnx_exports/zh/model.onnx",
+    "scope": "Logical ONNX initializer elements, excluding BERT."
+  },
+  "melotts-onnx-ja": {
+    "parameterCount": 52466623,
+    "countKind": "exact",
+    "parameterCountSource": "https://huggingface.co/MiaoMint/MeloTTS-ONNX/resolve/7a50512ba14a067701943e18b6636a6a18e7c69a/onnx_exports/ja/model.onnx",
+    "scope": "Logical ONNX initializer elements, excluding BERT. Includes 10,276,003 additional chibi-yomi reader weights before quantization."
+  },
+  "melotts-onnx-ko": {
+    "parameterCount": 42190620,
+    "countKind": "exact",
+    "parameterCountSource": "https://huggingface.co/MiaoMint/MeloTTS-ONNX/resolve/7a50512ba14a067701943e18b6636a6a18e7c69a/onnx_exports/ko/model.onnx",
+    "scope": "Logical ONNX initializer elements, excluding BERT."
+  },
+  "melotts-onnx-es": {
+    "parameterCount": 42190620,
+    "countKind": "exact",
+    "parameterCountSource": "https://huggingface.co/MiaoMint/MeloTTS-ONNX/resolve/7a50512ba14a067701943e18b6636a6a18e7c69a/onnx_exports/es/model.onnx",
+    "scope": "Logical ONNX initializer elements, excluding BERT."
+  },
+  "melotts-onnx-fr": {
+    "parameterCount": 42190620,
+    "countKind": "exact",
+    "parameterCountSource": "https://huggingface.co/MiaoMint/MeloTTS-ONNX/resolve/7a50512ba14a067701943e18b6636a6a18e7c69a/onnx_exports/fr/model.onnx",
+    "scope": "Logical ONNX initializer elements, excluding BERT."
   }
 }

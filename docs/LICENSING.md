@@ -604,3 +604,14 @@ and [runtime](https://github.com/simulacra-inc/chibi-runtime/tree/5108208f8384fe
 declare Apache-2.0. The publisher credits Tiny Voca and synthetic Irodori-TTS
 training speech for both voices. The evaluation excerpt uses yamato. Training
 data and dictionaries retain their respective upstream notices.
+
+## MeloTTS ONNX
+
+[MyShell MeloTTS](https://github.com/myshell-ai/MeloTTS) and the
+[MiaoMint export metadata](https://huggingface.co/MiaoMint/MeloTTS-ONNX/tree/7a50512ba14a067701943e18b6636a6a18e7c69a/onnx_exports)
+identify MIT terms. The English and Chinese pronunciation dictionaries use CMUdict
+and pypinyin material. French and Spanish use the separate eSpeak NG runtime
+(GPL-3.0). Japanese uses Apache-2.0 chibi-yomi and chibi-runtime. The ONNX
+runtime and dictionaries retain their respective notices. The short examples
+are synthetic evaluation samples using bundled presets. No right to impersonate
+a speaker or redistribute training recordings is asserted.
