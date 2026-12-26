@@ -1,0 +1,452 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-26t00-36-41-837z-chibi-tts-int4-cpu-warm-98e15605",
+  "createdAt": "2026-12-26T00:37:38.292Z",
+  "origin": "native",
+  "protocol": {
+    "id": "browser-tts-warm-v3",
+    "scenario": "warm",
+    "timingBoundary": "First source-chunk request through final CPU-readable PCM; excludes initialization, validation, hashing, WAV encoding and save. Optional articleCallPeakRssBytes spans the entire browser call including post-timer validation/export.",
+    "warmupRuns": 1,
+    "repetitions": 1,
+    "smoke": false,
+    "networkMbps": null
+  },
+  "environment": {
+    "machineLabel": "MacBook Pro (Apple M1 Pro, 16 GB)",
+    "os": "Darwin 25.6.0",
+    "arch": "arm64",
+    "cpu": "Apple M1 Pro",
+    "logicalCores": 8,
+    "ramBytes": 17179869184,
+    "chromeVersion": "Google Chrome 159.0.8154.113",
+    "gpu": null,
+    "headless": false
+  },
+  "fixture": {
+    "id": "ja-article-v1",
+    "language": "ja",
+    "sha256": "288437490ed89136edf80153031e936e6a33aebba80760b2cfb7287fc98504b6",
+    "characters": 8399,
+    "unicodeCodePoints": 8399,
+    "utf8Bytes": 24547,
+    "chunks": 38,
+    "source": {
+      "type": "translation",
+      "description": "Complete Standard Japanese translation of the English benchmark fixture by GPT-6 Luna, with independent AI review of all 27 paragraphs and evaluator edits for source fidelity and natural Japanese wording.",
+      "sourceFixtureId": "english-20k-v1",
+      "sourceSha256": "4cd173ad03d14ba96df6eb1e58b193c0c796032c114cfb954838b5150651eb0b",
+      "sourceLanguage": "en"
+    }
+  },
+  "source": {
+    "gitCommit": "64d407d4deeb202d49d2b9b6c226b88dde3e51c9",
+    "dirty": false,
+    "manifestSha256": "915d73677740cb7bd501c91a97aab6db2a2bd376431e64bf152bc4e5a900d879"
+  },
+  "assets": [
+    {
+      "id": "runtime:chibi-tts-int4:chibi-runtime:LICENSE",
+      "sha256": "36dbd4235ba07efde1f88e70f553403b04a0d964892d21afbcdb28f41bcd3bd8",
+      "bytes": 11341
+    },
+    {
+      "id": "runtime:chibi-tts-int4:chibi-runtime:js/tts.mjs",
+      "sha256": "37f0caa6ee43161cc813bd4cfcb970009ac8f592fcffdeaea15699e517d36eaf",
+      "bytes": 8151
+    },
+    {
+      "id": "runtime:chibi-tts-int4:chibi-runtime:js/yomi.mjs",
+      "sha256": "1ac974e3949b38fa9b77dce539eb648612e2a5bb7aa3d0b49e7b1efc977aeccb",
+      "bytes": 1967
+    },
+    {
+      "id": "runtime:chibi-tts-int4:chibi-runtime:js/catalog.mjs",
+      "sha256": "c855fff9d88a4b0e06f75dae394866374d49a44ee9b241681419f8bf8ceaab08",
+      "bytes": 3074
+    },
+    {
+      "id": "runtime:chibi-tts-int4:chibi-runtime:js/frontend.js",
+      "sha256": "0eb2690c232e02c55dcde8a5f13c6d576f07545959025ddc845f7e7e1ecb5879",
+      "bytes": 11325
+    },
+    {
+      "id": "runtime:chibi-tts-int4:chibi-runtime:js/fetch.mjs",
+      "sha256": "5cee044d1d8969f0e97132edf6e1855c234d9385fe6ea8361dcce320213a2ab6",
+      "bytes": 8571
+    },
+    {
+      "id": "runtime:chibi-tts-int4:chibi-runtime:js/layer1.mjs",
+      "sha256": "ba8f26aa6ab06c88286701c08977d997db3476bef2b55341b64b3c8f2079c5f2",
+      "bytes": 6752
+    },
+    {
+      "id": "runtime:chibi-tts-int4:chibi-runtime:js/load.mjs",
+      "sha256": "cbab8f3ddf8072fe72a92d30b8dc5ab4db35fad7d0c1060ff9b8f4e71014192b",
+      "bytes": 3030
+    },
+    {
+      "id": "runtime:chibi-tts-int4:chibi-runtime:dist/tts/web/relaxed/chibi_tts.js",
+      "sha256": "80c5eb1e14da48d30bc0fac9af9bfd72bf02a8b0a62384dd1a5568a0320a3c47",
+      "bytes": 15135
+    },
+    {
+      "id": "runtime:chibi-tts-int4:chibi-runtime:dist/tts/web/relaxed/chibi_tts_bg.wasm",
+      "sha256": "55d4159cd0e62c50001d48c374b036be6c10dc374607c2ad58e79623bdf7a5d0",
+      "bytes": 184218
+    },
+    {
+      "id": "runtime:chibi-tts-int4:chibi-runtime:dist/tts/web/simd/chibi_tts.js",
+      "sha256": "80c5eb1e14da48d30bc0fac9af9bfd72bf02a8b0a62384dd1a5568a0320a3c47",
+      "bytes": 15135
+    },
+    {
+      "id": "runtime:chibi-tts-int4:chibi-runtime:dist/tts/web/simd/chibi_tts_bg.wasm",
+      "sha256": "25cd8696cee0b0026e3761b4b18715c76c825b16412bb841ea082f0504cc37fe",
+      "bytes": 182606
+    },
+    {
+      "id": "runtime:chibi-tts-int4:chibi-runtime:dist/yomi/web/relaxed/chibi_yomi.js",
+      "sha256": "5a91aec692db85d2b6c2851ebb98c70f64fb4c314b4559ea971a8d60b17eda7a",
+      "bytes": 18448
+    },
+    {
+      "id": "runtime:chibi-tts-int4:chibi-runtime:dist/yomi/web/relaxed/chibi_yomi_bg.wasm",
+      "sha256": "927404ff54f5c8e58265655a3e63726fd9e728fb92b1a146eb4d501acf83bdb9",
+      "bytes": 246814
+    },
+    {
+      "id": "runtime:chibi-tts-int4:chibi-runtime:dist/yomi/web/simd/chibi_yomi.js",
+      "sha256": "5a91aec692db85d2b6c2851ebb98c70f64fb4c314b4559ea971a8d60b17eda7a",
+      "bytes": 18448
+    },
+    {
+      "id": "runtime:chibi-tts-int4:chibi-runtime:dist/yomi/web/simd/chibi_yomi_bg.wasm",
+      "sha256": "3f37dcf7e67a6d8245bdf78e492367787fccad40956fecda7009c8834c1c497f",
+      "bytes": 245292
+    },
+    {
+      "id": "chibi-tts-int4-chibi-tts-chibi-runtime-chibi-tts-int4.gguf",
+      "sha256": "1679d028b8a70e3fe5838b1b96be94ec3f97dd375dfd7122b038b9cdd1004fe2",
+      "bytes": 3100096
+    },
+    {
+      "id": "chibi-tts-int4-chibi-yomi-chibi-runtime-chibi-yomi-int4.gguf",
+      "sha256": "a3257c28c7c8666c9918bcd59e9865098d94382af58bb515198816bade85a873",
+      "bytes": 6764960
+    },
+    {
+      "id": "chibi-tts-int4-chibi-yomi-words.tsv",
+      "sha256": "81fe65501b38d1428b8b23b721163d4cd80a2add9789f30fa1b66f799c0e5c3e",
+      "bytes": 193974
+    }
+  ],
+  "cells": [
+    {
+      "model": "chibi-tts-int4",
+      "support": {
+        "voiceCount": 2,
+        "bundledVoiceCount": 2,
+        "languageCount": 1,
+        "languages": [
+          "ja"
+        ],
+        "scope": "Japanese chibi-tts INT4 with chibi-yomi INT4 and the official runtime dictionary.",
+        "notes": "24 kHz CPU WASM. Bundled yamato and mio voices. The benchmark selects yamato.",
+        "sources": [
+          "https://huggingface.co/simulacra-inc/chibi-tts/tree/f1d97065f3bd87586e2af41aef24e9acc8569c95",
+          "https://huggingface.co/simulacra-inc/chibi-yomi/tree/d76d99c3c193db5bdd3086cb1723e80fb70749fd",
+          "https://github.com/simulacra-inc/chibi-runtime/tree/5108208f8384fe90f5bcc4cec58a6d9a9b08fb5d"
+        ]
+      },
+      "backendRequested": "cpu",
+      "backendEffective": "cpu/wasm",
+      "status": "measured",
+      "reason": null,
+      "voice": "yamato",
+      "precision": "INT4 GGUF voice and reader",
+      "settings": {
+        "language": "ja",
+        "threads": 1,
+        "sampleRate": 24000,
+        "executionProviders": [
+          "wasm"
+        ],
+        "normalization": "Japanese numbers and notation v1",
+        "frontend": "chibi-yomi INT4 with words.tsv, Speaker.speak speed 1 with upstream span peak limiter",
+        "simd": "relaxed"
+      },
+      "capability": {
+        "gpuDispatchVerified": null,
+        "description": "Single-threaded CPU WebAssembly, 24 kHz mono PCM."
+      },
+      "warmup": [
+        {
+          "index": 1,
+          "generationMs": 25457.165000081062,
+          "samples": 32444928,
+          "sampleRate": 24000,
+          "pcmSha256": "8fb4b6edc7892fbb30916c1b2db0cefbb16a5e5878df3537447f1affca6b8d65",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 38,
+            "nonemptyChunks": true
+          },
+          "metrics": {
+            "firstPcmMs": 740.75,
+            "firstSourceChunkCompletedMs": 741.1549999713898,
+            "audioSeconds": 1351.872,
+            "realTimeFactor": 0.01883104687432025,
+            "minSamplesPerChunk": 773376,
+            "maxSamplesPerChunk": 967680,
+            "articleCallPeakRssBytes": 1072168960,
+            "generationMeanRssBytes": 873899622,
+            "generationRssSampleCount": 50
+          },
+          "memory": {
+            "scope": "owned-chrome-process-tree-rss-including-browser-baseline",
+            "generationStartedAtEpochMs": 1798245404237.785,
+            "finalPcmAtEpochMs": 1798245429694.95,
+            "samplingIntervalMs": 500,
+            "samples": [
+              [
+                1798245404731,
+                771948544
+              ],
+              [
+                1798245405231,
+                785530880
+              ],
+              [
+                1798245405731,
+                792526848
+              ],
+              [
+                1798245406232,
+                796622848
+              ],
+              [
+                1798245406732,
+                819593216
+              ],
+              [
+                1798245407231,
+                823492608
+              ],
+              [
+                1798245407731,
+                826933248
+              ],
+              [
+                1798245408231,
+                828948480
+              ],
+              [
+                1798245408732,
+                834338816
+              ],
+              [
+                1798245409230,
+                838434816
+              ],
+              [
+                1798245409732,
+                842645504
+              ],
+              [
+                1798245410231,
+                846004224
+              ],
+              [
+                1798245410731,
+                850345984
+              ],
+              [
+                1798245411231,
+                852819968
+              ],
+              [
+                1798245411731,
+                856309760
+              ],
+              [
+                1798245412232,
+                857030656
+              ],
+              [
+                1798245412731,
+                862273536
+              ],
+              [
+                1798245413231,
+                866779136
+              ],
+              [
+                1798245413731,
+                870432768
+              ],
+              [
+                1798245414231,
+                871055360
+              ],
+              [
+                1798245414732,
+                874299392
+              ],
+              [
+                1798245415232,
+                879116288
+              ],
+              [
+                1798245415731,
+                882606080
+              ],
+              [
+                1798245416231,
+                883621888
+              ],
+              [
+                1798245416731,
+                867155968
+              ],
+              [
+                1798245417232,
+                871759872
+              ],
+              [
+                1798245417732,
+                875544576
+              ],
+              [
+                1798245418231,
+                875544576
+              ],
+              [
+                1798245418731,
+                879034368
+              ],
+              [
+                1798245419231,
+                884342784
+              ],
+              [
+                1798245419732,
+                888995840
+              ],
+              [
+                1798245420232,
+                889061376
+              ],
+              [
+                1798245420731,
+                891207680
+              ],
+              [
+                1798245421232,
+                895909888
+              ],
+              [
+                1798245421731,
+                895926272
+              ],
+              [
+                1798245422231,
+                898285568
+              ],
+              [
+                1798245422731,
+                901660672
+              ],
+              [
+                1798245423231,
+                905052160
+              ],
+              [
+                1798245423732,
+                905052160
+              ],
+              [
+                1798245424231,
+                908738560
+              ],
+              [
+                1798245424731,
+                912359424
+              ],
+              [
+                1798245425231,
+                915783680
+              ],
+              [
+                1798245425731,
+                919388160
+              ],
+              [
+                1798245426231,
+                919732224
+              ],
+              [
+                1798245426731,
+                923172864
+              ],
+              [
+                1798245427231,
+                926367744
+              ],
+              [
+                1798245427731,
+                929841152
+              ],
+              [
+                1798245428231,
+                930021376
+              ],
+              [
+                1798245428732,
+                933953536
+              ],
+              [
+                1798245429232,
+                937377792
+              ]
+            ],
+            "availability": "measured"
+          }
+        }
+      ],
+      "trials": [
+        {
+          "index": 1,
+          "generationMs": 25403.860000014305,
+          "samples": 32444928,
+          "sampleRate": 24000,
+          "pcmSha256": "8fb4b6edc7892fbb30916c1b2db0cefbb16a5e5878df3537447f1affca6b8d65",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 38,
+            "nonemptyChunks": true
+          },
+          "metrics": {
+            "firstPcmMs": 700.2900000810623,
+            "firstSourceChunkCompletedMs": 700.3550000190735,
+            "audioSeconds": 1351.872,
+            "realTimeFactor": 0.01879161636605707,
+            "minSamplesPerChunk": 773376,
+            "maxSamplesPerChunk": 967680
+          },
+          "audio": {
+            "sha256": "2719bcdee50e2fbca54cdc78e261ee43437eeae01909bf7b0f58713f49b23a0d",
+            "bytes": 64889900
+          }
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Capability checks run separately before timing. GPU dispatch does not imply GPU-exclusive execution.",
+    "Raw WAV is saved locally; opt-in audio publication is separate from timing and automatic result submission.",
+    "Campaign 2026-12-26T00-36-10-364Z-4911d13dccd8; cell 2/2; source 64d407d4deeb202d49d2b9b6c226b88dde3e51c9; fixture ja-article-v1 (ja, 8399 JavaScript characters, 38 spans); requested n=1; effective n=1; Sequential Japanese CPU/WASM, headed Chrome on AC, existing apps open, temperature uncontrolled. Each score follows a full excluded article with RSS sampling.",
+    "RSS collector is Darwin libproc with executable SHA-256 bc1fd548207f811030746fc27da924bbf0099822c4fbe9e7a9e66bb1cc702d33.",
+    "Warm v3 samples 500 ms Chrome process-tree RSS only during the excluded full-article warm-up; the single scored article runs with RSS sampling disabled."
+  ]
+}

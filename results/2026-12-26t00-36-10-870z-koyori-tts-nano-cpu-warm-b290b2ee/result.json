@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-26t00-36-10-870z-koyori-tts-nano-cpu-warm-b290b2ee",
+  "createdAt": "2026-12-26T00:36:41.240Z",
+  "origin": "native",
+  "protocol": {
+    "id": "browser-tts-warm-v3",
+    "scenario": "warm",
+    "timingBoundary": "First source-chunk request through final CPU-readable PCM; excludes initialization, validation, hashing, WAV encoding and save. Optional articleCallPeakRssBytes spans the entire browser call including post-timer validation/export.",
+    "warmupRuns": 1,
+    "repetitions": 1,
+    "smoke": false,
+    "networkMbps": null
+  },
+  "environment": {
+    "machineLabel": "MacBook Pro (Apple M1 Pro, 16 GB)",
+    "os": "Darwin 25.6.0",
+    "arch": "arm64",
+    "cpu": "Apple M1 Pro",
+    "logicalCores": 8,
+    "ramBytes": 17179869184,
+    "chromeVersion": "Google Chrome 159.0.8154.113",
+    "gpu": null,
+    "headless": false
+  },
+  "fixture": {
+    "id": "ja-article-v1",
+    "language": "ja",
+    "sha256": "288437490ed89136edf80153031e936e6a33aebba80760b2cfb7287fc98504b6",
+    "characters": 8399,
+    "unicodeCodePoints": 8399,
+    "utf8Bytes": 24547,
+    "chunks": 38,
+    "source": {
+      "type": "translation",
+      "description": "Complete Standard Japanese translation of the English benchmark fixture by GPT-6 Luna, with independent AI review of all 27 paragraphs and evaluator edits for source fidelity and natural Japanese wording.",
+      "sourceFixtureId": "english-20k-v1",
+      "sourceSha256": "4cd173ad03d14ba96df6eb1e58b193c0c796032c114cfb954838b5150651eb0b",
+      "sourceLanguage": "en"
+    }
+  },
+  "source": {
+    "gitCommit": "64d407d4deeb202d49d2b9b6c226b88dde3e51c9",
+    "dirty": false,
+    "manifestSha256": "915d73677740cb7bd501c91a97aab6db2a2bd376431e64bf152bc4e5a900d879"
+  },
+  "assets": [
+    {
+      "id": "koyori-tts-nano-docs-assets-nano.js",
+      "sha256": "4beef94a559e4ad197ae2b76f93fa524c96c8c059e1feadca1ef67f743abb503",
+      "bytes": 1642396
+    },
+    {
+      "id": "koyori-tts-nano-LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358
+    },
+    {
+      "id": "koyori-tts-nano-LICENSE-model.md",
+      "sha256": "80f18765e44f5661fd8e1b03191b602e3a642ee295b0fc125cf8f6129d995e96",
+      "bytes": 2409
+    },
+    {
+      "id": "koyori-tts-nano-NOTICE",
+      "sha256": "07e27ff36845bc5a2518d57854090106ca371f7ace8cd3e0ce55870f0bbc6989",
+      "bytes": 275
+    },
+    {
+      "id": "koyori-tts-nano-speakers-koyori-NOTICE.md",
+      "sha256": "c2d6e2a4d1f950263e102a7a1e8abb3dcf74175b32733527f2af148b0e9afde3",
+      "bytes": 2431
+    },
+    {
+      "id": "koyori-tts-nano-WASM-NOTICES.txt",
+      "sha256": "1fd42370d2cbaf34e859aaed10c51cece03bcd665dbfe949c00245e79f4dbb93",
+      "bytes": 43585
+    },
+    {
+      "id": "koyori-tts-nano-THIRD_PARTY_NOTICES.md",
+      "sha256": "9b513bdf2ac58788adbbaec8796a621f2aa1a015029acd9d4a2c61aa1cd60f4a",
+      "bytes": 6296
+    }
+  ],
+  "cells": [
+    {
+      "model": "koyori-tts-nano",
+      "support": {
+        "voiceCount": 1,
+        "bundledVoiceCount": 1,
+        "languageCount": 1,
+        "languages": [
+          "ja"
+        ],
+        "scope": "Japanese A34 with the bundled Koyori voice and browser kanji reader.",
+        "notes": "24 kHz CPU WASM. The browser bundle includes the reader and executable. Finished narration for listening only.",
+        "sources": [
+          "https://github.com/yossy79/Koyori-TTS-Nano/blob/20dd6719bc9cc012eaf5203051fb491ab21a4272/speakers/koyori/MODEL_CARD.md",
+          "https://github.com/yossy79/Koyori-TTS-Nano/blob/20dd6719bc9cc012eaf5203051fb491ab21a4272/speakers/koyori/NOTICE.md",
+          "https://github.com/yossy79/Koyori-TTS-Nano/blob/20dd6719bc9cc012eaf5203051fb491ab21a4272/README.en.md"
+        ]
+      },
+      "backendRequested": "cpu",
+      "backendEffective": "cpu/wasm",
+      "status": "measured",
+      "reason": null,
+      "voice": "Koyori",
+      "precision": "A34 row INT8, browser reader",
+      "settings": {
+        "language": "ja",
+        "threads": 1,
+        "sampleRate": 24000,
+        "executionProviders": [
+          "wasm"
+        ],
+        "normalization": "Japanese numbers and notation v1",
+        "frontend": "Koyori browser reader, punctuation then balanced groups up to 28 morae"
+      },
+      "capability": {
+        "gpuDispatchVerified": null,
+        "description": "Single-threaded CPU WebAssembly, 24 kHz mono PCM."
+      },
+      "warmup": [
+        {
+          "index": 1,
+          "generationMs": 12439.259999990463,
+          "samples": 35171584,
+          "sampleRate": 24000,
+          "pcmSha256": "5b8cdb0b63a9feb08c14d42686be3d26736a56782fdc57a93ccd43800120e1de",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 38,
+            "nonemptyChunks": true
+          },
+          "metrics": {
+            "firstPcmMs": 55.19000005722046,
+            "firstSourceChunkCompletedMs": 354.06000006198883,
+            "audioSeconds": 1465.4826666666668,
+            "realTimeFactor": 0.008488165901193733,
+            "minSamplesPerChunk": 810752,
+            "maxSamplesPerChunk": 1031424,
+            "articleCallPeakRssBytes": 1180614656,
+            "generationMeanRssBytes": 871331157,
+            "generationRssSampleCount": 24
+          },
+          "memory": {
+            "scope": "owned-chrome-process-tree-rss-including-browser-baseline",
+            "generationStartedAtEpochMs": 1798245372948.435,
+            "finalPcmAtEpochMs": 1798245385387.695,
+            "samplingIntervalMs": 500,
+            "samples": [
+              [
+                1798245373442,
+                794656768
+              ],
+              [
+                1798245373942,
+                803717120
+              ],
+              [
+                1798245374442,
+                810188800
+              ],
+              [
+                1798245374942,
+                817315840
+              ],
+              [
+                1798245375442,
+                826146816
+              ],
+              [
+                1798245375942,
+                831782912
+              ],
+              [
+                1798245376442,
+                839106560
+              ],
+              [
+                1798245376942,
+                845578240
+              ],
+              [
+                1798245377441,
+                852672512
+              ],
+              [
+                1798245377942,
+                858603520
+              ],
+              [
+                1798245378442,
+                860241920
+              ],
+              [
+                1798245378942,
+                867303424
+              ],
+              [
+                1798245379442,
+                874184704
+              ],
+              [
+                1798245379942,
+                880279552
+              ],
+              [
+                1798245380442,
+                886210560
+              ],
+              [
+                1798245380942,
+                893681664
+              ],
+              [
+                1798245381442,
+                899547136
+              ],
+              [
+                1798245381942,
+                906067968
+              ],
+              [
+                1798245382442,
+                913506304
+              ],
+              [
+                1798245382942,
+                919601152
+              ],
+              [
+                1798245383442,
+                927531008
+              ],
+              [
+                1798245383942,
+                933822464
+              ],
+              [
+                1798245384442,
+                940392448
+              ],
+              [
+                1798245384942,
+                929808384
+              ]
+            ],
+            "availability": "measured"
+          }
+        }
+      ],
+      "trials": [
+        {
+          "index": 1,
+          "generationMs": 12371.05999994278,
+          "samples": 35171584,
+          "sampleRate": 24000,
+          "pcmSha256": "5b8cdb0b63a9feb08c14d42686be3d26736a56782fdc57a93ccd43800120e1de",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 38,
+            "nonemptyChunks": true
+          },
+          "metrics": {
+            "firstPcmMs": 32.174999952316284,
+            "firstSourceChunkCompletedMs": 326.7649999856949,
+            "audioSeconds": 1465.4826666666668,
+            "realTimeFactor": 0.008441628332651344,
+            "minSamplesPerChunk": 810752,
+            "maxSamplesPerChunk": 1031424
+          },
+          "audio": {
+            "sha256": "7db7559294f85770cfce79980bebc7d74d54d3cd6ae60e32c7758ec2bdcf1c6f",
+            "bytes": 70343212
+          }
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Capability checks run separately before timing. GPU dispatch does not imply GPU-exclusive execution.",
+    "Raw WAV is saved locally; opt-in audio publication is separate from timing and automatic result submission.",
+    "Campaign 2026-12-26T00-36-10-364Z-4911d13dccd8; cell 1/2; source 64d407d4deeb202d49d2b9b6c226b88dde3e51c9; fixture ja-article-v1 (ja, 8399 JavaScript characters, 38 spans); requested n=1; effective n=1; Sequential Japanese CPU/WASM, headed Chrome on AC, existing apps open, temperature uncontrolled. Each score follows a full excluded article with RSS sampling.",
+    "RSS collector is Darwin libproc with executable SHA-256 bc1fd548207f811030746fc27da924bbf0099822c4fbe9e7a9e66bb1cc702d33.",
+    "Warm v3 samples 500 ms Chrome process-tree RSS only during the excluded full-article warm-up; the single scored article runs with RSS sampling disabled."
+  ]
+}
