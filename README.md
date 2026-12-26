@@ -3038,6 +3038,9 @@ Counts describe the pinned model/catalog, not the number of voices or languages 
 | MeloTTS ONNX Korean (BERT disabled) | 1 | 1 | 1 (ko) | [Details](docs/MODEL_SUPPORT.md#melotts-onnx-ko) |
 | MeloTTS ONNX Spanish (BERT disabled) | 1 | 1 | 1 (es-ES) | [Details](docs/MODEL_SUPPORT.md#melotts-onnx-es) |
 | MeloTTS ONNX French (BERT disabled) | 1 | 1 | 1 (fr) | [Details](docs/MODEL_SUPPORT.md#melotts-onnx-fr) |
+| ChatTTS INT8 (LiveBabel) | Unknown | 1 | 2 (en, zh-Hans) | [Details](docs/MODEL_SUPPORT.md#chattts-int8) |
+| F5-TTS ONNX (CreativeHub008) | Unknown | 0 | 2 (en, zh-Hans) | [Details](docs/MODEL_SUPPORT.md#f5-tts-onnx) |
+| Chatterbox Multilingual V3 Q4 (greedy) | Unknown | 1 | 23 | [Details](docs/MODEL_SUPPORT.md#chatterbox-v3-q4) |
 
 ### Controlled native comparisons
 

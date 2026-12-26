@@ -907,5 +907,26 @@
     "countKind": "exact",
     "parameterCountSource": "https://huggingface.co/MiaoMint/MeloTTS-ONNX/resolve/7a50512ba14a067701943e18b6636a6a18e7c69a/onnx_exports/fr/model.onnx",
     "scope": "Logical ONNX initializer elements, excluding BERT."
+  },
+  "chattts-int8": {
+    "parameterCount": 192000000,
+    "parameterCountUpperBound": 450000000,
+    "countKind": "lower-bound",
+    "parameterCountSource": "https://huggingface.co/XHxiehuan/LiveBabel-ChatTTS-ONNX/tree/f5172704b11e0861b02833904720fd01d259ee3e",
+    "scope": "GPT decode INT8 graph alone has over 192M initializer elements. Upper bound includes the separately serialized prefill transformer, DVAE and Vocos. Some weights are duplicated."
+  },
+  "f5-tts-onnx": {
+    "parameterCount": 330000000,
+    "parameterCountUpperBound": 380000000,
+    "countKind": "lower-bound",
+    "parameterCountSource": "https://huggingface.co/CreativeHub008/F5TTS-onnx/tree/42ca9ce72c336f113e80b4f5a8460f26aeac064c",
+    "scope": "Transformer FP32 graph contains over 330M initializer elements. Upper bound allows for the preprocessing, text encoder and waveform decoder."
+  },
+  "chatterbox-v3-q4": {
+    "parameterCount": 503387136,
+    "parameterCountUpperBound": 850000000,
+    "countKind": "lower-bound",
+    "parameterCountSource": "https://huggingface.co/avraham123/tale-me-chatterbox-v3-browser/tree/33e0ac0f367f1d4ad4313ff4e14b20d58b277483",
+    "scope": "Upstream T3 transformer alone has 503,387,136 elements. The bound includes the full V3 T3, S3Gen, voice encoder, Perth watermark and optional chibi-yomi reader."
   }
 }

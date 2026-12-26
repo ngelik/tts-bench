@@ -38,6 +38,7 @@ test('catalog entries match the pinned browser backends', () => {
     'reverb-tts-int4', 'neutts-nano-q4', 'neutts-air-q4', 'neutts-2e-local-q8',
     'neutts-nano-french-q8', 'neutts-nano-german-q8', 'neutts-nano-spanish-q8', 'neutts-mini-1', 'koyori-tts-nano', 'chibi-tts-int4',
     'melotts-onnx-en', 'melotts-onnx-zh', 'melotts-onnx-ja', 'melotts-onnx-ko', 'melotts-onnx-es', 'melotts-onnx-fr',
+    'chattts-int8', 'f5-tts-onnx', 'chatterbox-v3-q4',
   ]);
   const korean = getAssetLock().models['korean-tts'];
   assert.equal(korean.modelRevision, 'c63fc0de00de22203f4ccfd3dd8a2cd5a20f560c');
