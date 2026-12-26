@@ -375,3 +375,21 @@ Both normalize numbers, ranges, units and identifiers inside timed source spans.
 Two boundaries divide 31,400 and A-17. Tests require that normalization across the
 38 spans reassembles exactly as for the complete article. Reading correctness
 and pronunciation still require human review. Neither runtime implements WebGPU.
+
+## MeloTTS ONNX
+
+The six melotts-onnx-* profiles use the 44.1 kHz MiaoMint FP32 graphs with
+zeroed BERT inputs, four WASM threads, length 1, noise 0.667 and duration
+noise 0.8. Graph noise is unseeded. The WebGPU configuration allows WASM
+operators and requires observed dispatch during probe synthesis. The worker
+performs all text processing and copies each waveform before tensor disposal.
+It splits long phoneme arrays at a pause when possible, with a 155-phone cap.
+The speech graph and all auxiliary assets are pinned separately for each locale.
+
+English v2 uses the export dictionary with explicit readings for article names,
+compounds and numbers. Mandarin uses longest matching Han dictionary entries.
+Japanese uses chibi-yomi phonemes with a fixed base tone. Korean decomposes
+Hangul and reduces final consonants to the export inventory. Spanish and French
+use eSpeak NG IPA. These lightweight frontends can change pronunciation,
+prosody and speed relative to the upstream Python pipeline. Timing a complete
+article does not establish transcription accuracy or native voice quality.

@@ -1363,3 +1363,13 @@ bundles yamato and mio. This profile selects yamato at speed 1 and includes
 [chibi-yomi](https://huggingface.co/simulacra-inc/chibi-yomi/tree/d76d99c3c193db5bdd3086cb1723e80fb70749fd)
 for readings. Together the two models have 14,809,070 parameters before quantization.
 Both Japanese profiles use ja-article-v1. See [implementation notes](ADDING_MODELS.md#japanese-wasm).
+
+<a id="melotts-onnx-en"></a>
+<a id="melotts-onnx-zh"></a>
+<a id="melotts-onnx-ja"></a>
+<a id="melotts-onnx-ko"></a>
+<a id="melotts-onnx-es"></a>
+<a id="melotts-onnx-fr"></a>
+## MeloTTS ONNX with BERT disabled
+
+The [six exports](https://huggingface.co/MiaoMint/MeloTTS-ONNX/tree/7a50512ba14a067701943e18b6636a6a18e7c69a/onnx_exports) use separate FP32 graphs for English v2, Mandarin, French, Spanish, Korean and Japanese. Each selects speaker 0 except Mandarin (1). English v2 metadata lists five speakers while the README lists four, so its count remains unknown. Each other graph lists one. All run at 44.1 kHz. The [exporter](https://huggingface.co/MiaoMint/MeloTTS-ONNX/blob/7a50512ba14a067701943e18b6636a6a18e7c69a/export-onnx.py) sets BERT inputs to zero. These timings and samples describe only that configuration.

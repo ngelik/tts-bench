@@ -31892,6 +31892,876 @@
           "https://github.com/simulacra-inc/chibi-runtime/tree/5108208f8384fe90f5bcc4cec58a6d9a9b08fb5d"
         ]
       }
+    },
+    "melotts-onnx-en": {
+      "displayName": "MeloTTS ONNX English v2 (BERT disabled)",
+      "modelRevision": "7a50512ba14a067701943e18b6636a6a18e7c69a",
+      "runtime": {
+        "package": "onnxruntime-web",
+        "version": "1.23.2",
+        "license": "MIT; bundled third-party notices apply",
+        "files": [
+          {
+            "path": "dist/ort.wasm.min.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort.wasm.min.mjs",
+            "bytes": 49856,
+            "sha256": "69751720f611e37d1ce2fa3c6ebaa80f949014752636c5f8887a63d40feadcc7"
+          },
+          {
+            "path": "dist/ort.webgpu.min.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort.webgpu.min.mjs",
+            "bytes": 66261,
+            "sha256": "8ae8f1340dd86f8aaa5acc0fd5ec2f42ae874ffd7c9cd804281b73fd177c9864"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.mjs",
+            "bytes": 20321,
+            "sha256": "90a557d15c02bac4504d95b67f431d8594635ed2a0a62a7f2cd83d090ff91d3e"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.wasm",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.wasm",
+            "bytes": 11905541,
+            "sha256": "45eaee27761ad883742a8d4b8fce1538d60ce43b51adf1726fafccc59b8c1a15"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.asyncify.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.asyncify.mjs",
+            "bytes": 51913,
+            "sha256": "249b4dc791f081d33bd11760bfd669fe85f97289e679bbeb291b874272125dff"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.asyncify.wasm",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.asyncify.wasm",
+            "bytes": 25499390,
+            "sha256": "babec0bbddb6d3082623b99b7e1391b75e0729bcca076ff8424d7753af97fada"
+          },
+          {
+            "path": "LICENSE",
+            "target": "licenses/onnxruntime-web-1.23.2/LICENSE",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/LICENSE.txt",
+            "bytes": 1073,
+            "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          },
+          {
+            "path": "ThirdPartyNotices.txt",
+            "target": "licenses/onnxruntime-web-1.23.2/ThirdPartyNotices.txt",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/ThirdPartyNotices.txt",
+            "bytes": 326866,
+            "sha256": "e9e90971a8e75a9a8ac0c6412e29c1202d079998389915aa485f46c816c3b4cc",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          }
+        ]
+      },
+      "assets": [
+        {
+          "id": "melotts-onnx-en-model.onnx",
+          "target": "models/melo/en_v2-model.onnx",
+          "url": "https://huggingface.co/MiaoMint/MeloTTS-ONNX/resolve/7a50512ba14a067701943e18b6636a6a18e7c69a/onnx_exports/en_v2/model.onnx",
+          "kind": "model-weights",
+          "bytes": 170609357,
+          "sha256": "fce9200aa0c03d98bc847d15934658f74aefc75730c7246f4b2a6c4de0243f40"
+        },
+        {
+          "id": "melotts-onnx-en-tokens.txt",
+          "target": "models/melo/en_v2-tokens.txt",
+          "url": "https://huggingface.co/MiaoMint/MeloTTS-ONNX/resolve/7a50512ba14a067701943e18b6636a6a18e7c69a/onnx_exports/en_v2/tokens.txt",
+          "kind": "tokenizer",
+          "bytes": 1440,
+          "sha256": "96026b19956133d23b7048c0e75466d061f31dea4e848315689259876b531376"
+        },
+        {
+          "id": "melotts-onnx-en-metadata.json",
+          "target": "models/melo/en_v2-metadata.json",
+          "url": "https://huggingface.co/MiaoMint/MeloTTS-ONNX/resolve/7a50512ba14a067701943e18b6636a6a18e7c69a/onnx_exports/en_v2/metadata.json",
+          "kind": "config",
+          "bytes": 464,
+          "sha256": "9edd7e3710ff617bf7cfd07b6d8414f8eed07f724b7524ed5bca3fdb1db37596"
+        },
+        {
+          "id": "melotts-onnx-en-lexicon.txt",
+          "target": "models/melo/en_v2-lexicon.txt",
+          "url": "https://huggingface.co/MiaoMint/MeloTTS-ONNX/resolve/7a50512ba14a067701943e18b6636a6a18e7c69a/onnx_exports/en_v2/lexicon.txt",
+          "kind": "tokenizer",
+          "bytes": 4814775,
+          "sha256": "8eae1a826d28bfb1fde2aa0202a43eb244d475d8418cf3ee7724cdf561a63a88"
+        }
+      ],
+      "license": {
+        "model": "MIT",
+        "runtime": "MIT",
+        "requiresAcceptance": false
+      },
+      "backends": [
+        "cpu",
+        "webgpu"
+      ],
+      "support": {
+        "voiceCount": null,
+        "bundledVoiceCount": null,
+        "languageCount": 1,
+        "languages": [
+          "en"
+        ],
+        "sources": [
+          "https://huggingface.co/MiaoMint/MeloTTS-ONNX/tree/7a50512ba14a067701943e18b6636a6a18e7c69a/onnx_exports/en_v2",
+          "https://huggingface.co/MiaoMint/MeloTTS-ONNX/blob/7a50512ba14a067701943e18b6636a6a18e7c69a/export-onnx.py",
+          "https://github.com/myshell-ai/MeloTTS"
+        ],
+        "scope": "English v2 ONNX export only. The benchmark selects speaker ID 0.",
+        "notes": "BERT embeddings are zeroed by the exporter. The exporter README and metadata disagree on speaker count."
+      }
+    },
+    "melotts-onnx-zh": {
+      "displayName": "MeloTTS ONNX Mandarin (BERT disabled)",
+      "modelRevision": "7a50512ba14a067701943e18b6636a6a18e7c69a",
+      "runtime": {
+        "package": "onnxruntime-web",
+        "version": "1.23.2",
+        "license": "MIT; bundled third-party notices apply",
+        "files": [
+          {
+            "path": "dist/ort.wasm.min.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort.wasm.min.mjs",
+            "bytes": 49856,
+            "sha256": "69751720f611e37d1ce2fa3c6ebaa80f949014752636c5f8887a63d40feadcc7"
+          },
+          {
+            "path": "dist/ort.webgpu.min.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort.webgpu.min.mjs",
+            "bytes": 66261,
+            "sha256": "8ae8f1340dd86f8aaa5acc0fd5ec2f42ae874ffd7c9cd804281b73fd177c9864"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.mjs",
+            "bytes": 20321,
+            "sha256": "90a557d15c02bac4504d95b67f431d8594635ed2a0a62a7f2cd83d090ff91d3e"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.wasm",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.wasm",
+            "bytes": 11905541,
+            "sha256": "45eaee27761ad883742a8d4b8fce1538d60ce43b51adf1726fafccc59b8c1a15"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.asyncify.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.asyncify.mjs",
+            "bytes": 51913,
+            "sha256": "249b4dc791f081d33bd11760bfd669fe85f97289e679bbeb291b874272125dff"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.asyncify.wasm",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.asyncify.wasm",
+            "bytes": 25499390,
+            "sha256": "babec0bbddb6d3082623b99b7e1391b75e0729bcca076ff8424d7753af97fada"
+          },
+          {
+            "path": "LICENSE",
+            "target": "licenses/onnxruntime-web-1.23.2/LICENSE",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/LICENSE.txt",
+            "bytes": 1073,
+            "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          },
+          {
+            "path": "ThirdPartyNotices.txt",
+            "target": "licenses/onnxruntime-web-1.23.2/ThirdPartyNotices.txt",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/ThirdPartyNotices.txt",
+            "bytes": 326866,
+            "sha256": "e9e90971a8e75a9a8ac0c6412e29c1202d079998389915aa485f46c816c3b4cc",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          }
+        ]
+      },
+      "assets": [
+        {
+          "id": "melotts-onnx-zh-model.onnx",
+          "target": "models/melo/zh-model.onnx",
+          "url": "https://huggingface.co/MiaoMint/MeloTTS-ONNX/resolve/7a50512ba14a067701943e18b6636a6a18e7c69a/onnx_exports/zh/model.onnx",
+          "kind": "model-weights",
+          "bytes": 170518732,
+          "sha256": "13a8a5a771fd58e5de0fa1e04295937664a1a4d2ef9456035cbb3c97b17070d6"
+        },
+        {
+          "id": "melotts-onnx-zh-tokens.txt",
+          "target": "models/melo/zh-tokens.txt",
+          "url": "https://huggingface.co/MiaoMint/MeloTTS-ONNX/resolve/7a50512ba14a067701943e18b6636a6a18e7c69a/onnx_exports/zh/tokens.txt",
+          "kind": "tokenizer",
+          "bytes": 655,
+          "sha256": "d18664a7e12bd7ea1022ddaf951e534e136815016c5a809d6b64156bffb4369d"
+        },
+        {
+          "id": "melotts-onnx-zh-metadata.json",
+          "target": "models/melo/zh-metadata.json",
+          "url": "https://huggingface.co/MiaoMint/MeloTTS-ONNX/resolve/7a50512ba14a067701943e18b6636a6a18e7c69a/onnx_exports/zh/metadata.json",
+          "kind": "config",
+          "bytes": 464,
+          "sha256": "d61c6ce5894d166cbf0e80e6469016836eb405b1310d486b76ddf16c3ebc807c"
+        },
+        {
+          "id": "melotts-onnx-zh-lexicon.txt",
+          "target": "models/melo/zh-lexicon.txt",
+          "url": "https://huggingface.co/MiaoMint/MeloTTS-ONNX/resolve/7a50512ba14a067701943e18b6636a6a18e7c69a/onnx_exports/zh/lexicon.txt",
+          "kind": "tokenizer",
+          "bytes": 6837622,
+          "sha256": "15a5b79a13bbca05511144ee380335b7e6d39e5e87548f57b3b45d53ac8cf637"
+        }
+      ],
+      "license": {
+        "model": "MIT",
+        "runtime": "MIT",
+        "requiresAcceptance": false
+      },
+      "backends": [
+        "cpu",
+        "webgpu"
+      ],
+      "support": {
+        "voiceCount": 1,
+        "bundledVoiceCount": 1,
+        "languageCount": 1,
+        "languages": [
+          "zh-Hans"
+        ],
+        "sources": [
+          "https://huggingface.co/MiaoMint/MeloTTS-ONNX/tree/7a50512ba14a067701943e18b6636a6a18e7c69a/onnx_exports/zh",
+          "https://huggingface.co/MiaoMint/MeloTTS-ONNX/blob/7a50512ba14a067701943e18b6636a6a18e7c69a/export-onnx.py",
+          "https://github.com/myshell-ai/MeloTTS"
+        ],
+        "scope": "Mandarin ONNX export only. The benchmark selects speaker ID 1.",
+        "notes": "BERT embeddings are zeroed by the exporter. One selected preset."
+      }
+    },
+    "melotts-onnx-ja": {
+      "displayName": "MeloTTS ONNX Japanese (BERT disabled)",
+      "modelRevision": "7a50512ba14a067701943e18b6636a6a18e7c69a",
+      "runtime": {
+        "package": "onnxruntime-web",
+        "version": "1.23.2",
+        "license": "MIT; bundled third-party notices apply",
+        "files": [
+          {
+            "path": "dist/ort.wasm.min.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort.wasm.min.mjs",
+            "bytes": 49856,
+            "sha256": "69751720f611e37d1ce2fa3c6ebaa80f949014752636c5f8887a63d40feadcc7"
+          },
+          {
+            "path": "dist/ort.webgpu.min.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort.webgpu.min.mjs",
+            "bytes": 66261,
+            "sha256": "8ae8f1340dd86f8aaa5acc0fd5ec2f42ae874ffd7c9cd804281b73fd177c9864"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.mjs",
+            "bytes": 20321,
+            "sha256": "90a557d15c02bac4504d95b67f431d8594635ed2a0a62a7f2cd83d090ff91d3e"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.wasm",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.wasm",
+            "bytes": 11905541,
+            "sha256": "45eaee27761ad883742a8d4b8fce1538d60ce43b51adf1726fafccc59b8c1a15"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.asyncify.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.asyncify.mjs",
+            "bytes": 51913,
+            "sha256": "249b4dc791f081d33bd11760bfd669fe85f97289e679bbeb291b874272125dff"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.asyncify.wasm",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.asyncify.wasm",
+            "bytes": 25499390,
+            "sha256": "babec0bbddb6d3082623b99b7e1391b75e0729bcca076ff8424d7753af97fada"
+          },
+          {
+            "path": "LICENSE",
+            "target": "licenses/onnxruntime-web-1.23.2/LICENSE",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/LICENSE.txt",
+            "bytes": 1073,
+            "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          },
+          {
+            "path": "ThirdPartyNotices.txt",
+            "target": "licenses/onnxruntime-web-1.23.2/ThirdPartyNotices.txt",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/ThirdPartyNotices.txt",
+            "bytes": 326866,
+            "sha256": "e9e90971a8e75a9a8ac0c6412e29c1202d079998389915aa485f46c816c3b4cc",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          },
+          {
+            "path": "LICENSE",
+            "target": "runtimes/chibi-runtime/0.6.0/LICENSE",
+            "bytes": 11341,
+            "sha256": "36dbd4235ba07efde1f88e70f553403b04a0d964892d21afbcdb28f41bcd3bd8",
+            "package": "chibi-runtime",
+            "version": "0.6.0"
+          },
+          {
+            "path": "js/yomi.mjs",
+            "target": "runtimes/chibi-runtime/0.6.0/js/yomi.mjs",
+            "bytes": 1967,
+            "sha256": "1ac974e3949b38fa9b77dce539eb648612e2a5bb7aa3d0b49e7b1efc977aeccb",
+            "package": "chibi-runtime",
+            "version": "0.6.0"
+          },
+          {
+            "path": "js/catalog.mjs",
+            "target": "runtimes/chibi-runtime/0.6.0/js/catalog.mjs",
+            "bytes": 3074,
+            "sha256": "c855fff9d88a4b0e06f75dae394866374d49a44ee9b241681419f8bf8ceaab08",
+            "package": "chibi-runtime",
+            "version": "0.6.0"
+          },
+          {
+            "path": "js/frontend.js",
+            "target": "runtimes/chibi-runtime/0.6.0/js/frontend.js",
+            "bytes": 11325,
+            "sha256": "0eb2690c232e02c55dcde8a5f13c6d576f07545959025ddc845f7e7e1ecb5879",
+            "package": "chibi-runtime",
+            "version": "0.6.0"
+          },
+          {
+            "path": "js/fetch.mjs",
+            "target": "runtimes/chibi-runtime/0.6.0/js/fetch.mjs",
+            "bytes": 8571,
+            "sha256": "5cee044d1d8969f0e97132edf6e1855c234d9385fe6ea8361dcce320213a2ab6",
+            "package": "chibi-runtime",
+            "version": "0.6.0"
+          },
+          {
+            "path": "js/layer1.mjs",
+            "target": "runtimes/chibi-runtime/0.6.0/js/layer1.mjs",
+            "bytes": 6752,
+            "sha256": "ba8f26aa6ab06c88286701c08977d997db3476bef2b55341b64b3c8f2079c5f2",
+            "package": "chibi-runtime",
+            "version": "0.6.0"
+          },
+          {
+            "path": "js/load.mjs",
+            "target": "runtimes/chibi-runtime/0.6.0/js/load.mjs",
+            "bytes": 3030,
+            "sha256": "cbab8f3ddf8072fe72a92d30b8dc5ab4db35fad7d0c1060ff9b8f4e71014192b",
+            "package": "chibi-runtime",
+            "version": "0.6.0"
+          },
+          {
+            "path": "dist/yomi/web/relaxed/chibi_yomi.js",
+            "target": "runtimes/chibi-runtime/0.6.0/dist/yomi/web/relaxed/chibi_yomi.js",
+            "bytes": 18448,
+            "sha256": "5a91aec692db85d2b6c2851ebb98c70f64fb4c314b4559ea971a8d60b17eda7a",
+            "package": "chibi-runtime",
+            "version": "0.6.0"
+          },
+          {
+            "path": "dist/yomi/web/relaxed/chibi_yomi_bg.wasm",
+            "target": "runtimes/chibi-runtime/0.6.0/dist/yomi/web/relaxed/chibi_yomi_bg.wasm",
+            "bytes": 246814,
+            "sha256": "927404ff54f5c8e58265655a3e63726fd9e728fb92b1a146eb4d501acf83bdb9",
+            "package": "chibi-runtime",
+            "version": "0.6.0"
+          },
+          {
+            "path": "dist/yomi/web/simd/chibi_yomi.js",
+            "target": "runtimes/chibi-runtime/0.6.0/dist/yomi/web/simd/chibi_yomi.js",
+            "bytes": 18448,
+            "sha256": "5a91aec692db85d2b6c2851ebb98c70f64fb4c314b4559ea971a8d60b17eda7a",
+            "package": "chibi-runtime",
+            "version": "0.6.0"
+          },
+          {
+            "path": "dist/yomi/web/simd/chibi_yomi_bg.wasm",
+            "target": "runtimes/chibi-runtime/0.6.0/dist/yomi/web/simd/chibi_yomi_bg.wasm",
+            "bytes": 245292,
+            "sha256": "3f37dcf7e67a6d8245bdf78e492367787fccad40956fecda7009c8834c1c497f",
+            "package": "chibi-runtime",
+            "version": "0.6.0"
+          }
+        ]
+      },
+      "assets": [
+        {
+          "id": "melotts-onnx-ja-model.onnx",
+          "target": "models/melo/ja-model.onnx",
+          "url": "https://huggingface.co/MiaoMint/MeloTTS-ONNX/resolve/7a50512ba14a067701943e18b6636a6a18e7c69a/onnx_exports/ja/model.onnx",
+          "kind": "model-weights",
+          "bytes": 170609358,
+          "sha256": "ec2ace54bb2343ea78a4db94f5dab01a8ad1c110b696ed8cdb50a41f67e7d657"
+        },
+        {
+          "id": "melotts-onnx-ja-tokens.txt",
+          "target": "models/melo/ja-tokens.txt",
+          "url": "https://huggingface.co/MiaoMint/MeloTTS-ONNX/resolve/7a50512ba14a067701943e18b6636a6a18e7c69a/onnx_exports/ja/tokens.txt",
+          "kind": "tokenizer",
+          "bytes": 1440,
+          "sha256": "6e8ef51206fba0b8e2630ab003d9793c0c126221139566a8a16d300293cec0a0"
+        },
+        {
+          "id": "melotts-onnx-ja-metadata.json",
+          "target": "models/melo/ja-metadata.json",
+          "url": "https://huggingface.co/MiaoMint/MeloTTS-ONNX/resolve/7a50512ba14a067701943e18b6636a6a18e7c69a/onnx_exports/ja/metadata.json",
+          "kind": "config",
+          "bytes": 465,
+          "sha256": "be6f86f3753da6805852836308e7a3e3e3b405c8851939aaf996e47cc8895bad"
+        },
+        {
+          "id": "melotts-onnx-ja-chibi-tts-int4-chibi-yomi-chibi-runtime-chibi-yomi-int4.gguf",
+          "target": "models/chibi-tts-int4/chibi-yomi/chibi-runtime/chibi-yomi-int4.gguf",
+          "url": "https://huggingface.co/simulacra-inc/chibi-yomi/resolve/d76d99c3c193db5bdd3086cb1723e80fb70749fd/chibi-runtime/chibi-yomi-int4.gguf",
+          "kind": "model-weights",
+          "bytes": 6764960,
+          "sha256": "a3257c28c7c8666c9918bcd59e9865098d94382af58bb515198816bade85a873"
+        },
+        {
+          "id": "melotts-onnx-ja-chibi-tts-int4-chibi-yomi-words.tsv",
+          "target": "models/chibi-tts-int4/chibi-yomi/words.tsv",
+          "url": "https://huggingface.co/simulacra-inc/chibi-yomi/resolve/d76d99c3c193db5bdd3086cb1723e80fb70749fd/words.tsv",
+          "kind": "tokenizer",
+          "bytes": 193974,
+          "sha256": "81fe65501b38d1428b8b23b721163d4cd80a2add9789f30fa1b66f799c0e5c3e"
+        }
+      ],
+      "license": {
+        "model": "MIT",
+        "runtime": "MIT and Apache-2.0",
+        "requiresAcceptance": false
+      },
+      "backends": [
+        "cpu",
+        "webgpu"
+      ],
+      "support": {
+        "voiceCount": 1,
+        "bundledVoiceCount": 1,
+        "languageCount": 1,
+        "languages": [
+          "ja"
+        ],
+        "sources": [
+          "https://huggingface.co/MiaoMint/MeloTTS-ONNX/tree/7a50512ba14a067701943e18b6636a6a18e7c69a/onnx_exports/ja",
+          "https://huggingface.co/MiaoMint/MeloTTS-ONNX/blob/7a50512ba14a067701943e18b6636a6a18e7c69a/export-onnx.py",
+          "https://github.com/myshell-ai/MeloTTS"
+        ],
+        "scope": "Japanese ONNX export only. The benchmark selects speaker ID 0.",
+        "notes": "BERT embeddings are zeroed by the exporter. One selected preset."
+      }
+    },
+    "melotts-onnx-ko": {
+      "displayName": "MeloTTS ONNX Korean (BERT disabled)",
+      "modelRevision": "7a50512ba14a067701943e18b6636a6a18e7c69a",
+      "runtime": {
+        "package": "onnxruntime-web",
+        "version": "1.23.2",
+        "license": "MIT; bundled third-party notices apply",
+        "files": [
+          {
+            "path": "dist/ort.wasm.min.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort.wasm.min.mjs",
+            "bytes": 49856,
+            "sha256": "69751720f611e37d1ce2fa3c6ebaa80f949014752636c5f8887a63d40feadcc7"
+          },
+          {
+            "path": "dist/ort.webgpu.min.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort.webgpu.min.mjs",
+            "bytes": 66261,
+            "sha256": "8ae8f1340dd86f8aaa5acc0fd5ec2f42ae874ffd7c9cd804281b73fd177c9864"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.mjs",
+            "bytes": 20321,
+            "sha256": "90a557d15c02bac4504d95b67f431d8594635ed2a0a62a7f2cd83d090ff91d3e"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.wasm",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.wasm",
+            "bytes": 11905541,
+            "sha256": "45eaee27761ad883742a8d4b8fce1538d60ce43b51adf1726fafccc59b8c1a15"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.asyncify.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.asyncify.mjs",
+            "bytes": 51913,
+            "sha256": "249b4dc791f081d33bd11760bfd669fe85f97289e679bbeb291b874272125dff"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.asyncify.wasm",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.asyncify.wasm",
+            "bytes": 25499390,
+            "sha256": "babec0bbddb6d3082623b99b7e1391b75e0729bcca076ff8424d7753af97fada"
+          },
+          {
+            "path": "LICENSE",
+            "target": "licenses/onnxruntime-web-1.23.2/LICENSE",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/LICENSE.txt",
+            "bytes": 1073,
+            "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          },
+          {
+            "path": "ThirdPartyNotices.txt",
+            "target": "licenses/onnxruntime-web-1.23.2/ThirdPartyNotices.txt",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/ThirdPartyNotices.txt",
+            "bytes": 326866,
+            "sha256": "e9e90971a8e75a9a8ac0c6412e29c1202d079998389915aa485f46c816c3b4cc",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          }
+        ]
+      },
+      "assets": [
+        {
+          "id": "melotts-onnx-ko-model.onnx",
+          "target": "models/melo/ko-model.onnx",
+          "url": "https://huggingface.co/MiaoMint/MeloTTS-ONNX/resolve/7a50512ba14a067701943e18b6636a6a18e7c69a/onnx_exports/ko/model.onnx",
+          "kind": "model-weights",
+          "bytes": 170609357,
+          "sha256": "137350733443bd77e05934c043c2753856dbb0c9649f1a6681f91a225e8d849b"
+        },
+        {
+          "id": "melotts-onnx-ko-tokens.txt",
+          "target": "models/melo/ko-tokens.txt",
+          "url": "https://huggingface.co/MiaoMint/MeloTTS-ONNX/resolve/7a50512ba14a067701943e18b6636a6a18e7c69a/onnx_exports/ko/tokens.txt",
+          "kind": "tokenizer",
+          "bytes": 1440,
+          "sha256": "96026b19956133d23b7048c0e75466d061f31dea4e848315689259876b531376"
+        },
+        {
+          "id": "melotts-onnx-ko-metadata.json",
+          "target": "models/melo/ko-metadata.json",
+          "url": "https://huggingface.co/MiaoMint/MeloTTS-ONNX/resolve/7a50512ba14a067701943e18b6636a6a18e7c69a/onnx_exports/ko/metadata.json",
+          "kind": "config",
+          "bytes": 464,
+          "sha256": "da82ead332269fc6e65530973e3938798da8d5db3e490feeff9baf8c1e060961"
+        }
+      ],
+      "license": {
+        "model": "MIT",
+        "runtime": "MIT",
+        "requiresAcceptance": false
+      },
+      "backends": [
+        "cpu",
+        "webgpu"
+      ],
+      "support": {
+        "voiceCount": 1,
+        "bundledVoiceCount": 1,
+        "languageCount": 1,
+        "languages": [
+          "ko"
+        ],
+        "sources": [
+          "https://huggingface.co/MiaoMint/MeloTTS-ONNX/tree/7a50512ba14a067701943e18b6636a6a18e7c69a/onnx_exports/ko",
+          "https://huggingface.co/MiaoMint/MeloTTS-ONNX/blob/7a50512ba14a067701943e18b6636a6a18e7c69a/export-onnx.py",
+          "https://github.com/myshell-ai/MeloTTS"
+        ],
+        "scope": "Korean ONNX export only. The benchmark selects speaker ID 0.",
+        "notes": "BERT embeddings are zeroed by the exporter. One selected preset."
+      }
+    },
+    "melotts-onnx-es": {
+      "displayName": "MeloTTS ONNX Spanish (BERT disabled)",
+      "modelRevision": "7a50512ba14a067701943e18b6636a6a18e7c69a",
+      "runtime": {
+        "package": "onnxruntime-web",
+        "version": "1.23.2",
+        "license": "MIT; bundled third-party notices apply",
+        "files": [
+          {
+            "path": "dist/ort.wasm.min.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort.wasm.min.mjs",
+            "bytes": 49856,
+            "sha256": "69751720f611e37d1ce2fa3c6ebaa80f949014752636c5f8887a63d40feadcc7"
+          },
+          {
+            "path": "dist/ort.webgpu.min.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort.webgpu.min.mjs",
+            "bytes": 66261,
+            "sha256": "8ae8f1340dd86f8aaa5acc0fd5ec2f42ae874ffd7c9cd804281b73fd177c9864"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.mjs",
+            "bytes": 20321,
+            "sha256": "90a557d15c02bac4504d95b67f431d8594635ed2a0a62a7f2cd83d090ff91d3e"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.wasm",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.wasm",
+            "bytes": 11905541,
+            "sha256": "45eaee27761ad883742a8d4b8fce1538d60ce43b51adf1726fafccc59b8c1a15"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.asyncify.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.asyncify.mjs",
+            "bytes": 51913,
+            "sha256": "249b4dc791f081d33bd11760bfd669fe85f97289e679bbeb291b874272125dff"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.asyncify.wasm",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.asyncify.wasm",
+            "bytes": 25499390,
+            "sha256": "babec0bbddb6d3082623b99b7e1391b75e0729bcca076ff8424d7753af97fada"
+          },
+          {
+            "path": "LICENSE",
+            "target": "licenses/onnxruntime-web-1.23.2/LICENSE",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/LICENSE.txt",
+            "bytes": 1073,
+            "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          },
+          {
+            "path": "ThirdPartyNotices.txt",
+            "target": "licenses/onnxruntime-web-1.23.2/ThirdPartyNotices.txt",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/ThirdPartyNotices.txt",
+            "bytes": 326866,
+            "sha256": "e9e90971a8e75a9a8ac0c6412e29c1202d079998389915aa485f46c816c3b4cc",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          }
+        ]
+      },
+      "assets": [
+        {
+          "id": "melotts-onnx-es-model.onnx",
+          "target": "models/melo/es-model.onnx",
+          "url": "https://huggingface.co/MiaoMint/MeloTTS-ONNX/resolve/7a50512ba14a067701943e18b6636a6a18e7c69a/onnx_exports/es/model.onnx",
+          "kind": "model-weights",
+          "bytes": 170609358,
+          "sha256": "71136dfd6835265eeffee932f1c32a0cbf246f98922825d1be53bc845c3f70de"
+        },
+        {
+          "id": "melotts-onnx-es-tokens.txt",
+          "target": "models/melo/es-tokens.txt",
+          "url": "https://huggingface.co/MiaoMint/MeloTTS-ONNX/resolve/7a50512ba14a067701943e18b6636a6a18e7c69a/onnx_exports/es/tokens.txt",
+          "kind": "tokenizer",
+          "bytes": 1440,
+          "sha256": "96026b19956133d23b7048c0e75466d061f31dea4e848315689259876b531376"
+        },
+        {
+          "id": "melotts-onnx-es-metadata.json",
+          "target": "models/melo/es-metadata.json",
+          "url": "https://huggingface.co/MiaoMint/MeloTTS-ONNX/resolve/7a50512ba14a067701943e18b6636a6a18e7c69a/onnx_exports/es/metadata.json",
+          "kind": "config",
+          "bytes": 465,
+          "sha256": "51ee33007ec2d7ed3426a78daa881809d3e25e05a81f46e457e2abb5e3b27c2e"
+        },
+        {
+          "id": "melotts-onnx-es-kokoro-espeak-ng-js",
+          "target": "runtimes/espeak-ng/npm-1.0.2/espeak-ng.js",
+          "url": "https://cdn.jsdelivr.net/npm/espeak-ng@1.0.2/dist/espeak-ng.js",
+          "bytes": 178386,
+          "sha256": "406c6655a6cacf34d84fc69dc4478c81b71518809080ce2d05df1b706d76429d",
+          "kind": "runtime"
+        },
+        {
+          "id": "melotts-onnx-es-kokoro-espeak-ng-wasm",
+          "target": "runtimes/espeak-ng/npm-1.0.2/espeak-ng.wasm",
+          "url": "https://cdn.jsdelivr.net/npm/espeak-ng@1.0.2/dist/espeak-ng.wasm",
+          "bytes": 18485010,
+          "sha256": "10d24bb7e4124e983aa9cd8cd96c52c8ea4b607d81956ec70846684e2827d532",
+          "kind": "runtime"
+        },
+        {
+          "id": "melotts-onnx-es-kokoro-espeak-ng-license",
+          "target": "licenses/espeak-ng/npm-1.0.2/LICENSE",
+          "url": "https://cdn.jsdelivr.net/npm/espeak-ng@1.0.2/LICENSE",
+          "bytes": 35149,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "kind": "license"
+        }
+      ],
+      "license": {
+        "model": "MIT",
+        "runtime": "MIT and GPL-3.0",
+        "requiresAcceptance": false
+      },
+      "backends": [
+        "cpu",
+        "webgpu"
+      ],
+      "support": {
+        "voiceCount": 1,
+        "bundledVoiceCount": 1,
+        "languageCount": 1,
+        "languages": [
+          "es-ES"
+        ],
+        "sources": [
+          "https://huggingface.co/MiaoMint/MeloTTS-ONNX/tree/7a50512ba14a067701943e18b6636a6a18e7c69a/onnx_exports/es",
+          "https://huggingface.co/MiaoMint/MeloTTS-ONNX/blob/7a50512ba14a067701943e18b6636a6a18e7c69a/export-onnx.py",
+          "https://github.com/myshell-ai/MeloTTS"
+        ],
+        "scope": "Spanish ONNX export only. The benchmark selects speaker ID 0.",
+        "notes": "BERT embeddings are zeroed by the exporter. One selected preset."
+      }
+    },
+    "melotts-onnx-fr": {
+      "displayName": "MeloTTS ONNX French (BERT disabled)",
+      "modelRevision": "7a50512ba14a067701943e18b6636a6a18e7c69a",
+      "runtime": {
+        "package": "onnxruntime-web",
+        "version": "1.23.2",
+        "license": "MIT; bundled third-party notices apply",
+        "files": [
+          {
+            "path": "dist/ort.wasm.min.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort.wasm.min.mjs",
+            "bytes": 49856,
+            "sha256": "69751720f611e37d1ce2fa3c6ebaa80f949014752636c5f8887a63d40feadcc7"
+          },
+          {
+            "path": "dist/ort.webgpu.min.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort.webgpu.min.mjs",
+            "bytes": 66261,
+            "sha256": "8ae8f1340dd86f8aaa5acc0fd5ec2f42ae874ffd7c9cd804281b73fd177c9864"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.mjs",
+            "bytes": 20321,
+            "sha256": "90a557d15c02bac4504d95b67f431d8594635ed2a0a62a7f2cd83d090ff91d3e"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.wasm",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.wasm",
+            "bytes": 11905541,
+            "sha256": "45eaee27761ad883742a8d4b8fce1538d60ce43b51adf1726fafccc59b8c1a15"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.asyncify.mjs",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.asyncify.mjs",
+            "bytes": 51913,
+            "sha256": "249b4dc791f081d33bd11760bfd669fe85f97289e679bbeb291b874272125dff"
+          },
+          {
+            "path": "dist/ort-wasm-simd-threaded.asyncify.wasm",
+            "target": "runtimes/onnxruntime-web/1.23.2/ort-wasm-simd-threaded.asyncify.wasm",
+            "bytes": 25499390,
+            "sha256": "babec0bbddb6d3082623b99b7e1391b75e0729bcca076ff8424d7753af97fada"
+          },
+          {
+            "path": "LICENSE",
+            "target": "licenses/onnxruntime-web-1.23.2/LICENSE",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/LICENSE.txt",
+            "bytes": 1073,
+            "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          },
+          {
+            "path": "ThirdPartyNotices.txt",
+            "target": "licenses/onnxruntime-web-1.23.2/ThirdPartyNotices.txt",
+            "url": "https://raw.githubusercontent.com/ngelik/tts-bench/191aab1e66500f7fe7038e36955b4243e1394ba5/docs/runtime-notices/onnxruntime-web-legacy/ThirdPartyNotices.txt",
+            "bytes": 326866,
+            "sha256": "e9e90971a8e75a9a8ac0c6412e29c1202d079998389915aa485f46c816c3b4cc",
+            "package": "onnxruntime-web",
+            "version": "1.23.2",
+            "kind": "license"
+          }
+        ]
+      },
+      "assets": [
+        {
+          "id": "melotts-onnx-fr-model.onnx",
+          "target": "models/melo/fr-model.onnx",
+          "url": "https://huggingface.co/MiaoMint/MeloTTS-ONNX/resolve/7a50512ba14a067701943e18b6636a6a18e7c69a/onnx_exports/fr/model.onnx",
+          "kind": "model-weights",
+          "bytes": 170609357,
+          "sha256": "57f583ea46bca59aa7bb0cb8077dc4fc54c9e811b6e4ff53c655a0bcf8a6261e"
+        },
+        {
+          "id": "melotts-onnx-fr-tokens.txt",
+          "target": "models/melo/fr-tokens.txt",
+          "url": "https://huggingface.co/MiaoMint/MeloTTS-ONNX/resolve/7a50512ba14a067701943e18b6636a6a18e7c69a/onnx_exports/fr/tokens.txt",
+          "kind": "tokenizer",
+          "bytes": 1440,
+          "sha256": "96026b19956133d23b7048c0e75466d061f31dea4e848315689259876b531376"
+        },
+        {
+          "id": "melotts-onnx-fr-metadata.json",
+          "target": "models/melo/fr-metadata.json",
+          "url": "https://huggingface.co/MiaoMint/MeloTTS-ONNX/resolve/7a50512ba14a067701943e18b6636a6a18e7c69a/onnx_exports/fr/metadata.json",
+          "kind": "config",
+          "bytes": 464,
+          "sha256": "744347b274af323145de053a41ffc288d5f4628a831b9fe3c791e69f2dfd272d"
+        },
+        {
+          "id": "melotts-onnx-fr-kokoro-espeak-ng-js",
+          "target": "runtimes/espeak-ng/npm-1.0.2/espeak-ng.js",
+          "url": "https://cdn.jsdelivr.net/npm/espeak-ng@1.0.2/dist/espeak-ng.js",
+          "bytes": 178386,
+          "sha256": "406c6655a6cacf34d84fc69dc4478c81b71518809080ce2d05df1b706d76429d",
+          "kind": "runtime"
+        },
+        {
+          "id": "melotts-onnx-fr-kokoro-espeak-ng-wasm",
+          "target": "runtimes/espeak-ng/npm-1.0.2/espeak-ng.wasm",
+          "url": "https://cdn.jsdelivr.net/npm/espeak-ng@1.0.2/dist/espeak-ng.wasm",
+          "bytes": 18485010,
+          "sha256": "10d24bb7e4124e983aa9cd8cd96c52c8ea4b607d81956ec70846684e2827d532",
+          "kind": "runtime"
+        },
+        {
+          "id": "melotts-onnx-fr-kokoro-espeak-ng-license",
+          "target": "licenses/espeak-ng/npm-1.0.2/LICENSE",
+          "url": "https://cdn.jsdelivr.net/npm/espeak-ng@1.0.2/LICENSE",
+          "bytes": 35149,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "kind": "license"
+        }
+      ],
+      "license": {
+        "model": "MIT",
+        "runtime": "MIT and GPL-3.0",
+        "requiresAcceptance": false
+      },
+      "backends": [
+        "cpu",
+        "webgpu"
+      ],
+      "support": {
+        "voiceCount": 1,
+        "bundledVoiceCount": 1,
+        "languageCount": 1,
+        "languages": [
+          "fr"
+        ],
+        "sources": [
+          "https://huggingface.co/MiaoMint/MeloTTS-ONNX/tree/7a50512ba14a067701943e18b6636a6a18e7c69a/onnx_exports/fr",
+          "https://huggingface.co/MiaoMint/MeloTTS-ONNX/blob/7a50512ba14a067701943e18b6636a6a18e7c69a/export-onnx.py",
+          "https://github.com/myshell-ai/MeloTTS"
+        ],
+        "scope": "French ONNX export only. The benchmark selects speaker ID 0.",
+        "notes": "BERT embeddings are zeroed by the exporter. One selected preset."
+      }
     }
   }
 }

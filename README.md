@@ -3019,6 +3019,12 @@ Counts describe the pinned model/catalog, not the number of voices or languages 
 | NeuTTS Mini 1 Q8_0 | 22 | 9 | 9 | [Details](docs/MODEL_SUPPORT.md#neutts-mini-1) |
 | Koyori-TTS Nano 2.0 (Koyori) | 1 | 1 | 1 (ja) | [Details](docs/MODEL_SUPPORT.md#koyori-tts-nano) |
 | chibi-tts INT4 (yamato) | 2 | 2 | 1 (ja) | [Details](docs/MODEL_SUPPORT.md#chibi-tts-int4) |
+| MeloTTS ONNX English v2 (BERT disabled) | Unknown | Unknown | 1 (en) | [Details](docs/MODEL_SUPPORT.md#melotts-onnx-en) |
+| MeloTTS ONNX Mandarin (BERT disabled) | 1 | 1 | 1 (zh-Hans) | [Details](docs/MODEL_SUPPORT.md#melotts-onnx-zh) |
+| MeloTTS ONNX Japanese (BERT disabled) | 1 | 1 | 1 (ja) | [Details](docs/MODEL_SUPPORT.md#melotts-onnx-ja) |
+| MeloTTS ONNX Korean (BERT disabled) | 1 | 1 | 1 (ko) | [Details](docs/MODEL_SUPPORT.md#melotts-onnx-ko) |
+| MeloTTS ONNX Spanish (BERT disabled) | 1 | 1 | 1 (es-ES) | [Details](docs/MODEL_SUPPORT.md#melotts-onnx-es) |
+| MeloTTS ONNX French (BERT disabled) | 1 | 1 | 1 (fr) | [Details](docs/MODEL_SUPPORT.md#melotts-onnx-fr) |
 
 ### Controlled native comparisons
 
