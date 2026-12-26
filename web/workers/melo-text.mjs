@@ -139,3 +139,10 @@ export function ipa(text, tone) {
   if (!sounds) throw Error('Empty eSpeak reading');
   return Array.from(sounds,p=>[p,tone]).concat([['.',tone]]);
 }
+
+// The legacy full English fixture has no language field. Its smoke does.
+export function resolveLanguage({language, fixtureId, expected}) {
+  const locale = language ?? (fixtureId === 'english-20k-v1' ? 'en' : undefined);
+  if (locale !== expected || !Object.hasOwn(profiles,locale)) throw Error('Unexpected MeloTTS language');
+  return locale;
+}

@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {getModel} from '../lib/catalog.mjs';
 import {getModelParameters} from '../lib/model-parameters.mjs';
 import {defaultFixtureForModel,frontendLanguagesForModel} from '../lib/benchmark-fixtures.mjs';
-import {profiles, korean, japanese, ipa, makeDictionary, encode} from '../web/workers/melo-text.mjs';
+import {profiles, resolveLanguage, korean, japanese, ipa, makeDictionary, encode} from '../web/workers/melo-text.mjs';
 
 test('MeloTTS locale registrations point to the selected graph, metadata and token inventory',()=>{
   for (const [language,[code]] of Object.entries(profiles)) {
@@ -43,4 +43,12 @@ test('Korean article normalizes numbers, initials and coda consonants',()=>{
   const output=korean(input).map(([p])=>p).join('');
   assert.match(output,/^[ᄀ-하-ᅵᆨᆫᆮᆯᆷᆸᆼ.,?!]+$/u);
   assert.match(output.normalize('NFC'),/삼만천사백/);
+});
+
+test('only the legacy full English ID can supply a missing locale',()=>{
+  assert.equal(resolveLanguage({expected:'en',fixtureId:'english-20k-v1'}),'en');
+  assert.equal(resolveLanguage({expected:'fr',language:'fr',fixtureId:'fr-article-v1'}),'fr');
+  assert.throws(()=>resolveLanguage({expected:'en',fixtureId:'other'}));
+  assert.throws(()=>resolveLanguage({expected:'ja',fixtureId:'english-20k-v1'}));
+  assert.throws(()=>resolveLanguage({language:'ja',expected:'ko',fixtureId:'ja-article-v1'}));
 });

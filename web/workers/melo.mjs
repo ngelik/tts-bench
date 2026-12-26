@@ -1,6 +1,6 @@
 import { fetchModelAsset } from '../cache-model-asset.mjs';
 import { dispatchProbe, hardwareGpu } from './gpu-probe.mjs';
-import { makeDictionary, profiles, korean, japanese, ipa, encode } from './melo-text.mjs';
+import { makeDictionary, profiles, resolveLanguage, korean, japanese, ipa, encode } from './melo-text.mjs';
 
 const revision = '7a50512ba14a067701943e18b6636a6a18e7c69a';
 const runtime = '/runtimes/onnxruntime-web/1.23.2/';
@@ -57,8 +57,9 @@ async function generate({text,id}, firstPcm) {
   return {parts, sampleRate:44100, completedChunkId:id};
 }
 
-async function initialize({language, expected, backend, probe, probeText}) {
-  if (language!==expected || !Object.hasOwn(profiles,language)) throw Error('Unexpected MeloTTS language');
+async function initialize(options) {
+  const language = resolveLanguage(options);
+  const {backend, probe, probeText} = options;
   const [code,offset,speaker,label] = profiles[language];
   tone=offset;
   sid=speaker;
