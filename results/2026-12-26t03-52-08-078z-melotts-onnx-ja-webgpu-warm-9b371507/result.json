@@ -1,0 +1,1236 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-26t03-52-08-078z-melotts-onnx-ja-webgpu-warm-9b371507",
+  "createdAt": "2026-12-26T03:56:23.646Z",
+  "origin": "native",
+  "protocol": {
+    "id": "browser-tts-warm-v3",
+    "scenario": "warm",
+    "timingBoundary": "First source-chunk request through final CPU-readable PCM; excludes initialization, validation, hashing, WAV encoding and save. Optional articleCallPeakRssBytes spans the entire browser call including post-timer validation/export.",
+    "warmupRuns": 1,
+    "repetitions": 1,
+    "smoke": false,
+    "networkMbps": null
+  },
+  "environment": {
+    "machineLabel": "MacBook Pro (Apple M1 Pro, 16 GB)",
+    "os": "Darwin 25.6.0",
+    "arch": "arm64",
+    "cpu": "Apple M1 Pro",
+    "logicalCores": 8,
+    "ramBytes": 17179869184,
+    "chromeVersion": "Google Chrome 159.0.8154.113",
+    "gpu": "apple",
+    "headless": false
+  },
+  "fixture": {
+    "id": "ja-article-v1",
+    "language": "ja",
+    "sha256": "288437490ed89136edf80153031e936e6a33aebba80760b2cfb7287fc98504b6",
+    "characters": 8399,
+    "unicodeCodePoints": 8399,
+    "utf8Bytes": 24547,
+    "chunks": 38,
+    "source": {
+      "type": "translation",
+      "description": "Complete Standard Japanese translation of the English benchmark fixture by GPT-6 Luna, with independent AI review of all 27 paragraphs and evaluator edits for source fidelity and natural Japanese wording.",
+      "sourceFixtureId": "english-20k-v1",
+      "sourceSha256": "4cd173ad03d14ba96df6eb1e58b193c0c796032c114cfb954838b5150651eb0b",
+      "sourceLanguage": "en"
+    }
+  },
+  "source": {
+    "gitCommit": "a7796373066b08100752449f8437157f9d52a84c",
+    "dirty": false,
+    "manifestSha256": "8cd8ea8714a03e440675089c9f95038dce687621fce0da93ae680a49b6389e32"
+  },
+  "assets": [
+    {
+      "id": "runtime:melotts-onnx-ja:onnxruntime-web:dist/ort.wasm.min.mjs",
+      "sha256": "69751720f611e37d1ce2fa3c6ebaa80f949014752636c5f8887a63d40feadcc7",
+      "bytes": 49856
+    },
+    {
+      "id": "runtime:melotts-onnx-ja:onnxruntime-web:dist/ort.webgpu.min.mjs",
+      "sha256": "8ae8f1340dd86f8aaa5acc0fd5ec2f42ae874ffd7c9cd804281b73fd177c9864",
+      "bytes": 66261
+    },
+    {
+      "id": "runtime:melotts-onnx-ja:onnxruntime-web:dist/ort-wasm-simd-threaded.mjs",
+      "sha256": "90a557d15c02bac4504d95b67f431d8594635ed2a0a62a7f2cd83d090ff91d3e",
+      "bytes": 20321
+    },
+    {
+      "id": "runtime:melotts-onnx-ja:onnxruntime-web:dist/ort-wasm-simd-threaded.wasm",
+      "sha256": "45eaee27761ad883742a8d4b8fce1538d60ce43b51adf1726fafccc59b8c1a15",
+      "bytes": 11905541
+    },
+    {
+      "id": "runtime:melotts-onnx-ja:onnxruntime-web:dist/ort-wasm-simd-threaded.asyncify.mjs",
+      "sha256": "249b4dc791f081d33bd11760bfd669fe85f97289e679bbeb291b874272125dff",
+      "bytes": 51913
+    },
+    {
+      "id": "runtime:melotts-onnx-ja:onnxruntime-web:dist/ort-wasm-simd-threaded.asyncify.wasm",
+      "sha256": "babec0bbddb6d3082623b99b7e1391b75e0729bcca076ff8424d7753af97fada",
+      "bytes": 25499390
+    },
+    {
+      "id": "runtime:melotts-onnx-ja:onnxruntime-web:LICENSE",
+      "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+      "bytes": 1073
+    },
+    {
+      "id": "runtime:melotts-onnx-ja:onnxruntime-web:ThirdPartyNotices.txt",
+      "sha256": "e9e90971a8e75a9a8ac0c6412e29c1202d079998389915aa485f46c816c3b4cc",
+      "bytes": 326866
+    },
+    {
+      "id": "runtime:melotts-onnx-ja:chibi-runtime:LICENSE",
+      "sha256": "36dbd4235ba07efde1f88e70f553403b04a0d964892d21afbcdb28f41bcd3bd8",
+      "bytes": 11341
+    },
+    {
+      "id": "runtime:melotts-onnx-ja:chibi-runtime:js/yomi.mjs",
+      "sha256": "1ac974e3949b38fa9b77dce539eb648612e2a5bb7aa3d0b49e7b1efc977aeccb",
+      "bytes": 1967
+    },
+    {
+      "id": "runtime:melotts-onnx-ja:chibi-runtime:js/catalog.mjs",
+      "sha256": "c855fff9d88a4b0e06f75dae394866374d49a44ee9b241681419f8bf8ceaab08",
+      "bytes": 3074
+    },
+    {
+      "id": "runtime:melotts-onnx-ja:chibi-runtime:js/frontend.js",
+      "sha256": "0eb2690c232e02c55dcde8a5f13c6d576f07545959025ddc845f7e7e1ecb5879",
+      "bytes": 11325
+    },
+    {
+      "id": "runtime:melotts-onnx-ja:chibi-runtime:js/fetch.mjs",
+      "sha256": "5cee044d1d8969f0e97132edf6e1855c234d9385fe6ea8361dcce320213a2ab6",
+      "bytes": 8571
+    },
+    {
+      "id": "runtime:melotts-onnx-ja:chibi-runtime:js/layer1.mjs",
+      "sha256": "ba8f26aa6ab06c88286701c08977d997db3476bef2b55341b64b3c8f2079c5f2",
+      "bytes": 6752
+    },
+    {
+      "id": "runtime:melotts-onnx-ja:chibi-runtime:js/load.mjs",
+      "sha256": "cbab8f3ddf8072fe72a92d30b8dc5ab4db35fad7d0c1060ff9b8f4e71014192b",
+      "bytes": 3030
+    },
+    {
+      "id": "runtime:melotts-onnx-ja:chibi-runtime:dist/yomi/web/relaxed/chibi_yomi.js",
+      "sha256": "5a91aec692db85d2b6c2851ebb98c70f64fb4c314b4559ea971a8d60b17eda7a",
+      "bytes": 18448
+    },
+    {
+      "id": "runtime:melotts-onnx-ja:chibi-runtime:dist/yomi/web/relaxed/chibi_yomi_bg.wasm",
+      "sha256": "927404ff54f5c8e58265655a3e63726fd9e728fb92b1a146eb4d501acf83bdb9",
+      "bytes": 246814
+    },
+    {
+      "id": "runtime:melotts-onnx-ja:chibi-runtime:dist/yomi/web/simd/chibi_yomi.js",
+      "sha256": "5a91aec692db85d2b6c2851ebb98c70f64fb4c314b4559ea971a8d60b17eda7a",
+      "bytes": 18448
+    },
+    {
+      "id": "runtime:melotts-onnx-ja:chibi-runtime:dist/yomi/web/simd/chibi_yomi_bg.wasm",
+      "sha256": "3f37dcf7e67a6d8245bdf78e492367787fccad40956fecda7009c8834c1c497f",
+      "bytes": 245292
+    },
+    {
+      "id": "melotts-onnx-ja-model.onnx",
+      "sha256": "ec2ace54bb2343ea78a4db94f5dab01a8ad1c110b696ed8cdb50a41f67e7d657",
+      "bytes": 170609358
+    },
+    {
+      "id": "melotts-onnx-ja-tokens.txt",
+      "sha256": "6e8ef51206fba0b8e2630ab003d9793c0c126221139566a8a16d300293cec0a0",
+      "bytes": 1440
+    },
+    {
+      "id": "melotts-onnx-ja-metadata.json",
+      "sha256": "be6f86f3753da6805852836308e7a3e3e3b405c8851939aaf996e47cc8895bad",
+      "bytes": 465
+    },
+    {
+      "id": "melotts-onnx-ja-chibi-tts-int4-chibi-yomi-chibi-runtime-chibi-yomi-int4.gguf",
+      "sha256": "a3257c28c7c8666c9918bcd59e9865098d94382af58bb515198816bade85a873",
+      "bytes": 6764960
+    },
+    {
+      "id": "melotts-onnx-ja-chibi-tts-int4-chibi-yomi-words.tsv",
+      "sha256": "81fe65501b38d1428b8b23b721163d4cd80a2add9789f30fa1b66f799c0e5c3e",
+      "bytes": 193974
+    }
+  ],
+  "cells": [
+    {
+      "model": "melotts-onnx-ja",
+      "support": {
+        "voiceCount": 1,
+        "bundledVoiceCount": 1,
+        "languageCount": 1,
+        "languages": [
+          "ja"
+        ],
+        "sources": [
+          "https://huggingface.co/MiaoMint/MeloTTS-ONNX/tree/7a50512ba14a067701943e18b6636a6a18e7c69a/onnx_exports/ja",
+          "https://huggingface.co/MiaoMint/MeloTTS-ONNX/blob/7a50512ba14a067701943e18b6636a6a18e7c69a/export-onnx.py",
+          "https://github.com/myshell-ai/MeloTTS"
+        ],
+        "scope": "Japanese ONNX export only. The benchmark selects speaker ID 0.",
+        "notes": "BERT embeddings are zeroed by the exporter. One selected preset."
+      },
+      "backendRequested": "webgpu",
+      "backendEffective": "webgpu+wasm",
+      "status": "measured",
+      "reason": null,
+      "voice": "Japanese #0",
+      "precision": "FP32",
+      "settings": {
+        "language": "ja",
+        "speakerId": 0,
+        "sampleRate": 44100,
+        "threads": 4,
+        "frontend": "chibi-yomi INT4, flat tone",
+        "executionProviders": [
+          "webgpu",
+          "wasm"
+        ],
+        "runtimeRelease": "onnxruntime-web@1.23.2",
+        "noiseScale": 0.667,
+        "noiseScaleW": 0.8,
+        "lengthScale": 1,
+        "maxPhones": 155,
+        "bert": "Zero embeddings in MiaoMint export",
+        "noise": "Graph samples internal noise without seed input"
+      },
+      "capability": {
+        "gpuDispatchVerified": true,
+        "description": "7684 WebGPU dispatches during probe with WASM operators and CPU frontend."
+      },
+      "warmup": [
+        {
+          "index": 1,
+          "generationMs": 119491.83000004292,
+          "samples": 65510400,
+          "sampleRate": 44100,
+          "pcmSha256": "301e3a7d500f4bf3b0fc7fc7d16d3e5869dedd6efb0006c5eedb738edfed2f64",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 38,
+            "nonemptyChunks": true
+          },
+          "metrics": {
+            "firstPcmMs": 1061.1349999904633,
+            "firstSourceChunkCompletedMs": 3216.320000052452,
+            "audioSeconds": 1485.4965986394557,
+            "realTimeFactor": 0.08043897920027802,
+            "minSamplesPerChunk": 1463808,
+            "maxSamplesPerChunk": 1901056,
+            "articleCallPeakRssBytes": 2518237184,
+            "generationMeanRssBytes": 2278995125,
+            "generationRssSampleCount": 238
+          },
+          "memory": {
+            "scope": "owned-chrome-process-tree-rss-including-browser-baseline",
+            "generationStartedAtEpochMs": 1798257138213.725,
+            "finalPcmAtEpochMs": 1798257257705.5552,
+            "samplingIntervalMs": 500,
+            "samples": [
+              [
+                1798257138707,
+                2374877184
+              ],
+              [
+                1798257139207,
+                2375221248
+              ],
+              [
+                1798257139707,
+                2399633408
+              ],
+              [
+                1798257140207,
+                2423046144
+              ],
+              [
+                1798257140707,
+                2430189568
+              ],
+              [
+                1798257141207,
+                2432450560
+              ],
+              [
+                1798257141707,
+                2440249344
+              ],
+              [
+                1798257142208,
+                2439413760
+              ],
+              [
+                1798257142708,
+                2445770752
+              ],
+              [
+                1798257143207,
+                2445000704
+              ],
+              [
+                1798257143707,
+                2450374656
+              ],
+              [
+                1798257144208,
+                2450374656
+              ],
+              [
+                1798257144708,
+                2456125440
+              ],
+              [
+                1798257145207,
+                2456109056
+              ],
+              [
+                1798257145707,
+                2462154752
+              ],
+              [
+                1798257146207,
+                2469543936
+              ],
+              [
+                1798257146707,
+                2468069376
+              ],
+              [
+                1798257147207,
+                2475753472
+              ],
+              [
+                1798257147707,
+                2481635328
+              ],
+              [
+                1798257148207,
+                2480439296
+              ],
+              [
+                1798257148707,
+                2488664064
+              ],
+              [
+                1798257149207,
+                2488057856
+              ],
+              [
+                1798257149707,
+                2496446464
+              ],
+              [
+                1798257150207,
+                2502819840
+              ],
+              [
+                1798257150707,
+                2499248128
+              ],
+              [
+                1798257151207,
+                2506506240
+              ],
+              [
+                1798257151707,
+                2506932224
+              ],
+              [
+                1798257152207,
+                2511978496
+              ],
+              [
+                1798257152707,
+                2510536704
+              ],
+              [
+                1798257153207,
+                2513371136
+              ],
+              [
+                1798257153707,
+                2512846848
+              ],
+              [
+                1798257154207,
+                2514468864
+              ],
+              [
+                1798257154707,
+                2514468864
+              ],
+              [
+                1798257155208,
+                2518237184
+              ],
+              [
+                1798257155706,
+                2512519168
+              ],
+              [
+                1798257156207,
+                2511831040
+              ],
+              [
+                1798257156707,
+                2514534400
+              ],
+              [
+                1798257157206,
+                2514550784
+              ],
+              [
+                1798257157707,
+                2514763776
+              ],
+              [
+                1798257158207,
+                2514763776
+              ],
+              [
+                1798257158707,
+                2102460416
+              ],
+              [
+                1798257159207,
+                2090926080
+              ],
+              [
+                1798257159708,
+                2092810240
+              ],
+              [
+                1798257160208,
+                2093465600
+              ],
+              [
+                1798257160707,
+                2085060608
+              ],
+              [
+                1798257161207,
+                2084257792
+              ],
+              [
+                1798257161707,
+                2086354944
+              ],
+              [
+                1798257162207,
+                2085961728
+              ],
+              [
+                1798257162707,
+                2090500096
+              ],
+              [
+                1798257163208,
+                2092630016
+              ],
+              [
+                1798257163708,
+                2091810816
+              ],
+              [
+                1798257164207,
+                2094628864
+              ],
+              [
+                1798257164707,
+                2093809664
+              ],
+              [
+                1798257165207,
+                2098429952
+              ],
+              [
+                1798257165707,
+                2127970304
+              ],
+              [
+                1798257166207,
+                2135392256
+              ],
+              [
+                1798257166707,
+                2134638592
+              ],
+              [
+                1798257167207,
+                2138914816
+              ],
+              [
+                1798257167707,
+                2138193920
+              ],
+              [
+                1798257168207,
+                2144141312
+              ],
+              [
+                1798257168707,
+                2141962240
+              ],
+              [
+                1798257169207,
+                2145812480
+              ],
+              [
+                1798257169707,
+                2107162624
+              ],
+              [
+                1798257170207,
+                2112946176
+              ],
+              [
+                1798257170708,
+                2105720832
+              ],
+              [
+                1798257171208,
+                2110685184
+              ],
+              [
+                1798257171707,
+                2116190208
+              ],
+              [
+                1798257172207,
+                2117615616
+              ],
+              [
+                1798257172707,
+                2117419008
+              ],
+              [
+                1798257173207,
+                2123382784
+              ],
+              [
+                1798257173708,
+                2122530816
+              ],
+              [
+                1798257174208,
+                2129575936
+              ],
+              [
+                1798257174707,
+                2128822272
+              ],
+              [
+                1798257175207,
+                2136326144
+              ],
+              [
+                1798257175707,
+                2136883200
+              ],
+              [
+                1798257176207,
+                2143322112
+              ],
+              [
+                1798257176707,
+                2142732288
+              ],
+              [
+                1798257177207,
+                2144124928
+              ],
+              [
+                1798257177707,
+                2149400576
+              ],
+              [
+                1798257178207,
+                2148139008
+              ],
+              [
+                1798257178707,
+                2152202240
+              ],
+              [
+                1798257179207,
+                2151776256
+              ],
+              [
+                1798257179707,
+                2155839488
+              ],
+              [
+                1798257180207,
+                2161868800
+              ],
+              [
+                1798257180707,
+                2159755264
+              ],
+              [
+                1798257181207,
+                2156396544
+              ],
+              [
+                1798257181707,
+                2160541696
+              ],
+              [
+                1798257182207,
+                2159460352
+              ],
+              [
+                1798257182707,
+                2161737728
+              ],
+              [
+                1798257183207,
+                2161377280
+              ],
+              [
+                1798257183707,
+                2165293056
+              ],
+              [
+                1798257184207,
+                2170175488
+              ],
+              [
+                1798257184707,
+                2174779392
+              ],
+              [
+                1798257185207,
+                2168553472
+              ],
+              [
+                1798257185706,
+                2172715008
+              ],
+              [
+                1798257186207,
+                2172715008
+              ],
+              [
+                1798257186708,
+                2181742592
+              ],
+              [
+                1798257187208,
+                2172960768
+              ],
+              [
+                1798257187707,
+                2177351680
+              ],
+              [
+                1798257188207,
+                2176286720
+              ],
+              [
+                1798257188707,
+                2175860736
+              ],
+              [
+                1798257189207,
+                2180661248
+              ],
+              [
+                1798257189707,
+                2180661248
+              ],
+              [
+                1798257190207,
+                2180890624
+              ],
+              [
+                1798257190707,
+                2180890624
+              ],
+              [
+                1798257191207,
+                2186084352
+              ],
+              [
+                1798257191707,
+                2185723904
+              ],
+              [
+                1798257192207,
+                2191835136
+              ],
+              [
+                1798257192707,
+                2191835136
+              ],
+              [
+                1798257193207,
+                2197454848
+              ],
+              [
+                1798257193707,
+                2197454848
+              ],
+              [
+                1798257194207,
+                2198208512
+              ],
+              [
+                1798257194708,
+                2205188096
+              ],
+              [
+                1798257195207,
+                2205188096
+              ],
+              [
+                1798257195707,
+                2204712960
+              ],
+              [
+                1798257196207,
+                2210676736
+              ],
+              [
+                1798257196707,
+                2209677312
+              ],
+              [
+                1798257197207,
+                2214313984
+              ],
+              [
+                1798257197707,
+                2217295872
+              ],
+              [
+                1798257198207,
+                2217050112
+              ],
+              [
+                1798257198707,
+                2216722432
+              ],
+              [
+                1798257199207,
+                2216050688
+              ],
+              [
+                1798257199707,
+                2219671552
+              ],
+              [
+                1798257200207,
+                2223996928
+              ],
+              [
+                1798257200707,
+                2225487872
+              ],
+              [
+                1798257201207,
+                2224603136
+              ],
+              [
+                1798257201707,
+                2231173120
+              ],
+              [
+                1798257202207,
+                2230419456
+              ],
+              [
+                1798257202707,
+                2227240960
+              ],
+              [
+                1798257203207,
+                2226831360
+              ],
+              [
+                1798257203707,
+                2233253888
+              ],
+              [
+                1798257204207,
+                2232582144
+              ],
+              [
+                1798257204707,
+                2238873600
+              ],
+              [
+                1798257205208,
+                2237251584
+              ],
+              [
+                1798257205707,
+                2236612608
+              ],
+              [
+                1798257206207,
+                2235711488
+              ],
+              [
+                1798257206708,
+                2239315968
+              ],
+              [
+                1798257207207,
+                2242805760
+              ],
+              [
+                1798257207707,
+                2241921024
+              ],
+              [
+                1798257208208,
+                2247802880
+              ],
+              [
+                1798257208707,
+                2246950912
+              ],
+              [
+                1798257209207,
+                2246164480
+              ],
+              [
+                1798257209707,
+                2245312512
+              ],
+              [
+                1798257210208,
+                2253242368
+              ],
+              [
+                1798257210707,
+                2252406784
+              ],
+              [
+                1798257211207,
+                2261008384
+              ],
+              [
+                1798257211708,
+                2260254720
+              ],
+              [
+                1798257212208,
+                2267889664
+              ],
+              [
+                1798257212707,
+                2267512832
+              ],
+              [
+                1798257213207,
+                2276442112
+              ],
+              [
+                1798257213707,
+                2266759168
+              ],
+              [
+                1798257214207,
+                2271870976
+              ],
+              [
+                1798257214707,
+                2270560256
+              ],
+              [
+                1798257215207,
+                2268790784
+              ],
+              [
+                1798257215707,
+                2273263616
+              ],
+              [
+                1798257216208,
+                2272526336
+              ],
+              [
+                1798257216707,
+                2272395264
+              ],
+              [
+                1798257217207,
+                2271019008
+              ],
+              [
+                1798257217707,
+                2274787328
+              ],
+              [
+                1798257218207,
+                2274787328
+              ],
+              [
+                1798257218707,
+                2278883328
+              ],
+              [
+                1798257219205,
+                2283454464
+              ],
+              [
+                1798257219708,
+                2285518848
+              ],
+              [
+                1798257220208,
+                2283945984
+              ],
+              [
+                1798257220707,
+                2280931328
+              ],
+              [
+                1798257221207,
+                2280210432
+              ],
+              [
+                1798257221708,
+                2284044288
+              ],
+              [
+                1798257222207,
+                2284044288
+              ],
+              [
+                1798257222707,
+                2288943104
+              ],
+              [
+                1798257223207,
+                2288386048
+              ],
+              [
+                1798257223707,
+                2287403008
+              ],
+              [
+                1798257224207,
+                2287403008
+              ],
+              [
+                1798257224708,
+                2292482048
+              ],
+              [
+                1798257225208,
+                2295873536
+              ],
+              [
+                1798257225707,
+                2301329408
+              ],
+              [
+                1798257226207,
+                2300051456
+              ],
+              [
+                1798257226707,
+                2296659968
+              ],
+              [
+                1798257227207,
+                2295971840
+              ],
+              [
+                1798257227707,
+                2300067840
+              ],
+              [
+                1798257228207,
+                2299281408
+              ],
+              [
+                1798257228708,
+                2303508480
+              ],
+              [
+                1798257229207,
+                2304425984
+              ],
+              [
+                1798257229707,
+                2304425984
+              ],
+              [
+                1798257230208,
+                2308636672
+              ],
+              [
+                1798257230708,
+                2305671168
+              ],
+              [
+                1798257231207,
+                2309849088
+              ],
+              [
+                1798257231707,
+                2315845632
+              ],
+              [
+                1798257232208,
+                2319220736
+              ],
+              [
+                1798257232708,
+                2318581760
+              ],
+              [
+                1798257233207,
+                2324332544
+              ],
+              [
+                1798257233708,
+                2323513344
+              ],
+              [
+                1798257234208,
+                2330132480
+              ],
+              [
+                1798257234707,
+                2329280512
+              ],
+              [
+                1798257235207,
+                2319859712
+              ],
+              [
+                1798257235707,
+                2322874368
+              ],
+              [
+                1798257236208,
+                2321956864
+              ],
+              [
+                1798257236708,
+                2327838720
+              ],
+              [
+                1798257237207,
+                2326921216
+              ],
+              [
+                1798257237707,
+                2332950528
+              ],
+              [
+                1798257238207,
+                2332065792
+              ],
+              [
+                1798257238706,
+                2338750464
+              ],
+              [
+                1798257239206,
+                2338308096
+              ],
+              [
+                1798257239706,
+                2345091072
+              ],
+              [
+                1798257240208,
+                2344648704
+              ],
+              [
+                1798257240708,
+                2350219264
+              ],
+              [
+                1798257241207,
+                2350989312
+              ],
+              [
+                1798257241707,
+                2382430208
+              ],
+              [
+                1798257242207,
+                2346172416
+              ],
+              [
+                1798257242707,
+                2345385984
+              ],
+              [
+                1798257243207,
+                2350350336
+              ],
+              [
+                1798257243707,
+                2350022656
+              ],
+              [
+                1798257244206,
+                2354577408
+              ],
+              [
+                1798257244708,
+                2359197696
+              ],
+              [
+                1798257245208,
+                2360770560
+              ],
+              [
+                1798257245707,
+                2359984128
+              ],
+              [
+                1798257246208,
+                2367160320
+              ],
+              [
+                1798257246706,
+                2366701568
+              ],
+              [
+                1798257247207,
+                2374434816
+              ],
+              [
+                1798257247707,
+                2365390848
+              ],
+              [
+                1798257248207,
+                2366849024
+              ],
+              [
+                1798257248706,
+                2366029824
+              ],
+              [
+                1798257249207,
+                2371403776
+              ],
+              [
+                1798257249707,
+                2370584576
+              ],
+              [
+                1798257250206,
+                2375254016
+              ],
+              [
+                1798257250708,
+                2374860800
+              ],
+              [
+                1798257251206,
+                2379907072
+              ],
+              [
+                1798257251708,
+                2379972608
+              ],
+              [
+                1798257252208,
+                2384527360
+              ],
+              [
+                1798257252707,
+                2383937536
+              ],
+              [
+                1798257253207,
+                2387116032
+              ],
+              [
+                1798257253707,
+                2391539712
+              ],
+              [
+                1798257254206,
+                2395029504
+              ],
+              [
+                1798257254707,
+                2376728576
+              ],
+              [
+                1798257255205,
+                2382086144
+              ],
+              [
+                1798257255708,
+                2241708032
+              ],
+              [
+                1798257256206,
+                2243346432
+              ],
+              [
+                1798257256707,
+                2223194112
+              ],
+              [
+                1798257257207,
+                2204844032
+              ]
+            ],
+            "availability": "measured"
+          }
+        }
+      ],
+      "trials": [
+        {
+          "index": 1,
+          "generationMs": 119354.06499993801,
+          "samples": 65510400,
+          "sampleRate": 44100,
+          "pcmSha256": "3dba0bf9931e187e717377e0f25de65d927c96a73857118dc05b3ce0fe07768a",
+          "validation": {
+            "finitePcm": true,
+            "chunkCount": 38,
+            "nonemptyChunks": true
+          },
+          "metrics": {
+            "firstPcmMs": 1033.0249999761581,
+            "firstSourceChunkCompletedMs": 3173.4349999427795,
+            "audioSeconds": 1485.4965986394557,
+            "realTimeFactor": 0.08034623916961683,
+            "minSamplesPerChunk": 1463808,
+            "maxSamplesPerChunk": 1901056
+          },
+          "audio": {
+            "sha256": "d67f46735c997f0457e6e617ab4679d1f7616997b22249e8c6d0ca5856a4e58c",
+            "bytes": 131020844
+          }
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Capability checks run separately before timing. GPU dispatch does not imply GPU-exclusive execution.",
+    "Raw WAV is saved locally; opt-in audio publication is separate from timing and automatic result submission.",
+    "Campaign 2026-12-26T03-52-07-425Z-c5fc19b87aa4; cell 1/1; source a7796373066b08100752449f8437157f9d52a84c; fixture ja-article-v1 (ja, 8399 JavaScript characters, 38 spans); requested n=1; effective n=1; Headed Google Chrome in a disposable profile. Sequential on Apple M1 Pro with normal desktop apps open. Temperature uncontrolled. Four WASM threads. Full excluded warm-up sampled for RSS, then one timed article. Browser configuration documented in the model registration.",
+    "RSS collector is Darwin libproc with executable SHA-256 bc1fd548207f811030746fc27da924bbf0099822c4fbe9e7a9e66bb1cc702d33.",
+    "Warm v3 samples 500 ms Chrome process-tree RSS only during the excluded full-article warm-up; the single scored article runs with RSS sampling disabled."
+  ]
+}
