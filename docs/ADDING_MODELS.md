@@ -410,8 +410,12 @@ and require a separate probe with actual hardware compute dispatch.
   phonetically by 温坡. No refinement model runs. The inverse STFT uses a
   1,024 point periodic Hann window, hop 256 and centered overlap-add.
 * Chatterbox uses the built-in speaker vectors from the V3 conversion and greedy
-  decoding with repetition penalty 1.2. It caps generation at 600 speech tokens
-  and fails if no stop arrives. Input uses lowercase NFKD and language tags.
+  decoding with repetition penalty 1.2. The v2 profile closes unfinished
+  clauses with a period and prevents repeating a six-token speech sequence.
+  After 600 tokens without a stop it discards that incomplete sequence and
+  subdivides the same text once at half width for inputs of at least 12
+  characters. All attempts count toward generation time. Failure to stop
+  on a shorter piece fails the run. Input uses lowercase NFKD and language tags.
   Mandarin uses the upstream Cangjie table, Japanese uses chibi-yomi, Korean
   decomposes into Jamo. Russian stress and Hebrew diacritization are omitted.
   WebGPU applies to the transformer. Embeddings, S3Gen and Perth use WASM.

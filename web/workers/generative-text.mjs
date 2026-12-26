@@ -60,3 +60,23 @@ export function f5Symbol(glyph, symbol) {
   const alternatives = {'个:ge':'ge4','桲:po':'po2','夫:fu':'fu1','：:：':':','；:；':'，'};
   return alternatives[glyph+':'+symbol] ?? symbol;
 }
+
+// The reader sometimes continues indefinitely on a dangling clause.
+// Keep lexical content intact and provide an explicit sentence boundary.
+export function finishClause(text) {
+  const normalized=plain(text).replace(/[,;:،؛]+$/u,'').trim();
+  if(!/[\p{L}\p{N}]/u.test(normalized))throw Error('Chatterbox requires spoken text');
+  return /[.!?؟।]$/u.test(normalized)?normalized:normalized+'.';
+}
+
+// Forbid closing a six-token cycle already present in this utterance.
+// The speech stop token is never part of the history.
+export function blockCycles(scores,tokens) {
+  const end=tokens.length-5;
+  for(let i=0;i<end;i++){
+    if(tokens[i]!==tokens[end])continue;
+    let j=1;
+    while(j<5&&tokens[i+j]===tokens[end+j])j++;
+    if(j===5)scores[tokens[i+5]]=-Infinity;
+  }
+}

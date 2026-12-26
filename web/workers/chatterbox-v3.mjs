@@ -1,6 +1,6 @@
 import {Tokenizer} from '/runtimes/tokenizers/0.1.3/tokenizers.mjs';
 import {serveSpeech} from './generative-runner.mjs';
-import {plain, speechParts, kana, languages, cangjie} from './generative-text.mjs';
+import {blockCycles, finishClause, speechParts, kana, languages, cangjie} from './generative-text.mjs';
 
 const root='/models/chatterbox-v3/';
 const revision='33e0ac0f367f1d4ad4313ff4e14b20d58b277483';
@@ -44,7 +44,7 @@ async function open({ort,language,executionProviders,read}) {
   const release=o=>Object.values(o).forEach(v=>v.dispose());
 
   function encode(input) {
-    const text=plain(input).toLowerCase().normalize('NFKD');
+    const text=finishClause(input).toLowerCase().normalize('NFKD');
     const normalized=chinese?chinese(text):text;
     const prompt='['+tag(language)+']'+normalized;
     const tokens=tokenizer.encode(prompt).ids;
@@ -77,6 +77,7 @@ async function open({ort,language,executionProviders,read}) {
         const scores=logits.data.slice(-8194);
         logits.dispose();
         for(const id of new Set(generated))scores[id]*=scores[id]>0?1/1.2:1.2;
+        blockCycles(scores,generated);
         let best=-Infinity,pick=-1;
         for(let j=0;j<=6562;j++)if(j!==6561&&scores[j]>best){best=scores[j];pick=j;}
         if(pick<0||!Number.isFinite(best))throw Error('Invalid Chatterbox logits');
@@ -87,12 +88,23 @@ async function open({ort,language,executionProviders,read}) {
         generated.push(pick);
         inputs=[pick];
       }
-      throw Error('Chatterbox speech token limit reached');
+      return null;
     } finally {release(kv);exaggeration.dispose();}
   }
 
-  async function utterance(input){
+  async function utterance(input,canSplit=true){
     const generated=await predict(encode(input));
+    if(!generated){
+      if(!canSplit||input.length<12)throw Error('Chatterbox speech token limit reached for '+input.slice(0,64));
+      const halves=speechParts(input,Math.ceil(input.length/2));
+      if(halves.length<2)throw Error('Chatterbox cannot subdivide input');
+      const parts=[];
+      for(const piece of halves)parts.push(await utterance(piece,false));
+      const audio=new Float32Array(parts.reduce((n,p)=>n+p.length,0));
+      let offset=0;
+      for(const p of parts){audio.set(p,offset);offset+=p.length;}
+      return audio;
+    }
     const a=speaker('audio_tokens');
     const feeds={speech_tokens:ids([...a.data,...generated,4299,4299,4299]),
       speaker_embeddings:speaker('speaker_embeddings'),speaker_features:speaker('speaker_features')};
@@ -115,7 +127,9 @@ async function open({ort,language,executionProviders,read}) {
 
 serveSpeech({name:'Chatterbox V3',revision,languages,fp16:true,voice:()=>'Resemble built-in V3',
   precision:'INT4 T3 with FP16 compute, FP32 S3Gen and Perth',
-  settings:language=>({decoding:'Greedy with speech vocabulary mask',repetitionPenalty:1.2,exaggeration:0.5,
+  settings:language=>({decoding:'Greedy v2, terminal punctuation and speech vocabulary mask',
+    noRepeatNgramSize:6,onTokenLimit:'One timed subdivision at half width for inputs of 12 or more characters',
+    repetitionPenalty:1.2,exaggeration:0.5,
     languageId:tag(language),maxCharacters:limits[language]??100,maxTokens:600,watermark:'Perth 24 kHz on every utterance',
     frontend:'Lowercase NFKD, Cangjie for Mandarin and chibi-yomi kana for Japanese. No optional stress or diacritization.',
     providerScope:'Provider selection applies to T3. Embedding, conditional decoder and watermark use WASM.'}),
