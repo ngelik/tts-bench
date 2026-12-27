@@ -237,7 +237,7 @@ Warm and memory tables prefer native receipts that verify the registered model a
 | SanoTTS hfc-nano (110,143 parameters) | E21 | 0.20 | [27.17 s (n=1)](results/2026-12-15t21-52-12-324z-sano-web-hfc-nano-cpu-warm-5bdaf41f/summary.md) | — | Native; independent attempts |
 | SanoTTS kristin-nano (109,630 parameters) | E21 | 0.20 | [26.20 s (n=1)](results/2026-12-15t21-59-11-884z-sano-web-kristin-nano-cpu-warm-001dc08e/summary.md) | — | Native; independent attempts |
 | Chatterbox Multilingual V3 Q4 (greedy) | E23 | Unknown | — | [6257.55 s (n=1)](results/2026-12-26t12-34-37-994z-chatterbox-v3-q4-webgpu-warm-2b6a1216/summary.md) | Native; independent attempts |
-| ChatTTS INT8 (LiveBabel) | E23 | 491.81 | [1270.59 s (n=1)](results/2026-12-26t05-46-19-299z-chattts-int8-cpu-warm-85a3ff1e/summary.md) | — | Native; independent attempts |
+| ChatTTS INT8 (LiveBabel) | E23 | 491.81 | [1270.59 s (n=1)](results/2026-12-26t05-46-19-299z-chattts-int8-cpu-warm-85a3ff1e/summary.md) | [8209.50 s (n=1)](results/2026-12-26t17-01-20-150z-chattts-int8-webgpu-warm-1e83d5d3/summary.md) | Native; matched configuration |
 | F5-TTS ONNX (CreativeHub008) | E23 | 1453.08 | — | [7687.78 s (n=1)](results/2026-12-26t07-32-43-159z-f5-tts-onnx-webgpu-warm-d6aa1d29/summary.md) | Native; independent attempts |
 | MeloTTS ONNX English v2 (BERT disabled) | E23 | 170.61 | [509.85 s (n=1)](results/2026-12-26t02-31-41-479z-melotts-onnx-en-cpu-warm-7556d5ec/summary.md) | [94.24 s (n=1)](results/2026-12-26t02-48-58-681z-melotts-onnx-en-webgpu-warm-41f7b80d/summary.md) | Native; matched configuration |
 | NeuTTS 2E local Q8_0 + NeuCodec INT8 | E23 | 570.96 | [1117.99 s (n=1)](results/2026-12-23t02-54-39-963z-neutts-2e-local-q8-cpu-warm-77cb7146/summary.md) | — | Native; independent attempts |
@@ -841,7 +841,7 @@ Warm and memory tables prefer native receipts that verify the registered model a
 | ZONOS3-Mini (Imogen) | E16 | Unknown | — | [163.69 s (n=1)](results/2026-12-01t13-47-39-416z-zonos3-mini-webgpu-warm-5ee980d7/summary.md) | Native; independent attempts |
 | Tiny Voca Mandarin (Xiaoliukuailiu ZH_F1) | E20 | 21.51 | [47.45 s (n=1)](results/2026-12-07t23-44-58-544z-tiny-voca-zh-xiaoliukuailiu-cpu-warm-f7f707ec/summary.md) | — | Native; independent attempts |
 | SanoTTS chinese-xiaoya (1,554,284 parameters) | E22 | 3.11 | [497.72 s (n=1)](results/2026-12-16t00-37-25-640z-sano-web-chinese-xiaoya-cpu-warm-e0645d25/summary.md) | — | Native; independent attempts |
-| ChatTTS INT8 (LiveBabel) | E23 | 491.81 | [960.46 s (n=1)](results/2026-12-26t06-31-26-190z-chattts-int8-cpu-warm-87d85880/summary.md) | — | Native; independent attempts |
+| ChatTTS INT8 (LiveBabel) | E23 | 491.81 | [960.46 s (n=1)](results/2026-12-26t06-31-26-190z-chattts-int8-cpu-warm-87d85880/summary.md) | [7117.86 s (n=1)](results/2026-12-26t21-45-49-529z-chattts-int8-webgpu-warm-dbfb3629/summary.md) | Native; matched configuration |
 | MeloTTS ONNX Mandarin (BERT disabled) | E23 | 170.52 | [470.52 s (n=1)](results/2026-12-26t03-11-10-396z-melotts-onnx-zh-cpu-warm-71bb5cdd/summary.md) | [85.22 s (n=1)](results/2026-12-26t03-27-17-652z-melotts-onnx-zh-webgpu-warm-c3a3e685/summary.md) | Native; matched configuration |
 | NeuTTS Mini 1 Q8_0 | E23 | 78.54 | [843.22 s (n=1)](results/2026-12-23t21-26-15-533z-neutts-mini-1-cpu-warm-44302a68/summary.md) | — | Native; independent attempts |
 
@@ -1150,7 +1150,7 @@ Warm v3 measures Chrome RSS during the excluded full-article warm-up. The follow
 
 | Model | Model weights (MB) | CPU avg Chrome RAM (MB) | WebGPU avg Chrome RAM (MB) |
 |---|---:|---:|---:|
-| ChatTTS INT8 (LiveBabel) | 491.81 | [849.35](results/2026-12-26t05-46-19-299z-chattts-int8-cpu-warm-85a3ff1e/summary.md) | — |
+| ChatTTS INT8 (LiveBabel) | 491.81 | [849.35](results/2026-12-26t05-46-19-299z-chattts-int8-cpu-warm-85a3ff1e/summary.md) | [828.55](results/2026-12-26t17-01-20-150z-chattts-int8-webgpu-warm-1e83d5d3/summary.md) |
 | F5-TTS ONNX (CreativeHub008) | 1453.08 | — | [898.42](results/2026-12-26t07-32-43-159z-f5-tts-onnx-webgpu-warm-d6aa1d29/summary.md) |
 
 **RAM 39** · English (en) · fixture `english-20k-v1` · 20000 characters / 93 spans · MacBook Pro (Apple M1 Pro, 16 GB) · Google Chrome 159.0.8154.113 · Darwin 25.6.0 · browser-tts-warm-v3 · 1 full article(s) per measured cell · source [`8d7f6c40`](https://github.com/ngelik/tts-bench/commit/8d7f6c40f9e212976a87cc048a28ed3afee09986).
@@ -2809,7 +2809,7 @@ Warm v3 measures Chrome RSS during the excluded full-article warm-up. The follow
 
 | Model | Model weights (MB) | CPU avg Chrome RAM (MB) | WebGPU avg Chrome RAM (MB) |
 |---|---:|---:|---:|
-| ChatTTS INT8 (LiveBabel) | 491.81 | [1438.62](results/2026-12-26t06-31-26-190z-chattts-int8-cpu-warm-87d85880/summary.md) | — |
+| ChatTTS INT8 (LiveBabel) | 491.81 | [1438.62](results/2026-12-26t06-31-26-190z-chattts-int8-cpu-warm-87d85880/summary.md) | [797.82](results/2026-12-26t21-45-49-529z-chattts-int8-webgpu-warm-dbfb3629/summary.md) |
 
 ![Average Chrome RAM during generation — English](docs/reference-memory.svg)
 
@@ -3832,6 +3832,8 @@ Synthetic speech from the actual recorded runs. [Listening instructions and attr
 | Chatterbox Multilingual V3 Q4 (greedy) | webgpu | en | [Receipt](results/2026-12-26t12-34-37-994z-chatterbox-v3-q4-webgpu-warm-2b6a1216/summary.md) | [▶ Listen](https://ngelik.github.io/tts-bench/audio/?sample=2026-12-26t12-34-37-994z-chatterbox-v3-q4-webgpu-warm-2b6a1216--chatterbox-v3-q4--webgpu.wav) | Not published |
 | ChatTTS INT8 (LiveBabel) | cpu | en | [Receipt](results/2026-12-26t05-46-19-299z-chattts-int8-cpu-warm-85a3ff1e/summary.md) | [▶ Listen](https://ngelik.github.io/tts-bench/audio/?sample=2026-12-26t05-46-19-299z-chattts-int8-cpu-warm-85a3ff1e--chattts-int8--cpu.wav) | Not published |
 | ChatTTS INT8 (LiveBabel) | cpu | zh-Hans | [Receipt](results/2026-12-26t06-31-26-190z-chattts-int8-cpu-warm-87d85880/summary.md) | [▶ Listen](https://ngelik.github.io/tts-bench/audio/?sample=2026-12-26t06-31-26-190z-chattts-int8-cpu-warm-87d85880--chattts-int8--cpu.wav) | Not published |
+| ChatTTS INT8 (LiveBabel) | webgpu | en | [Receipt](results/2026-12-26t17-01-20-150z-chattts-int8-webgpu-warm-1e83d5d3/summary.md) | [▶ Listen](https://ngelik.github.io/tts-bench/audio/?sample=2026-12-26t17-01-20-150z-chattts-int8-webgpu-warm-1e83d5d3--chattts-int8--webgpu.wav) | Not published |
+| ChatTTS INT8 (LiveBabel) | webgpu | zh-Hans | [Receipt](results/2026-12-26t21-45-49-529z-chattts-int8-webgpu-warm-dbfb3629/summary.md) | [▶ Listen](https://ngelik.github.io/tts-bench/audio/?sample=2026-12-26t21-45-49-529z-chattts-int8-webgpu-warm-dbfb3629--chattts-int8--webgpu.wav) | Not published |
 | chibi-tts INT4 (yamato) | cpu | ja | [Receipt](results/2026-12-26t00-36-41-837z-chibi-tts-int4-cpu-warm-98e15605/summary.md) | [▶ Listen](https://ngelik.github.io/tts-bench/audio/?sample=2026-12-26t00-36-41-837z-chibi-tts-int4-cpu-warm-98e15605--chibi-tts-int4--cpu.wav) | Not published |
 | Clarvia TTS Tiny 4.54M FP32 (Turkish, female_1) | cpu | tr | [Receipt](results/2026-11-22t11-59-32-801z-clarvia-tts-tiny-cpu-warm-9d9cd530/summary.md) | [▶ Listen](https://ngelik.github.io/tts-bench/audio/?sample=2026-11-22t11-59-32-801z-clarvia-tts-tiny-cpu-warm-9d9cd530--clarvia-tts-tiny--cpu.wav) | Not published |
 | Clarvia TTS Tiny 4.54M FP32 (Turkish, female_1) | webgpu | tr | [Receipt](results/2026-11-22t12-03-52-132z-clarvia-tts-tiny-webgpu-warm-cf22e07f/summary.md) | [▶ Listen](https://ngelik.github.io/tts-bench/audio/?sample=2026-11-22t12-03-52-132z-clarvia-tts-tiny-webgpu-warm-cf22e07f--clarvia-tts-tiny--webgpu.wav) | Not published |
@@ -5054,6 +5056,8 @@ Synthetic speech from the actual recorded runs. [Listening instructions and attr
 | 740 · 2026-12-26 | chattts-int8/cpu | zh-Hans / zh-hans-article-v1 | warm / browser-tts-warm-v3 | measured | [Report](results/2026-12-26t06-31-26-190z-chattts-int8-cpu-warm-87d85880/summary.md) | [SVG](results/2026-12-26t06-31-26-190z-chattts-int8-cpu-warm-87d85880/chart.svg) |
 | 741 · 2026-12-26 | f5-tts-onnx/webgpu | en / english-20k-v1 | warm / browser-tts-warm-v3 | measured | [Report](results/2026-12-26t07-32-43-159z-f5-tts-onnx-webgpu-warm-d6aa1d29/summary.md) | [SVG](results/2026-12-26t07-32-43-159z-f5-tts-onnx-webgpu-warm-d6aa1d29/chart.svg) |
 | 742 · 2026-12-26 | chatterbox-v3-q4/webgpu | en / english-20k-v1 | warm / browser-tts-warm-v3 | measured | [Report](results/2026-12-26t12-34-37-994z-chatterbox-v3-q4-webgpu-warm-2b6a1216/summary.md) | [SVG](results/2026-12-26t12-34-37-994z-chatterbox-v3-q4-webgpu-warm-2b6a1216/chart.svg) |
+| 743 · 2026-12-26 | chattts-int8/webgpu | en / english-20k-v1 | warm / browser-tts-warm-v3 | measured | [Report](results/2026-12-26t17-01-20-150z-chattts-int8-webgpu-warm-1e83d5d3/summary.md) | [SVG](results/2026-12-26t17-01-20-150z-chattts-int8-webgpu-warm-1e83d5d3/chart.svg) |
+| 744 · 2026-12-27 | chattts-int8/webgpu | zh-Hans / zh-hans-article-v1 | warm / browser-tts-warm-v3 | measured | [Report](results/2026-12-26t21-45-49-529z-chattts-int8-webgpu-warm-dbfb3629/summary.md) | [SVG](results/2026-12-26t21-45-49-529z-chattts-int8-webgpu-warm-dbfb3629/chart.svg) |
 
 </details>
 
