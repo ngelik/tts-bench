@@ -236,7 +236,7 @@ Warm and memory tables prefer native receipts that verify the registered model a
 | SanoTTS heartnano-dsp (104,215 parameters) | E21 | 0.26 | [26.61 s (n=1)](results/2026-12-15t21-57-09-691z-sano-web-heartnano-dsp-cpu-warm-f4955716/summary.md) | — | Native; independent attempts |
 | SanoTTS hfc-nano (110,143 parameters) | E21 | 0.20 | [27.17 s (n=1)](results/2026-12-15t21-52-12-324z-sano-web-hfc-nano-cpu-warm-5bdaf41f/summary.md) | — | Native; independent attempts |
 | SanoTTS kristin-nano (109,630 parameters) | E21 | 0.20 | [26.20 s (n=1)](results/2026-12-15t21-59-11-884z-sano-web-kristin-nano-cpu-warm-001dc08e/summary.md) | — | Native; independent attempts |
-| Chatterbox Multilingual V3 Q4 (greedy) | E23 | Unknown | — | [6257.55 s (n=1)](results/2026-12-26t12-34-37-994z-chatterbox-v3-q4-webgpu-warm-2b6a1216/summary.md) | Native; independent attempts |
+| Chatterbox Multilingual V3 Q4 (greedy) | E23 | Unknown | [error](results/2026-12-27t02-54-15-087z-chatterbox-v3-q4-cpu-warm-7c8ff02c/summary.md) | [6257.55 s (n=1)](results/2026-12-26t12-34-37-994z-chatterbox-v3-q4-webgpu-warm-2b6a1216/summary.md) | Native; independent attempts |
 | ChatTTS INT8 (LiveBabel) | E23 | 491.81 | [1270.59 s (n=1)](results/2026-12-26t05-46-19-299z-chattts-int8-cpu-warm-85a3ff1e/summary.md) | [8209.50 s (n=1)](results/2026-12-26t17-01-20-150z-chattts-int8-webgpu-warm-1e83d5d3/summary.md) | Native; matched configuration |
 | F5-TTS ONNX (CreativeHub008) | E23 | 1453.08 | — | [7687.78 s (n=1)](results/2026-12-26t07-32-43-159z-f5-tts-onnx-webgpu-warm-d6aa1d29/summary.md) | Native; independent attempts |
 | MeloTTS ONNX English v2 (BERT disabled) | E23 | 170.61 | [509.85 s (n=1)](results/2026-12-26t02-31-41-479z-melotts-onnx-en-cpu-warm-7556d5ec/summary.md) | [94.24 s (n=1)](results/2026-12-26t02-48-58-681z-melotts-onnx-en-webgpu-warm-41f7b80d/summary.md) | Native; matched configuration |
@@ -1157,7 +1157,7 @@ Warm v3 measures Chrome RSS during the excluded full-article warm-up. The follow
 
 | Model | Model weights (MB) | CPU avg Chrome RAM (MB) | WebGPU avg Chrome RAM (MB) |
 |---|---:|---:|---:|
-| Chatterbox Multilingual V3 Q4 (greedy) | Unknown | — | [1189.27](results/2026-12-26t12-34-37-994z-chatterbox-v3-q4-webgpu-warm-2b6a1216/summary.md) |
+| Chatterbox Multilingual V3 Q4 (greedy) | Unknown | [error](results/2026-12-27t02-54-15-087z-chatterbox-v3-q4-cpu-warm-7c8ff02c/summary.md) | [1189.27](results/2026-12-26t12-34-37-994z-chatterbox-v3-q4-webgpu-warm-2b6a1216/summary.md) |
 
 **RAM 40** · Arabic (ar) · fixture `ar-article-v1` · 28275 characters / 129 spans · MacBook Pro (Apple M1 Pro, 16 GB) · Google Chrome 157.0.8103.79 · Darwin 25.6.0 · browser-tts-cached-v1-resources · 1 full article(s) per measured cell · source [`e8b4600b`](https://github.com/ngelik/tts-bench/commit/e8b4600bfb29c562fbab4d4fb9f3c4dc9bb994d4).
 
@@ -5058,6 +5058,7 @@ Synthetic speech from the actual recorded runs. [Listening instructions and attr
 | 742 · 2026-12-26 | chatterbox-v3-q4/webgpu | en / english-20k-v1 | warm / browser-tts-warm-v3 | measured | [Report](results/2026-12-26t12-34-37-994z-chatterbox-v3-q4-webgpu-warm-2b6a1216/summary.md) | [SVG](results/2026-12-26t12-34-37-994z-chatterbox-v3-q4-webgpu-warm-2b6a1216/chart.svg) |
 | 743 · 2026-12-26 | chattts-int8/webgpu | en / english-20k-v1 | warm / browser-tts-warm-v3 | measured | [Report](results/2026-12-26t17-01-20-150z-chattts-int8-webgpu-warm-1e83d5d3/summary.md) | [SVG](results/2026-12-26t17-01-20-150z-chattts-int8-webgpu-warm-1e83d5d3/chart.svg) |
 | 744 · 2026-12-27 | chattts-int8/webgpu | zh-Hans / zh-hans-article-v1 | warm / browser-tts-warm-v3 | measured | [Report](results/2026-12-26t21-45-49-529z-chattts-int8-webgpu-warm-dbfb3629/summary.md) | [SVG](results/2026-12-26t21-45-49-529z-chattts-int8-webgpu-warm-dbfb3629/chart.svg) |
+| 745 · 2026-12-27 | chatterbox-v3-q4/cpu | en / english-20k-v1 | warm / browser-tts-warm-v3 | error | [Report](results/2026-12-27t02-54-15-087z-chatterbox-v3-q4-cpu-warm-7c8ff02c/summary.md) | [SVG](results/2026-12-27t02-54-15-087z-chatterbox-v3-q4-cpu-warm-7c8ff02c/chart.svg) |
 
 </details>
 

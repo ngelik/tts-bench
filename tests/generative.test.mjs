@@ -4,7 +4,7 @@ import {readFileSync as read} from 'node:fs';
 import {getModel} from '../lib/catalog.mjs';
 import {getModelParameters} from '../lib/model-parameters.mjs';
 import {frontendLanguagesForModel} from '../lib/benchmark-fixtures.mjs';
-import {blockCycles,finishClause,speechParts,plain,cangjie,kana,languages,f5Symbol} from '../web/workers/generative-text.mjs';
+import {decodeFinite,blockCycles,finishClause,speechParts,plain,cangjie,kana,languages,f5Symbol} from '../web/workers/generative-text.mjs';
 
 test('browser exports pin every model and speech component below the size limit',()=>{
   for(const id of ['chattts-int8','chatterbox-v3-q4','f5-tts-onnx']){
@@ -81,4 +81,17 @@ test('Chatterbox v2 closes clauses and suppresses previously emitted speech six-
   const first=new Float32Array(8194).fill(1);
   blockCycles(first,[1,2,3,4,5]);
   assert(first.every(x=>x===1));
+});
+
+test('Chatterbox retries only non-finite decoder output, failing closed after three attempts',async()=>{
+  let calls=0;
+  const ok=Float32Array.of(0.25,-0.75);
+  const wave=await decodeFinite(async()=>++calls===1?Float32Array.of(0,NaN):ok,2);
+  assert.equal(calls,2);
+  assert.equal(wave,ok);
+  calls=0;
+  await assert.rejects(decodeFinite(async()=>{calls++;return Float32Array.of(Infinity);},1),/three consecutive/);
+  assert.equal(calls,3);
+  await assert.rejects(decodeFinite(async()=>ok,3),/length/);
+  await assert.rejects(decodeFinite(async()=>{throw Error('graph failure');},2),/graph failure/);
 });

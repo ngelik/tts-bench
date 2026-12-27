@@ -1,6 +1,6 @@
 import {Tokenizer} from '/runtimes/tokenizers/0.1.3/tokenizers.mjs';
 import {serveSpeech} from './generative-runner.mjs';
-import {blockCycles, finishClause, speechParts, kana, languages, cangjie} from './generative-text.mjs';
+import {decodeFinite, blockCycles, finishClause, speechParts, kana, languages, cangjie} from './generative-text.mjs';
 
 const root='/models/chatterbox-v3/';
 const revision='33e0ac0f367f1d4ad4313ff4e14b20d58b277483';
@@ -105,21 +105,25 @@ async function open({ort,language,executionProviders,read}) {
       for(const p of parts){audio.set(p,offset);offset+=p.length;}
       return audio;
     }
-    const a=speaker('audio_tokens');
-    const feeds={speech_tokens:ids([...a.data,...generated,4299,4299,4299]),
-      speaker_embeddings:speaker('speaker_embeddings'),speaker_features:speaker('speaker_features')};
-    a.dispose();
-    const {waveform:w}=await dec.run(feeds);
     const length=(generated.length-1)*960;
-    const audio=w.data.slice(0,length);
-    release(feeds);w.dispose();
-    if(audio.length!==length)throw Error('Short Chatterbox decode');
-    const audio_values=new ort.Tensor('float32',audio,[1,length]);
-    const {watermarked_audio_values:out}=await mark.run({audio_values});
-    const pcm=Float32Array.from(out.data);
-    out.dispose();audio_values.dispose();
-    if(pcm.length!==length)throw Error('Perth output length mismatch');
-    return pcm;
+    return decodeFinite(async()=>{
+      const a=speaker('audio_tokens');
+      const feeds={speech_tokens:ids([...a.data,...generated,4299,4299,4299]),
+        speaker_embeddings:speaker('speaker_embeddings'),speaker_features:speaker('speaker_features')};
+      a.dispose();
+      let audio;
+      try{
+        const {waveform:w}=await dec.run(feeds);
+        try{audio=w.data.slice(0,length);}finally{w.dispose();}
+      }finally{release(feeds);}
+      if(audio.length!==length)throw Error('Short Chatterbox decode');
+      if(!audio.every(Number.isFinite))return audio;
+      const audio_values=new ort.Tensor('float32',audio,[1,length]);
+      try{
+        const {watermarked_audio_values:out}=await mark.run({audio_values});
+        try{return Float32Array.from(out.data);}finally{out.dispose();}
+      }finally{audio_values.dispose();}
+    },length);
   }
   return {split:text=>speechParts(reader?kana(text,reader):text,limits[language]??100),utterance,
     async dispose(){reader?.free();for(const session of sessions)await session.release();}};
@@ -127,7 +131,8 @@ async function open({ort,language,executionProviders,read}) {
 
 serveSpeech({name:'Chatterbox V3',revision,languages,fp16:true,voice:()=>'Resemble built-in V3',
   precision:'INT4 T3 with FP16 compute, FP32 S3Gen and Perth',
-  settings:language=>({decoding:'Greedy v2, terminal punctuation and speech vocabulary mask',
+  settings:language=>({waveformPolicy:'v3: up to three timed decodes of identical tokens only for non-finite PCM',
+    decoding:'Greedy v2, terminal punctuation and speech vocabulary mask',
     noRepeatNgramSize:6,onTokenLimit:'One timed subdivision at half width for inputs of 12 or more characters',
     repetitionPenalty:1.2,exaggeration:0.5,
     languageId:tag(language),maxCharacters:limits[language]??100,maxTokens:600,watermark:'Perth 24 kHz on every utterance',

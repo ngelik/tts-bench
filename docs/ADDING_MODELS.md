@@ -422,6 +422,11 @@ and require a separate probe with actual hardware compute dispatch.
   The decoder receives three silence tokens after speech. Each utterance
   is trimmed to 960 samples per generated token excluding the final token,
   then passed through the Perth watermark graph before returning PCM.
+  Profile v3 preserves v2 token generation and validates each decoder and
+  watermark output. Only for non-finite PCM, it permits up to two more
+  stochastic S3Gen decodes of the identical tokens within the timer. The
+  first finite, watermarked waveform is used. Length errors, graph exceptions
+  or three invalid waveforms fail the run. No samples are repaired or muted.
 * F5-TTS uses CreativeHub008's three original-weight conversion graphs.
   Conditioning uses a 4.00-second prefix of the synthetic English a000 voice
   or a 4.84-second prefix of the synthetic Mandarin ZH_F1 voice. Source
