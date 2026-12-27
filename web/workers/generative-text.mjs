@@ -80,3 +80,15 @@ export function blockCycles(scores,tokens) {
     if(j===5)scores[tokens[i+5]]=-Infinity;
   }
 }
+
+// S3Gen uses random noise in its flow decoder. A non-finite tensor is not
+// usable audio. Decode the same tokens again inside the generation timer.
+export async function decodeFinite(decode, length) {
+  for(let attempt=0;attempt<3;attempt++){
+    const pcm=await decode();
+    if(!(pcm instanceof Float32Array)||!length||pcm.length!==length)
+      throw Error('Unexpected Chatterbox waveform length');
+    if(pcm.every(Number.isFinite))return pcm;
+  }
+  throw Error('Non-finite Chatterbox waveform on three consecutive decodes');
+}
