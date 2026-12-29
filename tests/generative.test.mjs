@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {readFileSync as read} from 'node:fs';
+import {initializationMinutes} from '../lib/runner.mjs';
 import {getModel} from '../lib/catalog.mjs';
 import {getModelParameters} from '../lib/model-parameters.mjs';
 import {frontendLanguagesForModel} from '../lib/benchmark-fixtures.mjs';
@@ -94,4 +95,12 @@ test('Chatterbox retries only non-finite decoder output, failing closed after th
   assert.equal(calls,3);
   await assert.rejects(decodeFinite(async()=>ok,3),/length/);
   await assert.rejects(decodeFinite(async()=>{throw Error('graph failure');},2),/graph failure/);
+});
+
+test('slow first-span probes have a separate limit from timed article initialization',()=>{
+  for(const model of ['f5-tts-onnx','chatterbox-v3-q4']){
+    assert.equal(initializationMinutes(model,true),60);
+    assert.equal(initializationMinutes(model,false),20);
+  }
+  assert.equal(initializationMinutes('chattts-int8',true),20);
 });
