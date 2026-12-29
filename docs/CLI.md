@@ -109,6 +109,9 @@ article. Pass the same fixture ID through the CLI or campaign plan. The warm-up
 memory is available in the timing receipt. Run v3 without `--resources`.
 
 Default per-article timeout is 120 minutes; `--timeout-minutes N` accepts up to 1,440 (24 hours) for slow models. Campaign plans can set `timeoutMinutes` per cell. The timeout applies to each full article independently.
+The separate capability probe synthesizes the first source span for F5-TTS ONNX
+and Chatterbox V3 Q4. These two profiles allow up to 60 minutes for that probe.
+Other probes and ordinary model initialization keep their 20-minute limit.
 PiVo WebGPU can take several hours for the complete warm sequence.
 
 ## Other scenarios
